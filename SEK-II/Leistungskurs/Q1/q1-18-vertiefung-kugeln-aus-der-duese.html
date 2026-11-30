@@ -171,11 +171,11 @@ sub,sup{font-size:.72em}
   </div>
   <div class="k18-gitter" id="k18-gitter"></div>
   <div class="k18-legende">
-    <span><i style="background:#555"></i>Polymerkette (Hauptkette aus Elektronenpaarbindungen)</span>
-    <span><i style="background:#2a7ab8;height:6px"></i>geordneter Bereich: Ketten parallel, starke zwischenmolekulare Kräfte</span>
-    <span><i style="background:repeating-linear-gradient(90deg,#2a7ab8 0 3px,transparent 3px 6px)"></i>Wasserstoffbrücken</span>
-    <span><i style="background:#c0392b;width:8px;height:8px;border-radius:50%"></i>Vernetzungsstelle (Elektronenpaarbindung)</span>
-    <br>Modell: Abstände und Kettenzahl stark vereinfacht, Temperaturen gerundete Richtwerte typischer Sorten.
+    <span><i style="background:#2565a8"></i>Polymerkette (Elektronenpaarbindungen in der Kette)</span>
+    <span><i style="background:#3d7cc0;width:8px;height:8px;border-radius:50%;border:1px solid #1d4f86"></i>Vernetzungsstelle (Elektronenpaarbindung zwischen Ketten)</span>
+    <span><i style="background:#173f73;height:6px"></i>Hartsegment (TPU)</span>
+    <span><i style="background:repeating-linear-gradient(90deg,#c0392b 0 3px,transparent 3px 6px)"></i>Wasserstoffbrücken</span>
+    <br>Darstellung angelehnt an das Lehrbuch (Abb. B3, S. 313). Modell: Abstände und Kettenzahl stark vereinfacht, Temperaturen gerundete Richtwerte typischer Sorten.
   </div>
 </div>
 
@@ -255,22 +255,24 @@ sub,sup{font-size:.72em}
 (function(){
 var root = document.getElementById('k18'); if (!root) return;
 var W = 100, H = 62;                 // Modellkoordinaten
+var TPE_BAU = false;
+var K1 = '#2565a8', K2 = '#7ea7d4', GRUND = '#e6f0f9', KNOTEN = '#3d7cc0', HART = '#173f73';
 var tIn = document.getElementById('k18-t'), fIn = document.getElementById('k18-f');
 var T = 20, F = 0, zeigeKlasse = false;
 function rnd(a, b){ return a + Math.random() * (b - a); }
 
 // ---------- Probendefinitionen ----------
 var PROBEN = [
- {id:'pla', name:'PLA-Filament (Polymilchsäure)', klasse:'Thermoplast · teilkristallin, unvernetzt', art:'thermo',
+ {id:'pla', name:'PLA-Filament, gold (Polylactid, PLA)', klasse:'Thermoplast · teilkristallin, unvernetzt', art:'thermo',
   tg:60, tm:160, tz:300,
   zonen:[[-60,60,'#b9d3ee','hart'],[60,150,'#f6e2a8','weich'],[150,300,'#f2a65e','Schmelze'],[300,350,'#8d4a32','Zers.']]},
- {id:'tpu', name:'TPU-Filament (Polyurethan, schwarz)', klasse:'Thermoplastisches Elastomer · physikalisch vernetzt', art:'tpe',
+ {id:'tpu', name:'TPU-Filament, schwarz (thermoplastisches Polyurethan, TPU)', klasse:'Thermoplastisches Elastomer · physikalisch vernetzt', art:'tpe',
   tg:-40, tm:190, tz:290,
   zonen:[[-60,-40,'#b9d3ee',''],[-40,190,'#c9e7c9','gummielastisch'],[190,290,'#f2a65e','Schmelze'],[290,350,'#8d4a32','Zers.']]},
- {id:'pur', name:'Haushaltsschwamm (Polyurethan-Schaum)', klasse:'Elastomer · weitmaschig vernetzt', art:'netz', knoten:[4,3], L:2.5,
-  tg:-50, tz:230,
-  zonen:[[-60,-50,'#b9d3ee',''],[-50,230,'#c9e7c9','gummielastisch'],[230,350,'#8d4a32','Zersetzung']]},
- {id:'epo', name:'Leiterplatte (Epoxidharz)', klasse:'Duroplast · engmaschig vernetzt', art:'netz', knoten:[9,6], L:1.07, dicht:true,
+ {id:'pur', name:'Haushaltsschwamm (Polyurethan-Schaum, PUR)', klasse:'Elastomer · weitmaschig vernetzt', art:'netz', knoten:[4,3], L:2.5,
+  tg:-50, tz:250,
+  zonen:[[-60,-50,'#b9d3ee',''],[-50,230,'#c9e7c9','gummielastisch'],[250,350,'#8d4a32','Zersetzung']]},
+ {id:'epo', name:'Leiterplatte im USB-Stick (Epoxidharz, EP)', klasse:'Duroplast · engmaschig vernetzt', art:'netz', knoten:[9,6], L:1.07, dicht:true,
   tg:999, tz:320,
   zonen:[[-60,320,'#c8cbe0','hart, spröde, formstabil'],[320,350,'#8d4a32','Zers.']]}
 ];
@@ -303,52 +305,31 @@ function netzBauen(P){
 }
 function kanteNeu(a, b, Lf){
   var d0 = Math.hypot(b.x-a.x, b.y-a.y), n = Math.max(6, Math.round(d0 * 1.1));
-  return {a:a, b:b, d0:d0, L:d0*Math.max(1.03, Lf), w:wiggle(n, Lf > 1.5 ? 2 : 1), amp0: Lf > 1.5 ? d0 * .34 : d0 * .06, heil:true, bruchT:rnd(0,1)};
+  var bogenProfil = []; for (var i = 0; i <= n; i++) bogenProfil.push(Math.sin(Math.PI * i / n) * (Math.random() < .5 ? 1 : -1) * 1.1);
+  var sg = Math.random() < .5 ? 1 : -1; bogenProfil = bogenProfil.map(function(v){ return Math.abs(v) * sg; });
+  return {a:a, b:b, d0:d0, L:d0*Math.max(1.03, Lf), w:(Lf > 1.5 && !TPE_BAU) ? bogenProfil : wiggle(n, Lf > 1.5 ? 2 : 1), amp0: Lf > 1.5 ? d0 * .34 : d0 * .06, heil:true, bruchT:rnd(0,1)};
 }
 
-// ---------- Aufbau Thermoplast (PLA) ----------
+// ---------- Aufbau Thermoplast (PLA): wie Lehrbuch B3 – Ketten überwiegend parallel, zwei ungeordnet ----------
 function thermoBauen(){
-  var ketten = [], kris = [];
-  var nk = 2;
-  for (var c = 0; c < nk; c++){
-    var cx = c ? rnd(62, 74) : rnd(24, 36), cy = rnd(20, 42), win = rnd(-.5, .5);
-    kris.push({x:cx, y:cy, w:win});
-  }
+  var ketten = [];
   for (var k = 0; k < 9; k++){
-    // Wegpunkte: zufällige Punkte + ggf. ein gerades Stück durch einen Kristallit
-    var pts = [], y0 = rnd(4, H-4), x = -2, y = y0;
-    pts.push({x:x, y:y, kr:false});
-    var kr = kris[k % 2], benutzt = true;
-    var seg = 4;
-    for (var s = 1; s <= seg; s++){
-      x = -2 + (W + 4) * s / (seg + 1) + rnd(-6, 6); y = Math.min(H-3, Math.max(3, y + rnd(-18, 18)));
-      if (benutzt && s === 2){
-        var off = (Math.floor(k / 2) - 2) * 2.6, ux = Math.cos(kr.w), uy = Math.sin(kr.w), px = -uy * off, py = ux * off;
-        pts.push({x:kr.x - ux*9 + px, y:kr.y - uy*9 + py, kr:false}); pts.push({x:kr.x + ux*9 + px, y:kr.y + uy*9 + py, kr:true});
-        x = kr.x + ux*9 + px; y = kr.y + uy*9 + py;
-      } else pts.push({x:x, y:y, kr:false});
-    }
-    pts.push({x:W+2, y:rnd(4, H-4), kr:false});
-    // Perlen entlang der Wegpunkte, Knäuel zwischen den Punkten, gerade im Kristallit
-    var perlen = [];
-    for (var p = 0; p < pts.length - 1; p++){
-      var A = pts[p], B = pts[p+1], d = Math.hypot(B.x-A.x, B.y-A.y), n = Math.max(3, Math.round(d / 1.5)), gerade = B.kr;
-      var wg = wiggle(n, 2), amp = gerade ? 0 : Math.min(4, d * .14), nx = -(B.y-A.y)/d, ny = (B.x-A.x)/d;
-      var ampS = gerade ? d * .22 : amp; var wgS = gerade ? wiggle(n, 2) : wg;
-      for (var i = (p ? 1 : 0); i <= n; i++){
-        var t = i/n;
-        perlen.push({x:A.x + (B.x-A.x)*t + nx*wg[i]*amp, y:A.y + (B.y-A.y)*t + ny*wg[i]*amp,
-                     sx:A.x + (B.x-A.x)*t + nx*wgS[i]*ampS, sy:A.y + (B.y-A.y)*t + ny*wgS[i]*ampS, kr:gerade, ph:rnd(0,6.3)});
-      }
+    var y0 = 4 + k * 6.8, quer = (k === 3 || k === 7), ph = rnd(0, 6.3), fr = rnd(.18, .3), perlen = [];
+    var cph = [rnd(0,6.3), rnd(0,6.3), rnd(0,6.3)];
+    for (var x = -2; x <= W + 2; x += 1.4){
+      var yo = quer ? y0 + 7 * Math.sin(x / 9 + ph) + 1.2 * Math.sin(x / 2.3) : y0 + .7 * Math.sin(x * fr + ph);
+      // Schmelze: Knäuel (zwei überlagerte Schwingungen, auch in x)
+      var sx = x + 3.2 * Math.sin(x / 2.6 + cph[0]), sy = y0 + 5 * Math.sin(x / 4.1 + cph[1]) + 2.5 * Math.cos(x / 1.9 + cph[2]);
+      perlen.push({x:x, y:yo, sx:sx, sy:sy, kr:false, ph:rnd(0,6.3)});
     }
     ketten.push({perlen:perlen, drift:{x:rnd(-1,1), y:rnd(-1,1)}, dx:0, dy:0});
   }
-  return {ketten:ketten, kris:kris};
+  return {ketten:ketten, kris:[]};
 }
 
 // ---------- Aufbau TPU: Hartdomänen (Knoten) + Weichsegmente (Kanten) ----------
 function tpeBauen(){
-  var P = {knoten:[3,2], L:2.3}, netz = netzBauen(P);
+  TPE_BAU = true; var P = {knoten:[3,2], L:2.3}, netz = netzBauen(P); TPE_BAU = false;
   netz.kn.forEach(function(k){ k.hart = []; var w = rnd(-.4,.4);
     for (var h = 0; h < 4; h++) k.hart.push({o:(h-1.5)*3.0, w:w, dx:0, dy:0, vx:rnd(-1,1), vy:rnd(-1,1), dw:rnd(-1.5,1.5)}); });
   return netz;
@@ -407,7 +388,7 @@ function zeichne(z, cv){
   var ctx = cv.getContext('2d'), sw = cv.width, sh = cv.height, P = z.P;
   var eps = z.epsE + z.epsP, sk = sw / (W * Math.max(1.45, 1.3 + eps));   // Ansicht zoomt beim Dehnen heraus
   var ox = sw/2, oy = sh/2;
-  ctx.clearRect(0, 0, sw, sh);
+  ctx.clearRect(0, 0, sw, sh); ctx.fillStyle = GRUND; ctx.fillRect(0, 0, sw, sh);
   // Klemmbacken
   var halbB = W/2 * (1 + eps) * sk;
   ctx.fillStyle = '#cfd6de';
@@ -415,7 +396,7 @@ function zeichne(z, cv){
   ctx.fillRect(ox - halbB - 10, oy - H*.42*sk, 10, H*.84*sk); ctx.fillRect(ox + halbB + spalt*sk, oy - H*.42*sk, 10, H*.84*sk);
   if (F > 0 && !z.riss){ ctx.fillStyle = '#c0392b'; ctx.beginPath(); var ax = ox + halbB + 14;
     ctx.moveTo(ax, oy); ctx.lineTo(ax + 18, oy); ctx.stroke(); ctx.moveTo(ax+24, oy); ctx.lineTo(ax+16, oy-5); ctx.lineTo(ax+16, oy+5); ctx.fill(); }
-  var m = mobil(z), farbeK = farbeMisch('#4a4a4a', '#7a3b1e', z.zers);
+  var m = mobil(z), farbeK = farbeMisch(K1, '#7a3b1e', z.zers), farbeK2 = farbeMisch(K2, '#9a6a4e', z.zers);
   function P2(x, y, ph, amp){
     var p = trafo(x, y, eps), jx = Math.sin(zeit*3.1 + ph) * amp, jy = Math.cos(zeit*2.7 + ph*1.3) * amp;
     var px = p.x + jx, py = p.y + jy;
@@ -435,7 +416,7 @@ function zeichne(z, cv){
       kt.dx *= .999; kt.dy = Math.max(-4, Math.min(4, kt.dy));
       var pts = kt.perlen.map(function(b){ var x = b.x + (b.sx - b.x) * s + (b.kr ? 0 : kt.dx * s), y = b.y + (b.sy - b.y) * s + kt.dy * s;
         return P2(x, y, b.ph, m * .9 * sk / 2.2); });
-      zeichneKette(ctx, pts, ki, function(i){ return kt.perlen[i].kr && s < .5; }, farbeK, bruchFilter, sk);
+      zeichneKette(ctx, pts, ki, null, ki % 2 ? farbeK2 : farbeK, bruchFilter, sk);
     });
   } else {
     var g = z.geom, s = z.schmelz;
@@ -457,7 +438,7 @@ function zeichne(z, cv){
         if (z.riss && x0 > W * z.riss.x) rx += spalt;
         pts.push([ox + (rx - W/2) * sk, oy + (ry - H/2) * sk]);
       }
-      zeichneKette(ctx, pts, ki, null, farbeK, bruchFilter, sk);
+      zeichneKette(ctx, pts, ki, null, ki % 2 ? farbeK2 : farbeK, bruchFilter, sk);
     });
     if (P.art === 'tpe'){
       g.kn.forEach(function(k, ki){
@@ -467,18 +448,18 @@ function zeichne(z, cv){
           var ux = Math.cos(h.w + h.dw * s), uy = Math.sin(h.w + h.dw * s);
           var mx = cx - Math.sin(h.w) * h.o + h.dx + Math.sin(zeit*3 + hi) * m * .3, my = c.y + Math.cos(h.w) * h.o + h.dy;
           var X = ox + (mx - W/2) * sk, Y = oy + (my - H/2) * sk;
-          ctx.strokeStyle = farbeMisch('#2a7ab8', '#7a3b1e', z.zers); ctx.lineWidth = 2.2 * sk / 2.2 + 1.2;
+          ctx.strokeStyle = farbeMisch(HART, '#7a3b1e', z.zers); ctx.lineWidth = 2.2 * sk / 2.2 + 1.6;
           ctx.beginPath(); ctx.moveTo(X - ux*4*sk, Y - uy*4*sk); ctx.lineTo(X + ux*4*sk, Y + uy*4*sk); ctx.stroke();
           h._X = X; h._Y = Y;
         });
-        if (s < .5 && z.zers < .3){ ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = 'rgba(20,80,140,' + (1 - 2*s) + ')'; ctx.lineWidth = 1.2;
+        if (s < .5 && z.zers < .3){ ctx.save(); ctx.setLineDash([2, 2]); ctx.strokeStyle = 'rgba(192,57,43,' + (1 - 2*s) + ')'; ctx.lineWidth = 1.2;
           for (var hi = 0; hi < k.hart.length - 1; hi++){ var h1 = k.hart[hi], h2 = k.hart[hi+1];
             var ux = Math.cos(h1.w), uy = Math.sin(h1.w); for (var q = -1; q <= 1; q += 2){ ctx.beginPath(); ctx.moveTo(h1._X + q*2.2*sk*ux, h1._Y + q*2.2*sk*uy); ctx.lineTo(h2._X + q*2.2*sk*ux, h2._Y + q*2.2*sk*uy); ctx.stroke(); } }
           ctx.restore(); }
       });
     } else {
       g.kn.forEach(function(k, ki){ if (bruchFilter(ki, 7)) return; var c = trafo(k.x, k.y, eps); var x = c.x + (z.riss && k.x > W * z.riss.x ? spalt : 0);
-        ctx.fillStyle = farbeMisch('#c0392b', '#5a2a1a', z.zers); ctx.beginPath(); ctx.arc(ox + (x - W/2)*sk, oy + (c.y - H/2)*sk, (P.dicht ? 2.2 : 3.2) * sk / 2.2 + 1, 0, 6.3); ctx.fill(); });
+        ctx.fillStyle = farbeMisch(KNOTEN, '#5a2a1a', z.zers); ctx.strokeStyle = '#1d4f86'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ox + (x - W/2)*sk, oy + (c.y - H/2)*sk, (P.dicht ? 2.0 : 2.8) * sk / 2.2 + 1, 0, 6.3); ctx.fill(); ctx.stroke(); });
     }
   }
   // Rauch bei Zersetzung
@@ -510,7 +491,7 @@ function status(z){
   if (P.art === 'thermo'){
     if (ph === 'glas') return '<b>Glasartig hart</b> (unter T<sub>g</sub> ≈ 60 °C): Die Ketten sind „eingefroren“, nur kleine Schwingungen.' + (f ? ' Unter Zug kaum Dehnung, bei starkem Zug Bruch.' : '') + (z.epsP > .02 ? ' Die bei Wärme erzeugte Verformung bleibt erhalten.' : '') + dehn;
     if (ph === 'zaeh') return '<b>Weich und verformbar</b> (über T<sub>g</sub>): Ungeordnete Bereiche werden beweglich, die geordneten Bereiche halten noch.' + (f ? ' Unter Zug gleiten Ketten aneinander vorbei, die Verformung bleibt.' : ' Ziehen Sie und lassen Sie wieder los.') + dehn;
-    return '<b>Schmelze</b> (Schmelzbereich ≈ 150–180 °C): Auch die geordneten Bereiche lösen sich auf, die zwischenmolekularen Kräfte werden überwunden, die Ketten gleiten frei. Beim Abkühlen bilden sich neue geordnete Bereiche in der neuen Form.' + dehn;
+    return '<b>Schmelze</b> (Schmelzbereich ≈ 150–180 °C): Auch die geordneten Bereiche lösen sich auf, die zwischenmolekularen Kräfte werden überwunden, die Ketten gleiten frei. Gedruckt wird bei 190–220 °C (Angabe auf der Spule), damit die Schmelze dünnflüssig genug ist. Beim Abkühlen halten neue zwischenmolekulare Kräfte die neue Form.' + dehn;
   }
   if (P.art === 'tpe'){
     if (ph === 'glas') return '<b>Glasartig</b> (unter ≈ −40 °C): Auch die Weichsegmente sind eingefroren.' + dehn;
