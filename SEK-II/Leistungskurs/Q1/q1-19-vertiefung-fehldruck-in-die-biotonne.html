@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehldruck in die Biotonne? – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q1 · Sitzung 19 · erzeugt von Q1/_Werkzeuge/hilfenseiten/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="q1-vertiefung-und-hilfen.html">← alle Sitzungen</a>
+    <div class="kurs">Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · Sitzung 19</div>
+    <h1>Vertiefung und Hilfen: Fehldruck in die Biotonne? Kunststoffe nach Rohstoff und Abbaubarkeit</h1>
+    <p>Zum Einstieg zwei Teilchen-Visualisierungen: Wie Wasser Kunststoffketten spaltet (PLA, PE und Stärke bei 28 °C und 58 °C) und warum Lugolsche Lösung nur Stärke färbt. Hilfen zu den Aufgaben nur bei Bedarf und stufenweise aufdecken. Vertiefungen für Schnelle.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 PET-Bakterium</a><a class="v" href="#v2">V2 Bio-PE</a><a class="v" href="#v3">V3 Holz im Kunststoff</a><a class="v" href="#v4">V4 Hydrolyse</a><a class="v" href="#v5">V5 Papiertüte</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.k19{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:0 0 18px}
+.k19 h3{margin:.2em 0 .4em;font-size:1.05em}
+.k19-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.k19-zeile label{font-weight:600;min-width:7.2em}
+.k19 button{font:inherit;font-size:.85em;padding:4px 10px;border:1px solid #b9c4cf;border-radius:14px;background:#fff;cursor:pointer}
+.k19 button:hover{background:#eef4fa}
+.k19 button.an{background:#2a7ab8;color:#fff;border-color:#2a7ab8}
+.k19-gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;margin-top:10px}
+.k19 canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fff;border:1px solid #e1e6ec}
+.k19-status{font-size:.88em;line-height:1.4;min-height:2.8em;margin-top:6px}
+.k19-gl{font:600 .9em/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f4f7fa;border-radius:6px;padding:6px 8px;margin-top:8px;transition:background .3s}
+.k19-gl.blitz{background:#ffe9a8}
+.k19-gl .b{color:#c0392b}
+.k19-legende{font-size:.78em;color:#555;margin-top:8px;line-height:1.6}
+.k19-legende span{display:inline-block;margin-right:12px}
+.k19-legende i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+</style>
+
+<div class="k19" id="k19">
+  <h3>1 · Abbau im Teilchenmodell</h3>
+  <p style="margin-top:0">Ein kleiner Ausschnitt aus einem Stück Kunststoff im Kompost. <b>Wählen Sie Kunststoff und Temperatur.</b>
+  Beobachten Sie: Wo kommt das Wasser hin? Welche Bindungen werden gespalten? Ab wann können die Mikroorganismen etwas aufnehmen?</p>
+  <div class="k19-zeile"><label>Kunststoff</label>
+    <button data-m="pla" class="an">PLA</button><button data-m="pe">PE (auch Bio-PE)</button><button data-m="tps">Stärke (TPS)</button></div>
+  <div class="k19-zeile"><label>Temperatur</label>
+    <button data-t="28">28 °C Heimkompost</button><button data-t="58" class="an">58 °C Kompostieranlage</button>
+    <button id="k19-neu">Neu starten</button></div>
+  <div class="k19-gitter">
+    <div><canvas id="k19-c" width="720" height="440"></canvas>
+      <div class="k19-status" id="k19-s"></div></div>
+    <div><canvas id="k19-g" width="720" height="440"></canvas>
+      <div class="k19-gl" id="k19-gl"></div></div>
+  </div>
+  <div class="k19-legende">
+    <span><i style="background:#2565a8"></i>Baustein der Kette</span>
+    <span><i style="background:#c0392b"></i>polare Bindung in der Hauptkette (Ester bzw. glycosidisch)</span>
+    <span><i style="background:#5dade2"></i>Wassermolekül</span>
+    <span><i style="background:#3f9b5a"></i>Mikroorganismus</span>
+    <span><i style="background:#9aa1a9"></i>CO₂</span>
+    <br>Modell, keine Simulation: Anzahl der Teilchen, Geschwindigkeiten und Zeitachse sind stark vereinfacht.
+  </div>
+
+  <h3 style="margin-top:18px">2 · Iod-Stärke-Probe (Lugolsche Lösung)</h3>
+  <div class="k19-zeile"><label>Probe</label>
+    <button data-p="b" class="an">B Biomüllbeutel (Stärke + PBAT)</button><button data-p="c">C PLA</button><button data-p="a">A PE</button></div>
+  <div class="k19-zeile"><label></label><button id="k19-tropf">Lugol auftropfen</button><button id="k19-ab">Zurücksetzen</button></div>
+  <canvas id="k19-i" width="1000" height="360"></canvas>
+  <div class="k19-status" id="k19-is"></div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1</h3><div class="zu">Haftfläche und Ablösen</div>
+    <div class="stufe">Die Haftfläche ist ein Kreis: A = π · r². Der Radius ist der halbe Durchmesser; rechnen Sie in cm (17 mm = 1,7 cm).</div><div class="stufe">Vergleichen Sie Höhe und Breite der Standfläche. Was passiert, wenn oben an einer hohen, schmalen Kugel seitlich gedrückt wird?</div><div class="stufe">Erinnern Sie sich an Sitzung 18 (V3 Heizbett): Was tun die Ketten, wenn eine frische Schicht unter T<sub>g</sub> abkühlt?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2a</h3><div class="zu">Brennprobe deuten</div>
+    <div class="stufe">Gehen Sie die Deutungshilfe im Glossar Zeile für Zeile durch: Brennbarkeit, Flamme, Schmelzen, Tropfen, Geruch. Notieren Sie für A, B und C je ein Stichwort.</div><div class="stufe">Eine hell leuchtende Flamme ohne Ruß wie bei einer Kerze spricht für eine Kette nur aus C und H. Weniger Leuchten spricht für O-Atome im Molekül, Ruß für aromatische Ringe.</div><div class="stufe">B ist ein Blend aus Stärke und PBAT (Zusatzinfo). Welches Merkmal passt zur Stärke, welches zum PBAT mit seinen Benzolringen?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2b</h3><div class="zu">Indizien und ihre Grenzen</div>
+    <div class="stufe">Welche Ihrer Beobachtungen (Sinken, Flamme, Geruch, Lugol) zeigen O-Atome bzw. polare Bindungen? Kann Wasser solche Bindungen spalten (Glossar: Hydrolyse)?</div><div class="stufe">Gegenbeispiel aus der Zusatzinfo: PET-Flaschen haben wie PLA Esterbindungen und verrotten trotzdem kaum. Was folgt daraus für Ihre Indizien?</div><div class="stufe">Gedankenexperiment Rohstoff: Wie würde eine Tüte aus Bio-PE schwimmen, brennen und riechen? Und Lugol erkennt im Beutel B nur die Stärke: Was ist mit dem PBAT aus Erdöl? Visualisierung 2 oben zeigt, was Lugol eigentlich nachweist.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3a</h3><div class="zu">Die Matrix</div>
+    <div class="stufe">Die Matrix stellt zwei getrennte Fragen: waagerecht „Woher kommt der Rohstoff?“, senkrecht „Wird der Kunststoff biologisch abgebaut?“.</div><div class="stufe">Lesen Sie in M2 bei jedem Kunststoff zuerst nur den Rohstoff, dann nur die Angaben zum Abbau.</div><div class="stufe">Ein Blend aus zwei Kunststoffen mit verschiedener Herkunft darf auch auf einer Grenzlinie stehen.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3b</h3><div class="zu">Strukturmerkmal</div>
+    <div class="stufe">Umkreisen Sie in M2 alle –CO–O–-Gruppen in der Hauptkette. Welche Kunststoffe haben sie?</div><div class="stufe">Was kann Wasser mit einer Esterbindung machen? Denken Sie an die Esterspaltung aus der Einführungsphase.</div><div class="stufe">PE und Bio-PE: Welche Bindungen gibt es dort? Sind sie polar? Woran soll ein Enzym angreifen?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 4a</h3><div class="zu">Grafik und T<sub>g</sub></div>
+    <div class="stufe">Lesen Sie den Kasten „Rückblick Sitzung 18“ in M3: Was passiert mit den ungeordneten Bereichen unter und über T<sub>g</sub>? PLA hat T<sub>g</sub> ≈ 55–65 °C; vergleichen Sie mit 58 °C und 28 °C.</div><div class="stufe">Schritt (1) und (2) mit Abb. 4: Links liegen die Ketten dicht, das Wasser bleibt draußen. Rechts dringt Wasser zwischen die Ketten und spaltet Esterbindungen (Hydrolyse). Beschreiben Sie beides in je einem Satz.</div><div class="stufe">Schritt (3) mit der rechten Spalte von Abb. 4: Gemessen wird CO<sub>2</sub>. Wann entsteht es, schon beim Spalten der langen Ketten oder erst, wenn Mikroorganismen kleine Bruchstücke veratmen? Daraus folgt die Verzögerung. Probieren Sie es oben in Visualisierung 1: PLA bei 28 °C und bei 58 °C.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 4b</h3><div class="zu">Gehört es in die Biotonne?</div>
+    <div class="stufe">Was verlangt „industriell kompostierbar“ an Temperatur und Zeit (M3)? Was bietet die Berliner Biotonne (M4)?</div><div class="stufe">Was passiert in der Sortieranlage mit Kunststoffteilen, und warum kann sie „kompostierbar“ und PE nicht unterscheiden?</div><div class="stufe">Ein Urteil braucht eine Handlungsempfehlung: Lesen Sie den letzten Satz von M4. Wohin dann mit dem PLA-Abfall, und wie entsteht weniger davon?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>Ein Bakterium frisst PET</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>2016 wurde auf dem Gelände eines PET-Recyclingbetriebs in Japan das Bakterium <i>Ideonella sakaiensis</i> entdeckt. Mit dem Enzym PETase zersetzt es dünne, wenig kristalline PET-Folien bei 30 °C innerhalb von Wochen. PET-Flaschen liegen in der Natur dagegen Jahrhunderte.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum PET trotz seiner Esterbindungen in der Umwelt kaum abgebaut wird (T<sub>g</sub> ≈ 75 °C, teilkristallin, aromatische Ringe), und <b>begründen</b> Sie, warum die Folie dünn und amorph sein muss.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★★</div><h3>Bio-PE erkennen</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Bio-PE entsteht aus Zuckerrohr: Glucose → Ethanol (Gärung) → Ethen (Wasserabspaltung) → Polyethen. Im Labor lässt sich Bio-PE von PE aus Erdöl nur über den Gehalt an radioaktivem <sup>14</sup>C unterscheiden.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie die drei Reaktionsgleichungen und <b>erläutern</b> Sie, warum die <sup>14</sup>C-Methode funktioniert, alle anderen Untersuchungen aber nicht.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★</div><h3>Holz im Kunststoff</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Terrassendielen aus Holz-Kunststoff-Verbund (WPC) bestehen zu 50–70 % aus Holzfasern und zu 30–50 % aus PE oder PP.</p></div><div class="aufgabe"><span class="b"></span><span><b>Begründen</b> Sie mit Lehrbuch S. 332, A7, warum WPC als „Biokunststoff“ gilt und trotzdem nicht biologisch abbaubar ist. <b>Ordnen</b> Sie WPC in die Matrix ein.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★</div><h3>Hydrolyse von PLA (Lehrbuch A4)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>In der Visualisierung oben spaltet Wasser die Esterbindungen der PLA-Kette, Mikroorganismen veratmen anschließend die Milchsäure.</p></div><div class="aufgabe"><span class="b"></span><span><b>Stellen</b> Sie die Reaktionsgleichung für die Hydrolyse von PLA zu Milchsäure (Halbstrukturformeln) und für den Abbau der Milchsäure zu CO<sub>2</sub> und Wasser <b>auf</b>.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v5">
+  <div class="v-kopf"><div class="v-nr">V5</div><div><div class="sterne">★</div><h3>Zusatzversuch Papiertüte (Lehrbuch V1)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Das Lehrbuch vergleicht eine Biomüll-Tüte aus Papier mit einer aus Folie.</p></div><div class="aufgabe"><span class="b"></span><span><b>Prüfen</b> Sie eine Papiertüte mit Lugolscher Lösung und <b>erklären</b> Sie das Ergebnis. Ist die Papiertüte deshalb ein „Biokunststoff“?</span><span class="ab">AB II</span></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Was ist ein Brim, und warum ist er Abfall?</summary><div class="antwort"><p>Ein Brim (Druckrand) ist ein flacher Rand aus einer Schicht um die Standfläche des Druckteils. Er vergrößert die Fläche, mit der das Teil auf dem Druckbett haftet, und wird nach dem Druck abgetrennt. Das Material ist danach Abfall, darum hält man den Rand so schmal wie nötig.</p></div></details>
+<details><summary>Ist „Biokunststoff“ dasselbe wie „biologisch abbaubar“?</summary><div class="antwort"><p>Nein. Das Wort wird uneinheitlich verwendet: für Kunststoffe aus nachwachsenden Rohstoffen (biobasiert), für biologisch abbaubare Kunststoffe oder für beides. Ein biobasierter Kunststoff kann unabbaubar sein, ein fossiler abbaubar. Achten Sie deshalb immer darauf, was genau gemeint ist.</p></div></details>
+<details><summary>Warum gibt es keine Waschmittelkapsel mehr im Versuch?</summary><div class="antwort"><p>Die Folie von Waschmittelkapseln und Spülmaschinentabs ist PVA (Steckbrief in M2). Sie löst sich in Wasser, ist dadurch aber noch nicht abgebaut. Der Kurzversuch beschränkt sich auf drei Proben; PVA ordnen Sie in Aufgabe 3a nur über den Steckbrief ein.</p></div></details>
+<details><summary>Warum darf in manchen Städten der Biomüllbeutel in die Biotonne und in Berlin nicht?</summary><div class="antwort"><p>Ob zertifizierte Biomüllbeutel erlaubt sind, entscheidet jede Kommune nach ihren Anlagen. In Berlin wird das Biogut vergoren und nur kurz kompostiert, und die Sortierung kann kompostierbare Tüten nicht von anderen Kunststofftüten unterscheiden. Darum schließt die BSR alle Plastiktüten aus und empfiehlt Papier.</p></div></details>
+<details><summary>Was ist der Unterschied zwischen „löst sich auf“ und „wird abgebaut“?</summary><div class="antwort"><p>Beim Lösen verteilen sich die Moleküle im Wasser, sie bleiben aber erhalten. Abgebaut ist ein Kunststoff erst, wenn Mikroorganismen ihn vollständig in Kohlenstoffdioxid, Wasser und Biomasse umgewandelt haben.</p></div></details>
+</div>
+
+<footer>
+  Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · 19 Fehldruck in die Biotonne? · Vertiefung und Hilfen<br>
+  Elemente Chemie Oberstufe, Klett, Kap. 10.11 (S. 332); Narancic et al., <i>Environ. Sci. Technol.</i> 52 (2018) 10441; DIN EN 13432; BSR, Biogut-Faltblatt (03/2024); Senatsverwaltung Berlin, Pressemitteilung zur Biotonne (2025); Bioabfallverordnung, Anhang 5 (2022); Umweltbundesamt, Biobasierte und biologisch abbaubare Kunststoffe; Yoshida et al., <i>Science</i> 351 (2016) 1196.
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){
+var root = document.getElementById('k19'); if (!root) return;
+var cv = document.getElementById('k19-c'), cx = cv.getContext('2d');
+var gv = document.getElementById('k19-g'), gx = gv.getContext('2d');
+var BLAU = '#2565a8', ROT = '#c0392b', WASSER = '#5dade2', GRUEN = '#3f9b5a', GRAU = '#9aa1a9';
+var mat = 'pla', T = 58;
+var X0 = 60, X1 = 660, Y0 = 40, Y1 = 330;          // Kunststoffstück (innen), außen: Kompost
+var frag, wasser, mikro, blasen, blitze, zeit, verdaut, gesamt, spaltungen, kurve, kurven = [];
+function rnd(a, b){ return a + Math.random() * (b - a); }
+function beweglich(){                                // 0 … 1: Beweglichkeit der Ketten / Wasseraufnahme
+  if (mat === 'pe') return 0;                         // unpolar: Wasser dringt nicht ein (PE ist zwar beweglich, Tg −120 °C)
+  if (mat === 'tps') return 0.85;                     // quillt in Wasser
+  return 1 / (1 + Math.exp(-(T - 54) / 2.5));         // PLA: Glasübergang ≈ 55–65 °C
+}
+function spaltrate(){                                // pro Sekunde und Kontakt
+  if (mat === 'pe') return 0;
+  if (mat === 'tps') return 1.6;                      // Amylasen der Mikroorganismen
+  return T >= 50 ? 1.4 : 0.05;
+}
+function neu(){
+  frag = []; wasser = []; blasen = []; blitze = []; zeit = 0; verdaut = 0; spaltungen = 0; kurve = [[0, 0]];
+  var n = 0;
+  for (var k = 0; k < 9; k++){
+    var b = [], x = rnd(X0 + 40, X1 - 40), y = Y0 + 20 + k * 32, w = rnd(-0.4, 0.4);
+    for (var i = 0; i < 12; i++){
+      b.push({x: x, y: y, hx: x, hy: y});
+      w += rnd(-0.6, 0.6); x += 22 * Math.cos(w); y += 22 * Math.sin(w) * 0.35;
+      if (x < X0 + 15 || x > X1 - 15){ w = Math.PI - w; x = Math.min(X1 - 15, Math.max(X0 + 15, x)); }
+      y = Math.min(Y1 - 12, Math.max(Y0 + 12, y));
+      n++;
+    }
+    frag.push({b: b, frei: false});
+  }
+  gesamt = n;
+  for (var j = 0; j < 46; j++) wasser.push(neuesWasser());
+  mikro = [{x: 120, y: 385}, {x: 300, y: 395}, {x: 480, y: 385}, {x: 640, y: 395}, {x: 25, y: 200}, {x: 695, y: 160}];
+}
+function neuesWasser(){
+  var s = Math.floor(rnd(0, 4)), x, y;
+  if (s === 0){ x = rnd(10, 710); y = rnd(5, 30); } else if (s === 1){ x = rnd(10, 710); y = rnd(340, 360); }
+  else if (s === 2){ x = rnd(5, 50); y = rnd(30, 340); } else { x = rnd(670, 715); y = rnd(30, 340); }
+  return {x: x, y: y, vx: rnd(-40, 40), vy: rnd(-40, 40)};
+}
+function innen(x, y){ return x > X0 && x < X1 && y > Y0 && y < Y1; }
+function schritt(dt){
+  zeit += dt;
+  var m = beweglich(), wack = mat === 'pe' ? 1.2 : 0.4 + 3 * m;
+  frag.forEach(function(f){
+    if (f.frei){                                       // Bruchstück wandert zum nächsten Mikroorganismus
+      var z = f.ziel, c = f.b[0]; var dx = z.x - c.x, dy = z.y - c.y, d = Math.hypot(dx, dy) || 1;
+      f.b.forEach(function(p){ p.x += dx / d * 70 * dt; p.y += dy / d * 70 * dt; });
+      if (d < 14){ f.weg = true; verdaut += f.b.length; for (var q = 0; q < f.b.length; q++) blasen.push({x: z.x + rnd(-8, 8), y: z.y - 10, v: rnd(30, 50)}); }
+      return;
+    }
+    f.b.forEach(function(p){ p.x = p.hx + rnd(-wack, wack); p.y = p.hy + rnd(-wack, wack); });
+  });
+  frag = frag.filter(function(f){ return !f.weg; });
+  var rate = spaltrate();
+  wasser.forEach(function(w){
+    w.x += w.vx * dt; w.y += w.vy * dt; w.vx += rnd(-60, 60) * dt; w.vy += rnd(-60, 60) * dt;
+    var sp = Math.hypot(w.vx, w.vy); if (sp > 60){ w.vx *= 60 / sp; w.vy *= 60 / sp; }
+    if (w.x < 4 || w.x > 716) w.vx *= -1; if (w.y < 4 || w.y > 365) w.vy *= -1;
+    var rein = innen(w.x, w.y);
+    if (rein && !w.drin){                              // Eintritt: abhängig von der Beweglichkeit
+      if (Math.random() > m * 0.9 + 0.02 * (mat !== 'pe')){ w.vx *= -1; w.vy *= -1; w.x += w.vx * dt * 2; w.y += w.vy * dt * 2; }
+      else w.drin = true;
+    }
+    if (!rein) w.drin = false;
+    if (!w.drin || rate === 0) return;
+    for (var k = 0; k < frag.length; k++){             // Kontakt mit einer Bindung zwischen zwei Bausteinen?
+      var f = frag[k]; if (f.frei) continue;
+      for (var i = 0; i < f.b.length - 1; i++){
+        var mx = (f.b[i].x + f.b[i + 1].x) / 2, my = (f.b[i].y + f.b[i + 1].y) / 2;
+        if (Math.abs(mx - w.x) < 9 && Math.abs(my - w.y) < 9 && Math.random() < rate * dt * 6){
+          var rest = f.b.splice(i + 1); frag.push({b: rest, frei: false});
+          blitze.push({x: mx, y: my, t: 0.6}); spaltungen++; zeigeGleichung();
+          var neuW = neuesWasser(); w.x = neuW.x; w.y = neuW.y; w.drin = false;
+          return;
+        }
+      }
+    }
+  });
+  frag.forEach(function(f){                            // kurze Bruchstücke (≤ 3 Bausteine) lösen sich und werden aufgenommen
+    if (!f.frei && f.b.length <= 3){ f.frei = true; var c = f.b[0], best = mikro[0], bd = 1e9;
+      mikro.forEach(function(z){ var d = Math.hypot(z.x - c.x, z.y - c.y); if (d < bd){ bd = d; best = z; } }); f.ziel = best; }
+  });
+  blasen.forEach(function(b){ b.y -= b.v * dt; }); blasen = blasen.filter(function(b){ return b.y > -10; });
+  blitze.forEach(function(b){ b.t -= dt; }); blitze = blitze.filter(function(b){ return b.t > 0; });
+  var tage = zeit * 3;                                 // Modellzeit: 1 s ≈ 3 Tage
+  if (tage - kurve[kurve.length - 1][0] > 1.5 && tage <= 180) kurve.push([tage, verdaut / gesamt * 100]);
+}
+function zeichne(){
+  var c = cx; c.clearRect(0, 0, 720, 440);
+  c.fillStyle = '#f3ecdf'; c.fillRect(0, 0, 720, 440);                     // Kompost
+  c.fillStyle = mat === 'pe' ? '#eef3f8' : '#e6f0f9'; c.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
+  c.strokeStyle = '#b9c4cf'; c.lineWidth = 1.5; c.strokeRect(X0, Y0, X1 - X0, Y1 - Y0);
+  c.fillStyle = '#7a6a55'; c.font = '600 15px system-ui'; c.fillText('Kompost: Wasser, Mikroorganismen', 10, 22);
+  c.fillStyle = '#2565a8'; c.fillText(mat === 'pe' ? 'PE-Stück' : mat === 'tps' ? 'Stärke-Stück' : 'PLA-Stück', X0 + 6, Y0 + 18);
+  frag.forEach(function(f){
+    for (var i = 0; i < f.b.length - 1; i++){
+      var p = f.b[i], q = f.b[i + 1];
+      c.strokeStyle = BLAU; c.lineWidth = 4; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+      if (mat !== 'pe'){ c.fillStyle = ROT; c.beginPath(); c.arc((p.x + q.x) / 2, (p.y + q.y) / 2, 3.6, 0, 7); c.fill(); }
+    }
+    f.b.forEach(function(p){ c.fillStyle = f.frei ? '#7ea7d4' : BLAU; c.beginPath(); c.arc(p.x, p.y, 5.5, 0, 7); c.fill(); });
+  });
+  wasser.forEach(function(w){ c.fillStyle = WASSER; c.beginPath(); c.arc(w.x, w.y, 4, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(w.x - 3, w.y - 3, 1.6, 0, 7); c.arc(w.x + 3, w.y - 3, 1.6, 0, 7); c.fill(); });
+  mikro.forEach(function(z){ c.fillStyle = GRUEN; c.beginPath(); c.ellipse(z.x, z.y, 18, 10, 0.3, 0, 7); c.fill();
+    c.fillStyle = '#2d7042'; c.beginPath(); c.arc(z.x + 4, z.y, 3, 0, 7); c.fill(); });
+  blasen.forEach(function(b){ c.strokeStyle = GRAU; c.lineWidth = 1.5; c.beginPath(); c.arc(b.x, b.y, 5, 0, 7); c.stroke();
+    c.fillStyle = '#777'; c.font = '9px system-ui'; c.fillText('CO₂', b.x - 8, b.y + 3); });
+  blitze.forEach(function(b){ c.strokeStyle = 'rgba(230,160,0,' + (b.t / 0.6) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(b.x, b.y, 14 * (1.2 - b.t), 0, 7); c.stroke(); });
+}
+function graph(){
+  var c = gx; c.clearRect(0, 0, 720, 440);
+  var L = 70, R = 690, O = 30, U = 380;
+  c.strokeStyle = '#222'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(L, O); c.lineTo(L, U); c.lineTo(R, U); c.stroke();
+  c.fillStyle = '#222'; c.font = '14px system-ui';
+  [0, 50, 100].forEach(function(p){ var y = U - p / 100 * (U - O); c.fillText(p, L - 32, y + 5); });
+  [0, 60, 120, 180].forEach(function(d){ var x = L + d / 180 * (R - L); c.fillText(d, x - 10, U + 20); });
+  c.fillText('Modellzeit in Tagen', (L + R) / 2 - 60, U + 42);
+  c.save(); c.translate(22, (O + U) / 2 + 70); c.rotate(-Math.PI / 2); c.fillText('Abbau zu CO₂ in %', 0, 0); c.restore();
+  c.setLineDash([5, 4]); c.strokeStyle = '#aaa'; c.beginPath(); var y90 = U - 0.9 * (U - O); c.moveTo(L, y90); c.lineTo(R, y90); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#999'; c.font = '12px system-ui'; c.fillText('90 % (EN 13432)', R - 110, y90 - 6);
+  function linie(k, farbe, breite, strich){ if (k.p.length < 2) return; c.strokeStyle = farbe; c.lineWidth = breite; c.setLineDash(strich || []); c.beginPath();
+    k.p.forEach(function(pt, i){ var x = L + pt[0] / 180 * (R - L), y = U - pt[1] / 100 * (U - O); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.stroke(); c.setLineDash([]);
+    var e = k.p[k.p.length - 1]; c.fillStyle = farbe; c.font = '600 12px system-ui'; c.fillText(k.name, Math.min(R - 120, L + e[0] / 180 * (R - L) + 6), U - e[1] / 100 * (U - O) - 6); }
+  kurven.forEach(function(k){ linie(k, '#9db7d3', 2, [4, 3]); });
+  linie({p: kurve, name: name()}, '#c0392b', 3);
+}
+function name(){ return (mat === 'pe' ? 'PE' : mat === 'tps' ? 'Stärke' : 'PLA') + ' ' + T + ' °C'; }
+var GL = {
+  pla: '–O–CH(CH₃)–C(=O)<span class="b">–O–</span>CH(CH₃)–CO–  +  H₂O  →  –O–CH(CH₃)–COOH  +  HO–CH(CH₃)–CO–<br><small>Hydrolyse einer Esterbindung: Die Kette wird an der polaren Bindung gespalten.</small>',
+  tps: 'Glucose-Einheit<span class="b">–O–</span>Glucose-Einheit  +  H₂O  →  Glucose–OH  +  HO–Glucose<br><small>Hydrolyse einer glycosidischen Bindung (Enzyme der Mikroorganismen).</small>',
+  pe: '–CH₂–CH₂–CH₂–CH₂–  +  H₂O  →  keine Reaktion<br><small>Nur unpolare C–C- und C–H-Bindungen: keine Angriffsstelle für Wasser oder Enzyme.</small>'
+};
+var glEl = document.getElementById('k19-gl');
+function zeigeGleichung(){ glEl.classList.add('blitz'); setTimeout(function(){ glEl.classList.remove('blitz'); }, 250); }
+function status(){
+  var m = beweglich(), p = Math.round(verdaut / gesamt * 100);
+  var w = mat === 'pe' ? 'perlt ab (unpolar)' : m > 0.6 ? 'dringt zwischen die Ketten ein' : 'bleibt fast nur an der Oberfläche';
+  return 'Wasser: <b>' + w + '</b> · gespaltene Bindungen: <b>' + spaltungen + '</b> · abgebaut: <b>' + p + ' %</b> nach ≈ ' + Math.min(180, Math.round(zeit * 3)) + ' Tagen' +
+    (mat === 'pla' ? '<br>PLA: T<sub>g</sub> ≈ 60 °C. ' + (T >= 50 ? 'Bei 58 °C sind die ungeordneten Bereiche beweglich.' : 'Bei 28 °C sind die Ketten eingefroren.') : '');
+}
+function setze(){ root.querySelectorAll('[data-m]').forEach(function(b){ b.classList.toggle('an', b.dataset.m === mat); });
+  root.querySelectorAll('[data-t]').forEach(function(b){ b.classList.toggle('an', +b.dataset.t === T); });
+  glEl.innerHTML = GL[mat]; }
+function wechsel(){ if (kurve.length > 2){ kurven.push({p: kurve.slice(), name: name()}); if (kurven.length > 4) kurven.shift(); } }
+root.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click', function(){ wechsel(); mat = b.dataset.m; setze(); neu(); }); });
+root.querySelectorAll('[data-t]').forEach(function(b){ b.addEventListener('click', function(){ wechsel(); T = +b.dataset.t; setze(); neu(); }); });
+document.getElementById('k19-neu').addEventListener('click', function(){ wechsel(); neu(); });
+
+// ---------------- Iod-Stärke ----------------
+var iv = document.getElementById('k19-i'), ix = iv.getContext('2d'), probe = 'b', iod = [], getropft = false, faerbung = 0;
+var HX0 = 430, HX1 = 970, HY = 200;
+function iodNeu(){ iod = []; getropft = false; faerbung = 0; }
+function tropf(){ if (getropft) return; getropft = true;
+  for (var k = 0; k < 7; k++) iod.push({x: rnd(HX0, HX1 - 60), y: rnd(-120, -20), vx: rnd(-20, 20), vy: rnd(40, 70), drin: false, slot: -1}); }
+var slots = [470, 545, 620, 695, 770, 845, 920], belegt = [];
+function iodSchritt(dt){
+  iod.forEach(function(p){
+    if (probe === 'b' && p.slot < 0 && p.y > 60){ var s = slots.findIndex(function(x, i){ return !belegt[i]; }); if (s >= 0){ belegt[s] = true; p.slot = s; } }
+    if (p.slot >= 0){ var tx = slots[p.slot], ty = HY; p.x += (tx - p.x) * 2.5 * dt; p.y += (ty - p.y) * 2.5 * dt; if (Math.abs(tx - p.x) < 2 && Math.abs(ty - p.y) < 2) p.drin = true; return; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vx += rnd(-50, 50) * dt; p.vy += rnd(-50, 50) * dt;
+    if (p.y > 300){ p.vy = -Math.abs(p.vy); } if (p.y < 40 && p.vy < 0 && getropft && p.y > 0) p.vy = Math.abs(p.vy);
+    if (p.x < HX0) p.vx = Math.abs(p.vx); if (p.x > HX1 - 40) p.vx = -Math.abs(p.vx);
+  });
+  var ziel = probe === 'b' ? iod.filter(function(p){ return p.drin; }).length / 7 : 0;
+  faerbung += (ziel - faerbung) * Math.min(1, dt * 2);
+}
+function mische(a, b, t){ return 'rgb(' + a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
+function iodZeichne(){
+  var c = ix; c.clearRect(0, 0, 1000, 360);
+  // links: Probe mit Tropfen
+  c.fillStyle = '#222'; c.font = '600 16px system-ui'; c.fillText('Probe mit Tropfen', 40, 30);
+  var folie = probe === 'a' ? '#f2f4f6' : probe === 'c' ? '#f6f1e2' : '#eef2e6';
+  c.fillStyle = folie; c.strokeStyle = '#b9c4cf'; c.lineWidth = 1.5; c.fillRect(40, 60, 300, 230); c.strokeRect(40, 60, 300, 230);
+  if (getropft){
+    var farbe = mische([196, 140, 40], [30, 22, 60], faerbung);
+    c.fillStyle = farbe; c.globalAlpha = 0.9; c.beginPath();
+    if (probe === 'a'){ c.ellipse(190, 175, 40, 40, 0, 0, 7); } else { c.ellipse(190, 175, 70, 52, 0.2, 0, 7); }
+    c.fill(); c.globalAlpha = 1;
+    if (probe === 'a'){ c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(178, 160, 12, 8, -0.5, 0, 7); c.fill(); }
+  }
+  c.fillStyle = '#555'; c.font = '13px system-ui';
+  c.fillText(probe === 'b' ? 'Stärke + PBAT (Biomüllbeutel)' : probe === 'c' ? 'PLA (Brim)' : 'PE (Einkaufstüte)', 40, 312);
+  // rechts: Teilchenebene
+  c.fillStyle = '#222'; c.font = '600 16px system-ui'; c.fillText('Teilchenebene (vergrößert)', HX0, 30);
+  c.fillStyle = getropft ? mische([250, 236, 205], [232, 228, 240], faerbung) : '#f7f9fb'; c.fillRect(HX0 - 10, 45, HX1 - HX0 + 20, 280);
+  if (probe === 'b'){                                     // Amylose-Helix: zwei Linien (vorn/hinten)
+    for (var lage = 0; lage < 2; lage++){
+      c.strokeStyle = lage ? '#7ea7d4' : '#2565a8'; c.lineWidth = lage ? 4 : 6; c.beginPath();
+      for (var x = HX0 + 10; x <= HX1 - 10; x += 3){ var ph = (x - HX0) / 37.5 + lage * Math.PI, y = HY + 32 * Math.sin(ph);
+        if (x === HX0 + 10) c.moveTo(x, y); else c.lineTo(x, y); }
+      c.stroke();
+    }
+    c.fillStyle = '#2565a8'; c.font = '13px system-ui'; c.fillText('Amylose-Helix (Teil der Stärke), innen ein Kanal', HX0 + 10, 300);
+  } else if (probe === 'c'){                               // PLA: Zickzack-Ketten
+    for (var k = 0; k < 3; k++){ c.strokeStyle = '#2565a8'; c.lineWidth = 4; c.beginPath();
+      for (var x2 = HX0 + 10, z = 0; x2 <= HX1 - 10; x2 += 26, z++){ var y2 = 120 + k * 70 + (z % 2 ? 10 : -10); if (z) c.lineTo(x2, y2); else c.moveTo(x2, y2);
+        if (z % 2){ c.fillStyle = ROT; c.fillRect(x2 - 3, y2 - 3, 6, 6); } } c.stroke(); }
+    c.fillStyle = '#2565a8'; c.font = '13px system-ui'; c.fillText('PLA-Ketten: keine Helix, kein Kanal', HX0 + 10, 300);
+  } else {
+    for (var k2 = 0; k2 < 3; k2++){ c.strokeStyle = '#555'; c.lineWidth = 4; c.beginPath();
+      for (var x3 = HX0 + 10, z2 = 0; x3 <= HX1 - 10; x3 += 26, z2++){ var y3 = 120 + k2 * 70 + (z2 % 2 ? 10 : -10); if (z2) c.lineTo(x3, y3); else c.moveTo(x3, y3); } c.stroke(); }
+    c.fillStyle = '#555'; c.font = '13px system-ui'; c.fillText('PE-Ketten: unpolar, die wässrige Lösung perlt ab', HX0 + 10, 300);
+  }
+  iod.forEach(function(p){                                 // I5−: fünf violette Kugeln
+    for (var i = 0; i < 5; i++){ c.fillStyle = p.drin ? '#3b1f6e' : '#8e44ad'; c.beginPath(); c.arc(p.x - 16 + i * 8, p.y, 4.6, 0, 7); c.fill(); }
+  });
+  if (getropft){ c.fillStyle = '#6c2a8c'; c.font = '12px system-ui'; c.fillText('violett: Polyiodid-Ionen (z. B. I₅⁻) aus der Lugolschen Lösung', HX0, 342); }
+}
+function iodStatus(){
+  if (!getropft) return 'Wählen Sie eine Probe und tropfen Sie Lugolsche Lösung auf.';
+  if (probe === 'b') return faerbung > 0.6 ? 'Die Polyiodid-Ketten lagern sich im Kanal der Amylose-Helix ein. Dieser Einschlusskomplex absorbiert gelbes und rotes Licht: <b>blauviolett bis schwarz</b>. Nachgewiesen ist nur die Stärke, nicht das PBAT im Blend.' : 'Die Iod-Teilchen finden die Helix …';
+  return 'Keine Helix, kein Kanal: Die Polyiodid-Ionen bleiben in der Lösung, der Tropfen bleibt <b>gelbbraun</b>' + (probe === 'a' ? ' und perlt ab.' : '.') + ' Über die Abbaubarkeit sagt das nichts: PLA ist trotzdem abbaubar.';
+}
+root.querySelectorAll('[data-p]').forEach(function(b){ b.addEventListener('click', function(){ probe = b.dataset.p;
+  root.querySelectorAll('[data-p]').forEach(function(x){ x.classList.toggle('an', x === b); }); iodNeu(); belegt = []; }); });
+document.getElementById('k19-tropf').addEventListener('click', tropf);
+document.getElementById('k19-ab').addEventListener('click', function(){ iodNeu(); belegt = []; });
+
+setze(); neu(); iodNeu();
+var letzt = performance.now(), sichtbar = true;
+if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ sichtbar = e[0].isIntersecting; }).observe(root);
+function lauf(jetzt){
+  var dt = Math.min(.05, (jetzt - letzt) / 1000); letzt = jetzt;
+  if (sichtbar){ schritt(dt); zeichne(); graph(); document.getElementById('k19-s').innerHTML = status();
+    iodSchritt(dt); iodZeichne(); document.getElementById('k19-is').innerHTML = iodStatus(); }
+  requestAnimationFrame(lauf);
+}
+requestAnimationFrame(lauf);
+})();
+
+</script>
+</body>
+</html>
