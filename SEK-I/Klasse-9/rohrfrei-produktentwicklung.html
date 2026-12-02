@@ -348,6 +348,34 @@ select.csel { width: 3.2em; text-align: center; }
 .cert h2 { color: var(--violet-edge); }
 .cert .cap { font-size: 3.2rem; line-height: 1.1; margin: 0.3rem 0; }
 .s1end { border-color: var(--sky); }
+/* Werbung, Abschlussquiz, Zertifikat (Sitzung 2, Finale) */
+.mk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.6rem 0; }
+.mk-grid .mk-wide { grid-column: 1 / -1; }
+@media (max-width: 640px) { .mk-grid { grid-template-columns: 1fr; } }
+.mk-grid select, .mk-grid input { font-family: inherit !important; font-size: 1.02rem !important; width: 100%; padding: 0.55rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; color: var(--ink); }
+.mk-crit { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.2rem; }
+.mk-crit span { padding: 0.25rem 0.75rem; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 700; font-size: 0.85rem; color: var(--ink-soft); }
+.mk-crit span.on { border-color: var(--pine); background: var(--pine-soft); color: var(--pine-edge); }
+#ad16 { width: 100%; margin-top: 0.4rem; padding: 0.6rem; border-radius: 12px; border: 2px solid var(--line); font: inherit; }
+.dq { border: 2px solid var(--violet); }
+.dq h3 { color: #5b3bb5; }
+.dq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0.9rem; }
+@media (max-width: 640px) { .dq-grid { grid-template-columns: 1fr; } }
+.dq-grid label { display: grid; gap: 0.25rem; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+.dq-grid select, .dq-grid input { width: 100%; padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; color: var(--ink); font-family: inherit; font-size: 1rem; }
+.dq-grid .fix { padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px dashed var(--line); background: var(--paper-2); min-height: 48px; font-weight: 700; color: var(--ink); display: flex; align-items: center; }
+.dq-timer { position: sticky; top: 3.6rem; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin: 0.4rem 0 0.6rem;
+  padding: 0.5rem 0.9rem; border-radius: 14px; background: #4b2a8f; color: #efe7ff; font-weight: 700; box-shadow: 0 4px 0 var(--shadow); }
+.dq-timer b { font-size: 1.35rem; color: #fff; font-family: 'JetBrains Mono', monospace; }
+.dq-timer.low b { color: #ffb4a8; }
+.dq-part { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; color: #5b3bb5; margin: 1.1rem 0 0.2rem; padding-top: 0.6rem; border-top: 1.5px dashed var(--line); }
+.dq-score { text-align: center; font-family: 'Fredoka', sans-serif; font-size: 1.4rem; font-weight: 600; color: #5b3bb5; margin: 0.4rem 0; }
+.dq .opt[disabled] { cursor: default; }
+.cert th { text-align: left; padding: 0.4rem 0.7rem 0.2rem; font-family: 'Fredoka', sans-serif; color: #5b3bb5; }
+.cert td:first-child { white-space: nowrap; color: var(--ink-soft); }
+.ad-box { margin: 1rem auto 0.4rem; max-width: 36rem; text-align: left; padding: 0.8rem 1rem; border-radius: 14px; border: 2px dashed var(--violet); background: #fff; }
+.ad-box .ad-name { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.35rem; color: #5b3bb5; }
+.ad-box .ad-slogan { font-style: italic; margin-bottom: 0.4rem; }
 </style>
 </head>
 <body>
@@ -551,6 +579,8 @@ select.csel { width: 3.2em; text-align: center; }
       <li><b>Flamme:</b> Das Magnesiastäbchen in der nichtleuchtenden Flamme ausglühen, in die Lösung tauchen und wieder in die Flamme halten.</li>
     </ol>
     <div class="front">🧪 <span>Geht jetzt an den <b>Experimentierplatz</b>. Schutzbrille und Handschuhe! Perlen nie mit den Fingern anfassen. Für die Fotos könnt ihr das <a href="laborjournal.html?vorlage=rohr" target="_blank" rel="noopener">Laborjournal (Vorlage Rohrreiniger)</a> nutzen.</span></div>
+    <div class="fig szene" data-szene="rohr"><div class="sz-tabs"></div><canvas role="img" aria-label="Simulation des Versuchs: weiße Perlen und graue Kügelchen werden mit der Pinzette getrennt. Drei bis fünf Perlen lösen sich in 2 cm Wasser, das Thermometer steigt von 20 auf 31 Grad Celsius. Das pH-Indikatorpapier färbt sich violett, pH 13. Das Magnesiastäbchen färbt die Flamme gelb-orange. Vertiefung: Das ganze Granulat sprudelt, die Knallgasprobe ploppt."></canvas><p class="figcap">Abb. 2b · Der Versuch als Simulation (Schritte 1 bis 4 antippen)</p></div>
+    <p class="small">🏠 <b>Ihr holt die Sitzung nach oder habt kein Labor?</b> Dann führt ihr den Versuch mit der Simulation in Abb. 2b durch, lest dort eure Werte ab und tragt sie wie im Labor ins Journal ein.</p>
     <div class="journal">📝 <span><b>Entwicklerjournal, Aufgabe 3:</b> Tragt eure Beobachtungen in die Tabelle ein.</span></div>
   </div>
   <div class="card">
@@ -563,6 +593,7 @@ select.csel { width: 3.2em; text-align: center; }
     <div class="labels" style="margin-top:0.7rem">
       <div class="lab"><span class="nr">1</span><select id="obs1" aria-label="Beobachtung Granulat"><option value="">Granulat: Was seht ihr?</option><option value="a">weiße Perlen und graue Kügelchen</option><option value="b">nur weiße Perlen</option><option value="c">ein gelbes Pulver</option></select></div>
       <div class="lab"><span class="nr">3</span><select id="obs3" aria-label="Farbe des Indikatorpapiers"><option value="">pH-Papier: Welche Farbe?</option><option value="rot">rot</option><option value="gelb">gelb bis grün</option><option value="blau">blau bis violett</option></select></div>
+      <div class="lab"><span class="nr">📍</span><select id="src03" aria-label="Woher stammen eure Werte?"><option value="">Woher stammen eure Werte?</option><option value="labor">aus unserem Versuch im Labor</option><option value="sim">aus der Simulation (Abb. 2b)</option></select></div>
       <div class="lab"><span class="nr">4</span><select id="obs4" aria-label="Flammenfarbe"><option value="">Flamme: Welche Farbe?</option><option value="gelb">gelb-orange</option><option value="violett">violett</option><option value="rot">rot</option><option value="gruen">grün</option></select></div>
     </div>
     <div class="lock-row"><button class="btn blue" id="check03">🔎 Beobachtungen prüfen</button></div>
@@ -735,14 +766,14 @@ select.csel { width: 3.2em; text-align: center; }
   <div class="card task">
     <h3>🥨 Auftrag</h3>
     <ol>
-      <li>Prüft die Oberfläche einer Laugenbrezel: erst den <b>Geschmack</b>, dann den <b>pH-Wert</b> mit angefeuchtetem Indikatorpapier, dann die <b>Haptik</b> mit den Fingern.</li>
+      <li>Prüft die Oberfläche einer Laugenbrezel: erst den <b>Geschmack</b>, dann den <b>pH-Wert</b> mit angefeuchtetem Indikatorpapier, dann die <b>Haptik</b> mit den Fingern. Kein pH-Papier zur Hand? Dann lest den pH-Wert in Abb. 5 im Tab <b>Brezel</b> ab.</li>
       <li>Schaut euch danach die <b>Testreihe</b> in Abb. 5 an (alle vier Tests antippen) und wählt alle Eigenschaften, die <b>alkalische Lösungen</b> gemeinsam haben.</li>
     </ol>
     <div class="front">🧪 <span>Die Brezel-Probe findet am <b>Schreibtisch</b> statt, nicht am Experimentierplatz. Probiert nur das ausgeteilte Stück und nur, wenn eure Lehrperson es erlaubt.</span></div>
     <div class="journal">📝 <span><b>Entwicklerjournal, Aufgabe 1:</b> Tragt die Brezel-Probe ein. Listet die Eigenschaften alkalischer Lösungen auf und erklärt, wodurch sie zustande kommen.</span></div>
   </div>
   <div class="card">
-    <div class="fig szene" data-szene="test"><div class="sz-tabs"></div><canvas role="img" aria-label="Testreihe mit Natronlauge, Kalilauge, Kalkwasser und Ammoniaklösung: Universalindikator färbt alle blauviolett, Phenolphthalein rotviolett, alle leiten den Strom (Ammoniaklösung schwach). Konzentrierte Natronlauge löst ein Haar auf, verdünnte Lösungen fühlen sich glitschig an wie Seifenwasser."></canvas><p class="figcap">Abb. 5 · Testreihe mit vier alkalischen Lösungen</p></div>
+    <div class="fig szene" data-szene="test"><div class="sz-tabs"></div><canvas role="img" aria-label="Testreihe mit Natronlauge, Kalilauge, Kalkwasser und Ammoniaklösung: Universalindikator färbt alle blauviolett, Phenolphthalein rotviolett, alle leiten den Strom (Ammoniaklösung schwach). Konzentrierte Natronlauge löst ein Haar auf, verdünnte Lösungen fühlen sich glitschig an wie Seifenwasser. Angefeuchtetes Indikatorpapier auf einer Laugenbrezel zeigt pH 8, leicht alkalisch."></canvas><p class="figcap">Abb. 5 · Testreihe mit vier alkalischen Lösungen und der Brezel</p></div>
   </div>
   <div class="card">
     <h3 class="fred">Eure Brezel-Probe</h3>
@@ -753,6 +784,7 @@ select.csel { width: 3.2em; text-align: center; }
     </div>
     <div class="check" id="fb11a"></div>
     <h3 class="fred" style="margin-top:1rem">Eigenschaften alkalischer Lösungen</h3>
+    <p class="small">Wer keine Brezel probieren kann oder darf, schreibt bei Geschmack „nicht probiert“.</p>
     <p class="small">Tippt <b>alle richtigen</b> an und dann auf Prüfen.</p>
     <div class="tiles" id="prop11"></div>
     <div class="lock-row"><button class="btn blue" id="prop11check">🔎 Prüfen</button></div>
@@ -898,6 +930,7 @@ select.csel { width: 3.2em; text-align: center; }
       <text x="525" y="112" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13" fill="#6a5444">alkalische Lösung, kein Gas</text>
     </svg><p class="figcap">Abb. 8 · Weg 2 im Überblick</p></div>
     <p>Beispiel Branntkalk: <span class="mono">CaO(s) + H₂O(l) → Ca²⁺(aq) + 2 OH⁻(aq)</span> (Branntkalk wird zu Kalkwasser)</p>
+    <div class="fig szene" data-szene="oxid"><div class="sz-tabs"></div><canvas role="img" aria-label="Branntkalk und Wasser mit Phenolphthalein: Die Mischung wird heiß, Dampf steigt auf, die Lösung färbt sich rotviolett und leicht trüb, es entstehen keine Gasbläschen. Holzasche wird mit Wasser verrührt und filtriert, das Filtrat färbt Phenolphthalein rotviolett, pH 11."></canvas><p class="figcap">Abb. 9 · Weg 2 im Labor (Branntkalk und Holzasche antippen)</p></div>
   </div>
   <div class="card task">
     <h3>⚖️ Auftrag</h3>
@@ -1003,21 +1036,7 @@ select.csel { width: 3.2em; text-align: center; }
     <p>Auf die Rückseite der Packung soll ein Satz, der „alkalisch“ erklärt. Die Kundschaft hatte nie Chemieunterricht. Welcher Satz ist fachlich richtig <b>und</b> verständlich?</p>
     <div id="l1-7"></div>
   </div>
-  <div class="card task">
-    <h3>📣 Vertiefung · Euer Werbetext</h3>
-    <p>Schreibt einen Werbetext (3 bis 5 Sätze) für <b>euer</b> Produkt aus Aufgabe 5. Er muss vier Dinge enthalten:</p>
-    <ol>
-      <li>eine Stärke, die eure Sternebewertung belegt (Wirkung, Sicherheit oder Umwelt),</li>
-      <li>einen ehrlichen Nachteil mit Tipp (z. B. zuerst Saugglocke),</li>
-      <li>einen Fachbegriff (alkalisch, ätzend oder Hydroxid-Ion), den ihr in Alltagssprache erklärt,</li>
-      <li>einen Sicherheitshinweis.</li>
-    </ol>
-    <textarea id="ad16" rows="5" style="width:100%;margin-top:0.5rem;padding:0.6rem;border-radius:12px;border:2px solid var(--line);font:inherit" placeholder="Unser Rohrreiniger …"></textarea>
-    <p class="small">Der Text wird nur auf diesem iPad gespeichert. Schreibt ihn auch auf die Rückseite eures Journals.</p>
-    <details class="hint"><summary>Beispiel ansehen (erst nach dem eigenen Versuch!)</summary><div class="hint-body">
-      <p>„KlarKalk: sanfter zum Abfluss, sanfter zur Umwelt. Unser Wirkstoff Calciumhydroxid entsteht ohne stromfressende Elektrolyse. Er ist alkalisch: Im Wasser schwimmen winzige Hydroxid-Teilchen, die Fett und Haare langsam zersetzen. Weil sich Calciumhydroxid nur wenig löst, ist KlarKalk weniger ätzend, wirkt aber auch langsamer. Unser Tipp: zuerst die Saugglocke, dann KlarKalk. Trotzdem gilt: Schutzbrille und Handschuhe, nie mit anderen Reinigern mischen.“</p>
-    </div></details>
-  </div>
+  <p class="small" style="text-align:center">📣 Euren eigenen Werbetext schreibt ihr gleich nach Meilenstein 5. Er kommt auf euer Zertifikat.</p>
 </section>
 
 <!-- ------------------------------------------------ Finale -->
@@ -1027,20 +1046,80 @@ select.csel { width: 3.2em; text-align: center; }
     <p class="voiced"><span class="vtext"><span class="who">Lina Klar:</span> „Ihr habt die Konkurrenz entschlüsselt, zwei Wege zu Hydroxiden gefunden und eine begründete Produktentscheidung getroffen. Alle Stoffe, die wir untersucht haben, lösen sich in Wasser zu einer alkalischen Lösung. Wenn es eine Lösung eines Alkalimetallhydroxids ist, nennt man sie so wie euer letztes Lösungswort.“</span><button class="say figur" type="button" data-audio="rohrfrei-img/stimme-6450218b49.mp3" aria-label="Lina Klar anhören" title="Lina Klar anhören">🔊</button></p>
   </div>
   <div class="solword"><span style="color:#5b3bb5;border-color:#5b3bb5">LAUGE</span></div>
-  <div class="card cert" id="cert">
+  <div class="card task" id="mk">
+    <h3>📣 Euer Produkt geht an den Markt</h3>
+    <p class="voiced"><span class="vtext"><span class="who">Lina Klar:</span> „Das Konzept steht, jetzt kommt die Werbung. Sie landet auf eurem Zertifikat. Aber Vorsicht: Wer mit falschen Umweltversprechen wirbt, betreibt Greenwashing. Jede Aussage muss fachlich stimmen und zu euren Sternen passen.“</span></p>
+    <div class="mk-grid">
+      <label class="mfield">Euer Wirkstoff <span class="unit">aus der Produktentscheidung</span><select id="mkWirk"></select></label>
+      <label class="mfield">Produktname <span class="unit">z. B. KlarKalk</span><input id="mkName" maxlength="24" autocomplete="off"></label>
+      <label class="mfield mk-wide">Slogan <span class="unit">ein kurzer Satz für die Packung</span><input id="mkSlogan" maxlength="70" autocomplete="off"></label>
+    </div>
+    <p style="margin-top:0.6rem"><b>Werbetext</b> (3 bis 5 Sätze). Er muss vier Dinge enthalten:</p>
+    <ol>
+      <li>eine <b>Stärke</b>, die eure Sternebewertung belegt (Wirkung, Sicherheit oder Umwelt),</li>
+      <li>einen <b>ehrlichen Nachteil</b> mit Tipp (z. B. zuerst Saugglocke),</li>
+      <li>einen <b>Fachbegriff</b> (alkalisch, ätzend oder Hydroxid-Ion), den ihr in Alltagssprache erklärt,</li>
+      <li>einen <b>Sicherheitshinweis</b>.</li>
+    </ol>
+    <textarea id="ad16" rows="5" placeholder="Unser Rohrreiniger …"></textarea>
+    <div class="mk-crit" id="mkCrit"></div>
+    <div class="lock-row"><button class="btn blue" id="mkCheck">✅ Werbung freigeben</button></div>
+    <div class="check" id="mkFb"></div>
+    <details class="hint"><summary>Beispiel ansehen (erst nach dem eigenen Versuch!)</summary><div class="hint-body">
+      <p>„KlarKalk: sanfter zum Abfluss, sanfter zur Umwelt. Unser Wirkstoff Calciumhydroxid entsteht ohne stromfressende Elektrolyse. Er ist alkalisch: Im Wasser schwimmen winzige Hydroxid-Teilchen, die Fett und Haare langsam zersetzen. Weil sich Calciumhydroxid nur wenig löst, ist KlarKalk weniger ätzend, wirkt aber auch langsamer. Unser Tipp: zuerst die Saugglocke, dann KlarKalk. Trotzdem gilt: Schutzbrille und Handschuhe, nie mit anderen Reinigern mischen.“</p>
+    </div></details>
+  </div>
+  <div class="card dq hidden" id="dq">
+    <h3 class="fred">📋 Linas Abschlussprüfung</h3>
+    <p>Bevor Lina euch zu Produktentwicklerinnen und Produktentwicklern ernennt, prüft sie, was ihr im ganzen Projekt gelernt habt: <b>14 Fragen</b> zur Konkurrenz im Labor, zur Herstellung von Hydroxiden und zu eurem Produkt. Ihr antwortet <b>gemeinsam</b> und habt <b>12 Minuten</b>. Erst danach erscheint euer Zertifikat.</p>
+    <div id="dqSetup">
+      <p class="dq-part" style="border-top:0;margin-top:0.6rem">👥 Wer gehört zum Team?</p>
+      <div class="dq-grid">
+        <label>Teammitglied 1<select id="dqN0"></select></label>
+        <label>Teammitglied 2<select id="dqN1"></select></label>
+        <label>Teammitglied 3 (bei Dreierteams)<select id="dqN2"></select></label>
+        <label>Teammitglied 4 (bei Viererteams)<select id="dqN3"></select></label>
+      </div>
+      <p class="dq-part">🎓 Eure Vertiefungen aus beiden Sitzungen</p>
+      <p class="small">Sitzungen, die ihr auf diesem iPad gespielt habt, zählt das Spiel selbst. Für die anderen schaut in euer <b>Entwicklerjournal</b>.</p>
+      <div class="dq-grid" id="dqLaurel"></div>
+      <div class="lock-row"><button class="btn acc" id="dqStart">⏱ Quiz starten (12 Minuten)</button></div>
+      <div class="check" id="dqSetupFb"></div>
+    </div>
+    <div id="dqRun" class="hidden">
+      <div class="dq-timer" id="dqTimerBox"><span id="dqTeam"></span><b id="dqTimer">12:00</b></div>
+      <p class="small">Tippt bei jeder Frage <b>eine</b> Antwort an. Ihr könnt sie bis zum Abgeben noch ändern. Wenn die Zeit um ist, wird automatisch abgegeben.</p>
+      <div id="dqQs"></div>
+      <div class="lock-row"><button class="btn green" id="dqSubmit">✅ Antworten abgeben</button><span class="small" id="dqCount"></span></div>
+      <div class="check" id="dqFb"></div>
+    </div>
+    <div id="dqDone" class="hidden">
+      <p class="dq-score" id="dqScore"></p>
+      <p class="small" style="text-align:center">Grün ist die richtige Antwort. Lest bei euren Fehlern die Erklärung. Euer Zertifikat steht jetzt darunter.</p>
+    </div>
+  </div>
+  <div class="card cert hidden" id="cert">
     <p class="small mono">ZERTIFIKAT · KLARFLUSS</p>
     <h2>Produktentwicklerinnen und Produktentwickler</h2>
     <p class="names" id="certNames">…</p>
-    <p>haben einen Rohrreiniger im Labor untersucht, die Dissoziation von Natriumhydroxid erklärt, zwei Wege zur Herstellung von Hydroxiden beschrieben und einen ökologischen Wirkstoff begründet ausgewählt.</p>
+    <p>haben einen Rohrreiniger untersucht, Hydroxide auf zwei Wegen hergestellt, einen ökologischen Wirkstoff begründet ausgewählt und ihr Produkt fachlich ehrlich beworben.</p>
     <div class="cap" aria-hidden="true">🎓</div>
     <table>
-      <tr><td>Messung Sitzung 1</td><td class="mono" id="certM">–</td></tr>
-      <tr><td>Brezel-Probe</td><td class="mono" id="certB">–</td></tr>
-      <tr><td>Bewertung (Sterne)</td><td class="mono" id="certR">–</td></tr>
+      <tr><th colspan="2">Erworbene Kompetenzen</th></tr>
+      <tr><td>Erkenntnisse gewinnen</td><td id="certM">–</td></tr>
+      <tr><td></td><td id="certB">–</td></tr>
+      <tr><td>Fachwissen nutzen</td><td id="certFW">–</td></tr>
+      <tr><td>Bewerten</td><td id="certR">–</td></tr>
+      <tr><td>Kommunizieren</td><td id="certK">–</td></tr>
+      <tr><th colspan="2">Leistungen</th></tr>
+      <tr><td>Vertiefungen 🎓</td><td class="mono" id="certLaurel">–</td></tr>
+      <tr><td>Abschlussquiz 📋</td><td class="mono" id="certQuiz">–</td></tr>
       <tr><td>Tipps</td><td class="mono" id="certHints">–</td></tr>
-      <tr><td>Vertiefung 🎓</td><td class="mono" id="certLaurel">–</td></tr>
     </table>
-    <p class="small" style="margin-top:0.8rem">Macht einen Screenshot von diesem Zertifikat und gebt ihn im Classroom in der Aufgabe zusammen mit euren Experimentalergebnissen ab.</p>
+    <div class="ad-box"><p class="small mono">UNSER PRODUKT</p><p class="ad-name" id="certProd"></p><p class="ad-slogan" id="certSlogan"></p><p id="certAd"></p></div>
+    <div class="lock-row" style="justify-content:center;margin-top:0.8rem"><button class="btn acc" id="certPdf">📄 Zertifikat als PDF senden</button></div>
+    <p class="small">Im Teilen-Menü auf <b>AirDrop</b> tippen und das MacBook Air eurer Lehrperson wählen.</p>
+    <p class="small" id="certPdfMsg" style="font-weight:700"></p>
   </div>
   <div class="card task">
     <h3>📝 Zum Schluss: Euer Produktsteckbrief</h3>
@@ -1068,10 +1147,12 @@ select.csel { width: 3.2em; text-align: center; }
     <tr><td>4</td><td>Deutung + NaOH-Dissoziation → <span class="mono">IONEN</span></td><td>Li₂O + H₂O, LiOH → <span class="mono">OXID</span></td></tr>
     <tr><td>5</td><td>Reihenfolge + Quiz → <span class="mono">PROFI</span></td><td>Bewertung + Fachaussagen → <span class="mono">ECO</span></td></tr>
     <tr><td>Wort</td><td class="mono">HYDROXID</td><td class="mono">LAUGE</td></tr>
+    <tr><td>Finale</td><td colspan="2">Werbung (Name, Slogan, Text mit 4 Kriterien) → Abschlussquiz im Team (14 Fragen, 12 Minuten) → Zertifikat als PDF per AirDrop</td></tr>
   </table>
   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem">
     <button class="btn ghost" id="slSkip">⏭ Aktuellen Meilenstein abschließen</button>
     <button class="btn ghost" id="slUnlock2">🔓 Sitzung 2 freischalten</button>
+    <button class="btn ghost" id="slDq">↺ Abschlussquiz dieses iPads zurücksetzen</button>
     <button class="btn ghost" id="slReset">↺ Neues Spiel (alles löschen)</button>
   </div>
 </section>
@@ -1332,9 +1413,10 @@ select.csel { width: 3.2em; text-align: center; }
 
   /* ---- 0.3 Labor */
   $("check03").addEventListener("click", function () {
-    var t0 = num($("t0").value), t1 = num($("t1").value), ph = num($("ph03").value), o1 = $("obs1").value, o3 = $("obs3").value, o4 = $("obs4").value;
+    var t0 = num($("t0").value), t1 = num($("t1").value), ph = num($("ph03").value), o1 = $("obs1").value, o3 = $("obs3").value, o4 = $("obs4").value, src = $("src03").value;
     if (isNaN(t0) || isNaN(t1) || isNaN(ph) || !o1 || !o3 || !o4) { out("fb03", "bad", "Bitte alle drei Zahlen eintippen und alle drei Beobachtungen wählen."); return; }
-    var v = R().vals; v.t0 = t0; v.t1 = t1; v.ph = ph; save();
+    if (!src) { out("fb03", "bad", "Wählt noch aus, ob eure Werte aus dem Labor oder aus der Simulation stammen."); return; }
+    var v = R().vals; v.t0 = t0; v.t1 = t1; v.ph = ph; v.flame = o4; v.src = src; save();
     var probs = [];
     if (t1 <= t0) probs.push("Die Temperatur ist nicht gestiegen. Habt ihr nach dem Zugeben der Perlen etwas gewartet und geschwenkt?");
     if (ph < 10) probs.push("Ein pH-Wert unter 10 ist für Rohrreiniger ungewöhnlich niedrig. Habt ihr genug Perlen gelöst und direkt nach dem Eintauchen abgelesen?");
@@ -1638,17 +1720,583 @@ select.csel { width: 3.2em; text-align: center; }
       $("r0Hints").textContent = String(nHints(0));
       $("r0Laurel").textContent = nLaurel(0) + " von 5";
     } else {
-      var b = S.r[1].vals;
-      $("certNames").textContent = namesText();
-      $("certM").textContent = S.r[0].t0 ? measText() : "anderes iPad";
-      $("certB").textContent = b.ph != null ? "pH " + deAuto(b.ph) + " · " + b.taste + " · " + b.feel : "–";
-      $("certR").textContent = rateText();
-      var parts = [], lsum = 0, lmax = 0;
-      [0, 1].forEach(function (k) { var r = S.r[k]; if (r.t0) { parts.push("S" + (k + 1) + ": " + nHints(k)); lsum += nLaurel(k); lmax += k ? 7 : 5; } else parts.push("S" + (k + 1) + ": anderes iPad"); });
-      $("certHints").textContent = parts.join(" · ");
-      $("certLaurel").textContent = lsum + " von " + lmax + (lmax < 12 ? " (nur Sitzungen auf diesem iPad)" : "");
+      renderMk();
+      var dq = renderDQ(), c = certData();
+      $("cert").classList.toggle("hidden", !dq.done);
+      $("certNames").textContent = aufzDe(c.team);
+      $("certM").textContent = c.m; $("certB").textContent = c.b; $("certFW").textContent = c.fw;
+      $("certR").textContent = c.r; $("certK").textContent = c.k;
+      $("certLaurel").textContent = (c.hute[0] + c.hute[1]) + " von 12 (S1: " + c.hute[0] + " von 5 · S2: " + c.hute[1] + " von 7)";
+      $("certQuiz").textContent = dq.done ? dq.score + " von " + DQ.length + " Punkten" : "–";
+      $("certHints").textContent = c.hints;
+      $("certProd").textContent = c.prod; $("certSlogan").textContent = c.slogan ? "„" + c.slogan + "“" : ""; $("certAd").textContent = c.ad;
     }
   }
+
+  /* ==================================================== FINALE: Werbung, Abschlussquiz, Zertifikat */
+  function aufzDe(l) { return l.length < 2 ? (l[0] || "Unser Team") : l.slice(0, -1).join(", ") + " und " + l[l.length - 1]; }
+  function stars(n) { return n ? new Array(n + 1).join("★") : "–"; }
+
+  /* ---- Werbung (Pflicht vor dem Quiz) */
+  var WIRK = { A: "Natronlauge", B: "Kalkwasser", C: "Aschelauge" };
+  var MK_CRIT = [
+    ["Stärke", /wirk|sicher|umwelt|elektrolyse|abfall|nachwachs|sanft|schon|strom|energie|weniger ätzend|stark|schnell|haut/i],
+    ["ehrlicher Nachteil", /\baber\b|jedoch|allerdings|dafür|nachteil|langsam|schwächer|länger|zuerst|saugglocke|spirale|schwankt/i],
+    ["Fachbegriff", /alkalisch|ätzend|hydroxid/i],
+    ["Sicherheitshinweis", /schutzbrille|handschuh|kinder|augen|nie mit|nicht mit|mischen|vorsicht|achtung|gefahr|ghs/i]
+  ];
+  var MK_GW = [
+    [/chemiefrei|ohne chemie|frei von chemie/i, "„Chemiefrei“ gibt es nicht: Auch euer Wirkstoff ist ein Stoff."],
+    [/ph[- ]?neutral|\bneutral\b/i, "Euer Wirkstoff ist alkalisch, nicht neutral."],
+    [/klimaneutral|co2[- ]?frei|co₂[- ]?frei/i, "Klimaneutral ist keiner der drei Wirkstoffe (Strom für die Elektrolyse, CO₂ beim Kalkbrennen, Transport)."],
+    [/harmlos|ungefährlich|ohne (jede )?gefahr|ohne gefahrensymbol|ohne risiko|100 ?% sicher/i, "Alle drei Wirkstoffe sind alkalisch und können Haut und Augen schädigen."],
+    [/in sekunden|sofort frei|wirkt sofort|jede verstopfung/i, "Versprecht keine Wirkung, die eure Sterne nicht hergeben."],
+    [/100 ?% (natürlich|bio|natur)/i, "„100 % natürlich“ ist ein typisches Greenwashing-Versprechen."]
+  ];
+  function MK() { var v = S.r[1].vals; if (!v.mk) v.mk = {}; return v.mk; }
+  function mkCrit(t) { return MK_CRIT.map(function (c) { return c[1].test(t || ""); }); }
+  function mkGw(t, wirk) {
+    var w = MK_GW.filter(function (g) { return g[0].test(t || ""); }).map(function (g) { return g[1]; });
+    if (wirk === "A" && /ohne (strom|elektrolyse)/i.test(t || "")) w.push("Natronlauge entsteht gerade durch die stromintensive Elektrolyse.");
+    return w;
+  }
+  function nSentences(t) { return (String(t || "").trim().match(/[^.!?…]+[.!?…]+/g) || []).length; }
+  function renderMk() {
+    var v = S.r[1].vals, m = MK(), rate = v.rate || {}, dq = v.dq || {};
+    var sel = $("mkWirk");
+    if (!sel.options.length) {
+      sel.innerHTML = '<option value="">– wählen –</option>' + IDEAS.map(function (i) {
+        var sum = CRIT.reduce(function (a, c) { return a + (rate[i[0] + c] || 0); }, 0);
+        return '<option value="' + i[0] + '">' + i[0] + " · " + WIRK[i[0]] + (sum ? " (" + sum + " Sterne)" : "") + "</option>";
+      }).join("");
+    }
+    if (document.activeElement !== sel) sel.value = m.wirk || "";
+    if (document.activeElement !== $("mkName")) $("mkName").value = m.name || "";
+    if (document.activeElement !== $("mkSlogan")) $("mkSlogan").value = m.slogan || "";
+    if (document.activeElement !== $("ad16")) $("ad16").value = v.ad || "";
+    var cr = mkCrit(v.ad);
+    $("mkCrit").innerHTML = MK_CRIT.map(function (c, i) { return '<span class="' + (cr[i] ? "on" : "") + '">' + (cr[i] ? "✓ " : "○ ") + c[0] + "</span>"; }).join("");
+    var lock = !!dq.t0;
+    ["mkWirk", "mkName", "mkSlogan", "ad16"].forEach(function (id) { $(id).disabled = lock; });
+    $("mkCheck").classList.toggle("hidden", lock);
+    $("dq").classList.toggle("hidden", !m.ok);
+  }
+  function mkEdit() {
+    var m = MK();
+    m.wirk = $("mkWirk").value; m.name = $("mkName").value.trim(); m.slogan = $("mkSlogan").value.trim(); S.r[1].vals.ad = $("ad16").value;
+    if (m.ok && !(S.r[1].vals.dq || {}).t0) { m.ok = 0; $("mkFb").className = "check"; }
+    save(); renderMk();
+  }
+  ["mkWirk", "mkName", "mkSlogan", "ad16"].forEach(function (id) { $(id).addEventListener(id === "mkWirk" ? "change" : "input", mkEdit); });
+  $("mkCheck").addEventListener("click", function () {
+    mkEdit();
+    var m = MK(), t = S.r[1].vals.ad || "";
+    if (!m.wirk) { out("mkFb", "bad", "Wählt zuerst euren Wirkstoff aus der Produktentscheidung."); return; }
+    if (m.name.length < 2) { out("mkFb", "bad", "Euer Produkt braucht einen Namen."); return; }
+    if (m.slogan.length < 4) { out("mkFb", "bad", "Schreibt noch einen kurzen Slogan für die Packung."); return; }
+    if (nSentences(t) < 3) { out("mkFb", "bad", "Der Werbetext braucht mindestens 3 Sätze (jeweils mit Punkt am Ende)."); return; }
+    var cr = mkCrit(t), miss = MK_CRIT.filter(function (_, i) { return !cr[i]; }).map(function (c) { return c[0]; }), gw = mkGw(t + " " + m.slogan, m.wirk);
+    if (gw.length || miss.length) {
+      var h = (gw.length ? "<b>Greenwashing-Alarm:</b> " + gw.join(" ") + "<br>" : "") + (miss.length ? "Lina findet noch nicht: <b>" + miss.join(", ") + "</b>.<br>" : "") + "Überarbeitet den Text. Wenn ihr sicher seid, dass alles stimmt, tippt noch einmal auf Freigeben.";
+      if (softStop("softMk", t + "|" + m.slogan + "|" + m.wirk, "mkFb", h)) return;
+    }
+    m.ok = 1; m.crit = cr.filter(Boolean).length; m.gw = gw.length; save();
+    out("mkFb", "ok", "Lina gibt die Werbung frei: " + m.crit + " von 4 Kriterien erfüllt. Jetzt kommt die Abschlussprüfung.");
+    renderMk(); renderDQ();
+    setTimeout(function () { $("dq").scrollIntoView({ behavior: "smooth", block: "start" }); }, 400);
+  });
+
+  /* ---- Abschlussquiz (Leistungsanerkennung, im Team, vor dem Zertifikat) */
+  // Keine Schülernamen im (öffentlichen) Quelltext: Die Klassenliste kommt über den Klassenlink
+  // ...rohrfrei-produktentwicklung.html#namen=Vorname1,Vorname2,... und bleibt auf diesem iPad gespeichert.
+  // Ohne Klassenliste erscheinen freie Namensfelder.
+  var DQ_NAMEN = (function () {
+    var KEYN = "chemie9-klassenliste", m = /[#&]namen=([^&]*)/.exec(location.hash), list = [];
+    try {
+      if (m) {
+        list = decodeURIComponent(m[1]).split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+        localStorage.setItem(KEYN, JSON.stringify(list));
+        history.replaceState(null, "", location.pathname + location.search);
+      } else list = JSON.parse(localStorage.getItem(KEYN) || "[]");
+    } catch (e) {}
+    return list.sort(function (a, b) { return a.localeCompare(b, "de"); });
+  })();
+  var DQ_MIN = 12;
+  var DQ_TEILE = { 1: "🔬 Sitzung 1 · Die Konkurrenz im Labor", 2: "🥨 Sitzung 2 · Hydroxide herstellen", 3: "🌱 Produktentscheidung und Werbung" };
+  // erste Antwort richtig, die Reihenfolge wird je iPad einmal gemischt und gespeichert
+  var DQ = [
+    { s: 1, q: "Was bedeutet das Gefahrenpiktogramm GHS05 auf dem Rohrreiniger?", o: ["Ätzwirkung: Der Stoff zerstört Haut, Augen und manche Metalle.", "Entzündbar: Der Stoff fängt an der Luft schnell Feuer.", "Giftig: Schon kleine Mengen schädigen innere Organe.", "Umweltgefährlich: Der Stoff schädigt Tiere im Wasser."], w: "GHS05 steht für Ätzwirkung auf Haut, Augen und Metalle." },
+    { s: 1, q: "Was beobachtet man, wenn sich die weißen Perlen in Wasser lösen?", o: ["Die Lösung wird warm, pH-Papier blau-violett, Flamme gelb-orange.", "Die Lösung wird kalt, pH-Papier blau-violett, Flamme gelb-orange.", "Die Lösung wird warm, pH-Papier rot, Flamme gelb-orange.", "Die Lösung wird warm, pH-Papier blau-violett, Flamme violett."], w: "Typisch sind 20 °C → 31 °C, pH 13 und eine gelb-orange Flamme durch Natrium-Ionen." },
+    { s: 1, q: "Entwickle die Dissoziationsgleichung für Natriumhydroxid.", o: ["NaOH(s) → Na⁺(aq) + OH⁻(aq)", "NaOH(s) → Na(s) + OH⁻(aq)", "NaOH(s) → NaO⁻(aq) + H⁺(aq)", "NaOH(s) → Na⁺(aq) + H₂O(l)"], w: "Das Ionengitter zerfällt, die Ionen werden von Wassermolekülen umhüllt." },
+    { s: 1, q: "Was lockert den Pfropf im Abfluss sofort, noch bevor Haare und Fett zersetzt sind?", o: ["Wasserstoff aus Aluminium und alkalischer Lösung", "Sauerstoff aus Natriumhydroxid und Wasser", "Kohlenstoffdioxid aus dem Fett des Pfropfs", "Wasserdampf aus der kochenden Lösung im Rohr"], w: "Aluminium reagiert mit der stark alkalischen Lösung, Wasserstoff sprudelt und wirbelt alles durch." },
+    { s: 1, q: "Eine Base ist ein Teilchen, das …", o: ["… ein Proton aufnimmt.", "… ein Proton abgibt.", "… ein Elektron aufnimmt.", "… ein Elektron abgibt."], w: "Basen sind Protonenakzeptoren, zum Beispiel das Ammoniak-Molekül oder das Hydroxid-Ion." },
+    { s: 2, q: "Welches Teilchen verursacht die gemeinsamen Eigenschaften aller alkalischen Lösungen?", o: ["das Hydroxid-Ion OH⁻(aq)", "das Oxonium-Ion H₃O⁺(aq)", "das Natrium-Ion Na⁺(aq)", "das Wassermolekül H₂O(l)"], w: "Indikatorfarbe, Leitfähigkeit und Ätzwirkung gehen auf die Hydroxid-Ionen zurück." },
+    { s: 2, q: "Welche dieser alkalischen Lösungen ist eine Lauge?", o: ["Kaliumhydroxid-Lösung (Kalilauge)", "Calciumhydroxid-Lösung (Kalkwasser)", "Ammoniak-Lösung (Salmiakgeist)", "Natriumcarbonat-Lösung (Soda)"], w: "Laugen sind Lösungen von Alkalimetallhydroxiden. Calcium ist ein Erdalkalimetall, Ammoniak und Soda enthalten kein Metallhydroxid." },
+    { s: 2, q: "Entwickle die Reaktionsgleichung für Kalium und Wasser.", o: ["2 K(s) + 2 H₂O(l) → 2 K⁺(aq) + 2 OH⁻(aq) + H₂(g)", "K(s) + H₂O(l) → K⁺(aq) + OH⁻(aq) + H₂(g)", "2 K(s) + H₂O(l) → 2 K⁺(aq) + 2 OH⁻(aq) + H₂(g)", "2 K(s) + 2 H₂O(l) → 2 K⁺(aq) + OH⁻(aq) + H₂(g)"], w: "Links und rechts stehen je 2 K, 4 H und 2 O." },
+    { s: 2, q: "Entwickle die Reaktionsgleichung für Calcium und Wasser.", o: ["Ca(s) + 2 H₂O(l) → Ca²⁺(aq) + 2 OH⁻(aq) + H₂(g)", "Ca(s) + H₂O(l) → Ca²⁺(aq) + OH⁻(aq) + H₂(g)", "Ca(s) + 2 H₂O(l) → Ca⁺(aq) + 2 OH⁻(aq) + H₂(g)", "Ca(s) + 2 H₂O(l) → Ca²⁺(aq) + 2 OH⁻(aq) + O₂(g)"], w: "Ca²⁺ ist zweifach positiv geladen und braucht zwei Hydroxid-Ionen." },
+    { s: 2, q: "Entwickle die Reaktionsgleichung für Lithiumoxid und Wasser.", o: ["Li₂O(s) + H₂O(l) → 2 Li⁺(aq) + 2 OH⁻(aq)", "Li₂O(s) + H₂O(l) → Li₂⁺(aq) + 2 OH⁻(aq)", "Li₂O(s) + H₂O(l) → 2 Li(s) + 2 OH⁻(aq)", "Li₂O(s) + 2 H₂O(l) → 2 Li⁺(aq) + 2 OH⁻(aq)"], w: "Das Oxid-Ion nimmt ein Proton vom Wassermolekül auf, so entstehen zwei Hydroxid-Ionen, aber kein Wasserstoff." },
+    { s: 2, q: "Worin unterscheiden sich Weg 1 (Metall + Wasser) und Weg 2 (Metalloxid + Wasser)?", o: ["Nur bei Weg 1 entsteht zusätzlich Wasserstoff.", "Nur bei Weg 2 entsteht zusätzlich Wasserstoff.", "Nur bei Weg 1 entsteht eine alkalische Lösung.", "Nur bei Weg 2 entsteht eine alkalische Lösung."], w: "Beide Wege liefern Hydroxid-Ionen, nur das Metall setzt zusätzlich Wasserstoff frei." },
+    { s: 3, q: "Warum ist Kalkwasser weniger ätzend als Natronlauge?", o: ["Calciumhydroxid löst sich nur wenig, es entstehen weniger Hydroxid-Ionen.", "Calcium ist kein Metall, deshalb entstehen gar keine Hydroxid-Ionen.", "Kalkwasser ist sauer und neutralisiert die eigenen Hydroxid-Ionen.", "Calciumhydroxid zerfällt im Wasser sofort zu Kalkstein und Wasser."], w: "Geringe Löslichkeit bedeutet weniger OH⁻(aq): sicherer, aber auch schwächer." },
+    { s: 3, q: "Welcher Werbespruch für KlarKalk (Kalkwasser: Wirkung ★, Sicherheit ★★★, Umwelt ★★) ist fachlich haltbar?", o: ["„Ohne stromfressende Elektrolyse hergestellt.“", "„Klimaneutral, denn Kalk ist ein Naturstoff.“", "„pH-neutral und deshalb hautfreundlich.“", "„Löst jede Verstopfung in Sekunden.“"], w: "Kalkwasser entsteht auf Weg 2 ohne Elektrolyse. Kalkbrennen setzt aber CO₂ frei, Kalkwasser hat etwa pH 12 und wirkt langsam." },
+    { s: 3, q: "Lina sagt: „Der umweltfreundlichste Rohrreiniger ist oft gar keiner.“ Was meint sie?", o: ["Erst mechanisch reinigen und mit einem Sieb vorbeugen, Chemie zuletzt.", "Statt Rohrreiniger lieber einen sauren Reiniger in den Abfluss gießen.", "Den Abfluss jede Woche vorbeugend mit wenig Rohrreiniger spülen.", "Den verstopften Abfluss einfach ein paar Tage in Ruhe lassen."], w: "Saugglocke, Spirale und Sieb sparen Chemikalien, Energie und Verletzungen." }
+  ];
+  var dqTimer = null, DQN = 4, LMAX = [5, 7];
+  function DQS() { var v = S.r[1].vals; if (!v.dq) v.dq = { ans: {}, extra: {} }; return v.dq; }
+  function dqLaurels() { var d = DQS(); return [0, 1].map(function (k) { return S.r[k].t0 ? nLaurel(k) : Number(d.extra[k] || 0); }); }
+  function dqOptions(sel, list, ph) { sel.innerHTML = '<option value="">' + ph + "</option>" + list.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join(""); }
+  function dqLeft() { var d = DQS(); return d.t0 ? DQ_MIN * 60000 - (Date.now() - d.t0) : DQ_MIN * 60000; }
+  function renderDQ() {
+    var d = DQS();
+    $("dqSetup").classList.toggle("hidden", !!d.t0);
+    $("dqRun").classList.toggle("hidden", !d.t0);
+    $("dqDone").classList.toggle("hidden", !d.done);
+    if (!d.t0) {
+      for (var i = 0; i < DQN; i++) {
+        var sel = $("dqN" + i);
+        if (!DQ_NAMEN.length) {
+          if (sel.tagName === "SELECT") {
+            var inp = document.createElement("input");
+            inp.id = sel.id; inp.maxLength = 24; inp.autocomplete = "off"; inp.placeholder = i < 2 ? "Vorname" : "Vorname (optional)";
+            sel.parentNode.replaceChild(inp, sel); sel = inp;
+            if (S.names[i]) sel.value = S.names[i].trim();
+          }
+          continue;
+        }
+        if (!sel.options.length) dqOptions(sel, DQ_NAMEN, i < 2 ? "– Name wählen –" : "– niemand –");
+        if (!sel.value && S.names[i]) {
+          var t = S.names[i].trim().toLowerCase();
+          var hit = DQ_NAMEN.filter(function (n) { return n.toLowerCase() === t; })[0] || DQ_NAMEN.filter(function (n) { return t && n.toLowerCase().indexOf(t) === 0; })[0];
+          if (hit) sel.value = hit;
+        }
+      }
+      var h = "";
+      ["🔬 Sitzung 1 · Konkurrenz im Labor", "🥨 Sitzung 2 · Hydroxide herstellen"].forEach(function (t, k) {
+        h += "<label>" + t + (S.r[k].t0 ? '<span class="fix">🎓 ' + nLaurel(k) + " von " + LMAX[k] + " · auf diesem iPad</span>"
+          : '<select id="dqL' + k + '"><option value="">– aus dem Entwicklerjournal –</option>' + range(LMAX[k] + 1).map(function (x) { return '<option value="' + x + '">' + x + " von " + LMAX[k] + "</option>"; }).join("") + "</select>") + "</label>";
+      });
+      $("dqLaurel").innerHTML = h;
+      [0, 1].forEach(function (k) { var s = $("dqL" + k); if (s && d.extra[k] != null) s.value = String(d.extra[k]); });
+      return d;
+    }
+    $("dqTeam").textContent = "👥 " + d.team.join(" · ");
+    if (!$("dqQs").childNodes.length) {
+      var hq = "", last = 0;
+      DQ.forEach(function (q, i) {
+        if (q.s !== last) { hq += '<p class="dq-part">' + DQ_TEILE[q.s] + "</p>"; last = q.s; }
+        hq += '<div class="q" id="dq_' + i + '"></div>';
+      });
+      $("dqQs").innerHTML = hq;
+      DQ.forEach(function (q, i) {
+        mc("dq_" + i, (i + 1) + ". " + q.q, d.order[i].map(function (k) { return { t: q.o[k] }; }), function (pos, b, el) {
+          if (DQS().done) return;
+          markOnly(el, b); DQS().ans[i] = d.order[i][pos]; save(); dqCount();
+        });
+      });
+    }
+    DQ.forEach(function (q, i) {
+      var el = $("dq_" + i), pick = d.ans[i];
+      el.querySelectorAll(".opt").forEach(function (b, pos) {
+        var k = d.order[i][pos];
+        b.classList.remove("sel", "ok", "bad");
+        if (d.done) { b.disabled = true; if (k === 0) b.classList.add("ok"); else if (k === pick) b.classList.add("bad"); }
+        else if (k === pick) b.classList.add("sel");
+      });
+      var fb = el.querySelector(".fb");
+      if (d.done) { var ok = pick === 0; fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "Richtig! " : (pick == null ? "Nicht beantwortet. " : "Leider nicht. ")) + q.w; }
+      else { fb.className = "fb"; fb.textContent = ""; }
+    });
+    $("dqSubmit").classList.toggle("hidden", !!d.done);
+    dqCount();
+    if (d.done) {
+      $("dqScore").textContent = "📋 " + d.score + " von " + DQ.length + " Punkten";
+      $("dqTimer").textContent = "fertig"; $("dqTimerBox").classList.remove("low");
+      if (dqTimer) { clearInterval(dqTimer); dqTimer = null; }
+    } else if (!dqTimer) { dqTimer = setInterval(dqTick, 1000); dqTick(); }
+    return d;
+  }
+  function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+  function dqCount() { var d = DQS(), n = Object.keys(d.ans).length; $("dqCount").textContent = d.done ? "" : n + " von " + DQ.length + " beantwortet"; }
+  function dqTick() {
+    var d = DQS();
+    if (d.done || !d.t0) return;
+    var left = dqLeft();
+    $("dqTimer").textContent = "⏱ " + fmt(Math.max(0, left));
+    $("dqTimerBox").classList.toggle("low", left < 60000);
+    if (left <= 0) dqSubmit(true);
+  }
+  function dqSubmit(auto) {
+    var d = DQS();
+    if (d.done) return;
+    var n = Object.keys(d.ans).length;
+    if (!auto && n < DQ.length && d.warned !== n) {
+      d.warned = n; var c = $("dqFb"); c.className = "check show warn";
+      c.textContent = "Ihr habt erst " + n + " von " + DQ.length + " Fragen beantwortet. Fehlende zählen als falsch. Tippt noch einmal auf Abgeben, wenn ihr wirklich fertig seid.";
+      return;
+    }
+    d.done = true; d.t1 = Date.now();
+    d.score = DQ.reduce(function (s, q, i) { return s + (d.ans[i] === 0 ? 1 : 0); }, 0);
+    save();
+    var c2 = $("dqFb"); c2.className = "check show " + (auto ? "warn" : "ok");
+    c2.textContent = auto ? "Die Zeit ist um, eure Antworten wurden abgegeben." : "Abgegeben! Lina hat eure Antworten geprüft.";
+    fillEnd(); renderMk();
+    $("dqDone").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("dqSubmit").addEventListener("click", function () { dqSubmit(false); });
+  $("dqStart").addEventListener("click", function () {
+    var d = DQS(), c = $("dqSetupFb");
+    var team = range(DQN).map(function (i) { return $("dqN" + i).value.trim(); }).filter(function (x) { return x; });
+    if (!$("dqN0").value.trim() || !$("dqN1").value.trim()) { c.className = "check show bad"; c.textContent = "Wählt mindestens zwei Teammitglieder aus."; return; }
+    if (team.length !== new Set(team.map(function (x) { return x.toLowerCase(); })).size) { c.className = "check show bad"; c.textContent = "Jeder Name darf nur einmal vorkommen."; return; }
+    for (var k = 0; k < 2; k++) {
+      var s = $("dqL" + k);
+      if (s && s.value === "") { c.className = "check show bad"; c.textContent = "Tragt für Sitzung " + (k + 1) + " eure Vertiefungen aus dem Entwicklerjournal ein."; return; }
+      if (s) d.extra[k] = Number(s.value);
+    }
+    d.team = team;
+    d.order = DQ.map(function (q) { var a = q.o.map(function (_, k) { return k; }); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; });
+    d.ans = {}; d.t0 = Date.now(); save();
+    c.className = "check";
+    renderDQ(); renderMk();
+    $("dqRun").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ---- Zertifikatsdaten (für Karte und PDF) */
+  function certData() {
+    var z = S.r[0], v0 = z.vals, v = S.r[1].vals, m = v.mk || {}, d = v.dq || {}, rate = v.rate || {};
+    var team = d.team && d.team.length ? d.team.slice() : S.names.filter(function (x) { return x; });
+    var src = !z.t0 ? "anderes iPad" : v0.src === "sim" ? "Simulation" : v0.src === "labor" ? "Labor" : "";
+    var mt = z.t0 && v0.t0 != null ? "Rohrreiniger untersucht: " + deAuto(v0.t0) + " → " + deAuto(v0.t1) + " °C, pH " + deAuto(v0.ph) + (v0.flame === "gelb" ? ", Flamme gelb-orange" : "") + (src ? " (" + src + ")" : "")
+      : "Rohrreiniger untersucht (Sitzung 1 auf einem anderen iPad)";
+    var bt = v.ph != null ? "Laugenbrezel geprüft: pH " + deAuto(v.ph) + (v.taste ? ", " + v.taste : "") + (v.feel ? ", " + v.feel : "") : "Laugenbrezel: –";
+    var ms = (z.t0 ? z.open : 5) + S.r[1].open;
+    var fw = "NaOH(s) → Na⁺(aq) + OH⁻(aq) · Hydroxide aus Metall + Wasser (Weg 1) und Metalloxid + Wasser (Weg 2) · " + ms + " von 10 Meilensteinen";
+    var st = m.wirk ? CRIT.map(function (c) { return c + " " + stars(rate[m.wirk + c] || 0); }) : [];
+    var r = m.wirk ? "Wirkstoff gewählt: " + WIRK[m.wirk] + " · " + st.join(" · ") : "–";
+    var cr = mkCrit(v.ad).filter(Boolean).length;
+    var k = m.name ? "Werbung für „" + m.name + "“ · Werbecheck " + cr + " von 4 Kriterien" : "–";
+    var hints = [0, 1].map(function (q) { return "S" + (q + 1) + ": " + (S.r[q].t0 ? nHints(q) : "anderes iPad"); }).join(" · ");
+    return { team: team, m: mt, b: bt, fw: fw, ms: ms, r: r, wirk: m.wirk ? WIRK[m.wirk] : "", stars: m.wirk ? CRIT.map(function (c) { return rate[m.wirk + c] || 0; }) : [0, 0, 0],
+      k: k, crit: cr, hute: dqLaurels(), hints: hints, prod: m.name || "", slogan: m.slogan || "", ad: (v.ad || "").trim(), src: src,
+      punkte: d.done ? d.score : null };
+  }
+
+  /* ---- Zertifikat als Vektor-PDF (AirDrop über das Teilen-Menü) */
+  // ---------- Vektor-PDF aus Canvas-Zeichenbefehlen (Baustein aus Rosas Säurelabor bzw. der Duftwerkstatt) ----------
+  const PDF_SANS = 'Helvetica, Arial, sans-serif', PDF_MONO = 'Courier, "Courier New", monospace', PDF_SERIF = 'Times, "Times New Roman", serif';
+  function P2D(d){ const p = new Path2D(d); p.d = d; return p; }
+  function vecPdf(draw, wPx, hPx, title, subject){
+    const PW = 841.89, PH = PW * hPx / wPx, k = PW / wPx;
+    const n = v => (Math.round(v * 1000) / 1000).toString();
+    const mc = document.createElement('canvas').getContext('2d');
+    const out = [], imgs = [], fontsUsed = [];
+    let S = { m:[1, 0, 0, 1, 0, 0], fill:'#000', stroke:'#000', lw:1, font:'10px sans-serif', align:'left', ls:0, dash:[], cap:0, join:0, alpha:1 };
+    const stack = []; let path = [], cur = null, start = null;
+    const T = (x, y) => [S.m[0] * x + S.m[2] * y + S.m[4], S.m[1] * x + S.m[3] * y + S.m[5]];
+    const sc = () => Math.sqrt(Math.abs(S.m[0] * S.m[3] - S.m[1] * S.m[2]));
+    const D = (x, y) => { const [u, v] = T(x, y); return n(u * k) + ' ' + n((hPx - v) * k); };
+    const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+    function col(c){
+      let r = 0, g = 0, b = 0, a = 1; c = String(c).trim();
+      if (c[0] === '#'){ if (c.length === 4) c = '#' + [...c.slice(1)].map(x => x + x).join(''); r = parseInt(c.slice(1, 3), 16); g = parseInt(c.slice(3, 5), 16); b = parseInt(c.slice(5, 7), 16); }
+      else { const m = c.match(/rgba?\(([^)]+)\)/); if (m){ const p = m[1].split(',').map(parseFloat); [r, g, b] = p; if (p.length > 3) a = p[3]; } else if (c === '#fff' || c === 'white') r = g = b = 255; }
+      a *= S.alpha;   // Transparenz auf weißem Grund vorab mischen
+      return [r, g, b].map(v => n(1 - a * (1 - v / 255))).join(' ');
+    }
+    function fontInfo(css){
+      const m = css.match(/^(.*?)(\d*\.?\d+)px\s+(.+)$/) || ['', '', '10', 'sans-serif'];
+      const pre = m[1], size = parseFloat(m[2]), fam = m[3];
+      const bold = /bold|[6-9]00/.test(pre), ital = /italic|oblique/.test(pre);
+      const base = /courier|menlo|mono/i.test(fam) ? 'mono' : /times|serif|cursive|script|snell|chancery/i.test(fam) && !/sans-serif/i.test(fam) ? 'serif' : 'sans';
+      const name = base === 'mono' ? 'Courier' + (bold || ital ? '-' + (bold ? 'Bold' : '') + (ital ? 'Oblique' : '') : '')
+        : base === 'serif' ? 'Times-' + (bold && ital ? 'BoldItalic' : bold ? 'Bold' : ital ? 'Italic' : 'Roman')
+        : 'Helvetica' + (bold || ital ? '-' + (bold ? 'Bold' : '') + (ital ? 'Oblique' : '') : '');
+      const cssStd = `${ital ? 'italic ' : ''}${bold ? 'bold ' : ''}${size}px ${base === 'mono' ? PDF_MONO : base === 'serif' ? PDF_SERIF : PDF_SANS}`;
+      return { size, name, cssStd };
+    }
+    const width = (s, f) => { mc.font = f.cssStd; return mc.measureText(s).width + S.ls * [...s].length; };
+    const WA = { '€':0x80, '‚':0x82, '„':0x84, '…':0x85, '‘':0x91, '’':0x92, '“':0x93, '”':0x94, '•':0x95, '–':0x96, '—':0x97 };
+    // Griechisch und Mathezeichen über die eingebaute Schrift Symbol
+    const GR = {}; [...'αβγδεζηθικλμνξοπρςστυφχψω'].forEach((c, i) => { GR[c] = 'abgdezhqiklmnxoprVstufcyw'.charCodeAt(i); });
+    [...'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'].forEach((c, i) => { GR[c] = 'ABGDEZHQIKLMNXOPRSTUFCYW'.charCodeAt(i); });
+    Object.assign(GR, { '−':0x2D, '≤':0xA3, '≥':0xB3, '≈':0xBB, '≠':0xB9, '∞':0xA5, '→':0xAE, '←':0xAC, '↔':0xAB, '⇒':0xDE, '∙':0xD7, '√':0xD6, '∑':0xE5 });
+    const waCode = ch => { const c = ch.codePointAt(0); return c < 0x80 || (c >= 0xA0 && c <= 0xFF) ? c : WA[ch] || null; };
+    // Symbole als Vektorpfade im Em-Quadrat (x nach rechts, y nach oben, Grundlinie 0)
+    const SYM = {
+      '✓':{ s:[[.1, .38, .36, .1, .9, .72]] }, '✔':{ s:[[.1, .38, .36, .1, .9, .72]] },
+      '✗':{ s:[[.15, .1, .8, .7], [.15, .7, .8, .1]] }, '✘':{ s:[[.15, .1, .8, .7], [.15, .7, .8, .1]] },
+      '▸':{ f:[[.18, .1, .18, .62, .72, .36]] }, '▶':{ f:[[.12, 0, .12, .72, .85, .36]] },
+      '☐':{ s:[[.1, -.02, .78, -.02, .78, .66, .1, .66, .1, -.02]] },
+      '★':{ f:[[.5, .78, .61, .47, .94, .46, .68, .26, .77, -.06, .5, .13, .23, -.06, .32, .26, .06, .46, .39, .47]] },
+      '→':{ s:[[.08, .3, .86, .3], [.6, .52, .86, .3, .6, .08]] }
+    };
+    function addFont(name){ if (!fontsUsed.includes(name)) fontsUsed.push(name); return 'F' + (fontsUsed.indexOf(name) + 1); }
+    function fillText(s, x, y){
+      const f = fontInfo(S.font), total = width(s, f);
+      let x0 = S.align === 'center' ? x - total / 2 : S.align === 'right' || S.align === 'end' ? x - total : x;
+      const runs = []; for (const ch of s){ const t = waCode(ch) != null ? 'w' : GR[ch] ? 'g' : SYM[ch] ? 's' : 'r'; const last = runs[runs.length - 1]; if (last && last.t === t && t !== 's') last.s += ch; else runs.push({ t, s:ch }); }
+      const em = f.size * sc() * k, c = col(S.fill);
+      for (const r of runs){
+        const w = width(r.s, f), [u, v] = T(x0, y), X = u * k, Y = (hPx - v) * k;
+        if (r.t === 'w' || r.t === 'g'){
+          const g = r.t === 'g', hex = [...r.s].map(ch => (g ? GR[ch] : waCode(ch)).toString(16).padStart(2, '0')).join('');
+          out.push(`BT /${addFont(g ? 'Symbol' : f.name)} ${n(em)} Tf ${n(S.ls * sc() * k)} Tc ${c} rg 1 0 0 1 ${n(X)} ${n(Y)} Tm <${hex}> Tj ET`);
+        } else if (r.t === 's'){
+          const g = SYM[r.s], ox = X + (w * sc() * k - .9 * em) / 2, P = (a, b) => n(ox + a * em) + ' ' + n(Y + b * em);
+          for (const pl of g.s || []){ let d = `${P(pl[0], pl[1])} m`; for (let i = 2; i < pl.length; i += 2) d += ` ${P(pl[i], pl[i + 1])} l`; out.push(`${c} RG ${n(em * .1)} w 1 J 1 j [] 0 d ${d} S`); }
+          for (const pl of g.f || []){ let d = `${P(pl[0], pl[1])} m`; for (let i = 2; i < pl.length; i += 2) d += ` ${P(pl[i], pl[i + 1])} l`; out.push(`${c} rg ${d} h f`); }
+        } else {
+          // Rückfall: dieser Abschnitt als Bild (etwa 24 Pixel pro Millimeter)
+          const cvx = document.createElement('canvas'), pxMm = wPx / (PW / 72 * 25.4);
+          const res = 24 * sc() / pxMm, wpx = Math.ceil((w + f.size * .2) * res), hpx = Math.ceil(f.size * 1.45 * res);
+          cvx.width = wpx; cvx.height = hpx; const cc = cvx.getContext('2d'); cc.fillStyle = '#fff'; cc.fillRect(0, 0, wpx, hpx);
+          cc.scale(res, res); cc.font = f.cssStd; cc.fillStyle = S.fill; cc.fillText(r.s, f.size * .1, f.size * 1.1);
+          const bin = atob(cvx.toDataURL('image/jpeg', .95).split(',')[1]), jpg = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+          imgs.push({ jpg, w:wpx, h:hpx });
+          const [ul, vt] = T(x0 - f.size * .1, y - f.size * 1.1), bw = wpx / res * sc() * k, bh = hpx / res * sc() * k;
+          out.push(`q ${n(bw)} 0 0 ${n(bh)} ${n(ul * k)} ${n((hPx - vt) * k - bh)} cm /Im${imgs.length} Do Q`);
+        }
+        x0 += w;
+      }
+    }
+    // SVG-Pfaddaten (für Path2D-Formen) in Pfadbefehle übersetzen
+    function svgPath(d){
+      const tok = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [], res = [];
+      let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0, cx = 0, cy = 0;
+      const num = () => parseFloat(tok[i++]);
+      while (i < tok.length){
+        if (/[a-zA-Z]/.test(tok[i])) cmd = tok[i++];
+        const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase(), ox = rel ? x : 0, oy = rel ? y : 0;
+        if (C === 'M'){ x = ox + num(); y = oy + num(); sx = x; sy = y; res.push(`${D(x, y)} m`); cmd = rel ? 'l' : 'L'; }
+        else if (C === 'L'){ x = ox + num(); y = oy + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'H'){ x = (rel ? x : 0) + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'V'){ y = (rel ? y : 0) + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'C'){ const a = [ox + num(), oy + num(), ox + num(), oy + num(), ox + num(), oy + num()]; res.push(`${D(a[0], a[1])} ${D(a[2], a[3])} ${D(a[4], a[5])} c`); cx = a[2]; cy = a[3]; x = a[4]; y = a[5]; continue; }
+        else if (C === 'S'){ const a = [2 * x - cx, 2 * y - cy, ox + num(), oy + num(), ox + num(), oy + num()]; res.push(`${D(a[0], a[1])} ${D(a[2], a[3])} ${D(a[4], a[5])} c`); cx = a[2]; cy = a[3]; x = a[4]; y = a[5]; continue; }
+        else if (C === 'Q'){ const qx = ox + num(), qy = oy + num(), ex = ox + num(), ey = oy + num(); res.push(`${D(x + 2 / 3 * (qx - x), y + 2 / 3 * (qy - y))} ${D(ex + 2 / 3 * (qx - ex), ey + 2 / 3 * (qy - ey))} ${D(ex, ey)} c`); x = ex; y = ey; }
+        else if (C === 'Z'){ res.push('h'); x = sx; y = sy; }
+        else i++;
+        cx = x; cy = y;
+      }
+      return res.join(' ');
+    }
+    const strokeState = () => `${col(S.stroke)} RG ${n(S.lw * sc() * k)} w ${S.cap} J ${S.join} j [${S.dash.map(d => n(d * sc() * k)).join(' ')}] 0 d`;
+    function arcTo(x, y, r, a0, a1, ccw){
+      let sweep = a1 - a0;
+      if (!ccw && sweep < 0) sweep = sweep % (2 * Math.PI) + 2 * Math.PI; if (ccw && sweep > 0) sweep = sweep % (2 * Math.PI) - 2 * Math.PI;
+      if (Math.abs(sweep) > 2 * Math.PI) sweep = Math.sign(sweep) * 2 * Math.PI;
+      const segs = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2))), da = sweep / segs, h = 4 / 3 * Math.tan(da / 4);
+      const p0 = [x + r * Math.cos(a0), y + r * Math.sin(a0)];
+      path.push(`${D(p0[0], p0[1])} ${cur ? 'l' : 'm'}`); if (!cur) start = p0;
+      let a = a0;
+      for (let s = 0; s < segs; s++){
+        const b = a + da, c1 = [x + r * (Math.cos(a) - h * Math.sin(a)), y + r * (Math.sin(a) + h * Math.cos(a))], c2 = [x + r * (Math.cos(b) + h * Math.sin(b)), y + r * (Math.sin(b) - h * Math.cos(b))], e = [x + r * Math.cos(b), y + r * Math.sin(b)];
+        path.push(`${D(c1[0], c1[1])} ${D(c2[0], c2[1])} ${D(e[0], e[1])} c`); a = b; cur = e;
+      }
+    }
+    const ctx = {
+      get fillStyle(){ return S.fill; }, set fillStyle(v){ S.fill = v; },
+      get strokeStyle(){ return S.stroke; }, set strokeStyle(v){ S.stroke = v; },
+      get lineWidth(){ return S.lw; }, set lineWidth(v){ S.lw = v; },
+      get font(){ return S.font; }, set font(v){ S.font = v; },
+      get textAlign(){ return S.align; }, set textAlign(v){ S.align = v; },
+      get letterSpacing(){ return S.ls + 'px'; }, set letterSpacing(v){ S.ls = parseFloat(v) || 0; },
+      get lineCap(){ return S.cap; }, set lineCap(v){ S.cap = { butt:0, round:1, square:2 }[v] || 0; },
+      get lineJoin(){ return S.join; }, set lineJoin(v){ S.join = { miter:0, round:1, bevel:2 }[v] || 0; },
+      get globalAlpha(){ return S.alpha; }, set globalAlpha(v){ S.alpha = v; },
+      textBaseline:'alphabetic',
+      save(){ stack.push({ ...S, m:S.m.slice(), dash:S.dash.slice() }); },
+      restore(){ if (stack.length) S = stack.pop(); },
+      setTransform(a, b, c, d, e, f){ S.m = [a, b, c, d, e, f]; },
+      transform(a, b, c, d, e, f){ S.m = mul(S.m, [a, b, c, d, e, f]); },
+      translate(x, y){ S.m = mul(S.m, [1, 0, 0, 1, x, y]); },
+      scale(x, y){ S.m = mul(S.m, [x, 0, 0, y, 0, 0]); },
+      rotate(a){ const c = Math.cos(a), s = Math.sin(a); S.m = mul(S.m, [c, s, -s, c, 0, 0]); },
+      setLineDash(a){ S.dash = (a || []).slice(); }, getLineDash(){ return S.dash.slice(); },
+      beginPath(){ path = []; cur = null; },
+      moveTo(x, y){ path.push(`${D(x, y)} m`); cur = start = [x, y]; },
+      lineTo(x, y){ path.push(`${D(x, y)} ${cur ? 'l' : 'm'}`); if (!cur) start = [x, y]; cur = [x, y]; },
+      bezierCurveTo(a, b, c, d, e, f){ path.push(`${D(a, b)} ${D(c, d)} ${D(e, f)} c`); cur = [e, f]; },
+      quadraticCurveTo(qx, qy, x, y){ const [px, py] = cur || [qx, qy]; path.push(`${D(px + 2 / 3 * (qx - px), py + 2 / 3 * (qy - py))} ${D(x + 2 / 3 * (qx - x), y + 2 / 3 * (qy - y))} ${D(x, y)} c`); cur = [x, y]; },
+      closePath(){ path.push('h'); cur = start; },
+      rect(x, y, w, h){ path.push(`${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h`); cur = start = [x, y]; },
+      roundRect(x, y, w, h, r){
+        r = Math.min(Array.isArray(r) ? r[0] : (r || 0), Math.abs(w) / 2, Math.abs(h) / 2); const q = r * (1 - .5523);
+        path.push(`${D(x + r, y)} m ${D(x + w - r, y)} l ${D(x + w - q, y)} ${D(x + w, y + q)} ${D(x + w, y + r)} c ${D(x + w, y + h - r)} l ${D(x + w, y + h - q)} ${D(x + w - q, y + h)} ${D(x + w - r, y + h)} c ${D(x + r, y + h)} l ${D(x + q, y + h)} ${D(x, y + h - q)} ${D(x, y + h - r)} c ${D(x, y + r)} l ${D(x, y + q)} ${D(x + q, y)} ${D(x + r, y)} c h`);
+        cur = start = [x, y];
+      },
+      arc(x, y, r, a0, a1, ccw){ arcTo(x, y, Math.max(r, 0), a0, a1, ccw); },
+      ellipse(x, y, rx, ry, rot, a0, a1, ccw){ ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(rx, ry); arcTo(0, 0, 1, a0, a1, ccw); ctx.restore(); },
+      fill(p){ const d = p && p.d ? svgPath(p.d) : path.join(' '); if (d) out.push(`${col(S.fill)} rg ${d} f`); },
+      stroke(p){ const d = p && p.d ? svgPath(p.d) : path.join(' '); if (d) out.push(`${strokeState()} ${d} S`); },
+      fillRect(x, y, w, h){ out.push(`${col(S.fill)} rg ${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h f`); },
+      strokeRect(x, y, w, h){ out.push(`${strokeState()} ${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h S`); },
+      clearRect(){},
+      fillText(s, x, y){ fillText(String(s), x, y); },
+      measureText(s){ return { width:width(String(s), fontInfo(S.font)) }; }
+    };
+    draw({ width:wPx, height:hPx, getContext:() => ctx });
+    // Datei zusammensetzen
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (i, body) => { offs[i] = len; add(`${i} 0 obj\n${body}\nendobj\n`); };
+    const content = out.join('\n'), nF = fontsUsed.length, img0 = 5 + nF;
+    add('%PDF-1.4\n'); add(new Uint8Array([37, 199, 236, 143, 162, 10]));
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Resources << /Font << ${fontsUsed.map((f, i) => `/F${i + 1} ${5 + i} 0 R`).join(' ')} >>${imgs.length ? ' /XObject << ' + imgs.map((m, i) => `/Im${i + 1} ${img0 + i} 0 R`).join(' ') + ' >>' : ''} >> /Contents 4 0 R >>`);
+    obj(4, `<< /Length ${enc.encode(content).length} >>\nstream\n${content}\nendstream`);
+    fontsUsed.forEach((f, i) => obj(5 + i, `<< /Type /Font /Subtype /Type1 /BaseFont /${f}${f === 'Symbol' ? '' : ' /Encoding /WinAnsiEncoding'} >>`));
+    imgs.forEach((m, i) => { offs[img0 + i] = len; add(`${img0 + i} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${m.w} /Height ${m.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${m.jpg.length} >>\nstream\n`); add(m.jpg); add('\nendstream\nendobj\n'); });
+    const info = img0 + imgs.length;
+    const u16 = t => '<FEFF' + [...String(t)].map(ch => { const c = ch.codePointAt(0); return c > 0xFFFF ? '' : c.toString(16).padStart(4, '0'); }).join('').toUpperCase() + '>';
+    obj(info, `<< /Title ${u16(title || '')}${subject ? ' /Subject ' + u16(subject) : ''} /Creator (Lernpfad Rohrfrei Klarfluss) >>`);
+    const xref = len;
+    add(`xref\n0 ${info + 1}\n0000000000 65535 f \n` + Array.from({ length:info }, (_, i) => String(offs[i + 1]).padStart(10, '0') + ' 00000 n \n').join(''));
+    add(`trailer\n<< /Size ${info + 1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    return new Blob(parts, { type:'application/pdf' });
+  }
+  // Freitext auf Zeichen der PDF-Standardschriften beschränken (nie Rasterbild): Indizes werden zu Ziffern, Emojis fallen weg
+  var PDF_OK = "€‚„…‘’“”•–—−≤≥≈→★✓";
+  function pdfSafe(t) {
+    return Array.from(String(t || "")).map(function (ch) {
+      var i = "₀₁₂₃₄₅₆₇₈₉".indexOf(ch); if (i >= 0) return String(i);
+      i = "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch); if (i >= 0) return String(i);
+      if (ch === "⁺") return "+"; if (ch === "⁻") return "-";
+      var c = ch.codePointAt(0);
+      return c < 0x80 || (c >= 0xA0 && c <= 0xFF) || PDF_OK.indexOf(ch) >= 0 ? ch : "";
+    }).join("").replace(/\s+/g, " ").trim();
+  }
+  var HAT_TOP = P2D("M0 -1.7 L2.8 -0.65 L0 0.4 L-2.8 -0.65 Z"), HAT_CAP = P2D("M-1.6 -0.05 L-1.6 1.1 C-0.8 1.8 0.8 1.8 1.6 1.1 L1.6 -0.05");
+  var ICON_PIPE = P2D("M40,18 L40,70 Q40,98 68,98 L92,98 Q120,98 120,70 L120,46 L162,46"), ICON_DROP = P2D("M80,20 C80,20 70,34 70,40 A10,10 0 0 0 90,40 C90,34 80,20 80,20 Z"),
+    ICON_LEAF = P2D("M150,8 C172,10 180,30 168,44 C150,44 140,26 150,8 Z"), ICON_VEIN = P2D("M152,12 L166,40"), ICON_RIM = P2D("M26,12 L54,12");
+  function drawRohrCert(cv) {
+    var c = cv.getContext("2d"), u = cv.width / 297, cd = certData(), d = S.r[1].vals.dq || {};
+    var VIO = "#5b3bb5", VIOD = "#3d2a7a", GRUEN = "#2e7d4f", ZART = "#e4dcf5", TINTE = "#2f2219", TW = "#6a5444";
+    var SANS = PDF_SANS, MONO = PDF_MONO;
+    // tonerfreundlich: weißer Grund, Linien, farbige Schrift, zarte Pastellfüllungen
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height); c.setTransform(u, 0, 0, u, 0, 0);
+    c.lineJoin = "round"; c.lineCap = "round";
+    function rr(x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+    function T(s, x, y, size, col, font, align, weight) { c.font = (weight || "") + " " + size + "px " + font; c.fillStyle = col; c.textAlign = align || "center"; c.fillText(s, x, y); }
+    function W(s, size, font, weight) { c.font = (weight || "") + " " + size + "px " + font; return c.measureText(s).width; }
+    // Formeln mit tief- und hochgestellten Zeichen als echte Schrift (kleiner, versetzt)
+    function chem(s, x, y, size, col, weight) {
+      var run = "", mode = 0;
+      function flush() {
+        if (!run) return;
+        var sz = mode ? size * 0.68 : size, dy = mode === 1 ? size * 0.28 : mode === 2 ? -size * 0.4 : 0;
+        T(run, x, y + dy, sz, col, SANS, "left", weight); x += W(run, sz, SANS, weight); run = "";
+      }
+      Array.from(s).forEach(function (ch) {
+        var sub = "₀₁₂₃₄₅₆₇₈₉".indexOf(ch), sup = "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch), m = sub >= 0 ? 1 : (sup >= 0 || ch === "⁺" || ch === "⁻") ? 2 : 0;
+        var out = sub >= 0 ? String(sub) : sup >= 0 ? String(sup) : ch === "⁺" ? "+" : ch === "⁻" ? "–" : ch;
+        if (m !== mode) { flush(); mode = m; }
+        run += out;
+      });
+      flush(); return x;
+    }
+    function wrap(t, maxW, size, font, weight) {
+      var words = t.split(" "), lines = [], cur = "";
+      words.forEach(function (w) { var test = cur ? cur + " " + w : w; if (W(test, size, font, weight) > maxW && cur) { lines.push(cur); cur = w; } else cur = test; });
+      if (cur) lines.push(cur); return lines;
+    }
+    function hat(x, y, on, s) {
+      c.save(); c.translate(x, y); c.scale(s, s);
+      c.fillStyle = on ? "#ece3ff" : "#ffffff"; c.fill(HAT_CAP); c.strokeStyle = on ? VIO : "#cfc6b6"; c.lineWidth = 0.32; c.stroke(HAT_CAP);
+      c.fillStyle = on ? "#ece3ff" : "#ffffff"; c.fill(HAT_TOP); c.stroke(HAT_TOP);
+      c.beginPath(); c.moveTo(0, -0.65); c.lineTo(2.2, -0.2); c.lineTo(2.2, 1.0); c.lineWidth = 0.22; c.stroke();
+      c.restore();
+    }
+    // Rahmen
+    rr(10, 10, 277, 190, 5); c.strokeStyle = VIO; c.lineWidth = 0.56; c.stroke();
+    rr(11.8, 11.8, 273.4, 186.4, 3.5); c.strokeStyle = GRUEN; c.lineWidth = 0.22; c.stroke();
+    // Symbol: Abfluss, Tropfen, Blatt (wie auf der Startseite), nur Pastell
+    c.save(); c.translate(148.5 - 14.2, 13.5); c.scale(0.15, 0.15);
+    c.strokeStyle = "#5b6573"; c.lineWidth = 11; c.stroke(ICON_PIPE); c.strokeStyle = "#e3f2fc"; c.lineWidth = 6; c.stroke(ICON_PIPE);
+    c.strokeStyle = "#5b6573"; c.lineWidth = 6; c.stroke(ICON_RIM);
+    c.fillStyle = "#ece3ff"; c.fill(ICON_DROP); c.strokeStyle = "#4b2a8f"; c.lineWidth = 2.5; c.stroke(ICON_DROP);
+    c.fillStyle = "#e3f4e8"; c.fill(ICON_LEAF); c.strokeStyle = GRUEN; c.lineWidth = 2.5; c.stroke(ICON_LEAF); c.lineWidth = 2; c.stroke(ICON_VEIN);
+    c.restore();
+    c.save(); c.letterSpacing = "1px"; T("ZERTIFIKAT · KLARFLUSS", 148.5, 37.5, 3.4, TW, MONO, "center", "bold"); c.restore();
+    T("Produktentwicklerinnen und Produktentwickler", 148.5, 48.5, 9.2, VIO, SANS, "center", "bold");
+    var wer = pdfSafe(aufzDe(cd.team)), fs = 8; while (W(wer, fs, SANS, "bold") > 250 && fs > 5) fs -= 0.25;
+    T(wer, 148.5, 59, fs, TINTE, SANS, "center", "bold");
+    var verb = cd.team.length > 1 ? "haben" : "hat";
+    T(verb + " einen Rohrreiniger untersucht, Hydroxide auf zwei Wegen hergestellt,", 148.5, 66.5, 3.9, TINTE, SANS);
+    T("einen ökologischen Wirkstoff begründet ausgewählt und ihr Produkt fachlich ehrlich beworben.", 148.5, 71.8, 3.9, TINTE, SANS);
+    // Kompetenzen (links)
+    var X0 = 20, XV = 60, WV = 106, y = 82;
+    T("ERWORBENE KOMPETENZEN", X0, y, 3, VIO, MONO, "left", "bold"); y += 6;
+    function row(label, lines, opt) {
+      T(label, X0, y, 3.1, TW, SANS, "left", "bold");
+      lines.forEach(function (ln, i) {
+        if (typeof ln === "function") ln(XV, y + i * 4.4);
+        else if (/[₀-₉⁰-⁹⁺⁻]/.test(ln)) chem(ln, XV, y + i * 4.4, 3.3, TINTE);
+        else T(ln, XV, y + i * 4.4, 3.3, TINTE, SANS, "left");
+      });
+      y += Math.max(1, lines.length) * 4.4 + 1.4;
+      c.beginPath(); c.moveTo(X0, y - 3.6); c.lineTo(X0 + 148, y - 3.6); c.strokeStyle = ZART; c.lineWidth = 0.25; c.stroke();
+      y += 1.6;
+    }
+    row("Erkenntnisse gewinnen", wrap(pdfSafe(cd.m), WV, 3.3, SANS).concat(wrap(pdfSafe(cd.b), WV, 3.3, SANS)));
+    row("Fachwissen nutzen", ["NaOH(s) → Na⁺(aq) + OH⁻(aq) · Hydroxide aus Metall + Wasser (Weg 1)", "und aus Metalloxid + Wasser (Weg 2) · " + cd.ms + " von 10 Meilensteinen"]);
+    row("Bewerten", cd.wirk ? ["Wirkstoff gewählt: " + cd.wirk, function (x, yy) {
+      CRIT.forEach(function (cr, i) { T(cr, x, yy, 3.3, TINTE, SANS, "left"); x += W(cr, 3.3, SANS) + 1.2; T(stars(cd.stars[i]), x, yy, 3.3, "#a3771f", SANS, "left"); x += W("★★★", 3.3, SANS) + 4; });
+    }] : ["–"]);
+    row("Kommunizieren", cd.prod ? ["Werbung für „" + pdfSafe(cd.prod) + "“ (rechts)", "Werbecheck: " + cd.crit + " von 4 Kriterien erfüllt"] : ["–"]);
+    T("LEISTUNGEN", X0, y + 1, 3, VIO, MONO, "left", "bold"); y += 7;
+    row("Vertiefungen", [function (x, yy) {
+      T((cd.hute[0] + cd.hute[1]) + " von 12", x, yy, 3.3, TINTE, MONO, "left", "bold"); x += 22;
+      [["S1", 5], ["S2", 7]].forEach(function (g, k) {
+        T(g[0], x, yy, 2.9, TW, SANS, "left"); x += 5;
+        for (var j = 0; j < g[1]; j++) hat(x + j * 5.3 + 2.6, yy - 1.3, j < cd.hute[k], 0.85);
+        x += g[1] * 5.3 + 4;
+      });
+    }]);
+    row("Abschlussquiz", [d.done ? d.score + " von " + DQ.length + " Punkten (im Team, " + DQ_MIN + " Minuten)" : "–"]);
+    row("Tipps", [cd.hints]);
+    // Produkt (rechts)
+    var BX = 176, BY = 79, BW = 101, BH = 88;
+    rr(BX, BY, BW, BH, 3); c.setLineDash([1.4, 1]); c.strokeStyle = VIO; c.lineWidth = 0.3; c.stroke(); c.setLineDash([]);
+    T("UNSER PRODUKT", BX + 5, BY + 6.5, 3, TW, MONO, "left", "bold");
+    var name = pdfSafe(cd.prod) || "–", ns = 8; while (W(name, ns, SANS, "bold") > BW - 10 && ns > 4) ns -= 0.25;
+    T(name, BX + 5, BY + 15, ns, VIO, SANS, "left", "bold");
+    var yy = BY + 21;
+    if (cd.slogan) wrap("„" + pdfSafe(cd.slogan) + "“", BW - 10, 4, PDF_SERIF, "italic").slice(0, 2).forEach(function (ln) { T(ln, BX + 5, yy, 4, TINTE, PDF_SERIF, "left", "italic"); yy += 4.6; });
+    if (cd.wirk) { T("Wirkstoff: " + cd.wirk, BX + 5, yy + 0.6, 3, TW, SANS, "left"); yy += 5.6; }
+    var lines = wrap(pdfSafe(cd.ad), BW - 10, 3.15, SANS), maxL = Math.floor((BY + BH - 4 - yy) / 4.1);
+    if (lines.length > maxL) { lines = lines.slice(0, maxL); lines[maxL - 1] = lines[maxL - 1].replace(/\s*\S*$/, "") + " …"; }
+    lines.forEach(function (ln) { T(ln, BX + 5, yy + 1, 3.15, TINTE, SANS, "left"); yy += 4.1; });
+    // Fuß
+    var datum = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+    T("Berlin, " + datum, 22, 187, 3.5, TW, SANS, "left");
+    T("Chemie 9 · Säuren und Laugen · 04–05 Ökologische Produktentwicklung · Sitzungen 1 und 2", 22, 192.5, 3.5, TW, SANS, "left");
+    T("Lina Klar", 245, 184.5, 10, VIOD, PDF_SERIF, "center", "italic bold");
+    c.beginPath(); c.moveTo(208, 188); c.lineTo(282, 188); c.strokeStyle = TW; c.lineWidth = 0.2; c.stroke();
+    T("Lina Klar, Entwicklungsleitung Klarfluss", 245, 193, 3.5, TW, SANS, "center");
+    c.textAlign = "left";
+  }
+  function certPdf() {
+    var cd = certData(), d = S.r[1].vals.dq || {};
+    var name = "Zertifikat Klarfluss " + (cd.team.length ? cd.team.join(" ") : "Team") + ".pdf";
+    var daten = JSON.stringify({ team: cd.team, vertiefungen: cd.hute, punkte: cd.punkte, fragen: DQ.length, wirkstoff: cd.wirk, sterne: cd.stars,
+      produkt: cd.prod, slogan: cd.slogan, werbung: cd.ad, kriterien: cd.crit, sitzung1: cd.src || "", meilensteine: cd.ms });
+    return new File([vecPdf(drawRohrCert, 1188, 840, name.replace(/\.pdf$/, ""), daten)], name, { type: "application/pdf" });
+  }
+  function certDownload(file) {
+    var url = URL.createObjectURL(file), a = document.createElement("a");
+    a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    $("certPdfMsg").textContent = "Gespeichert als „" + file.name + "“ (Dateien/Downloads). Von dort per AirDrop senden.";
+  }
+  $("certPdf").addEventListener("click", function () {
+    var file = certPdf(), m = $("certPdfMsg");
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: "Zertifikat Klarfluss" })
+        .then(function () { m.textContent = "Gesendet. Danke, Produktentwicklerinnen und Produktentwickler."; })
+        .catch(function (e) { if (e && e.name === "AbortError") m.textContent = "Abgebrochen. Tippt noch einmal auf den Knopf."; else certDownload(file); });
+    } else certDownload(file);
+  });
 
   /* ---- Start */
   function readNames() { S.names = [1, 2, 3, 4].map(function (i) { return $("name" + i).value.trim(); }); }
@@ -1679,7 +2327,8 @@ select.csel { width: 3.2em; text-align: center; }
       renderRate(); renderClaims();
       var v = S.r[1].vals; if (v.ph != null) { $("ph11").value = deAuto(v.ph); $("ta11").value = v.taste || ""; $("ha11").value = v.feel || ""; }
     }
-    if (S.run === 0) { var w = S.r[0].vals; if (w.t0 != null) { $("t0").value = deAuto(w.t0); $("t1").value = deAuto(w.t1); $("ph03").value = deAuto(w.ph); } }
+    if (S.run === 0) { var w = S.r[0].vals; if (w.t0 != null) { $("t0").value = deAuto(w.t0); $("t1").value = deAuto(w.t1); $("ph03").value = deAuto(w.ph); } if (w.src) $("src03").value = w.src; if (w.flame) $("obs4").value = w.flame; }
+    if (S.run === 1) renderMk();
   }
   $("l12check").addEventListener("click", function () {
     var r = check12l();
@@ -1708,12 +2357,13 @@ select.csel { width: 3.2em; text-align: center; }
     $("slSkip").addEventListener("click", function () {
       if (S.cur < 1 || S.cur > CH) return;
       var v = R().vals; v.gapOk = v.planOk = v.deutOk = v.eqOk = v.ordOk = 1;
-      if (S.run === 0 && S.cur === 3 && v.t0 == null) { v.t0 = 20; v.t1 = 31; v.ph = 13; }
+      if (S.run === 0 && S.cur === 3 && v.t0 == null) { v.t0 = 20; v.t1 = 31; v.ph = 13; v.flame = "gelb"; v.src = "sim"; }
       if (S.run === 1 && S.cur === 1 && v.ph == null) { v.ph = 8; v.taste = "salzig"; v.feel = "glatt"; }
       if (S.run === 1 && S.cur === 5 && !rateDone()) { var o = {}; IDEAS.forEach(function (i) { CRIT.forEach(function (c) { o[i[0] + c] = 2; }); }); v.rate = o; }
       unlock(S.cur); goNext(S.cur);
     });
     $("slUnlock2").addEventListener("click", function () { S.unlocked1 = true; save(); renderStart(); });
+    $("slDq").addEventListener("click", function () { delete S.r[1].vals.dq; if (S.r[1].vals.mk) S.r[1].vals.mk.ok = 0; save(); location.reload(); });
     $("slReset").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} location.href = location.pathname + "?spielleitung"; });
   }
 
@@ -1739,7 +2389,8 @@ select.csel { width: 3.2em; text-align: center; }
 </script>
 <!-- LABORSZENEN -->
 <script>
-/* Laborszenen im Comic-Stil (nach Rosas Säurelabor): Testreihe alkalischer Lösungen (S2 M1) und Metall + Wasser (S2 M3).
+/* Laborszenen im Comic-Stil (nach Rosas Säurelabor): Testreihe alkalischer Lösungen + Brezel (S2 M1), Metall + Wasser (S2 M3),
+   Rohrreiniger-Versuch (S1 M3) und Metalloxid/Asche + Wasser (S2 M4) als Simulationen zum Nachholen ohne Labor.
    Wird von einbauen_laborszenen.py in rohrfrei-produktentwicklung.html eingesetzt (zwischen den Markern LABORSZENEN). */
 (function () {
   var P = { ink: '#2b1d2e', wall: '#f6efe0', wallD: '#efe3c8', tile: '#7fa7ad', tileD: '#5d878e', cloud: '#fffaf0',
@@ -1832,6 +2483,8 @@ select.csel { width: 3.2em; text-align: center; }
       });
       var head = ['Ein Tropfen Universalindikator', 'Ein Tropfen Phenolphthalein', 'Leitet die Lösung den Strom?'][tab];
       txt(head, 600, 52, 30, P.ink);
+    } else if (tab === 4) {
+      brezel(T);
     } else {
       // konzentrierte Natronlauge zersetzt ein Haar · verdünnte Lösungen fühlen sich glitschig an
       txt('Was macht eine stark alkalische Lösung mit organischen Stoffen?', 600, 52, 28, P.ink);
@@ -1918,9 +2571,192 @@ select.csel { width: 3.2em; text-align: center; }
     }
   }
 
+
+  // ------------------------------------------------------------ gemeinsame Bausteine der Simulationen (Nachholen ohne Labor)
+  var PH = ['#d7263d', '#e2443a', '#ec6a2f', '#f39a2b', '#f6c02c', '#e3d33a', '#9cc63b', '#4fae4e', '#2f9a7a', '#2a83a6', '#2f5fb0', '#3d47a8', '#4b3796', '#55308a'];
+  var ease = function (v) { v = clamp01(v); return v * v * (3 - 2 * v); };
+  function phScale(x0, y, mark, a) {
+    for (var i = 0; i < 14; i++) {
+      poly([x0 + i * 40, y, x0 + i * 40 + 36, y, x0 + i * 40 + 36, y + 44, x0 + i * 40, y + 44], PH[i], P.ink, 2.5);
+      txt(String(i + 1), x0 + i * 40 + 18, y + 72, 20, P.ink);
+    }
+    txt('Farbskala pH-Indikatorpapier', x0 + 278, y - 18, 20, P.ink);
+    if (mark && a > 0) { ctx.globalAlpha = clamp01(a); var mx = x0 + (mark - 1) * 40 + 18; poly([mx - 14, y - 50, mx + 14, y - 50, mx, y - 30], '#f2c94a', P.ink, 3); ctx.beginPath(); ctx.rect(x0 + (mark - 1) * 40 - 4, y - 4, 44, 52); ctx.strokeStyle = P.ink; ctx.lineWidth = 5; ctx.stroke(); ctx.globalAlpha = 1; }
+  }
+  function strip(x, y, col, wet) { // Streifen hängt mit der Unterkante bei y
+    poly([x - 11, y - 150, x + 11, y - 150, x + 11, y, x - 11, y], '#f3d36b', P.ink, 3);
+    if (wet > 0) poly([x - 11, y - 60 * wet, x + 11, y - 60 * wet, x + 11, y, x - 11, y], col, P.ink, 3);
+  }
+  function tube(x, top, base, w, liq, lvl) { // Reagenzglas, lvl = Füllhöhe in px
+    var l = x - w / 2, r = x + w / 2;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(l, top); ctx.lineTo(l, base - w / 2); ctx.arc(x, base - w / 2, w / 2, Math.PI, 0, true); ctx.lineTo(r, top); ctx.closePath(); ctx.clip();
+    if (lvl > 0) { ctx.fillStyle = liq; ctx.fillRect(l, base - lvl, w, lvl); }
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(l, top); ctx.lineTo(l, base - w / 2); ctx.arc(x, base - w / 2, w / 2, Math.PI, 0, true); ctx.lineTo(r, top);
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 4.5; ctx.stroke();
+    line(l + 9, top + 14, l + 9, base - w / 2, P.glassHi, 4);
+  }
+  function display(x, y, s, label) {
+    poly([x - 110, y - 46, x + 110, y - 50, x + 112, y + 26, x - 108, y + 28], '#24323a', P.ink, 4);
+    ctx.font = '700 46px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#9ff0b8'; ctx.fillText(s, x, y + 12); ctx.textAlign = 'left';
+    if (label) txt(label, x, y - 62, 20, P.ink);
+  }
+  function burner(x, base, t, k) { // k = 0 blau (nichtleuchtend) … 1 gelb-orange (Natrium)
+    poly([x - 44, base, x + 44, base, x + 38, base - 18, x - 38, base - 18], P.metalD, P.ink, 4);
+    poly([x - 14, base - 18, x + 14, base - 18, x + 12, base - 170, x - 12, base - 170], P.metal, P.ink, 4);
+    var f = 1 + Math.sin(t * 23) * 0.05, y = base - 170;
+    var outer = mix('#7fb2ff', '#f6a21e', k), inner = mix('#3d63d6', '#ffd24a', k), h = (110 + 60 * k) * f;
+    ctx.globalAlpha = 0.85; poly([x - 22, y, x - 15, y - h * 0.55, x, y - h, x + 15, y - h * 0.55, x + 22, y], outer, P.ink, 3); ctx.globalAlpha = 1;
+    poly([x - 10, y, x - 5, y - h * 0.32, x, y - h * 0.45, x + 5, y - h * 0.32, x + 10, y], inner);
+    return y;
+  }
+  function knall(q, T, hx, hy) {
+    if (q <= 0) return;
+    ctx.beginPath(); ctx.moveTo(hx - 22, hy + 160); ctx.lineTo(hx - 22, hy + 22); ctx.arc(hx, hy + 22, 22, Math.PI, 0); ctx.lineTo(hx + 22, hy + 160);
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 4.5; ctx.stroke();
+    var sx = hx + 40 - clamp01(q / 1.2) * 40, sy = hy + 330 - clamp01(q / 1.2) * 150;
+    line(sx, sy, sx + 70, sy + 130, P.wood, 9); if (q < 1.6) flame(sx, sy, 0.7, T);
+    if (q > 1.3) { var pop = clamp01((q - 1.3) / 0.35); sparkle(hx, hy + 170, 40 + 40 * pop, '#f2c94a'); txt('PLOPP!', hx, hy + 182, 34, P.ink); }
+  }
+
+  // ------------------------------------------------------------ Szene 3: Rohrreiniger untersuchen (S1 M3, Simulation zum Nachholen)
+  var GRAN = (function () { var R = rnd(21), a = []; for (var i = 0; i < 20; i++) a.push({ w: i % 5 !== 2 && i % 5 !== 4, x: 470 + R() * 260, y: 405 + R() * 30, d: R() * 0.25 }); return a; })();
+  function rohr(T, tab) {
+    bg();
+    if (tab === 0) {
+      txt('1 · Trennen: Pinzette, Uhrglas', 600, 52, 30, P.ink);
+      ctx.beginPath(); ctx.ellipse(600, 440, 310, 62, 0, 0, Math.PI); ctx.fillStyle = P.glass; ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 5; ctx.stroke();
+      line(300, 440, 900, 440, 'rgba(43,29,46,.35)', 3);
+      var nW = 0, nG = 0, active = null;
+      GRAN.forEach(function (g, i) {
+        var k = ease((T - 0.8 - i * 0.2 - g.d) / 0.5), tx = g.w ? 360 + (nW % 4) * 26 : 780 + (nG % 4) * 30, ty = g.w ? 430 - Math.floor(nW / 4) * 22 : 430 - Math.floor(nG / 4) * 24;
+        if (g.w) nW++; else nG++;
+        var x = g.x + (tx - g.x) * k, y = g.y + (ty - g.y) * k - Math.sin(k * Math.PI) * 120;
+        if (k > 0 && k < 1) active = [x, y];
+        if (g.w) circ(x, y, 11, '#ffffff', P.ink, 3); else poly([x - 9, y - 7, x + 8, y - 9, x + 10, y + 6, x - 7, y + 9], '#9aa1a8', P.ink, 3);
+      });
+      if (active) { line(active[0] - 6, active[1] - 10, active[0] + 70, active[1] - 190, '#868d96', 7); line(active[0] + 6, active[1] - 10, active[0] + 90, active[1] - 180, '#868d96', 7); }
+      tag('weiße Perlen', 390, 300, -0.03, 24, (T - 5.2) * 2);
+      tag('graue Kügelchen', 820, 300, 0.03, 24, (T - 5.4) * 2);
+      tag('Perlen nie mit den Fingern anfassen', 600, 560, -0.01, 22, 1);
+    } else if (tab === 1) {
+      txt('2 · Lösen: Temperatur vorher und nachher', 600, 52, 30, P.ink);
+      line(330, 505, 330, 120, '#7d848c', 10); line(330, 170, 470, 170, '#7d848c', 8); poly([440, 158, 500, 158, 500, 182, 440, 182], P.brass, P.ink, 3);
+      var heat = ease((T - 2.6) / 5.2), temp = 20 + 11 * heat;
+      tube(470, 150, 470, 74, mix(P.water, '#f7d9c4', heat * 0.6), 72);
+      line(482, 110, 482, 450, '#d93c3c', 5); circ(482, 452, 8, '#d93c3c', P.ink, 2.5);
+      for (var i = 0; i < 4; i++) {
+        var f = clamp01((T - 0.8 - i * 0.25) / 0.7), life = 1 - clamp01((T - 2.4 - i * 0.3) / 3.4), bx = 455 + i * 10, by = 120 + f * (450 - 120);
+        if (f > 0 && life > 0) circ(bx, Math.min(by, 452 - i * 4), 9 * life + 1, '#ffffff', P.ink, 2.5);
+      }
+      if (T > 2.6 && T < 7.5) { ctx.globalAlpha = 0.4; for (var w = 0; w < 3; w++) { var yy = 440 - ((T * 40 + w * 20) % 60); line(450, yy, 492, yy - 6, '#ffffff', 4); } ctx.globalAlpha = 1; }
+      display(800, 280, temp.toFixed(1).replace('.', ',') + ' °C', 'Thermometer');
+      tag('vorher: 20 °C', 800, 390, -0.02, 24, (T - 0.3) * 2);
+      tag('nachher: 31 °C · das Glas wird warm', 800, 460, 0.02, 24, (T - 7.6) * 2);
+      tag('3 bis 5 Perlen in 2 cm Wasser, schwenken', 470, 572, -0.01, 22, 1);
+    } else if (tab === 2) {
+      txt('3 · pH-Wert mit Indikatorpapier', 600, 52, 30, P.ink);
+      tube(260, 230, 500, 80, mix(P.water, '#f7d9c4', 0.4), 90);
+      var dip = T < 1.6 ? ease((T - 0.3) / 1.0) : 1 - ease((T - 1.8) / 0.8), wet = clamp01((T - 1.1) / 0.5);
+      var move = ease((T - 2.8) / 1.0), sx = 260 + move * 270, sy = 330 + dip * 160 - move * 20;
+      strip(sx, sy, mix('#f3d36b', PH[12], wet), wet);
+      phScale(560, 350, 13, (T - 4) * 2);
+      tag('pH 13 · blau bis violett', 820, 200, 0.02, 26, (T - 4.4) * 2);
+      tag('Streifen nur kurz eintauchen, sofort vergleichen', 600, 572, -0.01, 22, 1);
+    } else if (tab === 3) {
+      txt('4 · Flammenfärbung mit dem Magnesiastäbchen', 600, 52, 30, P.ink);
+      tube(240, 260, 500, 80, mix(P.water, '#f7d9c4', 0.4), 90);
+      var k = ease((T - 4.6) / 0.8), fy = burner(640, 505, T, k);
+      var a = ease((T - 2.0) / 0.9), b = ease((T - 3.4) / 0.9), tipX = 640 + (240 - 640) * a + (640 - 240) * b, tipY = fy - 40 + (420 - (fy - 40)) * a - Math.sin(a * Math.PI) * 90 + ((fy - 40) - 420) * b - Math.sin(b * Math.PI) * 90;
+      line(tipX, tipY, tipX + 260, tipY - 150, '#e9e4da', 9); line(tipX + 200, tipY - 115, tipX + 300, tipY - 172, P.wood, 14);
+      if (T < 2 || T > 4.3) circ(tipX, tipY, 9, T < 2 ? '#ff8a3c' : '#ffcf4a', P.ink, 2);
+      tag('ausglühen', 820, 150, 0.03, 22, Math.min((T - 0.3) * 2, (2.2 - T) * 2));
+      tag('in die Lösung tauchen', 330, 200, -0.03, 22, Math.min((T - 2.4) * 2, (3.8 - T) * 2));
+      tag('Flamme: gelb-orange', 820, 180, 0.03, 28, (T - 5.2) * 2);
+      tag('nichtleuchtende Flamme, Schutzbrille', 600, 572, -0.01, 22, 1);
+    } else {
+      txt('Vertiefung · Das ganze Granulat in Wasser', 600, 52, 30, P.ink);
+      var x = 380, base = 505, bw = 280, bh = 300;
+      beaker(x, base, bw, bh, mix(P.water, '#e9e2c9', 0.3), 0.7);
+      line(600, 505, 600, 110, '#7d848c', 10); line(600, 140, x + 20, 140, '#7d848c', 8); poly([x + 4, 128, x + 36, 128, x + 36, 152, x + 4, 152], P.brass, P.ink, 3);
+      var tl = x - 22, tr = x + 22, ttop = 120, tmouth = 360, gas = clamp01((T - 1.5) / 4.5) * 180;
+      ctx.save(); ctx.beginPath(); ctx.rect(tl, ttop, tr - tl, tmouth - ttop); ctx.clip();
+      ctx.fillStyle = mix(P.water, '#e9e2c9', 0.3); ctx.fillRect(tl, ttop + gas, tr - tl, tmouth - ttop - gas);
+      if (gas > 4) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(tl, ttop, tr - tl, gas); }
+      ctx.restore();
+      ctx.beginPath(); ctx.moveTo(tl, tmouth); ctx.lineTo(tl, ttop + 22); ctx.arc(x, ttop + 22, 22, Math.PI, 0); ctx.lineTo(tr, tmouth); ctx.strokeStyle = P.ink; ctx.lineWidth = 4.5; ctx.stroke();
+      var R = rnd(8);
+      for (var g = 0; g < 9; g++) { var gx = x - 40 + R() * 80, gy = base - 18 - R() * 10; if (g % 3) circ(gx, gy, 7, '#ffffff', P.ink, 2); else poly([gx - 7, gy - 5, gx + 6, gy - 7, gx + 8, gy + 5, gx - 5, gy + 7], '#9aa1a8', P.ink, 2); }
+      if (T > 1) bubbles(x - 30, base - 22, 60, base - 22 - ttop - gas - 10, 16, 1.4, T, 13, 5);
+      tag('Es sprudelt kräftig', x, 560, -0.02, 22, (T - 1.4) * 2);
+      knall(T - 6.6, T, 900, 210);
+      tag('Knallgasprobe: Wasserstoff', 900, 120, 0.03, 22, (T - 8.4) * 2);
+    }
+  }
+
+  // ------------------------------------------------------------ Brezel-Probe (Tab in Szene 1)
+  function brezel(T) {
+    txt('Die Oberfläche einer Laugenbrezel', 600, 52, 30, P.ink);
+    ctx.save(); ctx.translate(40, 70); ctx.scale(0.8, 0.8); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var B = function () { ctx.beginPath(); ctx.moveTo(250, 450); ctx.bezierCurveTo(170, 330, 200, 180, 320, 190); ctx.bezierCurveTo(420, 200, 430, 330, 330, 380);
+      ctx.moveTo(330, 380); ctx.lineTo(450, 440); ctx.moveTo(570, 380); ctx.lineTo(450, 440);
+      ctx.moveTo(650, 450); ctx.bezierCurveTo(730, 330, 700, 180, 580, 190); ctx.bezierCurveTo(480, 200, 470, 330, 570, 380);
+      ctx.moveTo(250, 450); ctx.lineTo(450, 470); ctx.lineTo(650, 450); };
+    B(); ctx.strokeStyle = P.ink; ctx.lineWidth = 48; ctx.stroke();
+    B(); ctx.strokeStyle = '#8a4b1f'; ctx.lineWidth = 40; ctx.stroke();
+    B(); ctx.strokeStyle = '#b8682a'; ctx.lineWidth = 16; ctx.stroke();
+    var R = rnd(17); for (var i = 0; i < 26; i++) { var sx0 = 220 + R() * 460, sy0 = 190 + R() * 270; poly([sx0, sy0, sx0 + 9, sy0 - 2, sx0 + 10, sy0 + 7, sx0 + 1, sy0 + 8], '#ffffff', P.ink, 1.5); }
+    ctx.restore();
+    var drop = clamp01((T - 0.4) / 0.6);
+    if (T < 1.4) { dropper(304, 140 + drop * 30); if (drop > 0.5) circ(304, 200 + (drop - 0.5) * 60, 7, P.water, P.ink, 2); }
+    var press = ease((T - 1.4) / 0.6) - ease((T - 2.6) / 0.6), move = ease((T - 3.2) / 1.0), wet = clamp01((T - 1.8) / 0.6);
+    strip(304 + move * 596, 310 + press * 40 - move * 20, mix('#f3d36b', PH[7], wet), wet * 0.6 + (wet > 0 ? 0.4 : 0));
+    phScale(620, 420, 8, (T - 4.2) * 2);
+    tag('angefeuchtetes Indikatorpapier auf die braune Oberfläche', 600, 120, -0.01, 22, Math.min((T - 0.6) * 2, (3.6 - T) * 2));
+    tag('pH 8 · leicht alkalisch', 740, 230, 0.02, 28, (T - 4.6) * 2);
+    tag('Geschmack und Haptik prüft ihr an einer echten Brezel', 600, 572, -0.01, 20, (T - 5.2) * 2);
+  }
+
+  // ------------------------------------------------------------ Szene 4: Weg 2, Metalloxid bzw. Asche und Wasser (S2 M4)
+  function oxid(T, tab) {
+    bg();
+    if (tab === 0) {
+      txt('Branntkalk (Calciumoxid) und Wasser mit Phenolphthalein', 600, 52, 28, P.ink);
+      var x = 380, base = 505, fill = ease((T - 0.4) / 1.2), k = ease((T - 2.4) / 3), heat = ease((T - 1.6) / 4.5);
+      beaker(x, base, 300, 300, mix(P.water, P.pink, k * 0.7), 0.15 + fill * 0.5, 0.3 * k);
+      var R = rnd(5); for (var i = 0; i < 10; i++) { var lx = x - 110 + R() * 220, ly = base - 20 - R() * 16, s = 1 - heat * 0.6; poly([lx - 14 * s, ly - 10 * s, lx + 12 * s, ly - 13 * s, lx + 15 * s, ly + 9 * s, lx - 11 * s, ly + 11 * s], '#f4f1e8', P.ink, 2.5); }
+      if (T < 1.8) { ctx.save(); ctx.translate(560, 150); ctx.rotate(-0.6 + fill * 0.2); poly([-40, -20, 60, -20, 60, 40, -40, 40], P.glass, P.ink, 4); ctx.restore(); if (fill > 0 && fill < 1) line(520, 190, x + 60, base - 60, P.water, 10); }
+      if (T > 2) for (var w = 0; w < 4; w++) { var ph = ((T * 0.35 + w * 0.25) % 1), wx = x - 80 + w * 50 + Math.sin(T * 2 + w) * 10, wy = base - 300 - ph * 90; ctx.globalAlpha = (1 - ph) * 0.7 * heat; ctx.beginPath(); ctx.moveTo(wx, wy + 40); ctx.bezierCurveTo(wx - 18, wy + 25, wx + 18, wy + 15, wx, wy); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 7; ctx.stroke(); ctx.globalAlpha = 1; }
+      display(860, 240, (20 + 25 * heat).toFixed(1).replace('.', ',') + ' °C', 'Temperatur');
+      tag('wird heiß, Dampf steigt auf', 860, 350, 0.02, 24, (T - 3) * 2);
+      tag('rotviolett: alkalische Lösung', 860, 420, -0.02, 24, (T - 5) * 2);
+      tag('keine Gasbläschen: kein Wasserstoff', 860, 490, 0.02, 24, (T - 6.2) * 2);
+      tag('Kalkwasser entsteht', x, 572, -0.02, 22, (T - 7) * 2);
+    } else {
+      txt('Holzasche und Wasser: die Aschelauge', 600, 52, 30, P.ink);
+      var bx = 260, base2 = 505, stir = clamp01((T - 0.3) / 2);
+      beaker(bx, base2, 220, 240, mix(P.water, '#9b9488', 0.5), 0.6, 0);
+      var R2 = rnd(9); for (var j = 0; j < 30; j++) circ(bx - 90 + R2() * 180, base2 - 12 - R2() * 18 - Math.sin(T * 3 + j) * 6 * (1 - stir), 4 + R2() * 4, '#6f6a62');
+      if (T < 2.6) line(bx - 20 + Math.sin(T * 6) * 30, 260, bx + Math.sin(T * 6) * 40, base2 - 30, P.wood, 9);
+      // Trichter mit Filter über zweitem Becherglas
+      var fx = 640; poly([fx - 90, 240, fx + 90, 240, fx + 12, 340, fx - 12, 340], '#ffffff', P.ink, 4); poly([fx - 12, 340, fx + 12, 340, fx + 8, 400, fx - 8, 400], P.glass, P.ink, 4);
+      var pour = ease((T - 2.4) / 1.4), drip = ease((T - 3) / 2.4), k2 = ease((T - 5.6) / 1.6);
+      if (pour > 0 && pour < 1) line(bx + 100, 280, fx - 40, 250, mix(P.water, '#9b9488', 0.5), 10);
+      beaker(fx, base2, 200, 200, mix(P.water, P.pink, k2 * 0.65), 0.05 + drip * 0.45);
+      if (T > 3 && T < 5.6) circ(fx, 410 + ((T * 160) % 60), 6, P.water, P.ink, 2);
+      if (T > 5 && T < 5.8) dropper(fx + 40, 220);
+      strip(980, 380 + 0, mix('#f3d36b', PH[10], ease((T - 6.4) / 0.6)), ease((T - 6.4) / 0.6));
+      tag('Filtrat + Phenolphthalein: rotviolett', fx, 572, -0.02, 22, (T - 6.6) * 2);
+      tag('pH 11', 980, 200, 0.03, 28, (T - 7.2) * 2);
+      tag('Asche: Abfall aus nachwachsendem Holz', 280, 150, -0.02, 22, (T - 0.6) * 2);
+    }
+  }
+
   // ------------------------------------------------------------ Steuerung
   var SZENEN = {
-    test: { end: 5.5, tabs: ['Universalindikator', 'Phenolphthalein', 'Strom', 'Haar und Haut'], draw: testreihe },
+    test: { end: 6, tabs: ['Universalindikator', 'Phenolphthalein', 'Strom', 'Haar und Haut', 'Brezel'], draw: testreihe },
+    rohr: { end: 10, tabs: ['1 Trennen', '2 Lösen', '3 pH-Papier', '4 Flamme', '🎓 ganzes Granulat'], draw: rohr },
+    oxid: { end: 8.5, tabs: ['Branntkalk', 'Holzasche'], draw: oxid },
     metall: { end: 11, tabs: ['Natrium', 'Calcium'], draw: function (T, tab) { if (tab === 0) natrium(Math.min(T, 10)); else calcium(T); } }
   };
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
