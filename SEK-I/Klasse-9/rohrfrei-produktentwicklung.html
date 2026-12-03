@@ -672,7 +672,7 @@ body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1e
   </div></details>
   <div class="card laurel" id="lc0-4">
     <h3>🎓 Vertiefung <span class="stars">★★★</span></h3>
-    <p>Kalkwasser ist eine Lösung von Calciumhydroxid Ca(OH)₂. Calcium bildet Ca²⁺-Ionen. Welche Dissoziationsgleichung stimmt?</p>
+    <p>Kalkwasser ist eine Lösung von Calciumhydroxid Ca(OH)₂. Calcium bildet Ca²⁺-Ionen. Welche Seite rechts vom Pfeil stimmt? <span class="mono">Ca(OH)₂(s) → …</span></p>
     <div id="l0-4"></div>
   </div>
 </section>
@@ -721,7 +721,7 @@ body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1e
   </div></details>
   <div class="card laurel" id="lc0-5">
     <h3>🎓 Vertiefung <span class="stars">★★★</span></h3>
-    <p>Auf jedem Rohrreiniger steht: „Nicht mit anderen Reinigern mischen.“ Trifft Rohrreiniger auf einen sauren Reiniger, reagieren Hydroxid-Ionen und Oxonium-Ionen heftig miteinander. Welche Gleichung beschreibt das?</p>
+    <p>Auf jedem Rohrreiniger steht: „Nicht mit anderen Reinigern mischen.“ Trifft Rohrreiniger auf einen sauren Reiniger, reagieren Hydroxid-Ionen und Oxonium-Ionen heftig miteinander. Was passiert? <span class="mono">OH⁻(aq) + H₃O⁺(aq) → …</span></p>
     <div id="l0-5"></div>
   </div>
 </section>
@@ -1036,7 +1036,7 @@ body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1e
   </div>
   <div class="card laurel" id="lc1-7">
     <h3>🎓 Vertiefung <span class="stars">★★★</span> · Fachbegriffe für die Kundschaft</h3>
-    <p>Auf die Rückseite der Packung soll ein Satz, der „alkalisch“ erklärt. Die Kundschaft hatte nie Chemieunterricht. Welcher Satz ist fachlich richtig <b>und</b> verständlich?</p>
+    <p>Auf die Rückseite der Packung soll ein Satz, der „alkalisch“ erklärt. Die Kundschaft hatte nie Chemieunterricht. Welche Fortsetzung von <b>„Alkalisch heißt: …“</b> ist fachlich richtig <b>und</b> verständlich?</p>
     <div id="l1-7"></div>
   </div>
   <p class="small" style="text-align:center">📣 Euren eigenen Werbetext schreibt ihr gleich nach Meilenstein 5. Er kommt auf euer Zertifikat.</p>
@@ -1480,10 +1480,10 @@ body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1e
   });
   function check04() { var v = R().vals; if (v.deutOk && v.eqOk) reveal(0, 4); }
   laurelMC("0-4", [
-    { t: "Ca(OH)₂(s) → Ca⁺(aq) + OH⁻(aq)", fb: "Calcium bildet Ca²⁺-Ionen, und die Formel enthält zwei OH-Gruppen." },
-    { t: "Ca(OH)₂(s) → Ca²⁺(aq) + OH₂⁻(aq)", fb: "Ein Teilchen OH₂⁻ gibt es nicht. Es entstehen zwei einzelne Hydroxid-Ionen." },
-    { t: "Ca(OH)₂(s) → Ca²⁺(aq) + 2 OH⁻(aq)", ok: 1, fb: "Richtig! Ein Ca²⁺-Ion braucht zwei Hydroxid-Ionen zum Ladungsausgleich." },
-    { t: "2 Ca(OH)₂(s) → 2 Ca²⁺(aq) + 2 OH⁻(aq)", fb: "Zählt nach: Rechts fehlen zwei Hydroxid-Ionen, und die Ladungen gleichen sich nicht aus." }
+    { t: "Ca⁺(aq) + OH⁻(aq)", fb: "Calcium bildet Ca²⁺-Ionen, und die Formel enthält zwei OH-Gruppen." },
+    { t: "Ca²⁺(aq) + OH₂⁻(aq)", fb: "Ein Teilchen OH₂⁻ gibt es nicht. Es entstehen zwei einzelne Hydroxid-Ionen." },
+    { t: "Ca²⁺(aq) + 2 OH⁻(aq)", ok: 1, fb: "Richtig! Ein Ca²⁺-Ion braucht zwei Hydroxid-Ionen zum Ladungsausgleich." },
+    { t: "Ca(s) + 2 OH⁻(aq)", fb: "Beim Lösen entstehen keine Atome, das Calcium liegt schon als Ion im Gitter vor." }
   ]);
 
   /* ---- 0.5 Reihenfolge und Quiz */
@@ -1523,10 +1523,10 @@ body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1e
       { l: "Y", t: "ihn mit kaltem Wasser nachspülen" }, { l: "I", t: "ihn mit sauren Reinigern mischen" }, { l: "V", t: "ihn im Originalbehälter lagern" }] }
   ]);
   laurelMC("0-5", [
-    { t: "OH⁻(aq) + H₃O⁺(aq) → 2 H₂O(l). Es wird viel Wärme frei, die Lösung kann aufkochen und spritzen.", ok: 1, fb: "Richtig! Hydroxid-Ion und Oxonium-Ion bilden Wasser. Dabei wird so viel Wärme frei, dass ätzende Spritzer entstehen können." },
-    { t: "OH⁻(aq) + H₃O⁺(aq) → H₂(g) + O₂(g). Es entsteht Knallgas, das sich am Abfluss entzünden kann.", fb: "Die Ionen bilden Wasser, kein Gasgemisch. Zählt außerdem die Atome." },
-    { t: "OH⁻(aq) + H₃O⁺(aq) → H₂O(l). Die Ionen heben sich gegenseitig auf, es passiert nichts Gefährliches.", fb: "Zählt die Atome: Es entstehen zwei Wassermoleküle. Und ungefährlich ist es nicht." },
-    { t: "OH⁻(aq) + H₃O⁺(aq) → 2 H₂O(l). Die Reaktion nimmt Wärme auf, das Gemisch kühlt deshalb stark ab.", fb: "Die Gleichung stimmt, aber die Reaktion ist exotherm: Es wird Wärme frei, nicht aufgenommen." }
+    { t: "… 2 H₂O(l). Es wird viel Wärme frei, die Lösung kann aufkochen und spritzen.", ok: 1, fb: "Richtig! Hydroxid-Ion und Oxonium-Ion bilden Wasser. Dabei wird so viel Wärme frei, dass ätzende Spritzer entstehen können." },
+    { t: "… H₂(g) + O₂(g). Es entsteht Knallgas, das sich am Abfluss entzünden kann.", fb: "Die Ionen bilden Wasser, kein Gasgemisch. Zählt außerdem die Atome." },
+    { t: "… H₂O(l). Die Ionen heben sich gegenseitig auf, es passiert nichts Gefährliches.", fb: "Zählt die Atome: Es entstehen zwei Wassermoleküle. Und ungefährlich ist es nicht." },
+    { t: "… 2 H₂O(l). Die Reaktion nimmt Wärme auf, das Gemisch kühlt deshalb stark ab.", fb: "Die Gleichung stimmt, aber die Reaktion ist exotherm: Es wird Wärme frei, nicht aufgenommen." }
   ]);
 
   /* ==================================================== SITZUNG 2 */
@@ -1690,10 +1690,10 @@ body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1e
       else laurelMsg("1-6", true, "Stark! Ihr erkennt Greenwashing. Haltbar sind nur Spruch 2 und 4.");
   });
   laurelMC("1-7", [
-    { t: "„Alkalisch heißt: Die Lösung enthält Alkohol und desinfiziert deshalb.“", fb: "Alkalisch hat nichts mit Alkohol zu tun. Der Begriff kommt von al-qalya, arabisch für Pflanzenasche." },
-    { t: "„Alkalisch heißt: In der Lösung sind mehr OH⁻(aq) als H₃O⁺(aq), der pH-Wert ist größer als 7.“", fb: "Fachlich richtig, aber die Kundschaft kennt weder OH⁻ noch pH-Werte. Für die Packung zu fachsprachlich." },
-    { t: "„Alkalisch heißt: In der Lösung schwimmen viele winzige Hydroxid-Teilchen. Sie zersetzen Fett und Haare, greifen aber auch Haut und Augen an.“", ok: 1, fb: "Genau! Fachbegriff genannt, in Alltagssprache erklärt und mit einem ehrlichen Hinweis verbunden." },
-    { t: "„Alkalisch heißt: das Gegenteil von sauer, also völlig harmlos.“", fb: "Alkalische Lösungen sind keineswegs harmlos. Stark alkalische Lösungen sind ätzend wie starke Säuren." }
+    { t: "„… Die Lösung enthält Alkohol und desinfiziert deshalb.“", fb: "Alkalisch hat nichts mit Alkohol zu tun. Der Begriff kommt von al-qalya, arabisch für Pflanzenasche." },
+    { t: "„… In der Lösung sind mehr OH⁻(aq) als H₃O⁺(aq), der pH-Wert ist größer als 7.“", fb: "Fachlich richtig, aber die Kundschaft kennt weder OH⁻ noch pH-Werte. Für die Packung zu fachsprachlich." },
+    { t: "„… In der Lösung schwimmen viele winzige Hydroxid-Teilchen. Sie zersetzen Fett und Haare, greifen aber auch Haut und Augen an.“", ok: 1, fb: "Genau! Fachbegriff genannt, in Alltagssprache erklärt und mit einem ehrlichen Hinweis verbunden." },
+    { t: "„… Das ist das Gegenteil von sauer und deshalb völlig harmlos.“", fb: "Alkalische Lösungen sind keineswegs harmlos. Stark alkalische Lösungen sind ätzend wie starke Säuren." }
   ]);
 
   /* ---- Schlösser (Codes) */
@@ -1839,16 +1839,16 @@ body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1e
   // erste Antwort richtig, die Reihenfolge wird je iPad einmal gemischt und gespeichert
   var DQ = [
     { s: 1, q: "Was bedeutet das Gefahrenpiktogramm GHS05 auf dem Rohrreiniger?", o: ["Ätzwirkung: Der Stoff zerstört Haut, Augen und manche Metalle.", "Entzündbar: Der Stoff fängt an der Luft schnell Feuer.", "Giftig: Schon kleine Mengen schädigen innere Organe.", "Umweltgefährlich: Der Stoff schädigt Tiere im Wasser."], w: "GHS05 steht für Ätzwirkung auf Haut, Augen und Metalle." },
-    { s: 1, q: "Was beobachtet man, wenn sich die weißen Perlen in Wasser lösen?", o: ["Die Lösung wird warm, pH-Papier blau-violett, Flamme gelb-orange.", "Die Lösung wird kalt, pH-Papier blau-violett, Flamme gelb-orange.", "Die Lösung wird warm, pH-Papier rot, Flamme gelb-orange.", "Die Lösung wird warm, pH-Papier blau-violett, Flamme violett."], w: "Typisch sind 20 °C → 31 °C, pH 13 und eine gelb-orange Flamme durch Natrium-Ionen." },
-    { s: 1, q: "Entwickle die Dissoziationsgleichung für Natriumhydroxid.", o: ["NaOH(s) → Na⁺(aq) + OH⁻(aq)", "NaOH(s) → Na(s) + OH⁻(aq)", "NaOH(s) → NaO⁻(aq) + H⁺(aq)", "NaOH(s) → Na⁺(aq) + H₂O(l)"], w: "Das Ionengitter zerfällt, die Ionen werden von Wassermolekülen umhüllt." },
+    { s: 1, q: "Die weißen Perlen lösen sich in Wasser. Welche Beobachtungen passen? (Temperatur · pH-Papier · Flamme)", o: ["wird warm · blau-violett · gelb-orange", "wird kalt · rot · gelb-orange", "bleibt gleich · gelb-grün · violett", "wird warm · rot · grün"], w: "Typisch sind 20 °C → 31 °C, pH 13 und eine gelb-orange Flamme durch Natrium-Ionen." },
+    { s: 1, q: "Natriumhydroxid löst sich in Wasser: NaOH(s) → ? Welche Produktseite stimmt?", o: ["Na⁺(aq) + OH⁻(aq)", "Na(s) + OH⁻(aq)", "NaO⁻(aq) + H⁺(aq)", "Na⁺(aq) + H₂O(l)"], w: "Das Ionengitter zerfällt, die Ionen werden von Wassermolekülen umhüllt." },
     { s: 1, q: "Was lockert den Pfropf im Abfluss sofort, noch bevor Haare und Fett zersetzt sind?", o: ["Wasserstoff aus Aluminium und alkalischer Lösung", "Sauerstoff aus Natriumhydroxid und Wasser", "Kohlenstoffdioxid aus dem Fett des Pfropfs", "Wasserdampf aus der kochenden Lösung im Rohr"], w: "Aluminium reagiert mit der stark alkalischen Lösung, Wasserstoff sprudelt und wirbelt alles durch." },
-    { s: 1, q: "Eine Base ist ein Teilchen, das …", o: ["… ein Proton aufnimmt.", "… ein Proton abgibt.", "… ein Elektron aufnimmt.", "… ein Elektron abgibt."], w: "Basen sind Protonenakzeptoren, zum Beispiel das Ammoniak-Molekül oder das Hydroxid-Ion." },
+    { s: 1, q: "Eine Base ist ein Teilchen, das …", o: ["… ein Proton aufnimmt.", "… ein Proton abgibt.", "… Elektronen aufnimmt.", "… in Wasser immer sauer reagiert."], w: "Basen sind Protonenakzeptoren, zum Beispiel das Ammoniak-Molekül oder das Hydroxid-Ion." },
     { s: 2, q: "Welches Teilchen verursacht die gemeinsamen Eigenschaften aller alkalischen Lösungen?", o: ["das Hydroxid-Ion OH⁻(aq)", "das Oxonium-Ion H₃O⁺(aq)", "das Natrium-Ion Na⁺(aq)", "das Wassermolekül H₂O(l)"], w: "Indikatorfarbe, Leitfähigkeit und Ätzwirkung gehen auf die Hydroxid-Ionen zurück." },
     { s: 2, q: "Welche dieser alkalischen Lösungen ist eine Lauge?", o: ["Kaliumhydroxid-Lösung (Kalilauge)", "Calciumhydroxid-Lösung (Kalkwasser)", "Ammoniak-Lösung (Salmiakgeist)", "Natriumcarbonat-Lösung (Soda)"], w: "Laugen sind Lösungen von Alkalimetallhydroxiden. Calcium ist ein Erdalkalimetall, Ammoniak und Soda enthalten kein Metallhydroxid." },
-    { s: 2, q: "Entwickle die Reaktionsgleichung für Kalium und Wasser.", o: ["2 K(s) + 2 H₂O(l) → 2 K⁺(aq) + 2 OH⁻(aq) + H₂(g)", "K(s) + H₂O(l) → K⁺(aq) + OH⁻(aq) + H₂(g)", "2 K(s) + H₂O(l) → 2 K⁺(aq) + 2 OH⁻(aq) + H₂(g)", "2 K(s) + 2 H₂O(l) → 2 K⁺(aq) + OH⁻(aq) + H₂(g)"], w: "Links und rechts stehen je 2 K, 4 H und 2 O." },
-    { s: 2, q: "Entwickle die Reaktionsgleichung für Calcium und Wasser.", o: ["Ca(s) + 2 H₂O(l) → Ca²⁺(aq) + 2 OH⁻(aq) + H₂(g)", "Ca(s) + H₂O(l) → Ca²⁺(aq) + OH⁻(aq) + H₂(g)", "Ca(s) + 2 H₂O(l) → Ca⁺(aq) + 2 OH⁻(aq) + H₂(g)", "Ca(s) + 2 H₂O(l) → Ca²⁺(aq) + 2 OH⁻(aq) + O₂(g)"], w: "Ca²⁺ ist zweifach positiv geladen und braucht zwei Hydroxid-Ionen." },
-    { s: 2, q: "Entwickle die Reaktionsgleichung für Lithiumoxid und Wasser.", o: ["Li₂O(s) + H₂O(l) → 2 Li⁺(aq) + 2 OH⁻(aq)", "Li₂O(s) + H₂O(l) → Li₂⁺(aq) + 2 OH⁻(aq)", "Li₂O(s) + H₂O(l) → 2 Li(s) + 2 OH⁻(aq)", "Li₂O(s) + 2 H₂O(l) → 2 Li⁺(aq) + 2 OH⁻(aq)"], w: "Das Oxid-Ion nimmt ein Proton vom Wassermolekül auf, so entstehen zwei Hydroxid-Ionen, aber kein Wasserstoff." },
-    { s: 2, q: "Worin unterscheiden sich Weg 1 (Metall + Wasser) und Weg 2 (Metalloxid + Wasser)?", o: ["Nur bei Weg 1 entsteht zusätzlich Wasserstoff.", "Nur bei Weg 2 entsteht zusätzlich Wasserstoff.", "Nur bei Weg 1 entsteht eine alkalische Lösung.", "Nur bei Weg 2 entsteht eine alkalische Lösung."], w: "Beide Wege liefern Hydroxid-Ionen, nur das Metall setzt zusätzlich Wasserstoff frei." },
+    { s: 2, q: "Kalium reagiert mit Wasser: __ K(s) + __ H₂O(l) → __ K⁺(aq) + __ OH⁻(aq) + __ H₂(g). Welche Koeffizienten gleichen die Gleichung aus (der Reihe nach)?", o: ["2 · 2 · 2 · 2 · 1", "1 · 1 · 1 · 1 · 1", "2 · 1 · 2 · 2 · 1", "2 · 2 · 2 · 1 · 1"], w: "2 K(s) + 2 H₂O(l) → 2 K⁺(aq) + 2 OH⁻(aq) + H₂(g): links und rechts je 2 K, 4 H und 2 O." },
+    { s: 2, q: "Calcium reagiert mit Wasser (Abb. 6). Welche Beobachtung beweist, dass dabei Wasserstoff entsteht?", o: ["Das aufgefangene Gas ploppt bei der Knallgasprobe.", "Phenolphthalein färbt die Lösung rotviolett.", "Das Calcium sinkt sofort auf den Boden des Glases.", "Die Lösung wird nach kurzer Zeit leicht trüb."], w: "Nur die Knallgasprobe weist Wasserstoff nach. Die Rotfärbung zeigt die alkalische Lösung (OH⁻), die Trübung schwer lösliches Calciumhydroxid." },
+    { s: 2, q: "Lithiumoxid reagiert mit Wasser: Li₂O(s) + H₂O(l) → ? Welche Produktseite stimmt?", o: ["2 Li⁺(aq) + 2 OH⁻(aq)", "Li₂⁺(aq) + 2 OH⁻(aq)", "2 Li(s) + 2 OH⁻(aq)", "2 Li⁺(aq) + O²⁻(aq) + H₂O(l)"], w: "Das Oxid-Ion nimmt ein Proton vom Wassermolekül auf, so entstehen zwei Hydroxid-Ionen, aber kein Wasserstoff." },
+    { s: 2, q: "Weg 1 (Metall + Wasser) und Weg 2 (Metalloxid + Wasser) im Vergleich: Nur bei Weg 1 …", o: ["… entsteht zusätzlich Wasserstoff.", "… entsteht eine alkalische Lösung.", "… entstehen Hydroxid-Ionen.", "… wird keine Wärme frei."], w: "Beide Wege liefern Hydroxid-Ionen, nur das Metall setzt zusätzlich Wasserstoff frei." },
     { s: 3, q: "Warum ist Kalkwasser weniger ätzend als Natronlauge?", o: ["Calciumhydroxid löst sich nur wenig, es entstehen weniger Hydroxid-Ionen.", "Calcium ist kein Metall, deshalb entstehen gar keine Hydroxid-Ionen.", "Kalkwasser ist sauer und neutralisiert die eigenen Hydroxid-Ionen.", "Calciumhydroxid zerfällt im Wasser sofort zu Kalkstein und Wasser."], w: "Geringe Löslichkeit bedeutet weniger OH⁻(aq): sicherer, aber auch schwächer." },
     { s: 3, q: "Welcher Werbespruch für KlarKalk (Kalkwasser: Wirkung ★, Sicherheit ★★★, Umwelt ★★) ist fachlich haltbar?", o: ["„Ohne stromfressende Elektrolyse hergestellt.“", "„Klimaneutral, denn Kalk ist ein Naturstoff.“", "„pH-neutral und deshalb hautfreundlich.“", "„Löst jede Verstopfung in Sekunden.“"], w: "Kalkwasser entsteht auf Weg 2 ohne Elektrolyse. Kalkbrennen setzt aber CO₂ frei, Kalkwasser hat etwa pH 12 und wirkt langsam." },
     { s: 3, q: "Lina sagt: „Der umweltfreundlichste Rohrreiniger ist oft gar keiner.“ Was meint sie?", o: ["Erst mechanisch reinigen und mit einem Sieb vorbeugen, Chemie zuletzt.", "Statt Rohrreiniger lieber einen sauren Reiniger in den Abfluss gießen.", "Den Abfluss jede Woche vorbeugend mit wenig Rohrreiniger spülen.", "Den verstopften Abfluss einfach ein paar Tage in Ruhe lassen."], w: "Saugglocke, Spirale und Sieb sparen Chemikalien, Energie und Verletzungen." }
