@@ -376,6 +376,9 @@ select.csel { width: 3.2em; text-align: center; }
 .ad-box { margin: 1rem auto 0.4rem; max-width: 36rem; text-align: left; padding: 0.8rem 1rem; border-radius: 14px; border: 2px dashed var(--violet); background: #fff; }
 .ad-box .ad-name { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.35rem; color: #5b3bb5; }
 .ad-box .ad-slogan { font-style: italic; margin-bottom: 0.4rem; }
+.dq-row { display: grid; grid-template-columns: minmax(6rem, auto) 1fr auto; gap: 0.6rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .dq-row { grid-template-columns: 1fr; } }
+body.solo #topbar, body.solo #mk, body.solo #r1end > .story-card, body.solo #r1end > .solword, body.solo #r1end > .task, body.solo #r1end > .fast { display: none !important; }
 </style>
 </head>
 <body>
@@ -1071,31 +1074,40 @@ select.csel { width: 3.2em; text-align: center; }
   </div>
   <div class="card dq hidden" id="dq">
     <h3 class="fred">📋 Linas Abschlussprüfung</h3>
-    <p>Bevor Lina euch zu Produktentwicklerinnen und Produktentwicklern ernennt, prüft sie, was ihr im ganzen Projekt gelernt habt: <b>14 Fragen</b> zur Konkurrenz im Labor, zur Herstellung von Hydroxiden und zu eurem Produkt. Ihr antwortet <b>gemeinsam</b> und habt <b>12 Minuten</b>. Erst danach erscheint euer Zertifikat.</p>
+    <p>Bevor Lina euch eure Zertifikate ausstellt, prüft sie, was <b>jede und jeder</b> im Projekt gelernt hat: <b>14 Fragen</b> zur Konkurrenz im Labor, zur Herstellung von Hydroxiden und zum Produkt. Jede Person antwortet <b>allein</b> und hat <b>12 Minuten</b>. Danach gibt es ein <b>persönliches Zertifikat</b> mit euren Teamergebnissen und den eigenen Quizpunkten.</p>
     <div id="dqSetup">
       <p class="dq-part" style="border-top:0;margin-top:0.6rem">👥 Wer gehört zum Team?</p>
       <div class="dq-grid">
         <label>Teammitglied 1<select id="dqN0"></select></label>
         <label>Teammitglied 2<select id="dqN1"></select></label>
-        <label>Teammitglied 3 (bei Dreierteams)<select id="dqN2"></select></label>
+        <label>Teammitglied 3<select id="dqN2"></select></label>
         <label>Teammitglied 4 (bei Viererteams)<select id="dqN3"></select></label>
       </div>
       <p class="dq-part">🎓 Eure Vertiefungen aus beiden Sitzungen</p>
       <p class="small">Sitzungen, die ihr auf diesem iPad gespielt habt, zählt das Spiel selbst. Für die anderen schaut in euer <b>Entwicklerjournal</b>.</p>
       <div class="dq-grid" id="dqLaurel"></div>
-      <div class="lock-row"><button class="btn acc" id="dqStart">⏱ Quiz starten (12 Minuten)</button></div>
+      <div class="lock-row"><button class="btn acc" id="dqStart">👥 Team speichern</button></div>
       <div class="check" id="dqSetupFb"></div>
+    </div>
+    <div id="dqPeople" class="hidden">
+      <div class="check" id="dqMsg"></div>
+      <p class="dq-part" style="border-top:0;margin-top:0.6rem">✍️ Einzeln nacheinander an diesem iPad</p>
+      <p class="small">Wer dran ist, tippt auf den eigenen Namen. Die anderen schauen nicht mit.</p>
+      <div id="dqList"></div>
+      <p class="small" id="dqRevealNote"></p>
+      <div id="dqShareWrap">
+        <p class="dq-part">📲 Oder gleichzeitig auf eigenen Geräten</p>
+        <p class="small">Schickt den Quiz-Link per AirDrop an eure eigenen iPads. Dort wählt jede Person ihren Namen, schreibt das Quiz und sendet ihr Zertifikat selbst.</p>
+        <div class="lock-row"><button class="btn ghost" id="dqShare">📲 Quiz-Link senden</button></div>
+        <p class="small" id="dqShareMsg" style="font-weight:700;word-break:break-all"></p>
+      </div>
     </div>
     <div id="dqRun" class="hidden">
       <div class="dq-timer" id="dqTimerBox"><span id="dqTeam"></span><b id="dqTimer">12:00</b></div>
-      <p class="small">Tippt bei jeder Frage <b>eine</b> Antwort an. Ihr könnt sie bis zum Abgeben noch ändern. Wenn die Zeit um ist, wird automatisch abgegeben.</p>
+      <p class="small">Tippe bei jeder Frage <b>eine</b> Antwort an. Du kannst sie bis zum Abgeben noch ändern. Wenn die Zeit um ist, wird automatisch abgegeben.</p>
       <div id="dqQs"></div>
-      <div class="lock-row"><button class="btn green" id="dqSubmit">✅ Antworten abgeben</button><span class="small" id="dqCount"></span></div>
+      <div class="lock-row"><button class="btn green" id="dqSubmit">✅ Antworten abgeben</button><button class="btn ghost hidden" id="dqClose">← zurück zur Übersicht</button><span class="small" id="dqCount"></span></div>
       <div class="check" id="dqFb"></div>
-    </div>
-    <div id="dqDone" class="hidden">
-      <p class="dq-score" id="dqScore"></p>
-      <p class="small" style="text-align:center">Grün ist die richtige Antwort. Lest bei euren Fehlern die Erklärung. Euer Zertifikat steht jetzt darunter.</p>
     </div>
   </div>
   <div class="card cert hidden" id="cert">
@@ -1117,7 +1129,7 @@ select.csel { width: 3.2em; text-align: center; }
       <tr><td>Tipps</td><td class="mono" id="certHints">–</td></tr>
     </table>
     <div class="ad-box"><p class="small mono">UNSER PRODUKT</p><p class="ad-name" id="certProd"></p><p class="ad-slogan" id="certSlogan"></p><p id="certAd"></p></div>
-    <div class="lock-row" style="justify-content:center;margin-top:0.8rem"><button class="btn acc" id="certPdf">📄 Zertifikat als PDF senden</button></div>
+    <div class="lock-row" style="justify-content:center;margin-top:0.8rem;flex-wrap:wrap" id="certPdfs"></div>
     <p class="small">Im Teilen-Menü auf <b>AirDrop</b> tippen und das MacBook Air eurer Lehrperson wählen.</p>
     <p class="small" id="certPdfMsg" style="font-weight:700"></p>
   </div>
@@ -1721,13 +1733,14 @@ select.csel { width: 3.2em; text-align: center; }
       $("r0Laurel").textContent = nLaurel(0) + " von 5";
     } else {
       renderMk();
-      var dq = renderDQ(), c = certData();
-      $("cert").classList.toggle("hidden", !dq.done);
+      renderDQ(); var c = certData(null), done = doneNames();
+      $("cert").classList.toggle("hidden", !done.length);
       $("certNames").textContent = aufzDe(c.team);
       $("certM").textContent = c.m; $("certB").textContent = c.b; $("certFW").textContent = c.fw;
       $("certR").textContent = c.r; $("certK").textContent = c.k;
       $("certLaurel").textContent = (c.hute[0] + c.hute[1]) + " von 12 (S1: " + c.hute[0] + " von 5 · S2: " + c.hute[1] + " von 7)";
-      $("certQuiz").textContent = dq.done ? dq.score + " von " + DQ.length + " Punkten" : "–";
+      $("certQuiz").textContent = done.length ? done.map(function (n) { return n + " " + P(n).score; }).join(" · ") + " (von " + DQ.length + ", einzeln)" : "–";
+      $("certPdfs").innerHTML = done.map(function (n) { return '<button class="btn acc" data-dqpdf="' + esc(n) + '">📄 Zertifikat für ' + esc(n) + " senden</button>"; }).join(" ");
       $("certHints").textContent = c.hints;
       $("certProd").textContent = c.prod; $("certSlogan").textContent = c.slogan ? "„" + c.slogan + "“" : ""; $("certAd").textContent = c.ad;
     }
@@ -1762,7 +1775,7 @@ select.csel { width: 3.2em; text-align: center; }
   }
   function nSentences(t) { return (String(t || "").trim().match(/[^.!?…]+[.!?…]+/g) || []).length; }
   function renderMk() {
-    var v = S.r[1].vals, m = MK(), rate = v.rate || {}, dq = v.dq || {};
+    var v = S.r[1].vals, m = MK(), rate = v.rate || {};
     var sel = $("mkWirk");
     if (!sel.options.length) {
       sel.innerHTML = '<option value="">– wählen –</option>' + IDEAS.map(function (i) {
@@ -1776,15 +1789,15 @@ select.csel { width: 3.2em; text-align: center; }
     if (document.activeElement !== $("ad16")) $("ad16").value = v.ad || "";
     var cr = mkCrit(v.ad);
     $("mkCrit").innerHTML = MK_CRIT.map(function (c, i) { return '<span class="' + (cr[i] ? "on" : "") + '">' + (cr[i] ? "✓ " : "○ ") + c[0] + "</span>"; }).join("");
-    var lock = !!dq.t0;
+    var lock = anyStarted();
     ["mkWirk", "mkName", "mkSlogan", "ad16"].forEach(function (id) { $(id).disabled = lock; });
     $("mkCheck").classList.toggle("hidden", lock);
-    $("dq").classList.toggle("hidden", !m.ok);
+    $("dq").classList.toggle("hidden", !m.ok && !SOLO);
   }
   function mkEdit() {
     var m = MK();
     m.wirk = $("mkWirk").value; m.name = $("mkName").value.trim(); m.slogan = $("mkSlogan").value.trim(); S.r[1].vals.ad = $("ad16").value;
-    if (m.ok && !(S.r[1].vals.dq || {}).t0) { m.ok = 0; $("mkFb").className = "check"; }
+    if (m.ok && !anyStarted()) { m.ok = 0; $("mkFb").className = "check"; }
     save(); renderMk();
   }
   ["mkWirk", "mkName", "mkSlogan", "ad16"].forEach(function (id) { $(id).addEventListener(id === "mkWirk" ? "change" : "input", mkEdit); });
@@ -1806,7 +1819,7 @@ select.csel { width: 3.2em; text-align: center; }
     setTimeout(function () { $("dq").scrollIntoView({ behavior: "smooth", block: "start" }); }, 400);
   });
 
-  /* ---- Abschlussquiz (Leistungsanerkennung, im Team, vor dem Zertifikat) */
+  /* ---- Abschlussquiz (Leistungsanerkennung, einzeln, vor dem Zertifikat) */
   // Keine Schülernamen im (öffentlichen) Quelltext: Die Klassenliste kommt über den Klassenlink
   // ...rohrfrei-produktentwicklung.html#namen=Vorname1,Vorname2,... und bleibt auf diesem iPad gespeichert.
   // Ohne Klassenliste erscheinen freie Namensfelder.
@@ -1840,144 +1853,211 @@ select.csel { width: 3.2em; text-align: center; }
     { s: 3, q: "Welcher Werbespruch für KlarKalk (Kalkwasser: Wirkung ★, Sicherheit ★★★, Umwelt ★★) ist fachlich haltbar?", o: ["„Ohne stromfressende Elektrolyse hergestellt.“", "„Klimaneutral, denn Kalk ist ein Naturstoff.“", "„pH-neutral und deshalb hautfreundlich.“", "„Löst jede Verstopfung in Sekunden.“"], w: "Kalkwasser entsteht auf Weg 2 ohne Elektrolyse. Kalkbrennen setzt aber CO₂ frei, Kalkwasser hat etwa pH 12 und wirkt langsam." },
     { s: 3, q: "Lina sagt: „Der umweltfreundlichste Rohrreiniger ist oft gar keiner.“ Was meint sie?", o: ["Erst mechanisch reinigen und mit einem Sieb vorbeugen, Chemie zuletzt.", "Statt Rohrreiniger lieber einen sauren Reiniger in den Abfluss gießen.", "Den Abfluss jede Woche vorbeugend mit wenig Rohrreiniger spülen.", "Den verstopften Abfluss einfach ein paar Tage in Ruhe lassen."], w: "Saugglocke, Spirale und Sieb sparen Chemikalien, Energie und Verletzungen." }
   ];
-  var dqTimer = null, DQN = 4, LMAX = [5, 7];
-  function DQS() { var v = S.r[1].vals; if (!v.dq) v.dq = { ans: {}, extra: {} }; return v.dq; }
-  function dqLaurels() { var d = DQS(); return [0, 1].map(function (k) { return S.r[k].t0 ? nLaurel(k) : Number(d.extra[k] || 0); }); }
+  var dqTimer = null, DQN = 4, LMAX = [5, 7], dqShown = null;
+  // Einzelquiz: Team (Mitglieder, Vertiefungen aus Sitzung 1) einmal je Team-iPad, Quiz und Zertifikat je Person.
+  // Eigene Geräte: Das Team-iPad teilt einen Quiz-Link #quiz=<Teamdaten> (AirDrop). Dort erscheinen nur Quiz und Zertifikat.
+  var SOLO = (function () {
+    var m = /[#&]quiz=([^&]+)/.exec(location.hash);
+    if (!m) return null;
+    try { var o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))); return o && o.c && o.team ? o : null; } catch (e) { return null; }
+  })();
+  if (SOLO) KEY = "chemie9-rohrfrei-solo-v1";
+  function DQS() { var v = S.r[1].vals; if (!v.dq || !v.dq.p) v.dq = { team: [], extra: {}, p: {} }; if (SOLO && !v.dq.team.length) v.dq.team = SOLO.team.slice(); return v.dq; }
+  function P(n) { var d = DQS(); if (!d.p[n]) d.p[n] = { ans: {} }; return d.p[n]; }
+  function teamSet() { return DQS().team.length > 0; }
+  function running() { var d = DQS(); return d.cur && d.p[d.cur] && d.p[d.cur].t0 && !d.p[d.cur].done ? d.cur : null; }
+  function anyStarted() { var d = DQS(); return Object.keys(d.p).some(function (n) { return d.p[n].t0; }); }
+  function doneNames() { var d = DQS(); return d.team.filter(function (n) { return d.p[n] && d.p[n].done; }); }
+  function allDone() { var d = DQS(); return SOLO ? doneNames().length > 0 : d.team.length > 0 && doneNames().length === d.team.length; }
+  function dqLaurels() { if (SOLO) return SOLO.c.hute; var d = DQS(); return [0, 1].map(function (k) { return S.r[k].t0 ? nLaurel(k) : Number(d.extra[k] || 0); }); }
   function dqOptions(sel, list, ph) { sel.innerHTML = '<option value="">' + ph + "</option>" + list.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join(""); }
-  function dqLeft() { var d = DQS(); return d.t0 ? DQ_MIN * 60000 - (Date.now() - d.t0) : DQ_MIN * 60000; }
-  function renderDQ() {
+  function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+  function dqLeft(p) { return p.t0 ? DQ_MIN * 60000 - (Date.now() - p.t0) : DQ_MIN * 60000; }
+  function renderSetup() {
     var d = DQS();
-    $("dqSetup").classList.toggle("hidden", !!d.t0);
-    $("dqRun").classList.toggle("hidden", !d.t0);
-    $("dqDone").classList.toggle("hidden", !d.done);
-    if (!d.t0) {
-      for (var i = 0; i < DQN; i++) {
-        var sel = $("dqN" + i);
-        if (!DQ_NAMEN.length) {
-          if (sel.tagName === "SELECT") {
-            var inp = document.createElement("input");
-            inp.id = sel.id; inp.maxLength = 24; inp.autocomplete = "off"; inp.placeholder = i < 2 ? "Vorname" : "Vorname (optional)";
-            sel.parentNode.replaceChild(inp, sel); sel = inp;
-            if (S.names[i]) sel.value = S.names[i].trim();
-          }
-          continue;
+    for (var i = 0; i < DQN; i++) {
+      var sel = $("dqN" + i);
+      if (!DQ_NAMEN.length) {
+        if (sel.tagName === "SELECT") {
+          var inp = document.createElement("input");
+          inp.id = sel.id; inp.maxLength = 24; inp.autocomplete = "off"; inp.placeholder = i < 1 ? "Vorname" : "Vorname (optional)";
+          sel.parentNode.replaceChild(inp, sel); sel = inp;
+          if (S.names[i]) sel.value = S.names[i].trim();
         }
-        if (!sel.options.length) dqOptions(sel, DQ_NAMEN, i < 2 ? "– Name wählen –" : "– niemand –");
-        if (!sel.value && S.names[i]) {
-          var t = S.names[i].trim().toLowerCase();
-          var hit = DQ_NAMEN.filter(function (n) { return n.toLowerCase() === t; })[0] || DQ_NAMEN.filter(function (n) { return t && n.toLowerCase().indexOf(t) === 0; })[0];
-          if (hit) sel.value = hit;
-        }
+        continue;
       }
-      var h = "";
-      ["🔬 Sitzung 1 · Konkurrenz im Labor", "🥨 Sitzung 2 · Hydroxide herstellen"].forEach(function (t, k) {
-        h += "<label>" + t + (S.r[k].t0 ? '<span class="fix">🎓 ' + nLaurel(k) + " von " + LMAX[k] + " · auf diesem iPad</span>"
-          : '<select id="dqL' + k + '"><option value="">– aus dem Entwicklerjournal –</option>' + range(LMAX[k] + 1).map(function (x) { return '<option value="' + x + '">' + x + " von " + LMAX[k] + "</option>"; }).join("") + "</select>") + "</label>";
-      });
-      $("dqLaurel").innerHTML = h;
-      [0, 1].forEach(function (k) { var s = $("dqL" + k); if (s && d.extra[k] != null) s.value = String(d.extra[k]); });
-      return d;
+      if (!sel.options.length) dqOptions(sel, DQ_NAMEN, i < 1 ? "– Name wählen –" : "– niemand –");
+      if (!sel.value && S.names[i]) {
+        var t = S.names[i].trim().toLowerCase();
+        var hit = DQ_NAMEN.filter(function (n) { return n.toLowerCase() === t; })[0] || DQ_NAMEN.filter(function (n) { return t && n.toLowerCase().indexOf(t) === 0; })[0];
+        if (hit) sel.value = hit;
+      }
     }
-    $("dqTeam").textContent = "👥 " + d.team.join(" · ");
-    if (!$("dqQs").childNodes.length) {
+    var h = "";
+    ["🔬 Sitzung 1 · Konkurrenz im Labor", "🥨 Sitzung 2 · Hydroxide herstellen"].forEach(function (t, k) {
+      h += "<label>" + t + (S.r[k].t0 ? '<span class="fix">🎓 ' + nLaurel(k) + " von " + LMAX[k] + " · auf diesem iPad</span>"
+        : '<select id="dqL' + k + '"><option value="">– aus dem Entwicklerjournal –</option>' + range(LMAX[k] + 1).map(function (x) { return '<option value="' + x + '">' + x + " von " + LMAX[k] + "</option>"; }).join("") + "</select>") + "</label>";
+    });
+    $("dqLaurel").innerHTML = h;
+    [0, 1].forEach(function (k) { var s = $("dqL" + k); if (s && d.extra[k] != null) s.value = String(d.extra[k]); });
+  }
+  function renderPeople() {
+    var d = DQS(), run = running(), h = "";
+    d.team.forEach(function (n) {
+      var p = d.p[n] || {}, st, btn;
+      if (p.done) { st = "✓ " + p.score + " von " + DQ.length + " Punkten"; btn = '<button class="btn acc" data-dqpdf="' + esc(n) + '">📄 Zertifikat senden</button>' + (allDone() ? ' <button class="btn ghost" data-dqrev="' + esc(n) + '">🔎 Lösungen</button>' : ""); }
+      else if (run) { st = n === run ? "schreibt gerade" : "wartet"; btn = ""; }
+      else if (d.arm === n) { st = "Nur " + esc(n) + " selbst startet."; btn = '<button class="btn green" data-dqgo="' + esc(n) + '">▶ Ja, ich bin ' + esc(n) + ": los (" + DQ_MIN + " Min.)</button>"; }
+      else { st = "noch offen"; btn = '<button class="btn blue" data-dqarm="' + esc(n) + '">▶ Quiz starten</button>'; }
+      h += '<div class="dq-row"><b>' + esc(n) + '</b><span class="small">' + st + "</span><span>" + btn + "</span></div>";
+    });
+    $("dqList").innerHTML = h;
+    $("dqShareWrap").classList.toggle("hidden", !!SOLO);
+    $("dqRevealNote").textContent = allDone() ? "" : (SOLO ? "" : "Die Lösungen erscheinen, wenn alle aus dem Team abgegeben haben.");
+  }
+  function renderQs(n, review) {
+    var d = DQS(), p = P(n);
+    if (dqShown !== n + (review ? "#r" : "")) {
       var hq = "", last = 0;
-      DQ.forEach(function (q, i) {
-        if (q.s !== last) { hq += '<p class="dq-part">' + DQ_TEILE[q.s] + "</p>"; last = q.s; }
-        hq += '<div class="q" id="dq_' + i + '"></div>';
-      });
+      DQ.forEach(function (q, i) { if (q.s !== last) { hq += '<p class="dq-part">' + DQ_TEILE[q.s] + "</p>"; last = q.s; } hq += '<div class="q" id="dq_' + i + '"></div>'; });
       $("dqQs").innerHTML = hq;
       DQ.forEach(function (q, i) {
-        mc("dq_" + i, (i + 1) + ". " + q.q, d.order[i].map(function (k) { return { t: q.o[k] }; }), function (pos, b, el) {
-          if (DQS().done) return;
-          markOnly(el, b); DQS().ans[i] = d.order[i][pos]; save(); dqCount();
+        mc("dq_" + i, (i + 1) + ". " + q.q, p.order[i].map(function (k) { return { t: q.o[k] }; }), function (pos, b, el) {
+          var cur = running(); if (!cur || cur !== n) return;
+          markOnly(el, b); P(n).ans[i] = P(n).order[i][pos]; save(); dqCount();
         });
       });
+      dqShown = n + (review ? "#r" : "");
     }
     DQ.forEach(function (q, i) {
-      var el = $("dq_" + i), pick = d.ans[i];
+      var el = $("dq_" + i), pick = p.ans[i];
       el.querySelectorAll(".opt").forEach(function (b, pos) {
-        var k = d.order[i][pos];
-        b.classList.remove("sel", "ok", "bad");
-        if (d.done) { b.disabled = true; if (k === 0) b.classList.add("ok"); else if (k === pick) b.classList.add("bad"); }
+        var k = p.order[i][pos];
+        b.classList.remove("sel", "ok", "bad"); b.disabled = !!review;
+        if (review) { if (k === 0) b.classList.add("ok"); else if (k === pick) b.classList.add("bad"); }
         else if (k === pick) b.classList.add("sel");
       });
       var fb = el.querySelector(".fb");
-      if (d.done) { var ok = pick === 0; fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "Richtig! " : (pick == null ? "Nicht beantwortet. " : "Leider nicht. ")) + q.w; }
+      if (review) { var ok = pick === 0; fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "Richtig! " : (pick == null ? "Nicht beantwortet. " : "Leider nicht. ")) + q.w; }
       else { fb.className = "fb"; fb.textContent = ""; }
     });
-    $("dqSubmit").classList.toggle("hidden", !!d.done);
-    dqCount();
-    if (d.done) {
-      $("dqScore").textContent = "📋 " + d.score + " von " + DQ.length + " Punkten";
-      $("dqTimer").textContent = "fertig"; $("dqTimerBox").classList.remove("low");
+  }
+  function renderDQ() {
+    var d = DQS(), run = running(), rev = d.review && d.p[d.review] && d.p[d.review].done && allDone() ? d.review : null;
+    $("dqSetup").classList.toggle("hidden", teamSet());
+    $("dqPeople").classList.toggle("hidden", !teamSet() || !!run || !!rev);
+    $("dqRun").classList.toggle("hidden", !run && !rev);
+    if (!teamSet()) { renderSetup(); return d; }
+    if (run) {
+      renderQs(run, false);
+      $("dqTeam").textContent = "✍️ " + run + " · allein";
+      $("dqSubmit").classList.remove("hidden"); $("dqClose").classList.add("hidden");
+      dqCount();
+      if (!dqTimer) { dqTimer = setInterval(dqTick, 1000); dqTick(); }
+    } else {
       if (dqTimer) { clearInterval(dqTimer); dqTimer = null; }
-    } else if (!dqTimer) { dqTimer = setInterval(dqTick, 1000); dqTick(); }
+      if (rev) {
+        renderQs(rev, true);
+        $("dqTeam").textContent = "🔎 Lösungen von " + rev; $("dqTimer").textContent = P(rev).score + "/" + DQ.length; $("dqTimerBox").classList.remove("low");
+        $("dqSubmit").classList.add("hidden"); $("dqClose").classList.remove("hidden"); $("dqCount").textContent = "";
+      }
+      renderPeople();
+    }
     return d;
   }
-  function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
-  function dqCount() { var d = DQS(), n = Object.keys(d.ans).length; $("dqCount").textContent = d.done ? "" : n + " von " + DQ.length + " beantwortet"; }
+  function dqCount() { var r = running(); $("dqCount").textContent = r ? Object.keys(P(r).ans).length + " von " + DQ.length + " beantwortet" : ""; }
   function dqTick() {
-    var d = DQS();
-    if (d.done || !d.t0) return;
-    var left = dqLeft();
+    var r = running(); if (!r) return;
+    var left = dqLeft(P(r));
     $("dqTimer").textContent = "⏱ " + fmt(Math.max(0, left));
     $("dqTimerBox").classList.toggle("low", left < 60000);
     if (left <= 0) dqSubmit(true);
   }
   function dqSubmit(auto) {
-    var d = DQS();
-    if (d.done) return;
-    var n = Object.keys(d.ans).length;
-    if (!auto && n < DQ.length && d.warned !== n) {
-      d.warned = n; var c = $("dqFb"); c.className = "check show warn";
-      c.textContent = "Ihr habt erst " + n + " von " + DQ.length + " Fragen beantwortet. Fehlende zählen als falsch. Tippt noch einmal auf Abgeben, wenn ihr wirklich fertig seid.";
+    var n = running(); if (!n) return;
+    var p = P(n), k = Object.keys(p.ans).length;
+    if (!auto && k < DQ.length && p.warned !== k) {
+      p.warned = k; var c = $("dqFb"); c.className = "check show warn";
+      c.textContent = "Du hast erst " + k + " von " + DQ.length + " Fragen beantwortet. Fehlende zählen als falsch. Tippe noch einmal auf Abgeben, wenn du wirklich fertig bist.";
       return;
     }
-    d.done = true; d.t1 = Date.now();
-    d.score = DQ.reduce(function (s, q, i) { return s + (d.ans[i] === 0 ? 1 : 0); }, 0);
-    save();
-    var c2 = $("dqFb"); c2.className = "check show " + (auto ? "warn" : "ok");
-    c2.textContent = auto ? "Die Zeit ist um, eure Antworten wurden abgegeben." : "Abgegeben! Lina hat eure Antworten geprüft.";
+    p.done = true; p.t1 = Date.now();
+    p.score = DQ.reduce(function (s, q, i) { return s + (p.ans[i] === 0 ? 1 : 0); }, 0);
+    DQS().cur = null; save();
+    $("dqFb").className = "check";
+    var c2 = $("dqMsg"); c2.className = "check show " + (auto ? "warn" : "ok");
+    c2.textContent = (auto ? "Die Zeit ist um. " : "Abgegeben. ") + n + ": " + p.score + " von " + DQ.length + " Punkten. " + (SOLO ? "Dein Zertifikat steht unten." : "Gebt das iPad an die nächste Person weiter. Das Zertifikat steht unten.");
     fillEnd(); renderMk();
-    $("dqDone").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("dq").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   $("dqSubmit").addEventListener("click", function () { dqSubmit(false); });
+  $("dqClose").addEventListener("click", function () { DQS().review = null; save(); renderDQ(); });
   $("dqStart").addEventListener("click", function () {
     var d = DQS(), c = $("dqSetupFb");
     var team = range(DQN).map(function (i) { return $("dqN" + i).value.trim(); }).filter(function (x) { return x; });
-    if (!$("dqN0").value.trim() || !$("dqN1").value.trim()) { c.className = "check show bad"; c.textContent = "Wählt mindestens zwei Teammitglieder aus."; return; }
+    if (!team.length) { c.className = "check show bad"; c.textContent = "Wählt alle Teammitglieder aus."; return; }
     if (team.length !== new Set(team.map(function (x) { return x.toLowerCase(); })).size) { c.className = "check show bad"; c.textContent = "Jeder Name darf nur einmal vorkommen."; return; }
     for (var k = 0; k < 2; k++) {
       var s = $("dqL" + k);
       if (s && s.value === "") { c.className = "check show bad"; c.textContent = "Tragt für Sitzung " + (k + 1) + " eure Vertiefungen aus dem Entwicklerjournal ein."; return; }
       if (s) d.extra[k] = Number(s.value);
     }
-    d.team = team;
-    d.order = DQ.map(function (q) { var a = q.o.map(function (_, k) { return k; }); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; });
-    d.ans = {}; d.t0 = Date.now(); save();
-    c.className = "check";
+    d.team = team; save(); c.className = "check";
     renderDQ(); renderMk();
-    $("dqRun").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dqarm],[data-dqgo],[data-dqpdf],[data-dqrev]"); if (!b) return;
+    var d = DQS();
+    if (b.hasAttribute("data-dqarm")) { if (running()) return; d.arm = b.getAttribute("data-dqarm"); save(); renderDQ(); return; }
+    if (b.hasAttribute("data-dqgo")) {
+      var n = b.getAttribute("data-dqgo"); if (running()) return;
+      var p = P(n); if (p.done) return;
+      p.order = DQ.map(function (q) { var a = q.o.map(function (_, k) { return k; }); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; });
+      p.ans = {}; p.t0 = Date.now(); d.cur = n; d.arm = null; save();
+      $("dqMsg").className = "check"; dqShown = null;
+      renderDQ(); renderMk(); $("dqRun").scrollIntoView({ behavior: "smooth", block: "start" }); return;
+    }
+    if (b.hasAttribute("data-dqrev")) { d.review = b.getAttribute("data-dqrev"); save(); dqShown = null; renderDQ(); $("dqRun").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (b.hasAttribute("data-dqpdf")) sendPdf(b.getAttribute("data-dqpdf"));
+  });
+  function quizLink() {
+    var o = { v: 1, team: DQS().team, c: certData(null) };
+    delete o.c.person; delete o.c.punkte;
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return location.href.split("#")[0].split("?")[0] + "#quiz=" + b64;
+  }
+  $("dqShare").addEventListener("click", function () {
+    var url = quizLink(), m = $("dqShareMsg");
+    if (navigator.share) navigator.share({ url: url, title: "Abschlussquiz Klarfluss" }).then(function () { m.textContent = "Gesendet. Öffnet den Link auf euren eigenen Geräten."; }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { m.textContent = "Link kopiert."; });
+    else m.textContent = url;
   });
 
-  /* ---- Zertifikatsdaten (für Karte und PDF) */
-  function certData() {
-    var z = S.r[0], v0 = z.vals, v = S.r[1].vals, m = v.mk || {}, d = v.dq || {}, rate = v.rate || {};
-    var team = d.team && d.team.length ? d.team.slice() : S.names.filter(function (x) { return x; });
-    var src = !z.t0 ? "anderes iPad" : v0.src === "sim" ? "Simulation" : v0.src === "labor" ? "Labor" : "";
-    var mt = z.t0 && v0.t0 != null ? "Rohrreiniger untersucht: " + deAuto(v0.t0) + " → " + deAuto(v0.t1) + " °C, pH " + deAuto(v0.ph) + (v0.flame === "gelb" ? ", Flamme gelb-orange" : "") + (src ? " (" + src + ")" : "")
-      : "Rohrreiniger untersucht (Sitzung 1 auf einem anderen iPad)";
-    var bt = v.ph != null ? "Laugenbrezel geprüft: pH " + deAuto(v.ph) + (v.taste ? ", " + v.taste : "") + (v.feel ? ", " + v.feel : "") : "Laugenbrezel: –";
-    var ms = (z.t0 ? z.open : 5) + S.r[1].open;
-    var fw = "NaOH(s) → Na⁺(aq) + OH⁻(aq) · Hydroxide aus Metall + Wasser (Weg 1) und Metalloxid + Wasser (Weg 2) · " + ms + " von 10 Meilensteinen";
-    var st = m.wirk ? CRIT.map(function (c) { return c + " " + stars(rate[m.wirk + c] || 0); }) : [];
-    var r = m.wirk ? "Wirkstoff gewählt: " + WIRK[m.wirk] + " · " + st.join(" · ") : "–";
-    var cr = mkCrit(v.ad).filter(Boolean).length;
-    var k = m.name ? "Werbung für „" + m.name + "“ · Werbecheck " + cr + " von 4 Kriterien" : "–";
-    var hints = [0, 1].map(function (q) { return "S" + (q + 1) + ": " + (S.r[q].t0 ? nHints(q) : "anderes iPad"); }).join(" · ");
-    return { team: team, m: mt, b: bt, fw: fw, ms: ms, r: r, wirk: m.wirk ? WIRK[m.wirk] : "", stars: m.wirk ? CRIT.map(function (c) { return rate[m.wirk + c] || 0; }) : [0, 0, 0],
-      k: k, crit: cr, hute: dqLaurels(), hints: hints, prod: m.name || "", slogan: m.slogan || "", ad: (v.ad || "").trim(), src: src,
-      punkte: d.done ? d.score : null };
+  /* ---- Zertifikatsdaten (für Karte und PDF); person = null liefert nur die Teamdaten */
+  function certData(person) {
+    var d = DQS(), base;
+    if (SOLO) base = JSON.parse(JSON.stringify(SOLO.c));
+    else {
+      var z = S.r[0], v0 = z.vals, v = S.r[1].vals, m = v.mk || {}, rate = v.rate || {};
+      var team = d.team.length ? d.team.slice() : S.names.filter(function (x) { return x; });
+      var src = !z.t0 ? "anderes iPad" : v0.src === "sim" ? "Simulation" : v0.src === "labor" ? "Labor" : "";
+      var mt = z.t0 && v0.t0 != null ? "Rohrreiniger untersucht: " + deAuto(v0.t0) + " → " + deAuto(v0.t1) + " °C, pH " + deAuto(v0.ph) + (v0.flame === "gelb" ? ", Flamme gelb-orange" : "") + (src ? " (" + src + ")" : "")
+        : "Rohrreiniger untersucht (Sitzung 1 auf einem anderen iPad)";
+      var bt = v.ph != null ? "Laugenbrezel geprüft: pH " + deAuto(v.ph) + (v.taste ? ", " + v.taste : "") + (v.feel ? ", " + v.feel : "") : "Laugenbrezel: –";
+      var ms = (z.t0 ? z.open : 5) + S.r[1].open;
+      var st = m.wirk ? CRIT.map(function (c) { return c + " " + stars(rate[m.wirk + c] || 0); }) : [];
+      var cr = mkCrit(v.ad).filter(Boolean).length;
+      base = { team: team, m: mt, b: bt, ms: ms,
+        fw: "NaOH(s) → Na⁺(aq) + OH⁻(aq) · Hydroxide aus Metall + Wasser (Weg 1) und Metalloxid + Wasser (Weg 2) · " + ms + " von 10 Meilensteinen",
+        r: m.wirk ? "Wirkstoff gewählt: " + WIRK[m.wirk] + " · " + st.join(" · ") : "–", wirk: m.wirk ? WIRK[m.wirk] : "",
+        stars: m.wirk ? CRIT.map(function (c) { return rate[m.wirk + c] || 0; }) : [0, 0, 0],
+        k: m.name ? "Werbung für „" + m.name + "“ · Werbecheck " + cr + " von 4 Kriterien" : "–", crit: cr, hute: dqLaurels(),
+        hints: [0, 1].map(function (q) { return "S" + (q + 1) + ": " + (S.r[q].t0 ? nHints(q) : "anderes iPad"); }).join(" · "),
+        prod: m.name || "", slogan: m.slogan || "", ad: (v.ad || "").trim(), src: src };
+    }
+    base.person = person || null;
+    base.punkte = person && d.p[person] && d.p[person].done ? d.p[person].score : null;
+    return base;
   }
 
   /* ---- Zertifikat als Vektor-PDF (AirDrop über das Teilen-Menü) */
@@ -2170,7 +2250,7 @@ select.csel { width: 3.2em; text-align: center; }
   var ICON_PIPE = P2D("M40,18 L40,70 Q40,98 68,98 L92,98 Q120,98 120,70 L120,46 L162,46"), ICON_DROP = P2D("M80,20 C80,20 70,34 70,40 A10,10 0 0 0 90,40 C90,34 80,20 80,20 Z"),
     ICON_LEAF = P2D("M150,8 C172,10 180,30 168,44 C150,44 140,26 150,8 Z"), ICON_VEIN = P2D("M152,12 L166,40"), ICON_RIM = P2D("M26,12 L54,12");
   function drawRohrCert(cv) {
-    var c = cv.getContext("2d"), u = cv.width / 297, cd = certData(), d = S.r[1].vals.dq || {};
+    var c = cv.getContext("2d"), u = cv.width / 297, cd = certData(CERT_P), d = { done: cd.punkte != null, score: cd.punkte };
     var VIO = "#5b3bb5", VIOD = "#3d2a7a", GRUEN = "#2e7d4f", ZART = "#e4dcf5", TINTE = "#2f2219", TW = "#6a5444";
     var SANS = PDF_SANS, MONO = PDF_MONO;
     // tonerfreundlich: weißer Grund, Linien, farbige Schrift, zarte Pastellfüllungen
@@ -2218,12 +2298,12 @@ select.csel { width: 3.2em; text-align: center; }
     c.fillStyle = "#e3f4e8"; c.fill(ICON_LEAF); c.strokeStyle = GRUEN; c.lineWidth = 2.5; c.stroke(ICON_LEAF); c.lineWidth = 2; c.stroke(ICON_VEIN);
     c.restore();
     c.save(); c.letterSpacing = "1px"; T("ZERTIFIKAT · KLARFLUSS", 148.5, 37.5, 3.4, TW, MONO, "center", "bold"); c.restore();
-    T("Produktentwicklerinnen und Produktentwickler", 148.5, 48.5, 9.2, VIO, SANS, "center", "bold");
-    var wer = pdfSafe(aufzDe(cd.team)), fs = 8; while (W(wer, fs, SANS, "bold") > 250 && fs > 5) fs -= 0.25;
-    T(wer, 148.5, 59, fs, TINTE, SANS, "center", "bold");
-    var verb = cd.team.length > 1 ? "haben" : "hat";
-    T(verb + " einen Rohrreiniger untersucht, Hydroxide auf zwei Wegen hergestellt,", 148.5, 66.5, 3.9, TINTE, SANS);
-    T("einen ökologischen Wirkstoff begründet ausgewählt und ihr Produkt fachlich ehrlich beworben.", 148.5, 71.8, 3.9, TINTE, SANS);
+    T("Ökologische Produktentwicklung", 148.5, 48.5, 9.2, VIO, SANS, "center", "bold");
+    var wer = pdfSafe(cd.person || aufzDe(cd.team)), fs = 9; while (W(wer, fs, SANS, "bold") > 250 && fs > 5) fs -= 0.25;
+    T(wer, 148.5, 59.5, fs, TINTE, SANS, "center", "bold");
+    var andere = cd.team.filter(function (n) { return n !== cd.person; });
+    T("hat" + (andere.length ? " im Team mit " + pdfSafe(aufzDe(andere)) : "") + " einen Rohrreiniger untersucht, Hydroxide auf zwei Wegen hergestellt,", 148.5, 66.5, 3.9, TINTE, SANS);
+    T("einen ökologischen Wirkstoff begründet ausgewählt und das Produkt fachlich ehrlich beworben.", 148.5, 71.8, 3.9, TINTE, SANS);
     // Kompetenzen (links)
     var X0 = 20, XV = 60, WV = 106, y = 82;
     T("ERWORBENE KOMPETENZEN", X0, y, 3, VIO, MONO, "left", "bold"); y += 6;
@@ -2243,7 +2323,7 @@ select.csel { width: 3.2em; text-align: center; }
     row("Bewerten", cd.wirk ? ["Wirkstoff gewählt: " + cd.wirk, function (x, yy) {
       CRIT.forEach(function (cr, i) { T(cr, x, yy, 3.3, TINTE, SANS, "left"); x += W(cr, 3.3, SANS) + 1.2; T(stars(cd.stars[i]), x, yy, 3.3, "#a3771f", SANS, "left"); x += W("★★★", 3.3, SANS) + 4; });
     }] : ["–"]);
-    row("Kommunizieren", cd.prod ? ["Werbung für „" + pdfSafe(cd.prod) + "“ (rechts)", "Werbecheck: " + cd.crit + " von 4 Kriterien erfüllt"] : ["–"]);
+    row("Kommunizieren", cd.prod ? ["Werbung des Teams für „" + pdfSafe(cd.prod) + "“ (rechts)", "Werbecheck: " + cd.crit + " von 4 Kriterien erfüllt"] : ["–"]);
     T("LEISTUNGEN", X0, y + 1, 3, VIO, MONO, "left", "bold"); y += 7;
     row("Vertiefungen", [function (x, yy) {
       T((cd.hute[0] + cd.hute[1]) + " von 12", x, yy, 3.3, TINTE, MONO, "left", "bold"); x += 22;
@@ -2253,7 +2333,7 @@ select.csel { width: 3.2em; text-align: center; }
         x += g[1] * 5.3 + 4;
       });
     }]);
-    row("Abschlussquiz", [d.done ? d.score + " von " + DQ.length + " Punkten (im Team, " + DQ_MIN + " Minuten)" : "–"]);
+    row("Abschlussquiz", [d.done ? d.score + " von " + DQ.length + " Punkten (einzeln, " + DQ_MIN + " Minuten)" : "–"]);
     row("Tipps", [cd.hints]);
     // Produkt (rechts)
     var BX = 176, BY = 79, BW = 101, BH = 88;
@@ -2276,10 +2356,11 @@ select.csel { width: 3.2em; text-align: center; }
     T("Lina Klar, Entwicklungsleitung Klarfluss", 245, 193, 3.5, TW, SANS, "center");
     c.textAlign = "left";
   }
-  function certPdf() {
-    var cd = certData(), d = S.r[1].vals.dq || {};
-    var name = "Zertifikat Klarfluss " + (cd.team.length ? cd.team.join(" ") : "Team") + ".pdf";
-    var daten = JSON.stringify({ team: cd.team, vertiefungen: cd.hute, punkte: cd.punkte, fragen: DQ.length, wirkstoff: cd.wirk, sterne: cd.stars,
+  var CERT_P = null;
+  function certPdf(person) {
+    CERT_P = person; var cd = certData(person);
+    var name = "Zertifikat Klarfluss " + person + ".pdf";
+    var daten = JSON.stringify({ person: person, team: cd.team, vertiefungen: cd.hute, punkte: cd.punkte, fragen: DQ.length, wirkstoff: cd.wirk, sterne: cd.stars,
       produkt: cd.prod, slogan: cd.slogan, werbung: cd.ad, kriterien: cd.crit, sitzung1: cd.src || "", meilensteine: cd.ms });
     return new File([vecPdf(drawRohrCert, 1188, 840, name.replace(/\.pdf$/, ""), daten)], name, { type: "application/pdf" });
   }
@@ -2289,14 +2370,14 @@ select.csel { width: 3.2em; text-align: center; }
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
     $("certPdfMsg").textContent = "Gespeichert als „" + file.name + "“ (Dateien/Downloads). Von dort per AirDrop senden.";
   }
-  $("certPdf").addEventListener("click", function () {
-    var file = certPdf(), m = $("certPdfMsg");
+  function sendPdf(person) {
+    var file = certPdf(person), m = $("certPdfMsg");
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator.share({ files: [file], title: "Zertifikat Klarfluss" })
-        .then(function () { m.textContent = "Gesendet. Danke, Produktentwicklerinnen und Produktentwickler."; })
+        .then(function () { m.textContent = "Zertifikat für " + person + " gesendet."; })
         .catch(function (e) { if (e && e.name === "AbortError") m.textContent = "Abgebrochen. Tippt noch einmal auf den Knopf."; else certDownload(file); });
     } else certDownload(file);
-  });
+  }
 
   /* ---- Start */
   function readNames() { S.names = [1, 2, 3, 4].map(function (i) { return $("name" + i).value.trim(); }); }
@@ -2363,7 +2444,7 @@ select.csel { width: 3.2em; text-align: center; }
       unlock(S.cur); goNext(S.cur);
     });
     $("slUnlock2").addEventListener("click", function () { S.unlocked1 = true; save(); renderStart(); });
-    $("slDq").addEventListener("click", function () { delete S.r[1].vals.dq; if (S.r[1].vals.mk) S.r[1].vals.mk.ok = 0; save(); location.reload(); });
+    $("slDq").addEventListener("click", function () { delete S.r[1].vals.dq; save(); location.reload(); });
     $("slReset").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} location.href = location.pathname + "?spielleitung"; });
   }
 
@@ -2373,6 +2454,7 @@ select.csel { width: 3.2em; text-align: center; }
   }
   renderRun();
   renderStart();
+  if (SOLO) { document.body.classList.add("solo"); S.run = 1; renderRun(); show(CH + 1); }
 })();
 
 // Vorlese-Knöpfe: ein Klick spielt, zweiter Klick stoppt; nur eine Stimme gleichzeitig
