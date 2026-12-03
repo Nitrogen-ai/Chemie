@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schneeflocken aus Licht – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q1 · Sitzung 20 · erzeugt von Q1/_Werkzeuge/hilfenseiten/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="q1-vertiefung-und-hilfen.html">← alle Sitzungen</a>
+    <div class="kurs">Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · Sitzung 20</div>
+    <h1>Vertiefung und Hilfen: Schneeflocken aus Licht – radikalische Polymerisation im Harzdrucker</h1>
+    <p>Zum Einstieg eine Teilchen-Visualisierung der Harzwanne: Licht spaltet den Photoinitiator, Radikale bauen Ketten auf, Diacrylate verknüpfen sie zu einem Netz, Sauerstoff stört an der Oberfläche. Hilfen zu den Aufgaben nur bei Bedarf und stufenweise aufdecken. V1–V3 setzen die Stunde fort (Pixel und Druckzeit, M2 Ist das wirklich PMMA?, M3 Nachhärten, dazu der Lückentext), V4–V8 für Schnelle.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 Pixel und Druckzeit</a><a class="v" href="#v2">V2 Wirklich PMMA?</a><a class="v" href="#v3">V3 Nachhärten</a><a class="v" href="#v4">V4 Polystyrol</a><a class="v" href="#v5">V5 Disproportionierung</a><a class="v" href="#v6">V6 Dünne Schichten</a><a class="v" href="#v7">V7 Xolographie</a><a class="v" href="#v8">V8 Aceton-Test</a><a class="v" href="#v9">Sicherung</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.k20{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:0 0 18px}
+.k20 h3{margin:.2em 0 .4em;font-size:1.05em}
+.k20-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.k20-zeile label{font-weight:600;min-width:7.2em}
+.k20 button{font:inherit;font-size:.85em;padding:4px 10px;border:1px solid #b9c4cf;border-radius:14px;background:#fff;cursor:pointer}
+.k20 button:hover{background:#eef4fa}
+.k20 button.an{background:#2a7ab8;color:#fff;border-color:#2a7ab8}
+.k20 button.licht{background:#6c2a8c;color:#fff;border-color:#6c2a8c}
+.k20 canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fffdf5;border:1px solid #e1e6ec;margin-top:8px}
+.k20-werte{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.k20-werte div{background:#f4f7fa;border-radius:6px;padding:6px 8px;font-size:.85em}
+.k20-werte b{display:block;font-size:1.25em}
+.k20-status{font-size:.88em;line-height:1.4;min-height:2.8em;margin-top:6px}
+.k20-legende{font-size:.78em;color:#555;margin-top:8px;line-height:1.6}
+.k20-legende span{display:inline-block;margin-right:12px}
+.k20-legende i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+</style>
+
+<div class="k20" id="k20">
+  <h3>Radikalische Polymerisation in der Harzwanne</h3>
+  <p style="margin-top:0">Ein winziger Ausschnitt aus dem Harz, oben grenzt Luft an. <b>Wählen Sie das Monomer und belichten Sie.</b>
+  Beobachten Sie: Woher kommen die Radikale? Was passiert an einem Kettenende? Warum entsteht nur mit Diacrylat ein zusammenhängendes Netz? Was macht der Sauerstoff?</p>
+  <div class="k20-zeile"><label>Monomer</label>
+    <button data-m="mma">MMA (eine C=C)</button><button data-m="di" class="an">Diacrylat wie im Harz (zwei C=C)</button></div>
+  <div class="k20-zeile"><label>Luft oben</label>
+    <button data-o="1" class="an">mit O₂</button><button data-o="0">ohne O₂</button></div>
+  <div class="k20-zeile"><label>Licht</label>
+    <button id="k20-schicht" class="licht">Schicht belichten (2,4 s)</button><button id="k20-nach">Nachhärten (10 s)</button><button id="k20-neu">neues Harz</button></div>
+  <canvas id="k20-c" width="760" height="380"></canvas>
+  <div class="k20-werte">
+    <div>umgesetzte C=C<b id="k20-u">0 %</b></div>
+    <div>Radikale gerade<b id="k20-r">0</b></div>
+    <div>Kettenabbrüche<b id="k20-a">0</b></div>
+    <div>größtes Stück (Moleküle)<b id="k20-g">1</b></div>
+  </div>
+  <div class="k20-status" id="k20-s"></div>
+  <div class="k20-legende">
+    <span><i style="background:#e0a92e"></i>Monomer mit C=C (offen)</span><span><i style="background:#9a6a12"></i>eingebaut</span>
+    <span><i style="background:#2e7d4f"></i>Photoinitiator</span><span><i style="background:#c0392b"></i>Radikal (Kettenende)</span>
+    <span><i style="background:#6c2a8c"></i>O₂ bzw. Peroxyl-Radikal (reaktionsträge)</span><span><i style="background:#c0392b;border-radius:0;height:3px"></i>neue Bindung</span>
+  </div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1</h3><div class="zu">Druckzeit im Vergleich</div>
+    <div class="stufe">Jedes Schichtbild in Abb. 1 enthält die Querschnitte aller Kugeln in dieser Höhe. Wie viele Teile belichtet die Lampe also gleichzeitig?</div><div class="stufe">Was muss die Lampe bei drei Kugeln anders machen als bei einer? Was muss die Düse des Filamentdruckers aus Sitzung 18 bei jedem weiteren Teil zusätzlich tun?</div><div class="stufe">Wovon hängt die Druckzeit beim Harzdrucker also nur ab? Tipp: Höhe und Schichtdicke.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2a</h3><div class="zu">Monomer und Repetiereinheit</div>
+    <div class="stufe">Lehrbuch B6 zeigt die Monomere. Schreiben Sie jedes vollständig ab: alle H-Atome, beim Cl drei freie Elektronenpaare, bei O zwei.</div><div class="stufe">„Klappen“ Sie die Doppelbindung auf: Aus C=C wird –C–C–, an beiden C-Atomen zeigt ein Bindungsstrich nach außen.</div><div class="stufe">Eckige Klammern so setzen, dass die beiden äußeren Bindungsstriche durch die Klammer gehen; rechts unten ein n.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2b</h3><div class="zu">Fachbegriffe</div>
+    <div class="stufe">Lesen Sie im Lehrbuch den Abschnitt „Radikalische Polymerisation“ und den blauen Merksatz auf S. 315.</div><div class="stufe">Formulieren Sie jeden Begriff mit „Radikal“ und „Doppelbindung“ bzw. „Elektronenpaarbindung“.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3</h3><div class="zu">Halbpfeile setzen</div>
+    <div class="stufe">Eine Doppelbindung besteht aus zwei Elektronenpaaren (vier Elektronen). Das Radikal braucht davon nur ein Elektron.</div><div class="stufe">Zeichnen Sie drei Halbpfeile: vom ungepaarten Elektron des Radikals zur neuen Bindung, von der Doppelbindung zur neuen Bindung, von der Doppelbindung zum zweiten C-Atom.</div><div class="stufe">Das ungepaarte Elektron landet an dem C-Atom, das die Methyl- und die Estergruppe trägt. Probieren Sie oben die Visualisierung: Wo sitzt der rote Punkt nach jedem Schritt?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu V2a</h3><div class="zu">Warum ein Netz?</div>
+    <div class="stufe">Zählen Sie in M2 die C=C-Doppelbindungen je Molekül: MMA eine, TEGDA zwei.</div><div class="stufe">Jede Doppelbindung kann in genau eine wachsende Kette eingebaut werden. Wie viele Ketten kann ein TEGDA-Molekül verbinden?</div><div class="stufe">Visualisierung oben: Belichten Sie erst MMA, dann Diacrylat, und vergleichen Sie das „größte Stück“.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu V2b</h3><div class="zu">Thermoplast oder Duroplast?</div>
+    <div class="stufe">Rückblick Sitzung 18: Was hält die Ketten eines Thermoplasts zusammen, was die eines Duroplasts?</div><div class="stufe">Beim Erwärmen und in Aceton: Welche dieser Verbindungen können Wärme bzw. Lösemittelmoleküle überwinden?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu V3a</h3><div class="zu">Klebrig und Nachhärten</div>
+    <div class="stufe">Lesen Sie in M3 den Satz zum Sauerstoff. O₂ hat zwei ungepaarte Elektronen: Was passiert, wenn ein Kettenradikal darauf trifft?</div><div class="stufe">In der Visualisierung oben: Belichten Sie mit und ohne O₂. Wo bleiben offene Doppelbindungen (gelb) übrig?</div><div class="stufe">Nachhärten: Was erzeugt das Licht neu, und was können diese Teilchen mit den restlichen Doppelbindungen machen?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>Pixel, Auflösung und Druckzeit</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Herstellerangaben Photon Mono 4: 7-Zoll-LCD mit 9024 × 5120 Pixeln („10K“) auf 153,4 mm × 87 mm; Schichtdicke 0,05 mm. Druckprofil für das Harz: 2,4 s belichten, 1 s Pause, Plattform 5 mm heben und senken mit 8 mm/s; die ersten 5 Schichten 30 s. Die Kugeln sind 22,3 mm hoch.</p></div><div class="aufgabe"><span class="b">a</span><span><b>Berechnen</b> Sie die Kantenlänge eines Pixels in beiden Richtungen und <b>vergleichen</b> Sie die Auflösung in der Ebene mit der Auflösung in der Höhe.</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">b</span><span><b>Berechnen</b> Sie die Zahl der Schichten und die ungefähre Druckzeit für eine und für drei Kugeln. Tipp: Zeit je Schicht = Belichten + Pause + Weg hoch und runter (Weg : Geschwindigkeit).</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★</div><h3>Ist das wirklich PMMA? (M2)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>In einem Kurztest aus dem letzten Jahr stand: „Das Harz enthält z. B. Methacrylsäuremethylester, gedruckt wird PMMA.“</p><p><b>M2 Sicherheitsdatenblatt Water-Wash Resin 2.0 (Auszug):</b> Triethylenglycoldiacrylat (TEGDA) 20–40 %; Polypropylenglycol-Polyethylenglycol-dimethacrylat (Oligomer) 30–40 %; Polyethylenglycoldiacrylat 10–25 %; TPO-L (Photoinitiator, zerfällt bei 405 nm) 1–3 %. Kennzeichnung GHS05, GHS07, Gefahr; H315, H317, H318, H412.</p><p>MMA: CH<sub>2</sub>=C(CH<sub>3</sub>)–CO–O–CH<sub>3</sub> · TEGDA: CH<sub>2</sub>=CH–CO–O–(CH<sub>2</sub>–CH<sub>2</sub>–O)<sub>3</sub>–CO–CH=CH<sub>2</sub> · Polyethylenglycoldiacrylat: wie TEGDA, aber mit <i>m</i> ≈ 4–14 Einheiten –CH<sub>2</sub>–CH<sub>2</sub>–O–. Diese Einheiten machen das flüssige Harz mit Wasser abwaschbar (Emulsion).</p></div><div class="aufgabe"><span class="b">a</span><span><b>Vergleichen</b> Sie MMA mit den Molekülen des Harzes und <b>erklären</b> Sie, warum aus dem Harz kein lineares PMMA, sondern ein Netzwerk entsteht (Visualisierung oben: MMA gegen Diacrylat).</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">b</span><span><b>Stellen</b> Sie eine begründete <b>Vorhersage</b> <b>auf</b>: Wie verhalten sich das PMMA aus dem Lehrerversuch und ein Stück der Kugel beim Erwärmen und in Aceton? <b>Ordnen</b> Sie beide den Kunststoffklassen aus Sitzung 18 <b>zu</b>.</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">c</span><span><b>Beurteilen</b> Sie die Aussage aus dem Kurztest für den heutigen Druck.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★</div><h3>Nachhärten verstehen (M3)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p><b>M3 Nach dem Druck:</b> Die Kugeln kommen glänzend und etwas klebrig aus der Wanne. Im Wash &amp; Cure 3 werden sie 2–3 Minuten in Wasser gespült, vollständig getrocknet und 2–4 Minuten unter rundum leuchtenden 405-nm-LEDs nachgehärtet. Danach sind sie härter und nicht mehr klebrig. Direkt nach dem Druck hat erst ein Teil der C=C-Doppelbindungen reagiert; beim Nachhärten steigt der Anteil weiter. An der Oberfläche hemmt Sauerstoff die Reaktion: O<sub>2</sub> hat zwei ungepaarte Elektronen und fängt Radikale ab (R· + O<sub>2</sub> → R–O–O·). Das Peroxyl-Radikal ist zu reaktionsträge, um an eine C=C-Doppelbindung zu addieren.</p></div><div class="aufgabe"><span class="b">a</span><span><b>Erklären</b> Sie mit dem Mechanismus, warum die frische Oberfläche klebrig ist und warum Nachhärten die Kugel härter macht.</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">b</span><span><b>Begründen</b> Sie, warum das Spülwasser nicht in den Ausguss darf, und <b>schlagen</b> Sie eine Entsorgung <b>vor</b>.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★</div><h3>Polystyrol (Lehrbuch A3)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Styrol (Vinylbenzol) polymerisiert wie MMA radikalisch zu Polystyrol, z. B. für Joghurtbecher und Styropor.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie Kettenstart, Kettenwachstum und Rekombination für Styrol mit Lewis-Formeln und <b>begründen</b> Sie, an welchem C-Atom das ungepaarte Elektron sitzt.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v5">
+  <div class="v-kopf"><div class="v-nr">V5</div><div><div class="sterne">★★</div><h3>Zweiter Weg zum Kettenabbruch</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Bei MMA bricht die Kette oberhalb von etwa 60 °C meist durch <b>Disproportionierung</b> ab: Ein Kettenradikal überträgt ein H-Atom aus der Methylgruppe auf ein anderes Kettenradikal. Eine Kette endet danach gesättigt, die andere mit einer C=C-Doppelbindung.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie diese Reaktion mit Halbpfeilen und <b>vergleichen</b> Sie den Polymerisationsgrad mit der Rekombination.</span><span class="ab">AB II/III</span></div></div>
+</section>
+<section class="v-karte" id="v6">
+  <div class="v-kopf"><div class="v-nr">V6</div><div><div class="sterne">★</div><h3>Warum Licht nur dünne Schichten härtet</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Harze für den 3D-Druck enthalten neben dem Photoinitiator oft einen Lichtblocker. Das Licht wird auf dem Weg ins Harz schwächer. Die ersten Schichten werden 30 s statt 2,4 s belichtet.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum zu lange Belichtung die feinen Fenster der Kugel „zuwachsen“ lässt, und warum die Bodenschichten länger belichtet werden.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v7">
+  <div class="v-kopf"><div class="v-nr">V7</div><div><div class="sterne">★★</div><h3>Xolographie: drucken ohne Schichten</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Bei der Xolographie (Regehly et al., <i>Nature</i> 2020) härtet das Harz nur dort, wo sich ein UV-Lichtblatt und ein Bild aus sichtbarem Licht kreuzen. Der Photoinitiator wird vom ersten Photon in eine aktive Form geschaltet und erst vom zweiten zum Zerfall in Radikale gebracht. Ganze Bauteile entstehen in Sekunden bis Minuten.</p></div><div class="aufgabe"><span class="b"></span><span><b>Stellen</b> Sie eine Hypothese <b>auf</b>, warum dafür ein Initiator mit zwei Schaltschritten nötig ist, und <b>bewerten</b> Sie Vor- und Nachteile gegenüber dem Schichtdruck.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v8">
+  <div class="v-kopf"><div class="v-nr">V8</div><div><div class="sterne">★</div><h3>Thermoplast oder Duroplast? (Lehrbuch V2)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>PMMA aus alten Autorücklichtern lässt sich durch Erhitzen wieder in MMA zerlegen (Depolymerisation) und recyceln.</p></div><div class="aufgabe"><span class="b"></span><span><b>Planen</b> Sie einen Versuch, mit dem man PMMA aus dem Lehrerversuch und ein Stück der Harzkugel unterscheiden kann (Wärme, Aceton), und <b>erklären</b> Sie, warum sich nur PMMA depolymerisieren lässt.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v9">
+  <div class="v-kopf"><div class="v-nr">V9</div><div><div class="sterne"></div><h3>Sicherung: Lückentext</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Licht spaltet den ________ in Radikale. Im ________ bildet ein Radikal mit einem Elektron der C=C-________ eine Elektronenpaarbindung; das zweite Elektron bleibt als neues ________ zurück. Im ________ wiederholt sich dieser Schritt; beim ________ verbinden sich zwei Radikale. Die kleinste Baueinheit der Kette in Klammern mit <i>n</i> heißt ________. Monomere mit zwei Doppelbindungen knüpfen ein ________: Das Harz härtet zu einem ________ aus, PMMA aus MMA ist ein ________.</p><p><b>Wortspeicher</b> (nicht alle Wörter passen): Disproportionierung · Doppelbindung · Duroplast · Elektronenpaarbindung · Kettenabbruch · Kettenstart · Kettenwachstum · Netzwerk · Photoinitiator · Radikal · Repetiereinheit · Sauerstoff · Thermoplast · Wasserstoffbrücken</p></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Was bedeutet „10K“ beim Drucker?</summary><div class="antwort"><p>Der Bildschirm hat in der langen Richtung etwa 10 000 (genau 9024) Pixel. Auf 153,4 mm ist jedes Pixel rund 17 µm breit, etwa ein Fünftel eines Haares. So fein können die Äste der Schneeflocken in der Ebene werden; nach oben bestimmt die Schichtdicke (0,05 mm) die Auflösung.</p></div></details>
+<details><summary>Warum gerade 405 nm?</summary><div class="antwort"><p>Der Photoinitiator TPO-L absorbiert Licht bis etwa 420 nm. 405 nm ist violettes Licht knapp über dem UV-Bereich: Es zerlegt den Initiator, ist aber energieärmer als UV-B/UV-C, und dafür gibt es günstige, starke LEDs.</p></div></details>
+<details><summary>Das Sicherheitsdatenblatt sagt „in Wasser unlöslich“. Warum ist das Harz trotzdem wasserwaschbar?</summary><div class="antwort"><p>Die Monomere lösen sich nicht wie Zucker, sie lassen sich aber dank ihrer –CH₂–CH₂–O–-Einheiten in Wasser fein verteilen (Emulsion) und abspülen. Das Spülwasser enthält deshalb Harz und darf nicht in den Ausguss.</p></div></details>
+<details><summary>Ist das ausgehärtete Harz giftig?</summary><div class="antwort"><p>Flüssiges Harz kann Allergien auslösen (H317) und die Augen schädigen (H318). Vollständig nachgehärtet sind die Monomere zu einem Netz verbunden; deshalb erst nach dem Nachhärten anfassen. Als Spielzeug für kleine Kinder oder für Lebensmittel ist es trotzdem nicht gedacht.</p></div></details>
+<details><summary>Ist der Druck jetzt PMMA oder nicht?</summary><div class="antwort"><p>Nein. PMMA entsteht aus MMA, einem Monomer mit einer Doppelbindung. Das Harz enthält nur Monomere mit zwei Doppelbindungen und härtet zu einem vernetzten Polyacrylat aus, einem Duroplast. Der Mechanismus ist aber derselbe: radikalische Polymerisation.</p></div></details>
+</div>
+
+<footer>
+  Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · 20 Schneeflocken aus Licht · Vertiefung und Hilfen<br>
+  Elemente Chemie Oberstufe, Klett, Kap. 10.2 (S. 314–317); Anycubic, Photon Mono 4 (Herstellerangaben) und Sicherheitsdatenblatt Water-Wash Resin 2.0 (Rev. 2.0, 25.02.2025); Anycubic, Wash & Cure 3; Regehly et al., <i>Nature</i> 588 (2020) 620; Decker, <i>Macromol. Rapid Commun.</i> 23 (2002) 1067. Visualisierung: Modell, keine Simulation; Reichweiten und Zeiten gewählt.
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){
+var root = document.getElementById('k20'), cv = document.getElementById('k20-c'), c = cv.getContext('2d');
+var W = cv.width, H = cv.height, LUFT = 34;
+var art = 'di', mitO2 = true, licht = 0, dunkel = 0, mol = [], ini = [], o2 = [], bind = [], abbr = 0, eltern = [];
+function rnd(a, b){ return a + Math.random() * (b - a); }
+function neu(){
+  mol = []; ini = []; o2 = []; bind = []; abbr = 0; licht = 0; dunkel = 0;
+  var n = art === 'di' ? 150 : 230;
+  for (var i = 0; i < n; i++){
+    var m = {x: rnd(20, W - 20), y: rnd(LUFT + 14, H - 14), w: rnd(0, 6.28), fest: false, enden: []};
+    var k = art === 'di' ? 2 : 1;
+    for (var j = 0; j < k; j++) m.enden.push({frei: true, rad: false, tot: false});
+    mol.push(m);
+  }
+  for (var i = 0; i < 14; i++) ini.push({x: rnd(30, W - 30), y: rnd(LUFT + 20, H - 20), zerfallen: false});
+  if (mitO2) for (var i = 0; i < 16; i++) o2.push({x: rnd(10, W - 10), y: rnd(LUFT + 2, LUFT + 46), frei: true});
+  eltern = mol.map(function(_, i){ return i; });
+}
+function wurzel(i){ while (eltern[i] !== i){ eltern[i] = eltern[eltern[i]]; i = eltern[i]; } return i; }
+function vereine(a, b){ a = wurzel(a); b = wurzel(b); if (a !== b) eltern[a] = b; }
+function ende(m, j){ // Position eines C=C-Endes
+  if (m.enden.length === 1) return {x: m.x, y: m.y};
+  var s = j === 0 ? -1 : 1;
+  return {x: m.x + s * 9 * Math.cos(m.w), y: m.y + s * 9 * Math.sin(m.w)};
+}
+function radikale(){ var r = []; mol.forEach(function(m, i){ m.enden.forEach(function(e, j){ if (e.rad && !e.tot) r.push([i, j]); }); }); ini.forEach(function(p){ if (p.rad) r.push(p); }); return r; }
+function schritt(dt){
+  // Bewegung: freie Moleküle zittern, eingebaute sind fixiert
+  mol.forEach(function(m){ if (!m.fest){ m.x += rnd(-1, 1) * 140 * dt; m.y += rnd(-1, 1) * 140 * dt; m.w += rnd(-1, 1) * 2 * dt;
+    m.x = Math.max(10, Math.min(W - 10, m.x)); m.y = Math.max(LUFT + 8, Math.min(H - 8, m.y)); } });
+  o2.forEach(function(o){ if (o.frei){ o.x += rnd(-1, 1) * 50 * dt; o.y += rnd(-1, 1) * 50 * dt; o.y = Math.max(LUFT + 2, Math.min(LUFT + 60, o.y)); o.x = Math.max(6, Math.min(W - 6, o.x)); } });
+  // Licht: Initiator zerfällt in zwei Radikale (Startradikale „R·“ als eigene Teilchen)
+  if (licht <= 0) dunkel += dt; else dunkel = 0;
+  if (licht > 0){
+    licht -= dt;
+    ini.forEach(function(p){ if (!p.zerfallen && Math.random() < 0.9 * dt){ p.zerfallen = true;
+      p.kinder = [{x: p.x - 6, y: p.y, rad: true, start: true}, {x: p.x + 6, y: p.y, rad: true, start: true}]; } });
+    // Nachschub an Initiator (gelöst im ganzen Harz) für lange Belichtung
+    if (Math.random() < 0.6 * dt) ini.push({x: rnd(30, W - 30), y: rnd(LUFT + 20, H - 20), zerfallen: false});
+  }
+  var starts = []; ini.forEach(function(p){ if (p.kinder) p.kinder.forEach(function(k){ if (k.rad) starts.push(k); }); });
+  // Startradikale suchen ein Monomer
+  starts.forEach(function(s){
+    if (!s.rad) return;
+    s.x += rnd(-1, 1) * 30 * dt; s.y += rnd(-1, 1) * 30 * dt;
+    if (fang(s)) return;
+    var t = naechstesEnde(s.x, s.y, 26, -1);
+    if (t && Math.random() < 4 * dt){
+      var m = mol[t[0]], e = m.enden[t[1]];
+      e.frei = false; m.fest = true; s.rad = false;
+      bind.push({a: {x: s.x, y: s.y}, b: [t[0], t[1]], neu: 1});
+      radikalAnMolekuel(t[0], t[1]);
+    }
+  });
+  // Kettenenden (Radikale am Molekül) wachsen oder brechen ab
+  mol.forEach(function(m, i){ m.enden.forEach(function(e, j){
+    if (!e.rad || e.tot) return;
+    var p = ende(m, j);
+    if (fang({x: p.x, y: p.y, rad: true, ziel: e})) return;
+    // Abbruch: anderes Radikal in der Nähe
+    var r2 = null;
+    mol.forEach(function(m2, i2){ m2.enden.forEach(function(e2, j2){ if (r2 || i2 === i || !e2.rad || e2.tot) return; var q = ende(m2, j2); if (Math.hypot(q.x - p.x, q.y - p.y) < 30) r2 = [i2, j2]; }); });
+    if (r2 && Math.random() < 2.5 * dt){ e.rad = false; mol[r2[0]].enden[r2[1]].rad = false; abbr++; bind.push({b: [r2[0], r2[1]], c: [i, j], neu: 1}); vereine(i, r2[0]); return; }
+    var t = naechstesEnde(p.x, p.y, 46, i);
+    if (t && Math.random() < 6.0 * dt){
+      e.rad = false; var m2 = mol[t[0]]; m2.enden[t[1]].frei = false; m2.fest = true;
+      bind.push({b: [t[0], t[1]], c: [i, j], neu: 1}); vereine(i, t[0]);
+      radikalAnMolekuel(t[0], t[1]);
+    }
+  }); });
+  bind.forEach(function(b){ if (b.neu > 0) b.neu -= dt * 0.8; });
+}
+function radikalAnMolekuel(i, j){
+  // Das ungepaarte Elektron sitzt danach an dem C-Atom des gerade eingebauten Endes (Kettenende = dieses Ende)
+  mol[i].enden[j].rad = true;
+}
+function fang(r){
+  if (!mitO2) return false;
+  for (var k = 0; k < o2.length; k++){ var o = o2[k]; if (!o.frei) continue;
+    if (Math.hypot(o.x - r.x, o.y - r.y) < 18 && Math.random() < 0.5){
+      o.frei = false; if (r.ziel){ r.ziel.rad = false; r.ziel.tot = true; } else r.rad = false; abbr++; o.x = r.x; o.y = r.y - 6; return true; } }
+  return false;
+}
+function naechstesEnde(x, y, rmax, ohne){
+  var best = null, bd = rmax;
+  mol.forEach(function(m, i){ if (i === ohne) return; m.enden.forEach(function(e, j){ if (!e.frei) return; var q = ende(m, j); var d = Math.hypot(q.x - x, q.y - y); if (d < bd){ bd = d; best = [i, j]; } }); });
+  return best;
+}
+function zeichne(){
+  c.clearRect(0, 0, W, H);
+  c.fillStyle = '#eaf3fb'; c.fillRect(0, 0, W, LUFT); c.fillStyle = '#5a6b7a'; c.font = '12px system-ui'; c.fillText('Luft (O₂)', 8, 20);
+  if (licht > 0){ c.fillStyle = 'rgba(140,80,220,.10)'; c.fillRect(0, LUFT, W, H - LUFT); c.fillStyle = '#6c2a8c'; c.fillText('Licht 405 nm an', W - 110, 20); }
+  // Bindungen
+  bind.forEach(function(b){
+    var p = b.a ? b.a : null; var q = ende(mol[b.b[0]], b.b[1]);
+    if (b.c) p = ende(mol[b.c[0]], b.c[1]);
+    c.strokeStyle = b.neu > 0 ? '#c0392b' : '#9a6a12'; c.lineWidth = b.neu > 0 ? 3 : 2.2;
+    c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+  });
+  // Moleküle
+  mol.forEach(function(m){
+    if (m.enden.length === 2){ var a = ende(m, 0), b = ende(m, 1); c.strokeStyle = m.fest ? '#9a6a12' : '#d4a02a'; c.lineWidth = 2; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
+    m.enden.forEach(function(e, j){ var p = ende(m, j);
+      c.fillStyle = e.frei ? '#e0a92e' : '#9a6a12'; c.beginPath(); c.arc(p.x, p.y, 4.4, 0, 7); c.fill();
+      if (e.rad && !e.tot){ c.fillStyle = '#c0392b'; c.beginPath(); c.arc(p.x + 5, p.y - 5, 3.2, 0, 7); c.fill(); }
+      if (e.tot){ c.fillStyle = '#6c2a8c'; c.beginPath(); c.arc(p.x + 5, p.y - 5, 3, 0, 7); c.fill(); }
+    });
+  });
+  ini.forEach(function(p){
+    if (!p.zerfallen){ c.fillStyle = '#2e7d4f'; c.beginPath(); c.arc(p.x - 4, p.y, 3.6, 0, 7); c.arc(p.x + 4, p.y, 3.6, 0, 7); c.fill(); }
+    if (p.kinder) p.kinder.forEach(function(k){ if (k.rad){ c.fillStyle = '#2e7d4f'; c.beginPath(); c.arc(k.x, k.y, 3.6, 0, 7); c.fill(); c.fillStyle = '#c0392b'; c.beginPath(); c.arc(k.x + 4, k.y - 4, 3, 0, 7); c.fill(); } });
+  });
+  o2.forEach(function(o){ c.fillStyle = o.frei ? '#8e5bb5' : '#6c2a8c'; c.beginPath(); c.arc(o.x - 3, o.y, 3, 0, 7); c.arc(o.x + 3, o.y, 3, 0, 7); c.fill(); });
+}
+function werte(){
+  var ges = 0, um = 0; mol.forEach(function(m){ m.enden.forEach(function(e){ ges++; if (!e.frei) um++; }); });
+  var r = 0; mol.forEach(function(m){ m.enden.forEach(function(e){ if (e.rad && !e.tot) r++; }); });
+  ini.forEach(function(p){ if (p.kinder) p.kinder.forEach(function(k){ if (k.rad) r++; }); });
+  var groesse = {}; mol.forEach(function(m, i){ if (m.fest){ var w = wurzel(i); groesse[w] = (groesse[w] || 0) + 1; } });
+  var g = 1; for (var k in groesse) g = Math.max(g, groesse[k]);
+  document.getElementById('k20-u').textContent = Math.round(100 * um / ges) + ' %';
+  document.getElementById('k20-r').textContent = r;
+  document.getElementById('k20-a').textContent = abbr;
+  document.getElementById('k20-g').textContent = g + ' von ' + mol.length;
+  return {um: um / ges, r: r, g: g};
+}
+function status(w){
+  if (w.um === 0 && licht <= 0) return 'Noch dunkel: Die Monomere bewegen sich, aber nichts reagiert. Ohne Radikale keine Polymerisation.';
+  if (licht > 0) return 'Licht spaltet den Photoinitiator (grün) in zwei Radikale. Jedes Radikal bildet mit <b>einem</b> Elektron einer C=C-Doppelbindung eine neue Bindung (rot); das ungepaarte Elektron sitzt danach am neuen Kettenende.';
+  if (w.r > 0 && dunkel < 3) return 'Auch ohne Licht wachsen vorhandene Radikale noch kurz weiter, bis sie auf ein anderes Radikal treffen (Kettenabbruch)' + (mitO2 ? ' oder oben von O₂ abgefangen werden.' : '.');
+  var rest = w.r > 0 ? ' Einige Radikale sitzen jetzt eingeklemmt an Kettenenden ohne erreichbare Doppelbindung fest.' : '';
+  if (art === 'di') return rest + ' ' + (w.g > mol.length * 0.4 ? 'Viele Moleküle hängen über ihre zweite Doppelbindung an mehreren Ketten: ein zusammenhängendes <b>Netz</b> (Duroplast). Oben, wo O₂ Radikale abfängt, bleiben mehr offene Doppelbindungen: die klebrige Schicht.' : 'Noch kein durchgehendes Netz: Belichten Sie weiter oder härten Sie nach.');
+  return rest + ' Mit MMA entstehen nur einzelne, unverbundene <b>Ketten</b>: Jedes Molekül hat nur eine Doppelbindung und wird nur in eine Kette eingebaut (Thermoplast PMMA).';
+}
+root.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click', function(){ art = b.dataset.m;
+  root.querySelectorAll('[data-m]').forEach(function(x){ x.classList.toggle('an', x === b); }); neu(); }); });
+root.querySelectorAll('[data-o]').forEach(function(b){ b.addEventListener('click', function(){ mitO2 = b.dataset.o === '1';
+  root.querySelectorAll('[data-o]').forEach(function(x){ x.classList.toggle('an', x === b); }); neu(); }); });
+document.getElementById('k20-schicht').addEventListener('click', function(){ licht = 2.4; });
+document.getElementById('k20-nach').addEventListener('click', function(){ licht = 10; });
+document.getElementById('k20-neu').addEventListener('click', neu);
+neu();
+var letzt = performance.now(), sichtbar = true;
+if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ sichtbar = e[0].isIntersecting; }).observe(root);
+function lauf(jetzt){
+  var dt = Math.min(.05, (jetzt - letzt) / 1000); letzt = jetzt;
+  if (sichtbar){ schritt(dt); zeichne(); var w = werte(); document.getElementById('k20-s').innerHTML = status(w); }
+  requestAnimationFrame(lauf);
+}
+requestAnimationFrame(lauf);
+})();
+
+</script>
+</body>
+</html>
