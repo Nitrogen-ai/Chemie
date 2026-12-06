@@ -37,6 +37,9 @@ button { cursor: pointer; }
 .course:hover { border-color: var(--blue); transform: translateY(-2px); }
 .course b { display: block; font-size: 1.7rem; }
 .course span { color: var(--dim); font-size: 0.95rem; }
+.course .warn { display: block; color: var(--amber); font-size: 0.85rem; margin-top: 0.3rem; font-weight: 700; }
+.nonames { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-top: 1rem; background: rgba(233, 176, 59, 0.12); border: 1px solid var(--amber); border-radius: 0.8rem; padding: 0.8rem 1rem; }
+.nonames p { flex: 1; min-width: 18rem; line-height: 1.45; }
 .course .own { display: block; color: #7ee0b0; font-size: 0.85rem; margin-top: 0.3rem; }
 .course .saved { display: block; color: var(--amber); font-size: 0.85rem; margin-top: 0.3rem; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.3rem; margin-top: 1.2rem; }
@@ -193,6 +196,11 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
     <h1 id="startTitle"></h1>
     <p class="goal" id="startGoal"></p>
     <div class="courses" id="courses"></div>
+    <div class="nonames hidden" id="nonames">
+      <p><b>Diese Online-Fassung enthält keine Namen</b> (öffentliche Seite). Kursliste einmal als .csv einlesen, z. B. Vornamen_Klassen.csv oder Schuelerliste_Chemie_LK.csv. Sie bleibt in diesem Browser gespeichert und gilt für alle Live-Abfragen mit demselben Kursnamen. Die iCloud-Fassung der Seite hat die Namen schon drin.</p>
+      <select id="quickCourse" aria-label="Kurs für die Liste"></select>
+      <label class="btn primary" style="cursor:pointer">📄 Kursliste (.csv) einlesen<input type="file" id="quickFile" accept=".csv,.txt,text/csv,text/plain" hidden></label>
+    </div>
 
     <div class="panel">
       <h2>📷 Kamera</h2>
@@ -1721,7 +1729,7 @@ var QUIZ = {
     var keys = Object.keys(QUIZ.courses); Object.keys(ownLists()).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
     keys.forEach(function (k) {
       var base = QUIZ.courses[k], loc = localNames(k), full;
-      if (loc && loc.length) full = loc.slice();
+      if (loc && loc.length) { full = loc.slice(); if (typeof base === "number") while (full.length < base) full.push(""); }
       else if (typeof base === "number") { full = []; for (var j = 0; j < base; j++) full.push(""); }
       else full = (base || []).slice();
       full = full.slice(0, 40).map(function (n, i) { return n && n.trim() ? n.trim() : "Karte " + (i + 1); });
@@ -1755,7 +1763,7 @@ var QUIZ = {
     if (!rows.length) return [];
     var h = rows[0].map(function (x) { return x.toLowerCase(); });
     var find = function (re) { for (var j = 0; j < h.length; j++) if (re.test(h[j])) return j; return -1; };
-    var iV = find(/^(vorname|rufname|first ?name|given)/), iN = find(/^(nachname|familienname|last ?name|surname)/);
+    var iV = find(/(vorname|rufname|first ?name|given)/), iN = find(/(nachname|familienname|zuname|last ?name|surname)/);
     var iName = find(/^(name|schüler|schueler|student|person)/), iNr = find(/^(nr\.?|nummer|karte|no\.?|#)$/);
     var header = iV >= 0 || iN >= 0 || iName >= 0 || iNr >= 0;
     var body = header ? rows.slice(1) : rows;
@@ -1798,6 +1806,17 @@ var QUIZ = {
     };
     rd.readAsText(f, "utf-8");
     this.value = "";
+  });
+  $("quickFile").addEventListener("change", function () {
+    var f = this.files && this.files[0], k = $("quickCourse").value; if (!f || !k) return;
+    this.value = "";
+    f.text().then(function (txt) {
+      var list = parseCSV(txt);
+      if (!list.length) { toast("Keine Namen in der Datei gefunden"); return; }
+      var o = ownLists(); o[k] = list.slice(0, 40); saveOwn(o);
+      buildCourses(); renderCourses(); fillNamesPanel(k);
+      toast(k + ": " + o[k].filter(Boolean).length + " Namen aus " + f.name + " übernommen");
+    });
   });
   function useCSV(txt, fname) {
     var list = parseCSV(txt);
@@ -1862,9 +1881,15 @@ var QUIZ = {
           if (n) info = '<span class="saved">Gespeichert: ' + n + " von " + QUIZ.questions.length + " Fragen · " + new Date(o.updated).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) + "</span>";
         }
       } catch (e) {}
-      h += '<button class="course" data-course="' + esc(k) + '"><b>' + esc(k) + "</b><span>" + COURSES[k].length + " Personen · Karten 1–" + COURSES[k].length + "</span>" + (COURSES[k].own ? '<span class="own">eigene Namensliste</span>' : "") + info + "</button>";
+      var noNames = COURSES[k].every(function (p) { return /^Karte \d+$/.test(p.full); });
+      h += '<button class="course" data-course="' + esc(k) + '"><b>' + esc(k) + "</b><span>" + COURSES[k].length + " Personen · Karten 1–" + COURSES[k].length + "</span>" + (COURSES[k].own ? '<span class="own">eigene Namensliste</span>' : "") + (noNames ? '<span class="warn">noch ohne Namen</span>' : "") + info + "</button>";
     });
     $("courses").innerHTML = h;
+    var missing = Object.keys(COURSES).filter(function (k) { return COURSES[k].every(function (p) { return /^Karte \d+$/.test(p.full); }); });
+    $("nonames").classList.toggle("hidden", !missing.length);
+    var keep = $("quickCourse").value;
+    $("quickCourse").innerHTML = missing.map(function (k) { return '<option value="' + esc(k) + '">' + esc(k) + "</option>"; }).join("");
+    if (missing.indexOf(keep) >= 0) $("quickCourse").value = keep;
     if ($("namesCourse").value !== NEW) fillNamesPanel($("namesCourse").value || null);
   }
   $("courses").addEventListener("click", function (e) {
