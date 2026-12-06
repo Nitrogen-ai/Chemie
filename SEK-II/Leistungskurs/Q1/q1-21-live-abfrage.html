@@ -207,6 +207,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
       <div class="row">
         <select id="camSelect" aria-label="Kamera wählen"><option value="">Standardkamera</option></select>
         <button class="btn" id="btnTest">Kamera testen</button>
+        <button class="btn" id="btnCamSwitch2" title="Kamera wechseln">🔄 Wechseln</button>
         <span class="small" id="camInfo">Noch nicht gestartet.</span>
       </div>
       <div class="row">
@@ -256,6 +257,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
       <button class="btn" id="btnPrev" title="Vorige Frage (←)" aria-label="Vorige Frage">◀</button>
       <button class="btn" id="btnNext" title="Nächste Frage (→)" aria-label="Nächste Frage">▶</button>
       <button class="btn" id="btnScan" title="Scan starten/stoppen (S)">📷 Scannen</button>
+      <button class="btn" id="btnCamSwitch" title="Kamera wechseln, z. B. Front- und Rückkamera am Tablet (C)">🔄 Kamera</button>
       <button class="btn" id="btnReveal" title="Auflösen (R)">✓ Auflösen</button>
       <button class="btn" id="btnNames" title="Antworten bei den Namen zeigen (N)">👥 Namen</button>
       <button class="btn" id="btnChart" title="Balkendiagramm der Antworten (G)">📶 Diagramm</button>
@@ -315,6 +317,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
     <span><kbd>G</kbd></span><span>Balkendiagramm der Antworten (vor dem Auflösen ohne Markierung der Lösung)</span>
     <span><kbd>E</kbd></span><span>Erklärung einblenden</span>
     <span><kbd>K</kbd></span><span>Kamerabild groß / klein / aus</span>
+    <span><kbd>C</kbd></span><span>Kamera wechseln (Front-/Rückkamera)</span>
     <span><kbd>Ü</kbd> <kbd>O</kbd></span><span>Übersicht aller Fragen</span>
     <span><kbd>F</kbd></span><span>Vollbild</span>
     <span><kbd>⌂</kbd> <kbd>Q</kbd></span><span>zurück zur Kurswahl (Ergebnisse bleiben gespeichert)</span>
@@ -1842,7 +1845,7 @@ var QUIZ = {
 
   /* ---------------------------------------------------------- Zustand */
   var OPT_KEY = "liveabfrage:optionen";
-  var opts = { cam: "", auto: false, zoom: true };
+  var opts = { cam: "", face: "", auto: false, zoom: true };
   try { Object.assign(opts, JSON.parse(localStorage.getItem(OPT_KEY) || "{}")); } catch (e) {}
   function saveOpts() { try { localStorage.setItem(OPT_KEY, JSON.stringify(opts)); } catch (e) {} }
 
@@ -2118,6 +2121,7 @@ var QUIZ = {
     else if (k === "q" || k === "Q") goHome();
     else if (k === "z" || k === "Z" || k === " ") { setZoom(!zoomed); e.preventDefault(); }
     else if (k === "k" || k === "K") cycleCam();
+    else if (k === "c" || k === "C") switchCamera();
     else if (k === "f" || k === "F") toggleFull();
     else if (k === "Ü" || k === "ü" || k === "o" || k === "O") showOverview();
   });
@@ -2153,7 +2157,7 @@ var QUIZ = {
     }).catch(function () {});
   }
   $("camSelect").addEventListener("change", function () {
-    opts.cam = this.value; saveOpts();
+    opts.cam = this.value; opts.face = ""; saveOpts();
     if (camera.stream) { camera.stream.getTracks().forEach(function (t) { t.stop(); }); camera.stream = null; startCamera(); }
   });
 
@@ -2165,7 +2169,9 @@ var QUIZ = {
       camText(m); $("camInfo").textContent = m; return Promise.reject(new Error("no-media"));
     }
     var c = { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } };
+    var touch = (navigator.maxTouchPoints || 0) > 1;
     if (opts.cam) c.deviceId = { exact: opts.cam };
+    else if (opts.face || touch) c.facingMode = { ideal: opts.face || "environment" };
     camText("Kamera startet …");
     return navigator.mediaDevices.getUserMedia({ video: c, audio: false }).catch(function (err) {
       if (opts.cam) { opts.cam = ""; saveOpts(); return navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }); }
@@ -2179,11 +2185,13 @@ var QUIZ = {
       camera.w = v.videoWidth; camera.h = v.videoHeight;
       $("cam").style.aspectRatio = camera.w + " / " + camera.h;
       camText("");
-      var label = (stream.getVideoTracks()[0] || {}).label || "Kamera";
+      var tr = stream.getVideoTracks()[0] || {}, label = tr.label || "Kamera";
+      camera.deviceId = (tr.getSettings && tr.getSettings().deviceId) || "";
       $("camInfo").textContent = label + " · " + camera.w + " × " + camera.h + (camera.h < 1000 ? " (für große Räume besser 1080p)" : "");
       listCameras();
       if (!camera.worker && camera.worker !== false) camera.worker = makeWorker() || false;
-      requestAnimationFrame(loop);
+      var gen = camera.gen = (camera.gen || 0) + 1;
+      requestAnimationFrame(function () { loop(gen); });
       return stream;
     }).catch(function (err) {
       var m = err && err.name === "NotAllowedError" ? "Kamerazugriff wurde abgelehnt. In der Adressleiste erlauben und neu laden." :
@@ -2193,9 +2201,9 @@ var QUIZ = {
     });
   }
 
-  function loop() {
-    if (!camera.stream) return;
-    requestAnimationFrame(loop);
+  function loop(gen) {
+    if (!camera.stream || gen !== camera.gen) return;
+    requestAnimationFrame(function () { loop(gen); });
     if (camera.busy && performance.now() - camera.t0 > 3000) { camera.worker = null; camera.busy = false; }
     if (camera.busy || !(scanning || camera.testing)) return;
     var v = $("video"); if (v.readyState < 2) return;
@@ -2255,6 +2263,31 @@ var QUIZ = {
     });
   }
 
+  /* Kamera wechseln: reihum durch alle Kameras; ohne Geräteliste zwischen Rück- und Frontkamera */
+  function switchCamera() {
+    var go = function () {
+      return navigator.mediaDevices.enumerateDevices().then(function (devs) {
+        var cams = devs.filter(function (d) { return d.kind === "videoinput" && d.deviceId; });
+        if (camera.stream) { camera.stream.getTracks().forEach(function (t) { t.stop(); }); camera.stream = null; }
+        if (cams.length >= 2) {
+          var i = cams.findIndex(function (d) { return d.deviceId === camera.deviceId; });
+          var next = cams[(i + 1) % cams.length]; opts.cam = next.deviceId; opts.face = "";
+        } else {
+          opts.cam = ""; opts.face = opts.face === "user" ? "environment" : "user";
+        }
+        saveOpts();
+        return startCamera().then(function (stream) {
+          var tr = stream.getVideoTracks()[0] || {};
+          toast("Kamera: " + (tr.label || (opts.face === "user" ? "Frontkamera" : "Rückkamera")));
+          listCameras();
+        });
+      });
+    };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { toast("Kamerawechsel wird hier nicht unterstützt"); return; }
+    (camera.stream ? go() : startCamera().then(go)).catch(function () {});
+  }
+  $("btnCamSwitch").addEventListener("click", switchCamera);
+  $("btnCamSwitch2").addEventListener("click", switchCamera);
   function startScan() {
     startCamera().then(function () {
       scanning = true; confirm = {};
