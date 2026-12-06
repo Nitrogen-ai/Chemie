@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein leeres Orbital – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q1 · Sitzung 21 · erzeugt von Q1/_Werkzeuge/hilfenseiten/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="q1-vertiefung-und-hilfen.html">← alle Sitzungen</a>
+    <div class="kurs">Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · Sitzung 21</div>
+    <h1>Vertiefung und Hilfen: Ein leeres Orbital – Vinylchlorid aus Ethin, elektrophile Addition</h1>
+    <p>Zum Einstieg ein Kationen-Vergleich: Welche Nachbarbindungen und Elektronenpaare füllen das leere p-Orbital am C<sup>+</sup>? Er knüpft an die Orbitalbilder zur Radikalstabilisierung aus Sitzung 20 an. Nach Aufgabe 3: der Mechanismus als Orbital-Simulation (Karte A3). Hilfen zu den Aufgaben nur bei Bedarf und stufenweise aufdecken.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">Simulation A3</a><a class="v" href="#v2">V1 Carbid-Route</a><a class="v" href="#v3">V2 Ethen-Route</a><a class="v" href="#v4">V3 Markownikow</a><a class="v" href="#v5">V4 Bromwasser</a><a class="v" href="#v6">V5 Peroxid-Effekt</a><a class="v" href="#v7">Sicherung</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.k21{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:0 0 18px}
+.k21 h3{margin:.2em 0 .4em;font-size:1.05em}
+.k21-k{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.k21-k button{font:inherit;font-size:.88em;padding:5px 11px;border:1px solid #b9c4cf;border-radius:14px;background:#fff;cursor:pointer}
+.k21-k button.an{background:#2a7ab8;color:#fff;border-color:#2a7ab8}
+.k21-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;font-size:.9em}
+.k21-g div{background:#fff;border:1px solid #e1e6ec;border-radius:6px;padding:6px 8px}
+.k21-g b{display:block;font-size:.82em;color:#5b6a78;font-weight:normal}
+.k21-bar{height:12px;border-radius:6px;background:#e7edf3;margin-top:8px;overflow:hidden}
+.k21-bar i{display:block;height:100%;background:#2a7ab8;transition:width .35s}
+.k21-t{font-size:.92em;line-height:1.45;margin-top:8px}
+.k21-f{font-size:1.15em;margin:4px 0 0}
+</style>
+<div class="k21" id="k21">
+  <h3>Kationen-Vergleich: Wer füllt das leere p-Orbital?</h3>
+  <p style="margin-top:0">Wählen Sie ein Carbokation. Angezeigt werden die Elektronen im p-Orbital am C<sup>+</sup>, die Nachbarbindungen für die Hyperkonjugation, ob ein freies Elektronenpaar mesomer stabilisiert und welche induktiven Effekte wirken. Achtung: Den +I-Effekt der Alkylgruppen nennt das Lehrbuch für dieselbe Stabilisierung, die im Orbitalbild Hyperkonjugation heißt; nicht doppelt zählen. Das −I des Cl ist dagegen ein eigener Effekt. Der Balken zeigt nur die Tendenz.</p>
+  <div class="k21-k" id="k21-k"></div>
+  <div class="k21-f" id="k21-f"></div>
+  <div class="k21-g">
+    <div><b>Elektronen im p-Orbital</b><span id="k21-p"></span></div>
+    <div><b>C–H-Bindungen am Nachbar-C</b><span id="k21-h"></span></div>
+    <div><b>Mesomerie (+M)</b><span id="k21-m"></span></div>
+    <div><b>Induktive Effekte (±I)</b><span id="k21-i"></span></div>
+    <div><b>Einordnung</b><span id="k21-o"></span></div>
+  </div>
+  <div class="k21-bar"><i id="k21-b"></i></div>
+  <div class="k21-t" id="k21-t"></div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1</h3><div class="zu">Radikal und Kation</div>
+    <div class="stufe">Zählen Sie die Elektronen im p-Orbital am rechten C-Atom: beim Radikal …, beim Kation ….</div><div class="stufe">Welche Bindung in Abb. 1 steht parallel zum p-Orbital? Ihr Elektronenpaar kann ein wenig in das Nachbarorbital „hineinragen“. Wo ist die Lücke größer, beim Radikal oder beim Kation?</div><div class="stufe">Abb. 2 links: Das Cl sitzt direkt am C<sup>+</sup> und hat freie Elektronenpaare, eines davon in einem p-Orbital parallel zum leeren p-Orbital. Rechts: Wie weit ist das Cl vom C<sup>+</sup> entfernt?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2a</h3><div class="zu">Vergleich mit Sitzung 20</div>
+    <div class="stufe">Lehrbuch Kap. 8.11 (Fachmethode: Reaktionsmechanismen im Vergleich) ordnet die Mechanismen nach Merkmalen. Lesen Sie Kap. 8.9 mit zwei Farben: alles zum ersten Schritt (Elektrophil) und alles zum zweiten Schritt (Nucleophil). Das Lehrbuch schreibt „Carbo-Kation“.</div><div class="stufe">Wer bekommt bei der Spaltung der H–Cl-Bindung das Elektronenpaar? Wie heißt diese Art der Spaltung, und welcher Pfeil gehört dazu?</div><div class="stufe">Bei der Polymerisation entstand nach jedem Schritt wieder ein Radikal (Kette). Entsteht nach dem zweiten Schritt hier wieder ein Kation?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2b</h3><div class="zu">Addition oder Substitution</div>
+    <div class="stufe">Prüfen Sie zuerst: Hat das Edukt eine Mehrfachbindung, die kleiner wird?</div><div class="stufe">Entsteht neben dem Hauptprodukt ein zweites Produkt (HCl, HBr)? Dann wurde ein Atom ausgetauscht.</div><div class="stufe">Achtung beim Benzol: Der Ring hat zwar Doppelbindungen, bleibt aber erhalten.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2c</h3><div class="zu">Markownikow und induktive Effekte</div>
+    <div class="stufe">Suchen Sie im Lehrbuch Kap. 8.9 die Markownikow-Regel und ihre Begründung: Welches Carbo-Kation entsteht bevorzugt, und warum ist es stabiler?</div><div class="stufe">Das Lehrbuch erklärt die Stabilisierung durch Alkylgruppen mit dem +I-Effekt: Sie schieben Elektronendichte zum C<sup>+</sup>. Im Orbitalbild (Abb. 1) ist das die Hyperkonjugation. Das ist kein zusätzlicher Effekt, sondern dieselbe Stabilisierung in einem anderen Modell. Ein Cl-Atom zieht dagegen über die σ-Bindung Elektronen ab: −I-Effekt, ein eigener Effekt.</div><div class="stufe">Gehen Sie für Kation A und Kation B (Abb. 2) die drei Effekte durch: Hyperkonjugation/+I, Mesomerie/+M, −I. Welche wirken wo? Kontrolle: Simulation unten, Schritt 3.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3</h3><div class="zu">Pfeile setzen</div>
+    <div class="stufe">Pfeile beginnen immer an Elektronen: an einer Bindung oder einem freien Elektronenpaar, nie an einem Atom oder an H<sup>+</sup>.</div><div class="stufe">Schritt 1: ein Pfeil von der Dreifachbindung zum H, ein Pfeil von der H–Cl-Bindung zum Cl. Zeichnen Sie im Produkt die Ladungen ein.</div><div class="stufe">Schritt 3: Setzen Sie das H einmal an das CH<sub>2</sub>-Ende (Weg A, linke Hälfte), einmal an das CHCl-Ende (Weg B, rechte Hälfte). Wo sitzt dann das C<sup>+</sup>? Tragen Sie die Effekte ein: +I der CH<sub>3</sub>-Gruppe (Pfeilspitze auf der σ-Bindung zum C<sup>+</sup>), −I des Cl (Pfeilspitze zum Cl), +M des Cl nur, wenn es direkt am C<sup>+</sup> sitzt. Welches Kation liegt energetisch tiefer?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">A3</div><div><div class="sterne"></div><h3>Aufgabe 3 als Orbital-Simulation: fünf Schritte</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Erst die Formelfelder auf dem Blatt ausfüllen, dann hier vergleichen. Wählen Sie einen Schritt und ziehen Sie den Regler von „vorher“ nach „nachher“ (oder ▶). Beobachten Sie, welche Orbitale überlappen, welche leer werden und welche Überlappung wieder verschwindet. In Schritt 3 und 4 schalten Sie zwischen Weg A (Markownikow) und Weg B (Anti-Markownikow) um und blenden die Effekte einzeln ein und aus. Schemazeichnung: Abstände und Winkel sind nicht maßstäblich.</p></div>
+<style>
+.s21{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:8px 0 4px}
+.s21-k{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.s21 button{font:inherit;font-size:.86em;padding:5px 10px;border:1px solid #b9c4cf;border-radius:14px;background:#fff;cursor:pointer}
+.s21 button.an{background:#2a7ab8;color:#fff;border-color:#2a7ab8}
+.s21-svg{width:100%;height:auto;background:#fff;border:1px solid #e1e6ec;border-radius:8px;display:block}
+.s21-reg{display:flex;align-items:center;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+.s21-reg input[type=range]{flex:1;min-width:180px}
+.s21-reg .lab{font-size:.82em;color:#5b6a78}
+.s21-opt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86em;margin:4px 0}
+.s21-opt label{cursor:pointer}
+.s21-t{font-size:.92em;line-height:1.5;margin-top:8px;min-height:4.5em}
+.s21-bil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:.86em}
+.s21-bil>div{background:#fff;border:1px solid #e1e6ec;border-radius:6px;padding:6px 8px}
+.s21-bil b{display:block;margin-bottom:3px}
+.s21-bar{height:10px;border-radius:5px;background:#e7edf3;margin-top:5px;overflow:hidden}
+.s21-bar i{display:block;height:100%;background:#2a7ab8;transition:width .3s}
+.s21-bil .plus{color:#2e7d32}.s21-bil .minus{color:#c0392b}
+@media (max-width:640px){.s21-bil{grid-template-columns:1fr}}
+</style>
+<div class="s21" id="s21">
+  <div class="s21-k" id="s21-schritte"></div>
+  <svg class="s21-svg" id="s21-svg" viewBox="0 0 660 330" role="img" aria-label="Orbitalbild des aktuellen Mechanismusschritts"></svg>
+  <div class="s21-reg">
+    <button type="button" id="s21-play">▶ Abspielen</button>
+    <span class="lab">vorher</span><input type="range" id="s21-t" min="0" max="100" value="0" aria-label="Reaktionsfortschritt"><span class="lab">nachher</span>
+  </div>
+  <div class="s21-opt" id="s21-opt">
+    <span id="s21-wege"><button type="button" data-weg="A" class="an">Weg A: H⁺ an CH₂</button> <button type="button" data-weg="B">Weg B: H⁺ an CHCl</button></span>
+    <label><input type="checkbox" id="s21-hk" checked> <span style="color:#2e7d32">Hyperkonjugation</span> (Lehrbuch: +I-Effekt)</label>
+    <label><input type="checkbox" id="s21-mes" checked> <span style="color:#2a6aa8">Mesomerie</span> (+M)</label>
+    <label><input type="checkbox" id="s21-ind" checked> <span style="color:#c0392b">induktiver Effekt</span> (−I)</label>
+  </div>
+  <div class="s21-t" id="s21-text"></div>
+  <div class="s21-bil" id="s21-bil"></div>
+</div>
+<div class="aufgabe"><span class="b">a</span><span><b>Beschreiben</b> Sie für Schritt 1 und 2, welche Überlappung entsteht und welche verschwindet.</span><span class="ab">AB I</span></div><div class="aufgabe"><span class="b">b</span><span><b>Erklären</b> Sie mit Schritt 3, welche Effekte in Kation A und in Kation B wirken, und <b>begründen</b> Sie damit das Produkt 1,1-Dichlorethan.</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">c</span><span><b>Erläutern</b> Sie mit Schritt 2, warum Vinylchlorid langsamer mit HCl reagiert als Ethen, die zweite Addition aber trotzdem nach Markownikow verläuft. Vergleichen Sie mit Halogenbenzol im Lehrbuch Kap. 9.9 (Randspalte: +M/−M, +I/−I).</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>Warum Quecksilber? Die Carbid-Route</h3></div></div>
+  <div class="v-inhalt zwei"><div class="v-text"><p>Calciumcarbid (aus Kalk und Koks im Lichtbogenofen, ≈ 2000 °C) reagiert mit Wasser zu Ethin: CaC<sub>2</sub> + 2 H<sub>2</sub>O → C<sub>2</sub>H<sub>2</sub> + Ca(OH)<sub>2</sub>. Ethin und HCl reagieren am Kontakt aus Quecksilber(II)-chlorid auf Aktivkohle; ohne Katalysator läuft die Addition kaum ab. In Ländern mit viel Kohle und wenig Erdöl (vor allem China) wird so bis heute ein großer Teil des PVC hergestellt. Das Minamata-Übereinkommen (2013) verpflichtet, den Quecksilberbedarf dieser Route zu senken und quecksilberfreie Katalysatoren (z. B. Gold auf Aktivkohle) einzuführen.</p><div class="aufgabe"><span class="b">a</span><span><b>Erklären</b> Sie mit dem Orbitalbild, warum das Vinyl-Kation H<sub>2</sub>C=CH<sup>+</sup> schlecht stabilisiert ist. Tipp: Das C<sup>+</sup> hat nur zwei Bindungspartner, sein leeres Orbital liegt in der Molekülebene, senkrecht zur π-Bindung.</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">b</span><span><b>Bewerten</b> Sie die Carbid-Route im Vergleich zur Ethen-Route (V2) aus ökologischer Sicht.</span><span class="ab">AB III</span></div></div><figure><div style='display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0'><svg style="width:300px;max-width:100%;height:auto;border-radius:6px;background:#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+<defs><pattern id="sch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#444" stroke-width="2.4"/></pattern></defs>
+<rect x="1.5" y="1.5" width="297" height="297" rx="10" fill="#fff" stroke="#9aa7b4" stroke-width="2"/>
+<text x="150" y="27" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#156e9d">PVC weltweit 2024</text>
+<text x="150" y="66" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle">≈ 49 Mio. t</text>
+<text x="150" y="88" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#222">pro Jahr · Platz 3 nach PE und PP</text>
+<rect x="14.0" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="100.0" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="113.2" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="126.4" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="126.4" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="126.4" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="126.4" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="126.4" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="126.4" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="126.4" width="11.6" height="11.6" fill="#222" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="126.4" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="126.4" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="126.4" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="139.6" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="152.8" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="152.8" width="11.6" height="11.6" fill="url(#sch)" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="152.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="166.0" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="179.2" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="192.4" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="205.6" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="14.0" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="27.2" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="40.4" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="53.6" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="66.8" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="80.0" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="93.2" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="106.4" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="119.6" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="132.8" y="218.8" width="11.6" height="11.6" fill="#fff" stroke="#222" stroke-width="0.9"/>
+<rect x="152" y="102" width="16" height="16" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="174" y="116" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold">27 % Ethin</text>
+<text x="174" y="134" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#222">Carbid, China</text>
+<rect x="152" y="146" width="16" height="16" fill="url(#sch)" stroke="#222" stroke-width="1"/>
+<text x="174" y="160" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold">15 % China</text>
+<text x="174" y="178" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#222">aus Ethen</text>
+<rect x="152" y="190" width="16" height="16" fill="#fff" stroke="#222" stroke-width="1"/>
+<text x="174" y="204" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold">58 % Rest</text>
+<text x="174" y="222" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#222">aus Ethen</text>
+<text x="14" y="257" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222">1 Feld = 1 % ≈ 0,5 Mio. t</text>
+<text x="14" y="283" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold">Marktwert ≈ 50–70 Mrd. US-$/a</text>
+<text x="290" y="257" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666" text-anchor="end">[7]</text>
+</svg></div></figure></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★</div><h3>Vinylchlorid heute: aus Ethen, ganz ohne Abfall-HCl</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>(1) Direktchlorierung: Ethen + Cl<sub>2</sub> → 1,2-Dichlorethan (FeCl<sub>3</sub>, ≈ 50 °C). (2) Pyrolyse: 1,2-Dichlorethan → Vinylchlorid + HCl (≈ 500 °C). (3) Oxychlorierung: Ethen + 2 HCl + ½ O<sub>2</sub> → 1,2-Dichlorethan + H<sub>2</sub>O (CuCl<sub>2</sub>, ≈ 250 °C).</p></div><div class="aufgabe"><span class="b">a</span><span><b>Bestimmen</b> Sie die Reaktionstypen der drei Schritte und <b>stellen</b> Sie die Gesamtgleichung des Verfahrens <b>auf</b>.</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">b</span><span><b>Erklären</b> Sie, warum Ethen mit HCl kein Vinylchlorid liefern kann und warum man hier 1,2-Dichlorethan braucht, während HCl-Überschuss an Ethin das 1,1-Isomer ergibt.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★</div><h3>Markownikow an Propen</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Propen CH<sub>2</sub>=CH–CH<sub>3</sub> reagiert mit Bromwasserstoff zu einem Brompropan.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie den Mechanismus und <b>begründen</b> Sie mit der Stabilität der Kationen, welches Produkt hauptsächlich entsteht. Probieren Sie oben im Kationen-Vergleich Isopropyl und Ethyl.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v5">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★★</div><h3>Was im Bromwasser passiert</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Brom ist unpolar, wird aber von den π-Elektronen polarisiert. Statt eines offenen Kations bildet sich bei Alkenen ein Ring aus zwei C-Atomen und einem Br<sup>+</sup> (Bromonium-Ion). Im Bromwasser entsteht aus Ethen neben 1,2-Dibromethan auch 2-Bromethanol.</p></div><div class="aufgabe"><span class="b">a</span><span><b>Formulieren</b> Sie den Mechanismus bis zum Bromonium-Ion und <b>erklären</b> Sie, warum die Rückseite angegriffen wird (trans-Addition).</span><span class="ab">AB II</span></div><div class="aufgabe"><span class="b">b</span><span><b>Deuten</b> Sie das Nebenprodukt 2-Bromethanol als Beleg für eine geladene Zwischenstufe.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v6">
+  <div class="v-kopf"><div class="v-nr">V5</div><div><div class="sterne">★★</div><h3>Gleiche Edukte, anderes Produkt: der Peroxid-Effekt</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Mit Dibenzoylperoxid (Sitzung 20) entsteht aus Propen und HBr nicht 2-Brompropan, sondern 1-Brompropan.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie den Befund mit einem radikalischen Mechanismus (Halbpfeile) und der Stabilität der Radikale.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v7">
+  <div class="v-kopf"><div class="v-nr">S</div><div><div class="sterne"></div><h3>Sicherung: Lückentext</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Das H-Atom im HCl ist ein ________. Ein ________ der Dreifachbindung bildet die neue Bindung, die H–Cl-Bindung bricht ________. Es entsteht ein ________ mit leerem p-Orbital; das Chlorid-Ion bindet als ________. Insgesamt ist das eine ________. Alkylgruppen stabilisieren das Kation durch ________ (im Lehrbuch: +I-Effekt). Ein Cl-Atom am C<sup>+</sup> zieht über die σ-Bindung Elektronen ab (________ Effekt, −I), stabilisiert aber stärker durch ________ mit seinem freien Elektronenpaar. Das stabilere Kation bestimmt das Produkt (________-Regel).</p><p><b>Wortspeicher</b> (nicht alle Wörter passen): Addition · Carbokation · Elektronenpaar · Elektrophil · heterolytisch · homolytisch · Hyperkonjugation · induktiver · Markownikow · Mesomerie · Nucleophil · Radikal · Substitution</p></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Sind Carbokationen und Radikale nicht dasselbe, nur mit einem Elektron weniger?</summary><div class="antwort"><p>Fast: Das Gerüst ist gleich (planar, sp<sup>2</sup>), aber das p-Orbital ist beim Radikal halb besetzt, beim Kation leer. Beide werden durch dieselben Effekte stabilisiert, Hyperkonjugation und Mesomerie. Beim Kation ist der Elektronenmangel größer, darum wirken die Effekte stärker: Die Rangfolge tertiär > sekundär > primär > Methyl ist bei Kationen viel steiler als bei Radikalen.</p><div style='display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0'><svg style="width:600px;max-width:100%;height:auto;border-radius:6px;background:#fff" xmlns="http://www.w3.org/2000/svg" width="600" height="236" viewBox="0 0 600 236"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="spitze-orb-radikal-kation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f8f3a"/></marker></defs><g transform="translate(0,0)"><text x="150.0" y="20.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle" font-weight="bold">Ethylradikal (Sitzung 20)</text><text x="450.0" y="20.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle" font-weight="bold">Ethylkation</text><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(195.0,120.0) rotate(0.0)" fill="#6fa8dc" fill-opacity="1.0" stroke="#3d6f9e" stroke-width="1"/><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(195.0,120.0) rotate(180.0)" fill="#dbe8f6" fill-opacity="1.0" stroke="#3d6f9e" stroke-width="1"/><ellipse cx="111.5" cy="86.0" rx="40.2" ry="11.0" transform="rotate(-95.9 111.5 86.0)" fill="#a6dba0" fill-opacity="0.75" stroke="#3f8f3a" stroke-width="1"/><line x1="115.0" y1="120.0" x2="195.0" y2="120.0" stroke="#555" stroke-width="2"/><line x1="115.0" y1="120.0" x2="108.0" y2="52.0" stroke="#555" stroke-width="2"/><line x1="115.0" y1="120.0" x2="72.0" y2="156.0" stroke="#555" stroke-width="2"/><line x1="115.0" y1="120.0" x2="128.0" y2="168.0" stroke="#555" stroke-width="2"/><line x1="195.0" y1="120.0" x2="250.0" y2="138.0" stroke="#555" stroke-width="2"/><line x1="195.0" y1="120.0" x2="232.0" y2="166.0" stroke="#555" stroke-width="2"/><circle cx="115.0" cy="120.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="115.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="195.0" cy="120.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="195.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="108.0" cy="52.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="108.0" y="56.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="72.0" cy="156.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="72.0" y="160.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="128.0" cy="168.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="128.0" y="172.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="250.0" cy="138.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="250.0" y="142.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="232.0" cy="166.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="232.0" y="170.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="195.0" cy="90.0" r="3.6" fill="#c0392b" fill-opacity="1.0"/><path d="M122.0,70.0 Q146.5,101.1 180.0,80.0" fill="none" stroke="#3f8f3a" stroke-width="1.8" marker-end="url(#spitze-orb-radikal-kation)"/><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(495.0,120.0) rotate(0.0)" fill="#f4f8fc" stroke="#3d6f9e" stroke-width="1.1" stroke-dasharray="3 2"/><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(495.0,120.0) rotate(180.0)" fill="#f4f8fc" stroke="#3d6f9e" stroke-width="1.1" stroke-dasharray="3 2"/><ellipse cx="411.5" cy="86.0" rx="40.2" ry="11.0" transform="rotate(-95.9 411.5 86.0)" fill="#a6dba0" fill-opacity="0.75" stroke="#3f8f3a" stroke-width="1"/><line x1="415.0" y1="120.0" x2="495.0" y2="120.0" stroke="#555" stroke-width="2"/><line x1="415.0" y1="120.0" x2="408.0" y2="52.0" stroke="#555" stroke-width="2"/><line x1="415.0" y1="120.0" x2="372.0" y2="156.0" stroke="#555" stroke-width="2"/><line x1="415.0" y1="120.0" x2="428.0" y2="168.0" stroke="#555" stroke-width="2"/><line x1="495.0" y1="120.0" x2="550.0" y2="138.0" stroke="#555" stroke-width="2"/><line x1="495.0" y1="120.0" x2="532.0" y2="166.0" stroke="#555" stroke-width="2"/><circle cx="415.0" cy="120.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="415.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="495.0" cy="120.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="495.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="408.0" cy="52.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="408.0" y="56.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="372.0" cy="156.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="372.0" y="160.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="428.0" cy="168.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="428.0" y="172.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="550.0" cy="138.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="550.0" y="142.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="532.0" cy="166.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="532.0" y="170.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="514.0" cy="106.0" r="6.5" fill="#fff" stroke="#222" stroke-width="1"/><text x="514.0" y="110.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">+</text><path d="M422.0,70.0 Q446.5,101.1 480.0,80.0" fill="none" stroke="#3f8f3a" stroke-width="1.8" marker-end="url(#spitze-orb-radikal-kation)"/><line x1="300" y1="30" x2="300" y2="200" stroke="#ccc" stroke-dasharray="4 3"/><text x="150.0" y="196.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">p-Orbital mit 1 Elektron; die C–H-Bindung (grün)</text><text x="150.0" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">gibt Elektronendichte ab: Hyperkonjugation.</text><text x="450.0" y="196.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">p-Orbital leer (gestrichelt), C hat nur 6 Valenz-</text><text x="450.0" y="212.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">elektronen: Die C–H-Bindung füllt die Lücke etwas.</text></g></svg></div></div></details>
+<details><summary>Chlor ist doch elektronegativ. Wie kann ein Cl-Atom ein Kation stabilisieren?</summary><div class="antwort"><p>Cl zieht über die σ-Bindung Elektronen ab (induktiver Effekt). Gleichzeitig hat es freie Elektronenpaare, eines davon in einem p-Orbital, das sich parallel zum leeren p-Orbital am C<sup>+</sup> stellen kann (Mesomerie). Steht das Cl direkt am C<sup>+</sup>, gewinnt für die Frage „welches Kation entsteht?“ die Mesomerie. Steht es weiter weg, bleibt nur der elektronenziehende Effekt.</p><div style='display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0'><svg style="width:620px;max-width:100%;height:auto;border-radius:6px;background:#fff" xmlns="http://www.w3.org/2000/svg" width="620" height="250" viewBox="0 0 620 250"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="spitze-orb-chlorkation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f8f3a"/></marker></defs><g transform="translate(0,0)"><text x="155.0" y="20.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle" font-weight="bold">1-Chlorethyl-Kation (Weg A)</text><text x="465.0" y="20.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle" font-weight="bold">2-Chlorethyl-Kation (Weg B)</text><rect x="132.0" y="78.0" width="118.0" height="26.0" rx="13.0" fill="#6fa8dc" fill-opacity="0.22" stroke="#3d6f9e" stroke-dasharray="3 3" stroke-width="0.8"/><rect x="132.0" y="140.0" width="118.0" height="26.0" rx="13.0" fill="#6fa8dc" fill-opacity="0.22" stroke="#3d6f9e" stroke-dasharray="3 3" stroke-width="0.8"/><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(150.0,122.0) rotate(0.0)" fill="#f4f8fc" stroke="#3d6f9e" stroke-width="1.1" stroke-dasharray="3 2"/><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(150.0,122.0) rotate(180.0)" fill="#f4f8fc" stroke="#3d6f9e" stroke-width="1.1" stroke-dasharray="3 2"/><path d="M0,0 C-15.0,-14.7 -12.0,-42.0 0,-42.0 C12.0,-42.0 15.0,-14.7 0,0 Z" transform="translate(232.0,122.0) rotate(0.0)" fill="#6fa8dc" fill-opacity="1.0" stroke="#3d6f9e" stroke-width="1"/><path d="M0,0 C-15.0,-14.7 -12.0,-42.0 0,-42.0 C12.0,-42.0 15.0,-14.7 0,0 Z" transform="translate(232.0,122.0) rotate(180.0)" fill="#dbe8f6" fill-opacity="1.0" stroke="#3d6f9e" stroke-width="1"/><ellipse cx="66.0" cy="89.0" rx="39.2" ry="11.0" transform="rotate(-96.9 66.0 89.0)" fill="#a6dba0" fill-opacity="0.75" stroke="#3f8f3a" stroke-width="1"/><line x1="70.0" y1="122.0" x2="150.0" y2="122.0" stroke="#555" stroke-width="2"/><line x1="150.0" y1="122.0" x2="232.0" y2="122.0" stroke="#555" stroke-width="2"/><line x1="70.0" y1="122.0" x2="62.0" y2="56.0" stroke="#555" stroke-width="2"/><line x1="70.0" y1="122.0" x2="30.0" y2="150.0" stroke="#555" stroke-width="2"/><line x1="70.0" y1="122.0" x2="84.0" y2="168.0" stroke="#555" stroke-width="2"/><line x1="150.0" y1="122.0" x2="165.0" y2="170.0" stroke="#555" stroke-width="2"/><circle cx="70.0" cy="122.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="70.0" y="126.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="150.0" cy="122.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="150.0" y="126.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="232.0" cy="122.0" r="10.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="232.0" y="126.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222">Cl</text><circle cx="62.0" cy="56.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="62.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="30.0" cy="150.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="30.0" y="154.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="84.0" cy="168.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="84.0" y="172.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="165.0" cy="170.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="165.0" y="174.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="228.5" cy="88.0" r="2.6" fill="#1f4e79"/><circle cx="235.5" cy="88.0" r="2.6" fill="#1f4e79"/><circle cx="168.0" cy="104.0" r="6.5" fill="#fff" stroke="#222" stroke-width="1"/><text x="168.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">+</text><path d="M68.0,70.0 Q95.6,105.2 136.0,86.0" fill="none" stroke="#3f8f3a" stroke-width="1.8" marker-end="url(#spitze-orb-chlorkation)"/><path d="M222.0,80.0 Q197.1,101.9 168.0,86.0" fill="none" stroke="#3d6f9e" stroke-width="1.8" marker-end="url(#spitze-orb-chlorkation)"/><text x="196.0" y="58.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#3d6f9e" text-anchor="middle" font-weight="bold">Mesomerie</text><text x="155.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">Das freie Elektronenpaar des Cl (p-Orbital) und eine</text><text x="155.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">C–H-Bindung der CH₃-Gruppe füllen das leere p-Orbital.</text><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(535.0,122.0) rotate(0.0)" fill="#f4f8fc" stroke="#3d6f9e" stroke-width="1.1" stroke-dasharray="3 2"/><path d="M0,0 C-15.0,-15.4 -12.0,-44.0 0,-44.0 C12.0,-44.0 15.0,-15.4 0,0 Z" transform="translate(535.0,122.0) rotate(180.0)" fill="#f4f8fc" stroke="#3d6f9e" stroke-width="1.1" stroke-dasharray="3 2"/><line x1="370.0" y1="152.0" x2="450.0" y2="122.0" stroke="#555" stroke-width="2"/><line x1="450.0" y1="122.0" x2="535.0" y2="122.0" stroke="#555" stroke-width="2"/><line x1="450.0" y1="122.0" x2="450.0" y2="60.0" stroke="#555" stroke-width="2"/><line x1="450.0" y1="122.0" x2="460.0" y2="172.0" stroke="#555" stroke-width="2"/><line x1="535.0" y1="122.0" x2="580.0" y2="92.0" stroke="#555" stroke-width="2"/><line x1="535.0" y1="122.0" x2="580.0" y2="152.0" stroke="#555" stroke-width="2"/><circle cx="370.0" cy="152.0" r="10.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="370.0" y="156.0" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle" fill="#222">Cl</text><circle cx="450.0" cy="122.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="450.0" y="126.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="535.0" cy="122.0" r="9.5" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="535.0" y="126.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">C</text><circle cx="450.0" cy="60.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="450.0" y="64.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="460.0" cy="172.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="460.0" y="176.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="580.0" cy="92.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="580.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="580.0" cy="152.0" r="8" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="580.0" y="156.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222">H</text><circle cx="554.0" cy="104.0" r="6.5" fill="#fff" stroke="#222" stroke-width="1"/><text x="554.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">+</text><text x="370.0" y="70.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#a33" text-anchor="middle">Cl zwei Atome</text><text x="370.0" y="84.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#a33" text-anchor="middle">entfernt</text><line x1="310" y1="30" x2="310" y2="186" stroke="#ccc" stroke-dasharray="4 3"/><text x="465.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">Primäres Kation: Das Cl kann sein Elektronenpaar</text><text x="465.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#333" text-anchor="middle">nicht abgeben, es zieht sogar Elektronen ab.</text></g></svg></div><div style='display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0'><svg style="width:560px;max-width:100%;height:auto;border-radius:6px;background:#fff" xmlns="http://www.w3.org/2000/svg" width="634.0" height="187.3" viewBox="-60.3 -72.4 634.0 187.3"><rect x="-1000" y="-1000" width="4000" height="4000" fill="#fff"/><line x1="0.0" y1="9.3" x2="0.0" y2="17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="-9.1" y1="0.0" x2="-17.4" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="0.0" y1="-9.3" x2="0.0" y2="-17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="9.1" y1="0.0" x2="28.3" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="42.0" y1="-8.0" x2="46.0" y2="-15.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="42.0" y1="8.0" x2="49.6" y2="21.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="149.6" y1="9.3" x2="149.6" y2="17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="140.5" y1="0.0" x2="132.2" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="149.6" y1="-9.3" x2="149.6" y2="-17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="158.7" y1="0.0" x2="177.9" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="191.6" y1="-8.0" x2="195.6" y2="-15.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="193.9" y1="6.7" x2="201.4" y2="19.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="189.4" y1="9.3" x2="196.9" y2="22.5" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="293.6" y1="0.0" x2="310.5" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="319.6" y1="-9.3" x2="319.6" y2="-17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="319.6" y1="9.3" x2="319.6" y2="17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="328.7" y1="0.0" x2="347.9" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="361.6" y1="-8.0" x2="365.6" y2="-15.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="361.6" y1="8.0" x2="365.6" y2="15.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><text x="0.0" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="0.0" y="31.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="-26.5" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="0.0" y="-21.1" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="37.4" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="50.7" y="-17.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="54.4" y="35.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Cl</text><text x="149.6" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="149.6" y="31.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="123.1" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="149.6" y="-21.1" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="187.0" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="200.3" y="-17.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="204.0" y="35.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Cl</text><text x="282.2" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Cl</text><text x="319.6" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="319.6" y="-21.1" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="319.6" y="31.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="357.0" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="370.3" y="-17.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="370.3" y="28.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="-30.6" y="-55.4" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Weg A: H⁺ an das CH₂-Ende (Markownikow)</text><circle cx="51.4" cy="0.0" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="51.4" y="3.6" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">+</text><path d="M23.7,0.0 L13.7,-4.2 L13.7,4.2 Z" fill="#1a1a1a"/><text x="18.7" y="-8.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">+I</text><path d="M48.4,19.1 L39.8,12.5 L47.1,8.4 Z" fill="#1a1a1a"/><text x="34.6" y="25.3" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">−I</text><path d="M70.4,22.6 Q74.2,-1.1 59.0,8.4" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M53.9,11.6 L59.2,4.1 L63.0,10.2 Z" fill="#c0392b"/><text x="82.3" y="36.3" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">+M</text><line x1="93.1" y1="10.2" x2="114.3" y2="10.2" stroke="#1a1a1a" stroke-width="1.4"/><path d="M117.3,10.2 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><path d="M90.1,10.2 l9,-4 l-2.2,4 l2.2,4 z" fill="#1a1a1a"/><circle cx="223.0" cy="29.6" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="223.0" y="33.2" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">+</text><text x="-30.6" y="76.9" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#333" text-anchor="start" font-weight="normal" font-style="normal">sekundär: +I bzw. Hyperkonjugation der CH₃-Gruppe</text><text x="-30.6" y="92.2" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#333" text-anchor="start" font-weight="normal" font-style="normal">und +M des Cl stabilisieren, −I des Cl schwächt nur:</text><text x="-30.6" y="107.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">energieärmer, entsteht</text><text x="270.3" y="-55.4" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Weg B: H⁺ an das CHCl-Ende</text><circle cx="371.0" cy="0.0" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="371.0" y="3.6" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">+</text><path d="M333.3,0.0 L343.3,-4.2 L343.3,4.2 Z" fill="#1a1a1a"/><text x="338.3" y="-9.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">−I</text><path d="M295.9,0.0 L305.9,-4.2 L305.9,4.2 Z" fill="#1a1a1a"/><text x="300.9" y="-9.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">−I</text><text x="270.3" y="76.9" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#333" text-anchor="start" font-weight="normal" font-style="normal">primär: kein +M (Cl nicht am C⁺), −I des Cl</text><text x="270.3" y="92.2" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#333" text-anchor="start" font-weight="normal" font-style="normal">über zwei Bindungen, nur schwache Hyperkonjugation:</text><text x="270.3" y="107.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">energiereicher, kaum gebildet</text><line x1="413.1" y1="49.9" x2="413.1" y2="-42.5" stroke="#1a1a1a" stroke-width="1.2"/><path d="M413.1,-48.5 l-4,9 l8,0 z" fill="#1a1a1a"/><text x="404.6" y="-35.1" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="italic">E</text><line x1="419.9" y1="34.0" x2="443.7" y2="34.0" stroke="#1a1a1a" stroke-width="1.6"/><text x="447.8" y="41.9" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal"></text><text x="434.2" y="52.7" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#333" text-anchor="middle" font-weight="normal" font-style="normal">Edukte</text><line x1="453.9" y1="-32.3" x2="477.7" y2="-32.3" stroke="#1a1a1a" stroke-width="1.6"/><text x="481.8" y="-24.4" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">B</text><line x1="453.9" y1="0.0" x2="477.7" y2="0.0" stroke="#1a1a1a" stroke-width="2.2"/><text x="481.8" y="7.9" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">A</text><line x1="443.7" y1="34.0" x2="453.9" y2="-32.3" stroke="#666" stroke-width="1" stroke-dasharray="3 2"/><line x1="443.7" y1="34.0" x2="453.9" y2="0.0" stroke="#666" stroke-width="1" stroke-dasharray="3 2"/><line x1="55.8" y1="40.3" x2="63.0" y2="36.1" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="42.8" y1="31.4" x2="47.0" y2="38.7" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="66.0" y1="27.7" x2="61.8" y2="20.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="195.4" y1="36.1" x2="202.6" y2="40.3" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="192.3" y1="25.4" x2="192.3" y2="33.8" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="270.6" y1="-4.2" x2="270.6" y2="4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="286.4" y1="-9.6" x2="278.0" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="278.0" y1="9.6" x2="286.4" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/></svg></div></div></details>
+<details><summary>Warum braucht man für Ethin einen Katalysator, für Ethen und HBr nicht?</summary><div class="antwort"><p>Aus Ethin entsteht im ersten Schritt das Vinyl-Kation H<sub>2</sub>C=CH<sup>+</sup>. Sein C<sup>+</sup> hat nur zwei Bindungspartner, sein leeres Orbital steht senkrecht zur π-Bindung, und am C<sup>+</sup> sitzt keine Alkylgruppe: schlecht stabilisiert, hohe Aktivierungsenergie. Der Quecksilber-Katalysator umgeht dieses freie Kation (Ethin bindet an Hg<sup>2+</sup>). Aus Ethen entsteht dagegen ein Alkylkation, das leichter zugänglich ist.</p></div></details>
+<details><summary>Im Lehrbuch steht +I-Effekt, hier Hyperkonjugation. Was stimmt?</summary><div class="antwort"><p>Beides beschreibt denselben Befund: Alkylgruppen schieben Elektronendichte zum C<sup>+</sup>, darum gilt tertiär > sekundär > primär. Der +I-Effekt (Lehrbuch Kap. 8.9, 9.9) ist die einfachere Beschreibung über die Polarität der Bindungen. Die Hyperkonjugation zeigt im Orbitalbild, <i>wie</i> die Elektronendichte ankommt: Eine C–H-Bindung parallel zum leeren p-Orbital überlappt mit ihm. Es sind also zwei Beschreibungen derselben Stabilisierung, keine zwei Effekte: nicht addieren. Messungen sprechen dafür, dass bei Alkylgruppen fast alles auf die Hyperkonjugation entfällt; der Elektronegativitätsunterschied zwischen C und H ist klein. Anders beim Cl: Sein −I-Effekt ist ein eigener, echter induktiver Effekt. Für Klausuren genügt das Lehrbuchmodell; das Orbitalbild erklärt zusätzlich, warum die Ausrichtung der Bindung wichtig ist und warum das Vinyl-Kation kaum profitiert.</p></div></details>
+<details><summary>Das Cl zieht Elektronen ab (−I) und gibt welche ab (+M). Was gewinnt?</summary><div class="antwort"><p>Das kommt auf die Frage an. <b>Wie schnell</b> greift ein Elektrophil an? Das Cl macht die Doppelbindung im Vinylchlorid elektronenärmer, −I überwiegt: Vinylchlorid reagiert langsamer als Ethen. <b>Wohin</b> geht das H? Dann vergleicht man die beiden möglichen Kationen: Nur in Kation A sitzt das Cl direkt am C<sup>+</sup> und kann sein Elektronenpaar einbringen (+M). Darum entsteht das Markownikow-Produkt. Genau so steht es im Lehrbuch Kap. 9.9 für Halogenbenzole: Halogene bremsen die Reaktion (−I), lenken aber den Zweitsubstituenten nach ortho und para (+M).</p></div></details>
+<details><summary>Ist Vinylchlorid gefährlich?</summary><div class="antwort"><p>Ja. Vinylchlorid ist ein Gas und krebserzeugend (H350), es verursacht unter anderem eine seltene Form von Leberkrebs; darum arbeiten PVC-Werke in geschlossenen Anlagen mit strengen Grenzwerten. Im fertigen PVC ist der Restgehalt an Vinylchlorid gesetzlich stark begrenzt. Darum stellen wir Vinylchlorid in der Schule nicht her und zeigen die Addition mit Bromwasser.</p></div></details>
+<details><summary>Warum zeigen Pfeile nie vom H<sup>+</sup> zur Doppelbindung?</summary><div class="antwort"><p>Pfeile beschreiben, wohin Elektronen gehen, nicht Atome. Das H<sup>+</sup> hat keine Elektronen, die es abgeben könnte. Der Pfeil beginnt deshalb an der Mehrfachbindung (dort sind die Elektronen) und zeigt zum H.</p></div></details>
+</div>
+
+<footer>
+  Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · 21 Ein leeres Orbital · Vertiefung und Hilfen<br>
+  Elemente Chemie Oberstufe, Klett, Kap. 8.9 (Reaktionen der Alkene, elektrophile Addition), 8.11 (Fachmethode: Reaktionsmechanismen im Vergleich), 9.9 (Randspalte: induktive und mesomere Effekte); Vollhardt/Schore, Organische Chemie (Kap. 12 und 13: elektrophile Addition, Carbokationen, Markownikow); Ullmann’s Encyclopedia, „Vinyl Chloride“; Minamata-Übereinkommen (2013), Anlage B; PVC-Zahlen 2024 (gerundete Schätzungen): S&P Global CERA, SunSirs, IndexBox, HDIN Research, IMARC, Grand View Research; Orbitalbilder aus Sitzung 20 (Fragen), gezeichnet mit dem Lewis-Zeichner der Sitzungen 20 und 21. Kationen-Vergleich: Tendenz nach Hydridaffinitäten, keine Messwerte.
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){
+var K = [
+  {n:'Methyl', f:'CH<sub>3</sub><sup>+</sup>', h:0, m:'nein', o:'kein Nachbar-C', i:'keine', s:8,
+   t:'Kein Nachbaratom mit Bindungen, die das leere p-Orbital füllen könnten: das instabilste Kation. Es entsteht in Lösung praktisch nicht.'},
+  {n:'Vinyl', f:'H<sub>2</sub>C=CH<sup>+</sup>', h:'2 (in der Ebene, schwach)', m:'nein: p-Orbital senkrecht zur π-Bindung', o:'Zwischenstufe aus Ethin', i:'kaum (keine Alkylgruppe am C⁺)', s:22,
+   t:'Das C<sup>+</sup> hat nur zwei Bindungspartner (linear). Sein leeres Orbital liegt in der Molekülebene und steht senkrecht zur π-Bindung: keine Mesomerie. Darum braucht die Addition von HCl an Ethin einen Katalysator.'},
+  {n:'Ethyl', f:'CH<sub>3</sub>–CH<sub>2</sub><sup>+</sup>', h:3, m:'nein', o:'primär', i:'+I der CH₃-Gruppe im Lehrbuch = die Hyperkonjugation über die C–H-Bindungen, kein zusätzlicher Effekt', s:35,
+   t:'Eine Methylgruppe am C<sup>+</sup>: Ihre C–H-Bindungen geben Elektronendichte in das leere p-Orbital ab (Hyperkonjugation), wie beim Ethylradikal aus Sitzung 20.'},
+  {n:'2-Chlorethyl', f:'Cl–CH<sub>2</sub>–CH<sub>2</sub><sup>+</sup>', h:2, m:'nein: Cl zwei Atome entfernt', o:'primär (Weg B)', i:'−I des Cl über zwei Bindungen', s:28,
+   t:'Das Cl sitzt nicht am C<sup>+</sup>, sein Elektronenpaar erreicht das leere p-Orbital nicht. Weil Cl elektronegativ ist, zieht es sogar Elektronen ab: noch etwas instabiler als das Ethylkation. Dieses Kation entsteht aus Vinylchlorid kaum.'},
+  {n:'Isopropyl', f:'(CH<sub>3</sub>)<sub>2</sub>CH<sup>+</sup>', h:6, m:'nein', o:'sekundär', i:'+I zweier CH₃-Gruppen = Hyperkonjugation, nicht zusätzlich', s:62,
+   t:'Zwei Methylgruppen, sechs C–H-Bindungen: deutlich stabiler. Darum entsteht aus Propen und HBr 2-Brompropan (Markownikow, Vertiefung V3).'},
+  {n:'1-Chlorethyl', f:'CH<sub>3</sub>–CH<sup>+</sup>–Cl ↔ CH<sub>3</sub>–CH=Cl<sup>+</sup>', h:3, m:'ja: freies Elektronenpaar des Cl', o:'sekundär (Weg A)', i:'−I des Cl direkt am C⁺: eigener Effekt, +M überwiegt (+I der CH₃ = Hyperkonjugation)', s:66,
+   t:'Das Cl steht direkt am C<sup>+</sup>: Ein freies Elektronenpaar in einem p-Orbital überlappt mit dem leeren p-Orbital (Grenzformel mit C=Cl<sup>+</sup>). Dazu Hyperkonjugation der CH<sub>3</sub>-Gruppe. Darum entsteht aus Vinylchlorid und HCl 1,1-Dichlorethan.'},
+  {n:'tert-Butyl', f:'(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup>', h:9, m:'nein', o:'tertiär', i:'+I dreier CH₃-Gruppen = Hyperkonjugation, nicht zusätzlich', s:90,
+   t:'Drei Methylgruppen, neun C–H-Bindungen: das stabilste der einfachen Alkylkationen; es lässt sich in sehr sauren Lösungen sogar nachweisen.'}
+];
+var box = document.getElementById('k21-k'), akt = 0;
+function zeige(i){
+  akt = i; var k = K[i];
+  [].forEach.call(box.children, function(b, j){ b.className = j === i ? 'an' : ''; });
+  document.getElementById('k21-f').innerHTML = k.f;
+  document.getElementById('k21-p').textContent = '0 (leer), C mit 6 Valenzelektronen';
+  document.getElementById('k21-h').textContent = k.h;
+  document.getElementById('k21-m').textContent = k.m;
+  document.getElementById('k21-o').textContent = k.o;
+  document.getElementById('k21-i').textContent = k.i;
+  document.getElementById('k21-b').style.width = k.s + '%';
+  document.getElementById('k21-t').innerHTML = k.t;
+}
+K.forEach(function(k, i){ var b = document.createElement('button'); b.textContent = k.n; b.addEventListener('click', function(){ zeige(i); }); box.appendChild(b); });
+zeige(2);
+})();
+
+
+(function(){
+var BF='#a9cbe9',BR='#2a6aa8',LF='#f4f8fc',GF='#bfe3b4',GR='#3c8d3c',RT='#c0392b',FONT='Helvetica,Arial,sans-serif';
+function f(n){return Math.round(n*10)/10;} function q(n){return Math.round(Math.max(0,Math.min(1,n))*100)/100;}
+function lerp(a,b,t){return a+(b-a)*t;} function P(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t)];}
+function cl(t){return Math.max(0,Math.min(1,t));} function seg(t,a,b){return cl((t-a)/(b-a));}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;} function glocke(t){return Math.sin(Math.PI*cl(t));}
+function lobe(x,y,ang,l,w,fill,dash,op){ if(op<=.01)return '';
+  return '<path d="M0,0 C'+f(-w)+','+f(-.35*l)+' '+f(-.8*w)+','+f(-l)+' 0,'+f(-l)+' C'+f(.8*w)+','+f(-l)+' '+f(w)+','+f(-.35*l)+' 0,0 Z" transform="translate('+f(x)+','+f(y)+') rotate('+f(ang)+')" fill="'+fill+'" stroke="'+BR+'" stroke-width="1.1"'+(dash?' stroke-dasharray="3 2"':'')+' opacity="'+q(op)+'"/>';}
+function pVoll(p,op,l){l=l||44;return lobe(p[0],p[1],0,l,15,BF,false,op)+lobe(p[0],p[1],180,l,15,BF,false,op);}
+function pLeer(p,op){return lobe(p[0],p[1],0,44,15,LF,true,op)+lobe(p[0],p[1],180,44,15,LF,true,op);}
+function winkel(von,zu){return Math.atan2(zu[0]-von[0],-(zu[1]-von[1]))*180/Math.PI;}
+function paar(p,ang,d,op){ if(op<=.01)return ''; var r=ang*Math.PI/180,ux=Math.sin(r),uy=-Math.cos(r),x=p[0]+ux*d,y=p[1]+uy*d;
+  return '<g opacity="'+q(op)+'"><circle cx="'+f(x-uy*4)+'" cy="'+f(y+ux*4)+'" r="2.6" fill="#1f4e79"/><circle cx="'+f(x+uy*4)+'" cy="'+f(y-ux*4)+'" r="2.6" fill="#1f4e79"/></g>';}
+function einzelkeule(p,ziel,op){var a=winkel(p,ziel);return lobe(p[0],p[1],a,40,15,BF,false,op)+paar(p,a,26,op);}
+function linie(a,b,op,farbe,w){ if(op<=.01)return ''; return '<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0])+'" y2="'+f(b[1])+'" stroke="'+(farbe||'#333')+'" stroke-width="'+(w||2)+'" opacity="'+q(op)+'"/>';}
+function sigma(a,b,op){ if(op<=.01)return ''; var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),w=Math.atan2(dy,dx)*180/Math.PI,cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
+  return '<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(L/2+5)+'" ry="8" transform="rotate('+f(w)+' '+f(cx)+' '+f(cy)+')" fill="'+GF+'" stroke="'+GR+'" stroke-width="1" opacity="'+q(op)+'"/>';}
+function band(x1,x2,y,farbe,op){ if(op<=.01)return ''; var w=x2-x1;
+  return '<rect x="'+f(x1)+'" y="'+f(y-40)+'" width="'+f(w)+'" height="27" rx="12" fill="'+farbe+'" opacity="'+q(op)+'"/><rect x="'+f(x1)+'" y="'+f(y+13)+'" width="'+f(w)+'" height="27" rx="12" fill="'+farbe+'" opacity="'+q(op)+'"/>';}
+function fleck(p,farbe,op,rx,ry){ if(op<=.01)return ''; return '<ellipse cx="'+f(p[0])+'" cy="'+f(p[1])+'" rx="'+(rx||16)+'" ry="'+(ry||12)+'" fill="'+farbe+'" opacity="'+q(op)+'"/>';}
+function atom(p,lab,op){ if(op===undefined)op=1; if(op<=.01)return ''; var r=lab==='H'?8.5:(lab==='Cl'?11.5:12);
+  return '<g opacity="'+q(op)+'"><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+r+'" fill="#fff" stroke="#333" stroke-width="1.2"/><text x="'+f(p[0])+'" y="'+f(p[1]+4)+'" font-family="'+FONT+'" font-size="'+(lab==='H'?10:11.5)+'" text-anchor="middle">'+lab+'</text></g>';}
+function ladung(p,z,op){ if(op<=.01)return ''; return '<g opacity="'+q(op)+'"><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="7" fill="#fff" stroke="#222" stroke-width="1"/><text x="'+f(p[0])+'" y="'+f(p[1]+4.2)+'" font-family="'+FONT+'" font-size="12" text-anchor="middle">'+(z>0?'+':'−')+'</text></g>';}
+function txt(x,y,s,o){o=o||{}; if(o.op!==undefined&&o.op<=.01)return '';
+  return '<text x="'+f(x)+'" y="'+f(y)+'" font-family="'+FONT+'" font-size="'+(o.fs||12)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||'#444')+'"'+(o.b?' font-weight="bold"':'')+(o.i?' font-style="italic"':'')+' opacity="'+q(o.op===undefined?1:o.op)+'" paint-order="stroke" stroke="#fff" stroke-width="3">'+s+'</text>';}
+function pfeil(p0,p1,b,farbe,op){ if(op<=.01)return ''; var x0=p0[0],y0=p0[1],x1=p1[0],y1=p1[1],dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy),nx=dy/d,ny=-dx/d,cx=(x0+x1)/2+nx*b*d,cy=(y0+y1)/2+ny*b*d,tx=x1-cx,ty=y1-cy,t=Math.hypot(tx,ty);tx/=t;ty/=t;var bx=-ty,by=tx;
+  return '<g opacity="'+q(op)+'"><path d="M'+f(x0)+','+f(y0)+' Q'+f(cx)+','+f(cy)+' '+f(x1-6*tx)+','+f(y1-6*ty)+'" fill="none" stroke="'+farbe+'" stroke-width="1.7"/><path d="M'+f(x1)+','+f(y1)+' L'+f(x1-9.5*tx+4*bx)+','+f(y1-9.5*ty+4*by)+' L'+f(x1-9.5*tx-4*bx)+','+f(y1-9.5*ty-4*by)+' Z" fill="'+farbe+'"/></g>';}
+function spitze(a,b,farbe,op,lab,dy,dx){ if(op<=.01)return ''; var m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=b[0]-a[0],dy2=b[1]-a[1],L=Math.hypot(dx,dy2),ux=dx/L,uy=dy2/L,bx=-uy,by=ux,x=m[0]+6*ux,y=m[1]+6*uy;
+  return '<g opacity="'+q(op)+'"><path d="M'+f(x)+','+f(y)+' L'+f(x-12*ux+5.5*bx)+','+f(y-12*uy+5.5*by)+' L'+f(x-12*ux-5.5*bx)+','+f(y-12*uy-5.5*by)+' Z" fill="'+farbe+'"/></g>'+txt(m[0]+(dx||0),m[1]+(dy||-12),lab,{c:farbe,b:true,fs:12.5,op:op});}
+
+var S={schritt:0,t:0,weg:'A',hk:true,mes:true,ind:true};
+var HKB='#7cc070', MESB='#6fa6d8';
+
+// ---------------------------------------------------------------- Schritt 1: Ethin + H–Cl → Vinyl-Kation + Cl⁻
+function s1(t,o){
+  var C1=[230,150],C2=[330,150],H2=[410,150],a=ease(seg(t,.15,.85)),b=ease(seg(t,.35,1));
+  var H1=P([150,150],[161,110],a),Hn=P([230,236],[161,190],a),Cl=P([230,296],[525,262],b),z='';
+  z+=band(C1[0]+8,C2[0]-8,C1[1],MESB,.5*(1-a));
+  z+=pVoll(C1,1-a)+pVoll(C2,1-a)+pLeer(C2,a);
+  if(o.hk) z+=fleck([287,124],HKB,.45*seg(t,.75,1),18,10)+fleck([287,176],HKB,.45*seg(t,.75,1),18,10);
+  z+=sigma(C1,Hn,a);
+  z+=linie(C1,C2,1)+linie(C1,H1,1)+linie(C2,H2,1)+linie(Hn,Cl,1-seg(t,.3,.75));
+  var e=P(P(Hn,Cl,.5),Cl,ease(seg(t,.3,.8)));
+  z+=paar([e[0],e[1]],90,0,1-seg(t,.85,1));
+  z+=atom(C1,'C')+atom(C2,'C')+atom(H1,'H')+atom(H2,'H')+atom(Hn,'H')+atom(Cl,'Cl');
+  var pa=1-seg(t,.08,.35);
+  z+=pfeil([272,186],[236,226],-.35,RT,pa)+pfeil([237,256],[243,284],-.8,RT,pa);
+  z+=txt(212,240,'δ+',{i:true,op:pa,fs:11})+txt(208,301,'δ−',{i:true,op:pa,fs:11});
+  z+=ladung([352,124],1,seg(t,.7,1))+ladung([Cl[0]+17,Cl[1]-14],-1,seg(t,.7,1));
+  z+=txt(330,30,t<.5?'Ethin + Chlorwasserstoff':'Vinyl-Kation + Chlorid-Ion',{b:true,fs:14,c:'#222'});
+  z+=txt(330,318,'Die zweite π-Bindung (senkrecht zur Bildebene) ist nicht gezeichnet.',{fs:10.5,c:'#888'});
+  if(o.hk) z+=txt(287,96,'schwache Hyperkonjugation',{fs:10.5,c:GR,op:seg(t,.75,1)});
+  return z;}
+
+// ---------------------------------------------------------------- Schritt 2: Vinyl-Kation + Cl⁻ → Vinylchlorid
+function s2(t,o){
+  var C1=[230,150],C2=[330,150],H1=[161,110],Hb=[161,190],a=ease(seg(t,.1,.9));
+  var H2=P([410,150],[370,81],a),Cl=P([352,300],[370,219],a),z='';
+  z+=pLeer(C2,1-seg(t,.45,.9));
+  z+=fleck(P(Cl,C2,.55),MESB,.6*glocke(seg(t,.15,.9)),14,18);
+  if(o.hk) z+=fleck([287,124],HKB,.45*(1-seg(t,.2,.6)),18,10)+fleck([287,176],HKB,.45*(1-seg(t,.2,.6)),18,10);
+  z+=einzelkeule(Cl,C2,1-seg(t,.5,.95));
+  z+=linie(C1,C2,1)+linie(C1,H1,1)+linie(C1,Hb,1)+linie(C2,H2,1)+linie(C2,Cl,seg(t,.5,.9));
+  z+=atom(C1,'C')+atom(C2,'C')+atom(H1,'H')+atom(Hb,'H')+atom(H2,'H')+atom(Cl,'Cl');
+  z+=pfeil([Cl[0]-8,Cl[1]-30],[C2[0]+4,C2[1]+30],.35,RT,1-seg(t,.08,.35));
+  z+=ladung([352,124],1,1-seg(t,.45,.75))+ladung([Cl[0]+20,Cl[1]+4],-1,1-seg(t,.45,.75));
+  var e=seg(t,.85,1);
+  if(o.ind) z+=spitze(C2,Cl,RT,e,'−I',4,-16);
+  if(o.mes) z+=txt(470,205,'+M: ein freies Elektronenpaar des Cl',{fs:11,c:BR,a:'start',op:e})+txt(470,220,'überlappt mit dem π-System',{fs:11,c:BR,a:'start',op:e});
+  if(o.ind) z+=txt(470,245,'−I: Cl zieht über die σ-Bindung',{fs:11,c:RT,a:'start',op:e})+txt(470,260,'Elektronendichte ab',{fs:11,c:RT,a:'start',op:e});
+  z+=txt(330,30,t<.5?'Vinyl-Kation + Chlorid-Ion':'Vinylchlorid (Chlorethen)',{b:true,fs:14,c:'#222'});
+  return z;}
+
+// ---------------------------------------------------------------- Schritt 3: Vinylchlorid + H⁺ → Kation A oder B
+var K={C1:[200,180],C2:[320,180],Cl:[440,180],h1:[150,238],h2:[226,250],h3:[338,252]};
+function kationBild(a,o,weg,ohneBeschriftung){
+  var z='',A=weg==='A',Hn=A?P([200,52],[192,100],a):P([320,52],[312,100],a);
+  var leer=A?K.C2:K.C1, voll=A?K.C1:K.C2;
+  z+=band(K.C1[0]+8,K.C2[0]-8,K.C1[1],MESB,.5*(1-a));
+  var clBand=A?lerp(.25,.7,a):.25*(1-a);
+  if(o.mes||!A) z+=band(K.C2[0]+8,K.Cl[0]-8,K.C1[1],MESB,A?clBand:clBand);
+  else z+=band(K.C2[0]+8,K.Cl[0]-8,K.C1[1],MESB,.25*(1-a));
+  if(o.hk){var hx1=A?K.C1[0]+12:K.C2[0]-12,hx2=A?K.C2[0]-10:K.C1[0]+10;
+    z+=band(Math.min(hx1,hx2),Math.max(hx1,hx2),K.C1[1],HKB,(A?.55:.3)*seg(a,.4,1));}
+  z+=pVoll(voll,1-a)+pVoll(leer,1-a)+pLeer(leer,a)+pVoll(K.Cl,1,40)+paar(K.Cl,0,24,1);
+  z+=sigma(voll,Hn,a);
+  z+=linie(K.C1,K.C2,1)+linie(K.C2,K.Cl,1)+linie(K.C1,K.h1,1)+linie(K.C1,K.h2,1)+linie(K.C2,K.h3,1);
+  z+=atom(K.C1,'C')+atom(K.C2,'C')+atom(K.Cl,'Cl')+atom(K.h1,'H')+atom(K.h2,'H')+atom(K.h3,'H')+atom(Hn,'H');
+  z+=ladung([Hn[0]+14,Hn[1]-12],1,1-seg(a,.3,.6));
+  z+=ladung([leer[0]+22,leer[1]-48],1,seg(a,.5,.9));
+  if(A&&o.mes) z+=txt(K.Cl[0]+20,K.Cl[1]-50,'(+)',{fs:12,c:BR,op:.8*seg(a,.6,1)});
+  var e=seg(a,.6,1);
+  if(o.ind){ if(A) z+=spitze(K.C2,K.Cl,RT,e,'−I',-8); else z+=spitze(K.C1,K.C2,RT,e,'−I',-8)+spitze(K.C2,K.Cl,RT,e,'−I',-8);}
+  if(o.hk&&A) z+=txt(K.C1[0]-6,K.C1[1]+92,'CH₃: Hyperkonjugation (im Lehrbuch: +I)',{fs:11,c:GR,op:e,a:'start'});
+  if(o.hk&&!A) z+=txt(K.C2[0]-30,K.C2[1]+92,'CH₂Cl: schwächere Hyperkonjugation',{fs:11,c:GR,op:e,a:'start'});
+  if(A&&o.mes) z+=txt(K.Cl[0]+30,K.Cl[1]+4,'+M',{fs:13,c:BR,b:true,op:e,a:'start'});
+  if(!ohneBeschriftung) z+=txt(330,30,a<.5?'Vinylchlorid + H⁺':(A?'Kation A: CH₃–CH⁺–Cl (sekundär)':'Kation B: Cl–CH₂–CH₂⁺ (primär)'),{b:true,fs:14,c:'#222'});
+  return z;}
+function s3(t,o){var a=ease(seg(t,.1,.9));return kationBild(a,o,S.weg)+pfeil(S.weg==='A'?[214,136]:[334,136],S.weg==='A'?[204,80]:[324,80],-.5,RT,1-seg(t,.05,.3));}
+
+// ---------------------------------------------------------------- Schritt 4: Cl⁻ bindet
+function s4(t,o){
+  var A=S.weg==='A',a=ease(seg(t,.1,.9)),leer=A?K.C2:K.C1,ziel=[leer[0]+14,leer[1]-80];
+  var Cl=P([leer[0]+150,40],ziel,a),z='';
+  // Kation-Endzustand ausblenden, wo der neue Bindungspartner das leere Orbital füllt
+  var rest=1-seg(t,.45,.9);
+  z+='<g>'+kationRest(rest,o,A)+'</g>';
+  z+=fleck(P(Cl,leer,.5),MESB,.6*glocke(seg(t,.15,.9)),12,18);
+  z+=einzelkeule(Cl,leer,1-seg(t,.5,.95));
+  z+=linie(leer,Cl,seg(t,.5,.9));
+  z+=atom(Cl,'Cl')+ladung([Cl[0]+20,Cl[1]-6],-1,1-seg(t,.45,.75));
+  z+=pfeil([Cl[0]-6,Cl[1]+28],[leer[0]+2,leer[1]-46],-.35,RT,1-seg(t,.08,.35));
+  z+=txt(330,30,t<.5?(A?'Kation A + Chlorid-Ion':'Kation B + Chlorid-Ion'):(A?'1,1-Dichlorethan (Markownikow-Produkt)':'1,2-Dichlorethan (Anti-Markownikow, nur Spuren)'),{b:true,fs:14,c:A?'#222':'#8a5a00'});
+  return z;}
+function kationRest(r,o,A){
+  var z='',Hn=A?[192,100]:[312,100],leer=A?K.C2:K.C1,voll=A?K.C1:K.C2;
+  if(A&&o.mes) z+=band(K.C2[0]+8,K.Cl[0]-8,K.C1[1],MESB,.7*r);
+  if(o.hk){var x1=A?K.C1[0]+12:K.C1[0]+10,x2=A?K.C2[0]-10:K.C2[0]-12; z+=band(x1,x2,K.C1[1],HKB,(A?.55:.3)*r);}
+  z+=pLeer(leer,r)+pVoll(K.Cl,1,40)+paar(K.Cl,0,24,1)+sigma(voll,Hn,1);
+  z+=linie(K.C1,K.C2,1)+linie(K.C2,K.Cl,1)+linie(K.C1,K.h1,1)+linie(K.C1,K.h2,1)+linie(K.C2,K.h3,1);
+  z+=atom(K.C1,'C')+atom(K.C2,'C')+atom(K.Cl,'Cl')+atom(K.h1,'H')+atom(K.h2,'H')+atom(K.h3,'H')+atom(Hn,'H');
+  z+=ladung([leer[0]+22,leer[1]-48],1,r);
+  if(o.ind&&r>.01){ if(A) z+=spitze(K.C2,K.Cl,RT,r,'−I',-8); else z+=spitze(K.C1,K.C2,RT,r,'−I',-8)+spitze(K.C2,K.Cl,RT,r,'−I',-8);}
+  return z;}
+
+// ---------------------------------------------------------------- Schritt 5: Energiediagramm
+function spline(pk,n){var out=[];for(var i=0;i<pk.length-1;i++){var p0=pk[Math.max(0,i-1)],p1=pk[i],p2=pk[i+1],p3=pk[Math.min(pk.length-1,i+2)];
+  for(var k=0;k<n;k++){var t=k/n,t2=t*t,t3=t2*t;out.push([.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+  .5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]);}}out.push(pk[pk.length-1]);return out;}
+function pfad(pts){return 'M'+pts.map(function(p){return f(p[0])+','+f(p[1]);}).join(' L');}
+var EA=[[70,200],[140,62],[200,100],[236,92],[300,232],[372,128],[420,148],[452,142],[560,268]];
+var EB=[[300,232],[372,72],[420,96],[452,90],[560,252]];
+var EK=[[70,200],[140,140],[200,190],[300,232]];
+function s5(t,o){
+  var z='<line x1="45" y1="300" x2="45" y2="40" stroke="#555" stroke-width="1.4" marker-end="url(#s21-m)"/><line x1="45" y1="300" x2="630" y2="300" stroke="#555" stroke-width="1.4" marker-end="url(#s21-m)"/>';
+  z+='<defs><marker id="s21-m" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#555"/></marker></defs>';
+  z+=txt(30,170,'Energie',{fs:11.5,c:'#555'}).replace('<text ','<text transform="rotate(-90 30 170)" ');
+  z+=txt(600,318,'Reaktionsverlauf',{fs:11.5,c:'#555',a:'end'});
+  var a=spline(EA,14),b=spline(EB,14),k=spline(EK,14);
+  z+='<path d="'+pfad(b)+'" fill="none" stroke="#c98a1a" stroke-width="2" stroke-dasharray="6 4"/>';
+  z+='<path d="'+pfad(k)+'" fill="none" stroke="#888" stroke-width="1.6" stroke-dasharray="3 3"/>';
+  z+='<path d="'+pfad(a)+'" fill="none" stroke="#2a7ab8" stroke-width="2.4"/>';
+  var lab=[[70,214,'Ethin + HCl'],[140,52,'Übergangszustand'],[200,88,'Vinyl-Kation'],[300,250,'Vinylchlorid (+ HCl)'],[420,166,'Kation A']];
+  lab.forEach(function(l){z+=txt(l[0],l[1],l[2],{fs:11,c:'#2a5d8a'});});
+  z+=txt(372,60,'Kation B',{fs:11,c:'#a06a00'})+txt(568,248,'1,2-Dichlorethan',{fs:10.5,c:'#a06a00',a:'start'})+txt(568,274,'1,1-Dichlorethan',{fs:10.5,c:'#2a5d8a',a:'start'});
+  z+=txt(185,232,'mit HgCl₂ (Komplex,',{fs:10,c:'#777'})+txt(185,244,'kein freies Kation)',{fs:10,c:'#777'});
+  var i=Math.round(t*(a.length-1)),p=a[i];
+  z+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="7" fill="#c0392b" stroke="#fff" stroke-width="2"/>';
+  return z;}
+
+var SCHRITTE=[
+ {k:'1 Elektrophil greift an',f:s1,weg:false,
+  vor:'Das H-Atom im HCl ist positiv polarisiert (δ+), es ist das <b>Elektrophil</b>. Die π-Elektronen der Dreifachbindung liegen oberhalb und unterhalb der Kernverbindungsachse und sind leicht zugänglich. Pfeil 1: Ein π-Elektronenpaar bildet die Bindung zum H. Pfeil 2: Das Elektronenpaar der H–Cl-Bindung geht ganz zum Cl (heterolytisch).',
+  nach:'Das π-Orbital in der Bildebene ist verbraucht: Sein Elektronenpaar steckt jetzt in der σ-Bindung C–H (grün). Am rechten C bleibt ein <b>leeres p-Orbital</b> (gestrichelt): das Vinyl-Kation. Es steht senkrecht zur verbliebenen π-Bindung, also <b>keine Mesomerie</b>. Nur die C–H-Bindungen des CH₂ liegen in seiner Ebene und füllen es schwach (Hyperkonjugation). Das Kation ist schlecht stabilisiert: Ohne Katalysator läuft dieser Schritt kaum.'},
+ {k:'2 Nucleophil bindet',f:s2,weg:false,
+  vor:'Das Chlorid-Ion hat vier freie Elektronenpaare, es ist das <b>Nucleophil</b>. Eines davon zeigt auf eine Keule des leeren p-Orbitals. Der Pfeil beginnt am freien Elektronenpaar und endet am C⁺.',
+  nach:'Aus der Überlappung wird die σ-Bindung C–Cl, das leere Orbital ist gefüllt: <b>Vinylchlorid</b>, jedes Atom wieder mit Oktett. Das Cl wirkt jetzt zweifach auf die Doppelbindung: Ein freies Elektronenpaar überlappt mit dem π-System (<b>+M</b>), über die σ-Bindung zieht Cl Elektronendichte ab (<b>−I</b>). Bei einem weiteren Angriff überwiegt −I: Vinylchlorid reagiert langsamer als Ethen. Wohin das nächste H geht, entscheidet dagegen +M (Schritt 3).'},
+ {k:'3 Mehr HCl: Weg A oder B',f:s3,weg:true,
+  vor:'Ein zweites H⁺ greift das π-Elektronenpaar an. Es kann an das CH₂-Ende gehen (<b>Weg A</b>) oder an das CHCl-Ende (<b>Weg B</b>). Spielen Sie beide Wege ab und schalten Sie die Effekte einzeln aus und ein.',
+  nachA:'<b>Kation A</b> (sekundär): Das leere p-Orbital sitzt direkt neben dem Cl. Dessen gefülltes p-Orbital steht parallel und überlappt: <b>Mesomerie</b> (Grenzformel CH₃–CH=Cl⁺). Dazu füllt eine C–H-Bindung der neuen CH₃-Gruppe das Orbital (<b>Hyperkonjugation</b>; das Lehrbuch beschreibt dieselbe Stabilisierung als +I-Effekt der Alkylgruppe, es ist kein zusätzlicher Effekt). Das Cl zieht zwar über die σ-Bindung (−I), aber +M und Hyperkonjugation überwiegen.',
+  nachB:'<b>Kation B</b> (primär): Das leere p-Orbital sitzt am CH₂, das Cl ist zwei Atome entfernt. Sein Elektronenpaar erreicht das leere Orbital nicht: <b>keine Mesomerie</b>. Nur die C–H-Bindungen des CH₂Cl füllen schwach (Hyperkonjugation), und der −I-Effekt des Cl wirkt über zwei Bindungen weiter destabilisierend. Dieses Kation entsteht kaum.'},
+ {k:'4 Chlorid bindet: Produkt',f:s4,weg:true,
+  vor:'Ein freies Elektronenpaar des Chlorid-Ions greift das leere p-Orbital an. Welches Kation steht überhaupt zur Verfügung? Fast nur Kation A.',
+  nachA:'Das leere Orbital ist gefüllt, Mesomerie und Hyperkonjugation sind „abgeschaltet“: Sie haben nur die Zwischenstufe stabilisiert. Es entsteht <b>1,1-Dichlorethan</b>, das Markownikow-Produkt: Das H ging an das C-Atom, das schon mehr H-Atome trug.',
+  nachB:'Über Weg B entstünde <b>1,2-Dichlorethan</b>, das Anti-Markownikow-Produkt. Weil Kation B kaum gebildet wird, findet man es nur in Spuren. Ein echtes Anti-Markownikow-Produkt entsteht über einen anderen Mechanismus: radikalisch mit Peroxid (Vertiefung V5, nur mit HBr).'},
+ {k:'5 Energie und Gesamtgleichung',f:s5,weg:false,
+  vor:'Qualitatives Energiediagramm (blau: Markownikow-Weg). Ziehen Sie den Regler: Das Vinyl-Kation liegt sehr hoch, darum ist die Aktivierungsenergie groß und man braucht den HgCl₂-Katalysator (grau gestrichelt: Weg über Quecksilber-Komplexe ohne freies Kation).',
+  nach:'Bei der zweiten Addition liegt Kation A tiefer als Kation B (orange): Der Weg über die stabilere Zwischenstufe hat die kleinere Aktivierungsenergie, er gewinnt (<b>Markownikow</b>). Gesamt: HC≡CH + HCl → H₂C=CHCl (HgCl₂ auf Aktivkohle, 150–180 °C); mit überschüssigem HCl weiter zu CH₃–CHCl₂. Darum arbeitet die Technik mit HCl im Verhältnis 1 : 1.'}
+];
+
+var svg=document.getElementById('s21-svg'),reg=document.getElementById('s21-t'),txtEl=document.getElementById('s21-text'),bil=document.getElementById('s21-bil');
+var kn=document.getElementById('s21-schritte'),wege=document.getElementById('s21-wege'),spielt=null;
+function bilanz(){
+  if(S.schritt!==2||S.t<.6){bil.innerHTML='';return;}
+  bil.innerHTML='<div><b>Kation A (Weg A, Markownikow)</b><span class="plus">+ Hyperkonjugation: 3 C–H der CH₃-Gruppe (im Lehrbuch: +I)</span><br><span class="plus">+ Mesomerie: freies Elektronenpaar des Cl (+M)</span><br><span class="minus">− induktiver Effekt des Cl am C⁺ (−I)</span><div class="s21-bar"><i style="width:72%"></i></div></div>'+
+   '<div><b>Kation B (Weg B, Anti-Markownikow)</b><span class="plus">+ schwache Hyperkonjugation: 2 C–H am CH₂Cl</span><br><span class="minus">− keine Mesomerie: Cl nicht am C⁺</span><br><span class="minus">− induktiver Effekt des Cl über zwei Bindungen (−I)</span><div class="s21-bar"><i style="width:22%;background:#c98a1a"></i></div></div>';}
+function zeichne(){
+  var sc=SCHRITTE[S.schritt];
+  svg.innerHTML=sc.f(S.t,S);
+  var tx=S.t<.5?sc.vor:(sc.nach||(S.weg==='A'?sc.nachA:sc.nachB));
+  txtEl.innerHTML=tx;
+  wege.style.display=sc.weg?'':'none';
+  [].forEach.call(kn.children,function(b,j){b.className=j===S.schritt?'an':'';});
+  [].forEach.call(wege.querySelectorAll('button'),function(b){b.className=b.dataset.weg===S.weg?'an':'';});
+  bilanz();}
+function setzeT(t){S.t=t;reg.value=Math.round(t*100);zeichne();}
+SCHRITTE.forEach(function(sc,i){var b=document.createElement('button');b.type='button';b.textContent=sc.k;b.addEventListener('click',function(){stop();S.schritt=i;setzeT(0);});kn.appendChild(b);});
+reg.addEventListener('input',function(){stop();S.t=reg.value/100;zeichne();});
+[].forEach.call(wege.querySelectorAll('button'),function(b){b.addEventListener('click',function(){S.weg=b.dataset.weg;zeichne();});});
+['hk','mes','ind'].forEach(function(k){var c=document.getElementById('s21-'+k);c.addEventListener('change',function(){S[k]=c.checked;zeichne();});});
+var play=document.getElementById('s21-play');
+function stop(){if(spielt){cancelAnimationFrame(spielt);spielt=null;play.textContent='▶ Abspielen';}}
+play.addEventListener('click',function(){
+  if(spielt){stop();return;}
+  if(S.t>=1)S.t=0;
+  var start=null,t0=S.t;play.textContent='❚❚ Pause';
+  function tick(ts){if(start===null)start=ts;var t=Math.min(1,t0+(ts-start)/4000);setzeT(t);if(t<1)spielt=requestAnimationFrame(tick);else stop();}
+  spielt=requestAnimationFrame(tick);});
+zeichne();
+})();
+
+</script>
+</body>
+</html>
