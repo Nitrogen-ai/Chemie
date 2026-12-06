@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feuer im Bauch · Pharmaentwicklung · Chemie Klasse 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  06 Pharmaentwicklung „Feuer im Bauch“ (Chemie 9, Säuren und Laugen, echt ätzend)
+  Master: iCloud …/06 Pharmaentwicklung/Digital/feuer-im-bauch.html (+ feuer-img/), gebaut mit build.py aus src/
+  Kopie im Repo: Chemie/SEK-I/Klasse-9/feuer-im-bauch.html (+ feuer-img/)
+  Inhalt: Talcid, Magensäure, Neutralisation auf Teilchenebene, Salze · Lösungswort SALZ
+  Spielleitung: ?spielleitung, PIN SODBRENNEN · Klassenliste: #namen=A,B,C · Vorlesestimmen: vertonen.py
+-->
+<style>
+:root {
+  --bg: #f7f1e6;
+  --paper: #fffbf3;
+  --paper-2: #f2e6d0;
+  --ink: #2f2219;
+  --ink-soft: #6a5444;
+  --line: rgba(47, 34, 25, 0.16);
+  --red: #b3262e;
+  --red-edge: #7f1a20;
+  --red-soft: #f9dcdc;
+  --pine: #2e7d4f;
+  --pine-edge: #1e5a37;
+  --pine-soft: #dff1e5;
+  --orange: #ec8a24;
+  --orange-edge: #b35f0e;
+  --orange-soft: #fde6c9;
+  --clove: #8a4b2a;
+  --clove-edge: #5e2f17;
+  --clove-soft: #f0dccd;
+  --gold: #d9a441;
+  --gold-edge: #a3771f;
+  --sky: #2f8fe0;
+  --water: #bfe3fa;
+  --violet: #8a5cf0;
+  --shadow: rgba(70, 40, 20, 0.15);
+  --acc: var(--orange);
+  --acc-edge: var(--orange-edge);
+  --acc-soft: var(--orange-soft);
+}
+body.run0 { --acc: var(--pine); --acc-edge: var(--pine-edge); --acc-soft: var(--pine-soft); }
+body.run2 { --acc: var(--clove); --acc-edge: var(--clove-edge); --acc-soft: var(--clove-soft); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Nunito', system-ui, sans-serif; color: var(--ink); line-height: 1.55; font-size: 17px;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 4%, rgba(236, 138, 36, 0.16) 0%, transparent 30%),
+    radial-gradient(circle at 94% 26%, rgba(46, 125, 79, 0.10) 0%, transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(179, 38, 46, 0.07) 0%, transparent 40%);
+  min-height: 100vh;
+}
+h1, h2, h3, .fred { font-family: 'Fredoka', 'Nunito', sans-serif; }
+a { color: var(--pine-edge); }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 1.2rem 16px 5rem; }
+
+/* ---------- Kopfleiste ---------- */
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(247, 241, 230, 0.94); backdrop-filter: blur(6px); border-bottom: 1.5px solid var(--line); }
+.topbar-in { max-width: 900px; margin: 0 auto; padding: 0.5rem 16px; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.tb-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1rem; display: flex; align-items: center; gap: 0.4rem; }
+.run-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--acc-soft); color: var(--acc-edge); }
+.seals { display: flex; gap: 0.35rem; margin-left: auto; }
+.seal { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.95rem;
+  background: #e9dfcc; color: #a08b70; border: 2px solid #d9c9ad; cursor: default; }
+.seal.open { background: var(--acc); color: #fff; border-color: var(--acc-edge); box-shadow: 0 3px 0 var(--acc-edge); cursor: pointer; }
+.seal.now { background: #fff; color: var(--acc-edge); border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); cursor: pointer; }
+.stat { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 0.7rem; }
+.stat span { white-space: nowrap; }
+
+/* ---------- Karten ---------- */
+.card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px; padding: 1.2rem 1.25rem; margin: 1rem 0; box-shadow: 0 6px 0 var(--shadow); }
+.story-card { background: linear-gradient(180deg, #fffaf0 0%, #fbeedd 100%); border: 2px solid #e8d2b0; }
+.chap-head { display: flex; align-items: center; gap: 0.9rem; margin: 1.6rem 0 0.4rem; }
+.chap-no { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-family: 'Fredoka', sans-serif;
+  font-weight: 700; font-size: 1.9rem; color: #fff; background: var(--acc); box-shadow: 0 5px 0 var(--acc-edge); }
+.chap-head h2 { font-size: clamp(1.35rem, 3.6vw, 1.85rem); line-height: 1.15; }
+.chap-head small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--ink-soft); letter-spacing: 0.04em; }
+.story p { margin: 0 0 0.7rem; }
+.story p:last-child { margin-bottom: 0; }
+/* Vorlese-Knöpfe im Einstieg */
+.story p.voiced { display: flex; align-items: flex-start; gap: 0.8rem; }
+.story p.voiced > span.vtext { flex: 1; }
+.say { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 2px solid #e8d2b0; background: var(--paper);
+  font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center; box-shadow: 0 2px 6px var(--shadow);
+  -webkit-tap-highlight-color: transparent; }
+.say.rosalie { border-color: var(--red); }
+.say:active { transform: scale(0.95); }
+.say.playing { background: var(--red); border-color: var(--red); color: #fff; }
+.who { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--red); }
+.task { border-left: 6px solid var(--sky); }
+.task h3 { font-size: 1.15rem; margin-bottom: 0.4rem; display: flex; gap: 0.5rem; align-items: center; }
+.task ol, .task ul, .card ul.l, .card ol.l { padding-left: 1.3rem; }
+.task li, .card li { margin: 0.25rem 0; }
+.journal { display: flex; gap: 0.6rem; align-items: flex-start; background: #eef6ff; border: 1.5px dashed #8dbbe8; border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
+.journal b { color: #1f6fb8; }
+.front { display: flex; gap: 0.6rem; align-items: flex-start; background: #fff3e0; border: 1.5px dashed var(--orange); border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
+.safety { display: flex; gap: 0.6rem; align-items: flex-start; background: var(--red-soft); border: 1.5px solid #e8a4a4; border-radius: 14px; padding: 0.7rem 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; }
+
+/* ---------- Auswahlfragen ---------- */
+.q { margin: 0.9rem 0 1.1rem; }
+.q > p { font-weight: 700; margin-bottom: 0.45rem; }
+.opts { display: grid; gap: 0.5rem; }
+.opt { display: flex; align-items: center; gap: 0.7rem; text-align: left; width: 100%; padding: 0.7rem 0.9rem; border-radius: 14px; border: 2px solid var(--line);
+  background: #fff; cursor: pointer; min-height: 52px; transition: transform 0.08s ease; }
+.opt:active { transform: scale(0.99); }
+.opt .lt { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; background: var(--paper-2); color: var(--ink-soft); }
+.opt.sel { border-color: var(--acc); background: #fff6ea; }
+.opt.sel .lt { background: var(--acc); color: #fff; }
+.opt.ok { border-color: var(--pine); background: var(--pine-soft); }
+.opt.ok .lt { background: var(--pine); color: #fff; }
+.opt.bad { border-color: var(--red); background: var(--red-soft); }
+.fb { font-size: 0.92rem; margin-top: 0.35rem; min-height: 1.2em; }
+.fb.ok { color: var(--pine-edge); font-weight: 700; }
+.fb.bad { color: var(--red); font-weight: 700; }
+
+/* ---------- Schloss ---------- */
+.lock { background: #2b1d14; color: #f6dfc0; border-radius: 20px; padding: 1.1rem 1.2rem; margin: 1rem 0; box-shadow: 0 6px 0 #170e08; }
+.lock h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.15rem; color: #fff; margin-bottom: 0.3rem; }
+.lock p { font-size: 0.95rem; color: #ead2b0; }
+.lock-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.7rem; }
+.lock input { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.22em;
+  width: 11ch; padding: 0.55rem 0.7rem; border-radius: 12px; border: 3px solid var(--gold); background: #fffaf0; color: var(--ink); text-align: center; }
+.btn { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem;
+  padding: 0.65rem 1.15rem; border-radius: 14px; border: none; cursor: pointer; background: var(--gold); color: #2f2219; box-shadow: 0 4px 0 var(--gold-edge); min-height: 48px; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--gold-edge); }
+.btn.green { background: var(--pine); color: #fff; box-shadow: 0 4px 0 var(--pine-edge); }
+.btn.blue { background: var(--sky); color: #fff; box-shadow: 0 4px 0 #1f6fb8; }
+.btn.red { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-edge); }
+.btn.acc { background: var(--acc); color: #fff; box-shadow: 0 4px 0 var(--acc-edge); }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: 0 4px 0 var(--line); border: 1.5px solid var(--line); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.lock .q > p { color: #fff; margin-top: 0.7rem; }
+.lock .opt { color: var(--ink); }
+.lock-msg { margin-top: 0.6rem; font-weight: 700; min-height: 1.3em; }
+.lock-msg.bad { color: #ffb3a6; }
+.lock-msg.ok { color: #a6f0c2; }
+.sealword { display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.2em; background: #fffaf0; color: var(--ink); border: 3px solid var(--gold); border-radius: 12px; padding: 0.3rem 0.8rem; margin-top: 0.4rem; }
+.shake { animation: shake 0.4s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
+/* ---------- Hilfen ---------- */
+details.hint { margin-top: 0.7rem; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+details.hint > summary { cursor: pointer; list-style: none; padding: 0.65rem 0.9rem; font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--gold-edge);
+  display: flex; align-items: center; gap: 0.5rem; min-height: 46px; }
+details.hint > summary::-webkit-details-marker { display: none; }
+details.hint > summary::before { content: "▸"; transition: transform 0.15s ease; }
+details.hint[open] > summary::before { transform: rotate(90deg); }
+.hint-body { padding: 0 0.9rem 0.75rem; }
+.hint-body > details.hint { margin: 0.6rem -0.9rem -0.75rem; border-left: none; border-right: none; border-bottom: none; border-radius: 0 0 14px 14px; }
+.hints-title { font-family: 'Fredoka', sans-serif; font-weight: 600; margin-top: 1rem; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ---------- Lorbeer ---------- */
+.laurel { border: 2px solid #b9d8a6; background: linear-gradient(180deg, #f4fbef 0%, #e6f4dc 100%); }
+.laurel h3 { color: #3f7a24; display: flex; align-items: center; gap: 0.5rem; font-size: 1.12rem; }
+.laurel.done { border-color: var(--pine); }
+.laurel.done h3::after { content: "✓ gelöst"; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; background: var(--pine); color: #fff; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: auto; }
+.stars { color: var(--gold-edge); letter-spacing: 0.1em; }
+.small { font-size: 0.88rem; color: var(--ink-soft); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.inl { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; padding: 0.45rem 0.6rem; border-radius: 12px; border: 2px solid var(--line); width: 9ch; background: #fff; color: var(--ink); }
+
+/* ---------- Grafiken ---------- */
+.fig { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 0.6rem; margin: 0.8rem 0; }
+.fig svg, .fig img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.figcap { font-size: 0.85rem; color: var(--ink-soft); text-align: center; margin-top: 0.3rem; }
+.szene canvas { display: block; width: 100%; aspect-ratio: 1200 / 620; border-radius: 10px; background: #f6efe0; }
+.sz-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+.sz-tab { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.95rem; padding: 0.4rem 0.8rem; min-height: 40px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.sz-tab.on { background: var(--acc-soft); border-color: var(--acc); color: var(--acc-edge); }
+.sz-again { margin-left: auto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; align-items: start; }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.lab-ctrl { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 0.6rem 0 0.2rem; }
+
+/* ---------- Auswahlzeilen ---------- */
+.labels { display: grid; gap: 0.5rem; }
+.lab { display: grid; grid-template-columns: 44px 1fr; gap: 0.5rem; align-items: center; }
+.lab .nr { width: 40px; height: 40px; border-radius: 10px; background: #fbf3c8; border: 2px solid #e2cf73; display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+.lab select { width: 100%; padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; }
+.lab.ok select { border-color: var(--pine); background: var(--pine-soft); }
+.lab.bad select { border-color: var(--red); background: var(--red-soft); }
+.lab .why { grid-column: 2; font-size: 0.86rem; color: var(--pine-edge); }
+
+/* ---------- Kacheln / Reihenfolge ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.55rem; }
+.tile { border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 0.7rem 0.5rem; text-align: center; cursor: pointer; font-weight: 700; min-height: 84px; }
+.tile .em { font-size: 1.6rem; display: block; line-height: 1.2; }
+.tile.sel { border-color: var(--acc); background: #fff6ea; }
+.tile.ok { border-color: var(--pine); background: var(--pine-soft); }
+.tile.bad { border-color: var(--red); background: var(--red-soft); }
+.tile.body img { display: block; margin-bottom: 0.3rem; }
+.tile .ord { display: block; font-family: 'JetBrains Mono', monospace; color: var(--acc-edge); min-height: 1.2em; }
+
+/* ---------- Messen ---------- */
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+@media (max-width: 640px) { .mgrid { grid-template-columns: 1fr 1fr; } }
+.mfield { display: flex; flex-direction: column; gap: 0.2rem; font-weight: 700; font-size: 0.92rem; }
+.mfield input { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 700; padding: 0.5rem 0.6rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; width: 100%; color: var(--ink); }
+.mfield input:focus { border-color: var(--acc); outline: none; }
+.mfield .unit { font-weight: 600; color: var(--ink-soft); font-size: 0.8rem; }
+.check { margin-top: 0.8rem; border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; display: none; }
+.check.show { display: block; }
+.check.ok { background: var(--pine-soft); color: var(--pine-edge); }
+.check.bad { background: var(--red-soft); color: #8f1f1f; }
+.check.warn { background: #fff3cf; color: #8a5a00; }
+
+/* ---------- Abschnitte ---------- */
+.chapter { display: none; }
+.chapter.show { display: block; animation: rise 0.35s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.hidden { display: none !important; }
+
+/* ---------- Start ---------- */
+.hero { text-align: center; padding: 1.4rem 0 0.4rem; }
+.hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.05; }
+.hero h1 .r { color: var(--red); }
+.hero .sub { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.5rem; }
+.team { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem 0; }
+@media (max-width: 520px) { .team { grid-template-columns: 1fr; } }
+.team input { font: inherit; font-weight: 700; padding: 0.7rem 0.8rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; width: 100%; }
+.sessions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.4rem; }
+@media (max-width: 640px) { .sessions { grid-template-columns: 1fr; } }
+.sess { border-radius: 18px; padding: 1rem; border: 2px solid var(--line); background: #fff; }
+.sess h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; margin-bottom: 0.3rem; }
+.sessions.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .sessions.three { grid-template-columns: 1fr; } }
+.sess.s0 { border-color: #9cc58c; background: linear-gradient(180deg, #f7fcf4, #e6f4dc); }
+.sess.s1 { border-color: #f5c46b; background: linear-gradient(180deg, #fffaf0, #fff0d8); }
+.sess.s2 { border-color: #c99a78; background: linear-gradient(180deg, #fffaf5, #f5e6da); }
+.sess .state { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; color: var(--pine-edge); min-height: 1.1em; }
+.sess .lock-row input { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.15em; width: 10ch;
+  padding: 0.5rem 0.6rem; border-radius: 12px; border: 3px solid var(--gold); background: #fffaf0; text-align: center; }
+
+/* ---------- Finale ---------- */
+.solword { text-align: center; margin: 0.6rem 0; }
+.solword span { display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(1.6rem, 6vw, 2.4rem); letter-spacing: 0.3em; padding: 0.4rem 0.9rem 0.4rem 1.2rem;
+  border: 4px double var(--acc-edge); border-radius: 16px; background: #fff; color: var(--acc-edge); }
+.cert { text-align: center; background: radial-gradient(circle at 50% 0%, #fffaf0 0%, #fbeedd 70%); border: 3px double var(--red); position: relative; overflow: hidden; }
+.cert h2 { font-size: clamp(1.45rem, 5vw, 2.1rem); color: var(--red); }
+.cert .names { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: 600; margin: 0.5rem 0; }
+.cert table { margin: 0.8rem auto 0; border-collapse: collapse; font-size: 0.95rem; }
+.cert td { padding: 0.25rem 0.7rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cert .gift { margin-top: 0.9rem; padding: 0.6rem 0.8rem; border-radius: 14px; background: #fff3e0; border: 2px dashed var(--orange); font-weight: 700; }
+.cert-glass { width: 150px; height: auto; display: block; margin: 0.4rem auto 0; }
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.cert > *:not(.snow) { position: relative; z-index: 1; }
+.snow i { position: absolute; top: -12px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(179,38,46,0.15); animation: fall linear infinite; opacity: 0.9; }
+@keyframes fall { to { transform: translateY(560px) translateX(20px); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes rest { 0%,100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
+.bob { animation: bob 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .snow, .bob { animation: none !important; display: none; } .bob { display: inline; } }
+.fast { border: 2px solid #c9b6f5; background: linear-gradient(180deg, #f6f1ff 0%, #ece3ff 100%); }
+.fast h3 { color: #5b3bb5; display: flex; align-items: center; gap: 0.5rem; font-size: 1.12rem; }
+
+/* ---------- Spielleitung ---------- */
+.sl { border: 2px dashed var(--violet); background: #f3eefe; }
+.sl h3 { color: var(--violet); }
+.sl table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.5rem; }
+.sl td, .sl th { border-bottom: 1px solid rgba(138,92,240,0.25); padding: 0.3rem 0.4rem; text-align: left; vertical-align: top; }
+
+@media print {
+  .topbar, .lock, details.hint, .btn, .laurel, .sl { display: none !important; }
+  .chapter { display: block !important; }
+  body { background: #fff; }
+}
+
+
+
+/* =============== Feuer im Bauch (Chemie 9): Palette und neue Bausteine =============== */
+:root { --bg: #f7f3f1; --paper: #fffdfb; --paper-2: #f1e6e1; --ink: #2a1f1d; --ink-soft: #6b5a55; --line: rgba(42, 31, 29, 0.15);
+  --coral: #d9534f; --coral-edge: #a63a37; --coral-soft: #fbe1df;
+  --cola: #7a3e1d; --cola-edge: #552811; --cola-soft: #f3e2d6;
+  --violet: #7b4bd6; --violet-edge: #5b3bb5; --violet-soft: #ece3ff; --sky-edge: #1f6fb8; --sky-soft: #dcecfb; --shadow: rgba(60, 30, 20, 0.13);
+  --acc: var(--coral); --acc-edge: var(--coral-edge); --acc-soft: var(--coral-soft); }
+body.run1 { --acc: var(--cola); --acc-edge: var(--cola-edge); --acc-soft: var(--cola-soft); }
+body { background-image:
+    radial-gradient(circle at 8% 4%, rgba(217, 83, 79, 0.13) 0%, transparent 30%),
+    radial-gradient(circle at 94% 26%, rgba(46, 125, 79, 0.08) 0%, transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(122, 62, 29, 0.09) 0%, transparent 40%); }
+.topbar { background: rgba(247, 243, 241, 0.94); }
+.seal { background: #ece3df; color: #a08f88; border-color: #d9cbc5; }
+.story-card { background: linear-gradient(180deg, #fffdfb 0%, #f8ebe6 100%); border-color: #ead1c8; }
+.say { border-color: #ead1c8; }
+.say.figur { border-color: var(--coral); }
+.say.playing { background: var(--coral); border-color: var(--coral); }
+.who { color: var(--coral-edge); }
+.who.n { color: var(--sky-edge); }
+body.run1 .who:not(.n) { color: var(--cola); }
+.hero h1 .r { color: var(--coral); }
+.opt.sel, .tile.sel { background: #fff4f1; }
+.lock { background: #2a1d1b; color: #f1dfd8; box-shadow: 0 6px 0 #140c0a; }
+.lock p { color: #dcc6be; }
+.sess.s0 { border-color: #efb1ab; background: linear-gradient(180deg, #fffaf9, #fbe1df); }
+.sess.s1 { border-color: #cfa184; background: linear-gradient(180deg, #fffaf6, #f3e2d6); }
+.info { border-left: 6px solid var(--pine); background: #f6fbf7; }
+.info h3 { font-size: 1.08rem; margin-bottom: 0.3rem; color: var(--pine-edge); }
+.steps { padding-left: 1.3rem; margin-top: 0.6rem; }
+.gaptext { line-height: 2.5; font-size: 1.02rem; }
+select.gsel { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.98rem; padding: 0.3rem 0.4rem; border-radius: 10px; border: 2px solid var(--line); background: #fff; min-height: 40px; max-width: 100%; }
+select.gsel.ok, select.csel.ok, input.ok { border-color: var(--pine) !important; background: var(--pine-soft) !important; }
+select.gsel.bad, select.csel.bad, input.bad { border-color: var(--red) !important; background: var(--red-soft) !important; }
+.plan { display: grid; gap: 0.6rem; }
+.prow { display: grid; grid-template-columns: 1.1fr 1fr 1.3fr; gap: 0.5rem; align-items: center; padding: 0.6rem; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.prow.two-col { grid-template-columns: 1fr 1.6fr; }
+.prow select.gsel { width: 100%; }
+@media (max-width: 640px) { .prow, .prow.two-col { grid-template-columns: 1fr; } }
+.eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.05rem;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 0.7rem 0.8rem; margin-top: 0.4rem; }
+.eq .term { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+.eq .op { color: var(--ink-soft); }
+.eq select { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1rem; padding: 0.3rem; border-radius: 10px; border: 2px solid var(--line); background: #fff; min-height: 40px; }
+select.csel { width: 3.2em; text-align: center; }
+.laurel { border-color: #c9b6f5; background: linear-gradient(180deg, #faf7ff 0%, #efe7ff 100%); }
+.laurel h3 { color: var(--violet-edge); }
+.laurel.done { border-color: var(--violet); }
+.laurel.done h3::after { background: var(--violet); }
+.cert { background: radial-gradient(circle at 50% 0%, #fffdfb 0%, #f8ebe6 70%); border-color: var(--acc); }
+.cert h2 { color: var(--acc-edge); }
+.cert .cap { font-size: 3.2rem; line-height: 1.1; margin: 0.3rem 0; }
+.cert th { text-align: left; padding: 0.4rem 0.7rem 0.2rem; font-family: 'Fredoka', sans-serif; color: var(--acc-edge); }
+.cert td:first-child { white-space: nowrap; color: var(--ink-soft); }
+.mk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.6rem 0; }
+.mk-grid .mk-wide { grid-column: 1 / -1; }
+@media (max-width: 640px) { .mk-grid { grid-template-columns: 1fr; } }
+.mk-grid select, .mk-grid input { font-family: inherit !important; font-size: 1.02rem !important; width: 100%; padding: 0.55rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; color: var(--ink); }
+.mk-crit { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.2rem; }
+.mk-crit span { padding: 0.25rem 0.75rem; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 700; font-size: 0.85rem; color: var(--ink-soft); }
+.mk-crit span.on { border-color: var(--pine); background: var(--pine-soft); color: var(--pine-edge); }
+textarea.txt { width: 100%; margin-top: 0.4rem; padding: 0.6rem; border-radius: 12px; border: 2px solid var(--line); font: inherit; }
+.dq { border: 2px solid var(--acc); }
+.dq h3 { color: var(--acc-edge); }
+.dq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0.9rem; }
+@media (max-width: 640px) { .dq-grid { grid-template-columns: 1fr; } }
+.dq-grid label { display: grid; gap: 0.25rem; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+.dq-grid select, .dq-grid input { width: 100%; padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; min-height: 48px; font-weight: 700; color: var(--ink); font-family: inherit; font-size: 1rem; }
+.dq-grid .fix { padding: 0.6rem 0.7rem; border-radius: 12px; border: 2px dashed var(--line); background: var(--paper-2); min-height: 48px; font-weight: 700; color: var(--ink); display: flex; align-items: center; }
+.dq-timer { position: sticky; top: 3.6rem; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin: 0.4rem 0 0.6rem;
+  padding: 0.5rem 0.9rem; border-radius: 14px; background: var(--acc-edge); color: #fff; font-weight: 700; box-shadow: 0 4px 0 var(--shadow); }
+.dq-timer b { font-size: 1.35rem; color: #fff; font-family: 'JetBrains Mono', monospace; }
+.dq-timer.low b { color: #ffd2c8; }
+.dq-part { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--acc-edge); margin: 1.1rem 0 0.2rem; padding-top: 0.6rem; border-top: 1.5px dashed var(--line); }
+.dq .opt[disabled] { cursor: default; }
+.ad-box { margin: 1rem auto 0.4rem; max-width: 36rem; text-align: left; padding: 0.8rem 1rem; border-radius: 14px; border: 2px dashed var(--acc); background: #fff; }
+.ad-box .ad-name { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--acc-edge); }
+.ad-box .ad-slogan { font-style: italic; margin-bottom: 0.4rem; }
+.dq-row { display: grid; grid-template-columns: minmax(6rem, auto) 1fr auto; gap: 0.6rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .dq-row { grid-template-columns: 1fr; } }
+body.solo #topbar, body.solo .solo-hide { display: none !important; }
+.sicherung { border: 2px solid var(--pine); background: linear-gradient(180deg, #f7fcf8, #e6f4ea); }
+.sicherung h3 { color: var(--pine-edge); }
+/* Packung, Formeldrehscheibe, Titration */
+.pack { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: center; }
+@media (max-width: 640px) { .pack { grid-template-columns: 1fr; } }
+.wheels { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.8rem; margin-top: 0.6rem; }
+.wheel { border: 2px solid var(--line); border-radius: 18px; padding: 0.7rem; background: #fff; text-align: center; }
+.wheel .disc { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0.3rem 0; }
+.wheel .disc b { display: inline-grid; place-items: center; min-width: 7.5rem; height: 4.2rem; border-radius: 50%; border: 3px solid var(--acc); background: var(--acc-soft); font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; }
+.wheel .rot { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-size: 1.1rem; cursor: pointer; }
+.wheel .idx { display: flex; justify-content: center; gap: 0.3rem; align-items: center; font-size: 0.85rem; color: var(--ink-soft); }
+.wheel .idx button { width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; }
+.formula { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; text-align: center; margin: 0.6rem 0 0.2rem; color: var(--acc-edge); }
+.wtask { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; font-weight: 600; text-align: center; }
+.wdots { display: flex; justify-content: center; gap: 0.35rem; margin: 0.4rem 0; }
+.wdots i { width: 14px; height: 14px; border-radius: 50%; background: #e3d7d2; display: inline-block; }
+.wdots i.ok { background: var(--pine); } .wdots i.now { background: var(--acc); }
+.mtab { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.mtab th, .mtab td { border-bottom: 1px solid var(--line); padding: 0.2rem 0.3rem; text-align: center; }
+.mtab input { width: 6.5em; font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 0.3rem; border-radius: 8px; border: 2px solid var(--line); text-align: right; }
+.mtab-wrap { max-height: 360px; overflow-y: auto; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+.chart canvas { display: block; width: 100%; aspect-ratio: 900 / 460; background: #fff; border-radius: 10px; }
+.calc { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.5rem 0.6rem; align-items: start; margin-top: 0.6rem; }
+.calc .no { width: 2rem; height: 2rem; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; font-weight: 700; font-family: 'Fredoka', sans-serif; }
+.calc .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.calc .f { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+@media (max-width: 640px) { .ways { grid-template-columns: 1fr; } }
+.way { border: 2px solid var(--line); border-radius: 16px; padding: 0.8rem; background: #fff; cursor: pointer; text-align: left; font: inherit; }
+.way.on { border-color: var(--acc); background: var(--acc-soft); }
+.way h4 { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; margin-bottom: 0.2rem; }
+.safe { background: #1a1210; border-radius: 18px; padding: 1rem; color: #f4e3d6; text-align: center; border: 4px solid #8a6a3a; box-shadow: inset 0 0 0 3px #3a2a20, 0 6px 0 #0c0806; }
+.safe .dial { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; letter-spacing: 0.05em; }
+.safe input { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 700; width: 9ch; text-align: center; padding: 0.4rem; border-radius: 10px; border: 3px solid var(--gold); background: #fffaf0; }
+.safe select { font-weight: 700; padding: 0.45rem; border-radius: 10px; border: 3px solid var(--gold); background: #fffaf0; font-size: 1.05rem; }
+.safe.open { border-color: var(--pine); }
+.choice3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+@media (max-width: 640px) { .choice3 { grid-template-columns: 1fr 1fr; } }
+.choice3 .tile svg { width: 100%; height: auto; display: block; }
+.ht { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.4rem; }
+.ht td, .ht th { border-bottom: 1px solid var(--line); padding: 0.25rem 0.35rem; vertical-align: top; text-align: left; }
+.ht td:first-child { white-space: nowrap; font-weight: 700; color: var(--acc); }
+#labCanvas { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 620; border-radius: 10px; }
+#titCanvas { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 520; border-radius: 10px; }
+.calc > div { min-width: 0; }
+.calc .row select { max-width: 100%; font-size: 0.9rem; }
+@media (max-width: 560px) { .calc .f { font-size: 0.85rem; } .calc { grid-template-columns: 1.8rem 1fr; } .calc .no { width: 1.7rem; height: 1.7rem; } }
+
+/* =============== Lernpfad 06/07: komplexe Quizaufgaben, Profilabor, Quellen, Zertifikat =============== */
+.sessions.one { grid-template-columns: 1fr; }
+.mcq p { margin-bottom: 0.3rem; }
+.q.cq { border: 1.5px solid var(--line); border-radius: 16px; padding: 0.8rem 0.9rem; background: #fff; margin: 0.8rem 0; }
+.cq-head { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.25rem; }
+.cq-k { font-size: 0.78rem; font-weight: 700; color: var(--violet-edge); background: var(--violet-soft); border-radius: 999px; padding: 0.05rem 0.55rem; }
+.cq-task { margin-bottom: 0.4rem; }
+.cq-poster { display: block; max-width: 100%; max-height: 300px; margin: 0.3rem auto 0.5rem; border: 1px solid var(--line); border-radius: 10px; }
+.cq-opts { display: grid; gap: 0.3rem; margin: 0.3rem 0 0.4rem; }
+.cq-opts > div { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.35rem 0.55rem; border-radius: 10px; background: var(--paper-2); }
+.cq .nr { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 0.85rem; }
+.cq-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.3rem 0; font-weight: 700; }
+.cq-gap { display: inline-flex; align-items: center; justify-content: center; min-width: 3.6rem; height: 2rem; border: 2px dashed #b9aaa4; border-radius: 9px; }
+.cq-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.cq-chips span { border: 2px solid var(--ink-soft); border-radius: 10px; padding: 0.15rem 0.6rem; font-weight: 700; background: #fff; }
+.cq-stem { margin: 0.3rem 0 0.2rem; font-style: italic; }
+.cq .opt { min-height: 46px; }
+.profi { border: 2px dashed var(--violet); background: #fbf8ff; }
+.laurel.tried:not(.done) { border-color: #a48be0; }
+.laurel.tried:not(.done) h3::after { content: " · angefangen"; font-size: 0.8rem; color: var(--violet-edge); background: none; }
+.quellen summary { cursor: pointer; }
+.quellen .ql { margin: 0.5rem 0 0 1.4rem; font-size: 0.86rem; color: var(--ink-soft); }
+.quellen .ql li { margin-bottom: 0.25rem; }
+.cert td:first-child { white-space: normal; max-width: 34rem; }
+.cert #certTab0 table, .cert #certTab1 table { margin: 0.8rem auto 0.2rem; }
+
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-in">
+    <span class="tb-title">🔥 Feuer im Bauch <span class="run-badge" id="runBadge">Talcid</span></span>
+    <span class="stat"><span id="st-time">⏱ 00:00</span><span id="st-laurel">🎓 0</span></span>
+    <nav class="seals" id="seals" aria-label="Meilensteine"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- =============================================================== START -->
+<section class="chapter show" id="c0">
+  <div class="hero">
+    <svg width="190" height="120" viewBox="0 0 190 120" aria-hidden="true">
+      <!-- Magen mit Flamme und Tablette -->
+      <path d="M70,10 C70,30 66,38 60,46 C44,66 52,104 92,106 C132,108 150,80 140,58 C132,42 112,44 104,56 C98,64 96,52 96,40 L96,10" fill="#fbe1df" stroke="#a63a37" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M78,16 C70,30 92,30 84,46 C96,40 94,26 88,18 C86,26 82,24 78,16 Z" fill="#f39c2a" stroke="#a63a37" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="158" cy="26" r="16" fill="#fff" stroke="#2e7d4f" stroke-width="4"/><path d="M146,26 L170,26" stroke="#2e7d4f" stroke-width="3"/>
+      <path d="M22,92 L22,58 L42,58 L42,92 Q42,104 32,104 Q22,104 22,92 Z" fill="#c98a5c" stroke="#552811" stroke-width="3"/><path d="M20,56 L44,56" stroke="#552811" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <h1>Feuer im Bauch<br><span class="r">Pharmaentwicklung</span></h1>
+    <p class="sub">LERNPFAD · 06 NEUTRALISATION UND SALZE · CHEMIE 9</p>
+  </div>
+
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who n">Berlin-Adlershof, ein Donnerstagmorgen im Dezember.</span> Zwischen Forschungsinstituten und Glasfassaden arbeitet das junge Pharmaunternehmen <b>NeutraLab</b>. Es entwickelt Medikamente gegen Beschwerden, die fast jeder kennt. Das neue Projekt heißt „Feuer im Bauch“: ein Mittel gegen Sodbrennen.</span><button class="say" type="button" data-audio="feuer-img/stimme-9102ad1160.mp3" aria-label="Erzählung anhören" title="Erzählung anhören">🔊</button></p>
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Mira Basu:</span> „Willkommen in meinem Entwicklungslabor! Heute nehmt ihr ein bewährtes Medikament auseinander, die Talcid-Kautablette, und findet heraus, wie sie Magensäure unschädlich macht. Danach schreibt ihr den Beipackzettel für unser eigenes Mittel. Kittel an, Schutzbrille auf!“</span><button class="say figur" type="button" data-audio="feuer-img/stimme-c59a3c5630.mp3" aria-label="Mira Basu anhören" title="Mira Basu anhören">🔊</button></p>
+    <p>Dr. Mira Basu leitet bei NeutraLab die Arzneimittelentwicklung. Ihr seid ihre neuen <b>Entwicklungsteams</b>. NeutraLab und Mira Basu sind erfunden, Talcid gibt es wirklich. Zahlen und Fakten sind mit Quellen belegt: [1] verweist auf die Quellenliste unten.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="fred" style="margin-bottom:0.3rem">So arbeitet ihr</h3>
+    <ul class="l">
+      <li>Ihr arbeitet im Team (3 Personen) an <b>einem iPad</b>. Rollen: <b>Medien und Protokoll</b> (Fotos, Messwerte), <b>fachliche Qualität</b> (Fachsprache, Gleichungen) und <b>Material und Sicherheit</b>.</li>
+      <li>Der Lernpfad hat <b>fünf Meilensteine</b>. Jeden schließt ihr mit dem richtigen Code oder der richtigen Lösung ab.</li>
+      <li>Wenn ihr nicht weiterkommt: Öffnet die <b>Tipps</b> 💡 von oben nach unten. Tipps sind erlaubt und werden nicht gezählt.</li>
+      <li>Ihr seid schnell? Die <b>Vertiefungen</b> 🎓 sind freiwillig und bauen auf den Aufgaben davor auf. Jede angenommene und jede gelöste Vertiefung erscheint auf eurem Zertifikat. Ganz am Ende wartet das <b>🏆 Profilabor</b> mit zwei kniffligen Rechen- und Bewertungsaufgaben.</li>
+      <li>Euer <b>Entwicklungsjournal</b> auf Papier füllt ihr nebenbei aus (📝). Das Zeichen 🧪 heißt: an den Experimentierplatz.</li>
+      <li>Am Ende: <b>Abschlussquiz einzeln</b> mit komplexen Aufgaben, ein persönliches <b>Zertifikat</b> mit euren neuen Kompetenzen, danach die gemeinsame <b>Übung im Plenum</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="fred">Wer entwickelt heute?</h3>
+    <div class="team">
+      <input id="name1" placeholder="Vorname 1" autocomplete="off" maxlength="24">
+      <input id="name2" placeholder="Vorname 2" autocomplete="off" maxlength="24">
+      <input id="name3" placeholder="Vorname 3" autocomplete="off" maxlength="24">
+      <input id="name4" placeholder="Vorname 4 (optional)" autocomplete="off" maxlength="24">
+    </div>
+    <div class="sessions one">
+      <div class="sess s0">
+        <h3>💊 Das Talcid-Prinzip</h3>
+        <p class="small">Wie macht eine Kautablette Magensäure unschädlich, und welche Salze entstehen dabei?</p>
+        <p class="state" id="s0state"></p>
+        <div class="lock-row"><button class="btn acc" id="start0" style="--acc:var(--coral);--acc-edge:var(--coral-edge)">▶ Lernpfad starten</button></div>
+      </div>
+    </div>
+  </div>
+  <details class="card quellen"><summary><b>📚 Quellen</b> (Literaturverweise [1] bis [6])</summary><div id="quellenStart"></div></details>
+</section>
+
+<!-- =================================================================================================== -->
+<!-- ================================================================ 06 · DAS TALCID-PRINZIP ==== -->
+<!-- =================================================================================================== -->
+
+<!-- ------------------------------------------------ 0.1 Feuer im Bauch -->
+<section class="chapter" id="r0c1">
+  <div class="chap-head"><div class="chap-no">1</div><div><small>06 · MEILENSTEIN 1</small><h2>Feuer im Bauch</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Mira Basu:</span> „Viele Menschen kennen Sodbrennen: ein Brennen hinter dem Brustbein, oft nach fettem Essen, Kaffee oder Cola. NeutraLab will ein eigenes Mittel dagegen auf den Markt bringen, ein sogenanntes Generikum. Es muss denselben Wirkstoff enthalten wie das Original und genauso gut wirken. Also schauen wir uns zuerst das Original an: Talcid.“</span><button class="say figur" type="button" data-audio="feuer-img/stimme-edcecc0a19.mp3" aria-label="Mira Basu anhören" title="Mira Basu anhören">🔊</button></p>
+  </div>
+  <div class="card">
+    <div class="pack">
+      <div class="fig" style="margin:0">
+        <svg viewBox="0 0 220 150" role="img" aria-label="Schematische Packung: Talcid Kautabletten, 500 mg Hydrotalcit, 20 Kautabletten">
+          <path d="M20,40 L160,20 L200,34 L200,120 L60,140 L20,126 Z" fill="#fff" stroke="#5a4a45" stroke-width="2"/>
+          <path d="M20,40 L60,54 L200,34 M60,54 L60,140" fill="none" stroke="#5a4a45" stroke-width="2"/>
+          <text x="72" y="82" font-family="Fredoka, sans-serif" font-size="22" font-weight="700" fill="#2a3f7a" transform="rotate(-8 72 82)">Talcid®</text>
+          <text x="74" y="98" font-family="Nunito, sans-serif" font-size="9" fill="#2a3f7a" transform="rotate(-8 74 98)">KAUTABLETTEN</text>
+          <text x="74" y="118" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#a63a37" transform="rotate(-8 74 118)">500 mg Hydrotalcit</text>
+          <path d="M160,66 C150,80 168,96 182,84 C190,76 178,64 172,74" fill="none" stroke="#2a3f7a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="figcap">Abb. 1 · Die Packung (vereinfacht)</p>
+      </div>
+      <div>
+        <p class="small"><b>Zusammensetzung laut Fachinformation [2]:</b> 1 Kautablette enthält als Wirkstoff <b>500 mg Hydrotalcit</b>, dazu Hilfs- und Aromastoffe. Eine Tablette neutralisiert mindestens 13 mval Salzsäure.</p>
+        <p class="small" style="margin-top:0.3rem"><b>Anwendung:</b> bei Sodbrennen und säurebedingten Magenbeschwerden, ohne ärztlichen Rat höchstens 14 Tage [3].</p>
+      </div>
+    </div>
+  </div>
+  <div class="card info">
+    <h3>ℹ️ Was im Magen passiert</h3>
+    <p>Zellen der Magenwand geben <b>Salzsäure</b> in den Magensaft ab. Sie tötet Keime ab und hilft beim Verdauen von Eiweiß. Der Magensaft hat einen pH-Wert von <b>1 bis 2</b>. Eine Schleimschicht schützt die Magenwand. Die Speiseröhre hat diese Schicht nicht: Fließt saurer Mageninhalt zurück, brennt es. Das ist <b>Sodbrennen</b>. In westlichen Ländern haben 10 bis 20 von 100 Erwachsenen regelmäßig solche Beschwerden [1].</p>
+    <p style="margin-top:0.4rem">Der Wirkstoff <b>Hydrotalcit</b> ist ein Feststoff, der sich kaum in Wasser löst. In seinem Kristallgitter sitzen <b>Magnesium-Ionen</b> Mg²⁺, <b>Aluminium-Ionen</b> Al³⁺, viele <b>Hydroxid-Ionen</b> OH⁻ und einige <b>Carbonat-Ionen</b> CO₃²⁻ (Formel: Mg₆Al₂(OH)₁₆CO₃ · 4 H₂O [2], die müsst ihr euch nicht merken).</p>
+  </div>
+  <div class="card task">
+    <h3>🔥 Auftrag</h3>
+    <ol>
+      <li>Verteilt die Rollen und tragt eure Namen ins Journal ein.</li>
+      <li>Beantwortet die fünf Fragen. Die Buchstaben der richtigen Antworten ergeben der Reihe nach den Code.</li>
+    </ol>
+    <div class="journal">📝 <span><b>Entwicklungsjournal, Aufgabe 1:</b> Formuliert eine Forschungsfrage zu Talcid und notiert die Teilchen, die in Salzsäure vorliegen.</span></div>
+  </div>
+  <div class="card" id="quiz01"></div>
+  <div class="lock" id="lock01">
+    <h3>🔒 Meilenstein 1</h3>
+    <p>Tippt die fünf Buchstaben eurer Antworten ein (Frage 1 bis 5).</p>
+    <div class="lock-row"><input id="code01" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code Meilenstein 1"><button class="btn" data-lock="0-1">Abschließen</button></div>
+    <div class="lock-msg" id="msg01"></div>
+  </div>
+  <p class="hints-title">💡 Tipps · Entwicklungsjournal Aufgabe 1 <span class="small">(Tipp für Tipp öffnen, im Journal ankreuzen)</span></p>
+  <details class="hint" data-h="r0c1a"><summary>Tipp 1 · Denkanstoß · Was will NeutraLab wissen?</summary><div class="hint-body">
+    <p>Eine Forschungsfrage kann man mit einem Versuch beantworten. Mira will wissen, <b>wie</b> der Wirkstoff gegen die Säure im Magen wirkt.</p>
+    <details class="hint" data-h="r0c1b"><summary>Tipp 2 · Werkzeug · Säuren in Wasser</summary><div class="hint-body">
+      <p>Chlorwasserstoff gibt in Wasser ein Proton an ein Wassermolekül ab: HCl(g) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq). Welche Teilchen schwimmen also in der Salzsäure?</p>
+      <details class="hint" data-h="r0c1c"><summary>Tipp 3 · Lösungsweg</summary><div class="hint-body">
+        <p>Forschungsfrage: „Wie macht der Wirkstoff Hydrotalcit die Magensäure unschädlich?“ Teilchen: Oxonium-Ionen H₃O⁺(aq) und Chlorid-Ionen Cl⁻(aq). Code: <b>M A G E N</b>.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc0-1">
+    <h3>🎓 Vertiefung <span class="stars">★★</span></h3>
+    <p>Talcid ist eine <b>Kau</b>tablette. Warum soll man sie zerkauen und nicht im Ganzen schlucken?</p>
+    <div id="l0-1"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 0.2 Hypothese und Prüfplan -->
+<section class="chapter" id="r0c2">
+  <div class="chap-head"><div class="chap-no">2</div><div><small>06 · MEILENSTEIN 2</small><h2>Hypothese und Prüfplan</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Mira Basu:</span> „Bevor ein Medikament an Menschen geht, prüfen wir es im Reagenzglas. Dafür stellen wir künstliche Magensäure her: Salzsäure mit pH 1. Stellt eine Hypothese auf, wie Hydrotalcit wirkt, und plant für jede Frage einen Test. Zum Vergleich prüfen wir auch Natronlauge. Die ist alkalisch wie unser Wirkstoff, aber taugt sie als Medikament?“</span><button class="say figur" type="button" data-audio="feuer-img/stimme-3635e3e106.mp3" aria-label="Mira Basu anhören" title="Mira Basu anhören">🔊</button></p>
+  </div>
+  <div class="card info">
+    <h3>ℹ️ Universalindikator</h3>
+    <p>Universalindikator zeigt den pH-Wert über viele Farben an: <b>rot</b> (pH 1 bis 3), <b>orange bis gelb</b> (pH 4 bis 6), <b>grün</b> (pH 7, neutral), <b>blaugrün bis blau</b> (pH 8 bis 11), <b>violett</b> (pH 12 bis 14).</p>
+    <div style="display:flex;height:22px;border-radius:8px;overflow:hidden;margin-top:0.5rem" aria-hidden="true">
+      <i style="flex:1;background:#d7263d"></i><i style="flex:1;background:#e2452f"></i><i style="flex:1;background:#ef6a2e"></i><i style="flex:1;background:#f39c2a"></i><i style="flex:1;background:#f2cf3a"></i><i style="flex:1;background:#c9d841"></i><i style="flex:1;background:#4caf50"></i><i style="flex:1;background:#2a9d8f"></i><i style="flex:1;background:#2a7fb0"></i><i style="flex:1;background:#2f5fc0"></i><i style="flex:1;background:#4b3fa8"></i><i style="flex:1;background:#5a3299"></i><i style="flex:1;background:#6a2c91"></i><i style="flex:1;background:#6a2c91"></i>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--ink-soft)"><span>pH 1</span><span>7</span><span>14</span></div>
+  </div>
+  <div class="card task">
+    <h3>🧠 Auftrag</h3>
+    <ol>
+      <li>Ergänzt die Hypothese. Wählt in jeder Lücke das passende Wort.</li>
+      <li>Ordnet jeder Frage den passenden Test und die erwartete Beobachtung zu.</li>
+      <li>Zeigt eure Planung im Journal der Lehrperson. Sie nennt euch das <b>Freigabewort</b>.</li>
+    </ol>
+    <div class="journal">📝 <span><b>Entwicklungsjournal, Aufgabe 2:</b> Übertragt die Hypothese und den Prüfplan. Lasst euch die Planung mit Kürzel freigeben.</span></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">Hypothese</h3>
+    <div id="gap02" class="gaptext"></div>
+    <div class="lock-row"><button class="btn blue" id="gap02check">🔎 Hypothese prüfen</button></div>
+    <div class="check" id="gap02fb"></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">Prüfplan</h3>
+    <div id="plan02"></div>
+    <div class="lock-row"><button class="btn blue" id="plan02check">🔎 Plan prüfen</button></div>
+    <div class="check" id="plan02fb"></div>
+  </div>
+  <div class="lock" id="lock02">
+    <h3>🔒 Meilenstein 2 · Freigabe</h3>
+    <p>Wenn Hypothese und Plan stimmen: Zeigt der Lehrperson euer Journal. Tippt dann ihr Freigabewort ein.</p>
+    <div class="lock-row"><input id="code02" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Freigabewort Meilenstein 2"><button class="btn" data-lock="0-2">Abschließen</button></div>
+    <div class="lock-msg" id="msg02"></div>
+  </div>
+  <p class="hints-title">💡 Tipps · Entwicklungsjournal Aufgabe 2</p>
+  <details class="hint" data-h="r0c2a"><summary>Tipp 1 · Denkanstoß · Wer trifft auf wen?</summary><div class="hint-body">
+    <p>In der Magensäure schwimmen Oxonium-Ionen, im Wirkstoff sitzen Hydroxid-Ionen. Was passiert, wenn ein H₃O⁺ auf ein OH⁻ trifft? Denkt an Protonen.</p>
+    <details class="hint" data-h="r0c2b"><summary>Tipp 2 · Werkzeug · Welcher Test passt?</summary><div class="hint-body">
+      <p>Alle drei Fragen beantwortet ein <b>Indikator</b>. Unterschiedlich ist nur, wohinein ihr ihn gebt und was ihr dazugebt.</p>
+      <details class="hint" data-h="r0c2c"><summary>Tipp 3 · Lösungsweg</summary><div class="hint-body">
+        <p>Hypothese: <b>Hydroxid-Ionen</b> · <b>Oxonium-Ionen</b> · <b>Wasser</b> · <b>steigt</b> · <b>sauer</b> · <b>Neutralisation</b>. Plan: Aufschlämmung in Wasser mit Indikator → grün bis blaugrün · Pulver portionsweise in Magensäure mit Indikator → von rot nach orange bis gelb · Natronlauge portionsweise → über grün nach blau.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc0-2">
+    <h3>🎓 Vertiefung <span class="stars">★★</span></h3>
+    <p>Warum verwendet ihr als künstliche Magensäure Salzsäure mit c = 0,1 mol/l (pH 1) und nicht konzentrierte Salzsäure aus der Vorratsflasche?</p>
+    <div id="l0-2"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 0.3 Labor -->
+<section class="chapter" id="r0c3">
+  <div class="chap-head"><div class="chap-no">3</div><div><small>06 · MEILENSTEIN 3</small><h2>Der Magen im Reagenzglas</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Mira Basu:</span> „Freigabe erteilt! Ihr testet zuerst Talcid und dann zum Vergleich Natronlauge. Achtet nicht nur darauf, <b>ob</b> der pH-Wert steigt, sondern auch, <b>wie weit</b>. Wer für Medien zuständig ist, fotografiert jede Farbe.“</span><button class="say figur" type="button" data-audio="feuer-img/stimme-ac5062007f.mp3" aria-label="Mira Basu anhören" title="Mira Basu anhören">🔊</button></p>
+  </div>
+  <div class="card">
+    <ol class="steps">
+      <li><b>Pulver:</b> Eine Talcid-Kautablette im Mörser fein zerreiben.</li>
+      <li><b>Test A:</b> Eine Spatelspitze Pulver in ein Reagenzglas mit etwa 3 cm Wasser geben, 3 Tropfen Universalindikator, schütteln. Farbe und pH notieren.</li>
+      <li><b>Test B:</b> 20 ml künstliche Magensäure (Salzsäure, c = 0,1 mol/l) in ein Becherglas, 5 Tropfen Universalindikator. Dann <b>portionsweise</b> je eine Spatelspitze Pulver zugeben, schwenken, 30 Sekunden warten, pH notieren. Insgesamt 6 Portionen. Auf Bläschen achten.</li>
+      <li><b>Test C:</b> 2 ml künstliche Magensäure in ein Reagenzglas, 2 Tropfen Universalindikator. Natronlauge (c = 0,1 mol/l) in Portionen zu 0,5 ml zugeben (Messpipette), nach jeder Portion schütteln. Wie viele Portionen bis grün? Dann noch eine Portion mehr.</li>
+    </ol>
+    <div class="front">🧪 <span>Geht jetzt an den <b>Experimentierplatz</b>. Schutzbrille! Salzsäure und Natronlauge (je 0,1 mol/l) reizen Augen und Haut. Die Tabletten im Labor sind Versuchsmaterial: <b>nichts essen</b>. Reste in den Sammelbehälter.</span></div>
+    <div class="fig" id="labSim">
+      <div class="sz-tabs" id="labTabs"></div>
+      <canvas id="labCanvas" width="1200" height="620" role="img" aria-label="Simulation: Reagenzgläser und Becherglas mit Universalindikator. Mit den Knöpfen gebt ihr Talcid-Pulver oder Natronlauge zu, die Farbe und der pH-Wert ändern sich."></canvas>
+      <div class="lab-ctrl" id="labCtrl"></div>
+      <p class="figcap">Abb. 2 · Der Versuch als Simulation (für Nachholende oder ohne Labor)</p>
+    </div>
+    <p class="small">🏠 <b>Ihr holt die Sitzung nach oder habt kein Labor?</b> Dann führt ihr die Tests A bis C mit der Simulation durch und tragt eure Werte genauso ein.</p>
+    <div class="journal">📝 <span><b>Entwicklungsjournal, Aufgabe 3:</b> Tragt eure Beobachtungen in die Tabelle ein.</span></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">Eure Messwerte und Beobachtungen</h3>
+    <div class="mgrid">
+      <label class="mfield">Test A: pH der Aufschlämmung <span class="unit">Talcid in Wasser</span><input id="phA" inputmode="decimal" autocomplete="off"></label>
+      <label class="mfield">Test B: pH vorher <span class="unit">nur Magensäure</span><input id="phB0" inputmode="decimal" autocomplete="off"></label>
+      <label class="mfield">Test B: pH nach 6 Portionen <span class="unit">Talcid</span><input id="phB6" inputmode="decimal" autocomplete="off"></label>
+      <label class="mfield">Test C: Portionen bis grün <span class="unit">je 0,5 ml Natronlauge</span><input id="nC" inputmode="numeric" autocomplete="off"></label>
+    </div>
+    <div class="labels" style="margin-top:0.7rem">
+      <div class="lab"><span class="nr">B</span><select id="obsB"><option value="">Test B: Wie ändert sich die Farbe?</option><option value="a">rot → orange → gelb, höchstens gelbgrün</option><option value="b">rot → grün → blau bis violett</option><option value="c">bleibt die ganze Zeit rot</option></select></div>
+      <div class="lab"><span class="nr">◦</span><select id="obsG"><option value="">Test B: Bläschen?</option><option value="ja">ja, vereinzelt feine Bläschen</option><option value="nein">nein, keine Bläschen</option></select></div>
+      <div class="lab"><span class="nr">C</span><select id="obsC"><option value="">Test C: Farbe nach der Extra-Portion?</option><option value="blau">blau bis violett</option><option value="gruen">bleibt grün</option><option value="rot">wieder rot</option></select></div>
+      <div class="lab"><span class="nr">📍</span><select id="src03"><option value="">Woher stammen eure Werte?</option><option value="labor">aus unserem Versuch im Labor</option><option value="sim">aus der Simulation (Abb. 2)</option></select></div>
+    </div>
+    <div class="lock-row"><button class="btn blue" id="check03">🔎 Beobachtungen prüfen</button></div>
+    <div class="check" id="fb03"></div>
+  </div>
+  <div class="lock hidden" id="lock03">
+    <h3>🔓 Meilenstein 3 geschafft</h3>
+    <p>Notiert das Meilensteinwort in eurem Entwicklungsjournal:</p>
+    <div class="sealword">NEUTRAL</div>
+    <p style="margin-top:0.6rem">Entsorgung: alle Lösungen in den Sammelbehälter für Säuren und Laugen, Mörser und Glas mit Wasser spülen.</p>
+    <div class="lock-row"><button class="btn" data-next="0-3">Weiter zu Meilenstein 4 →</button></div>
+  </div>
+  <p class="hints-title">💡 Tipps · Entwicklungsjournal Aufgabe 3</p>
+  <details class="hint" data-h="r0c3a"><summary>Tipp 1 · Denkanstoß · Geduld beim Pulver</summary><div class="hint-body">
+    <p>Hydrotalcit löst sich kaum. Er reagiert an der Oberfläche der Körnchen. Deshalb: fein mörsern, schwenken und nach jeder Portion eine halbe Minute warten.</p>
+    <details class="hint" data-h="r0c3b"><summary>Tipp 2 · Werkzeug · Farbe ablesen</summary><div class="hint-body">
+      <p>Vergleicht die Farbe mit der Farbskala aus Meilenstein 2. Die Aufschlämmung in Test A ist trüb, schaut gegen ein weißes Blatt.</p>
+      <details class="hint" data-h="r0c3c"><summary>Tipp 3 · Lösungsweg</summary><div class="hint-body">
+        <p>Typische Werte: A pH 8 bis 9 (blaugrün) · B vorher pH 1, nach 6 Portionen pH 5 bis 6 (gelb bis gelbgrün), vereinzelt Bläschen · C nach 4 Portionen grün, nach der fünften blau bis violett.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc0-3">
+    <h3>🎓 Vertiefung <span class="stars">★★★</span></h3>
+    <p>Natronlauge neutralisiert die Magensäure auch. Warum ist sie trotzdem kein Medikament, Hydrotalcit aber schon? Wählt die beste Begründung.</p>
+    <div id="l0-3"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 0.4 Neutralisation -->
+<section class="chapter" id="r0c4">
+  <div class="chap-head"><div class="chap-no">4</div><div><small>06 · MEILENSTEIN 4</small><h2>Was passiert mit den Teilchen?</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Mira Basu:</span> „Für die Fachinformation brauchen wir die Reaktionsgleichungen. Hydrotalcit ist kompliziert gebaut. Für die Gleichungen denken wir ihn uns deshalb in zwei Bausteine zerlegt: Magnesiumhydroxid und Aluminiumhydroxid. Genau diese beiden Stoffe stecken übrigens auch in anderen Mitteln gegen Sodbrennen.“</span><button class="say figur" type="button" data-audio="feuer-img/stimme-009a2cc92e.mp3" aria-label="Mira Basu anhören" title="Mira Basu anhören">🔊</button></p>
+  </div>
+  <div class="card task">
+    <h3>⚗️ Auftrag</h3>
+    <ol>
+      <li>Baut die Gleichung auf Teilchenebene: Was entsteht, wenn ein Oxonium-Ion auf ein Hydroxid-Ion trifft?</li>
+      <li>Gleicht die beiden Reaktionsgleichungen aus und benennt die entstehenden Salze.</li>
+      <li>Vervollständigt die allgemeine Wortgleichung der Neutralisation.</li>
+    </ol>
+    <div class="journal">📝 <span><b>Entwicklungsjournal, Aufgabe 4:</b> Notiert Teilchengleichung, Reaktionsgleichungen und die allgemeine Wortgleichung.</span></div>
+  </div>
+  <div class="card info">
+    <h3>📜 Wer hat das herausgefunden?</h3>
+    <p>1887 erklärte der Schwede <b>Svante Arrhenius</b>, dass Säuren und Basen in Wasser in Ionen zerfallen. Für ihn war die Neutralisation das Zusammentreten von Wasserstoff- und Hydroxid-Ionen zu Wasser [4]. 1923 fasste der Däne <b>Johannes Nicolaus Brønsted</b> den Begriff weiter: Säuren sind Teilchen, die Protonen abgeben, Basen nehmen Protonen auf [5]. Mit diesem Blick ist auch das Carbonat-Ion im Hydrotalcit eine Base, obwohl es gar kein Hydroxid-Ion ist.</p>
+  </div>
+  <div class="card">
+    <h3 class="fred">a) Auf Teilchenebene</h3>
+    <div class="eq" id="eqT"></div>
+    <div class="lock-row"><button class="btn blue" id="eqTcheck">🔎 prüfen</button></div>
+    <div class="check" id="eqTfb"></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">b) Die beiden Bausteine des Wirkstoffs</h3>
+    <p class="small">Koeffizient 1 wird nicht geschrieben. Wählt die Koeffizienten so, dass links und rechts gleich viele Atome stehen.</p>
+    <div class="eq" id="coMg"></div>
+    <div class="labels" style="margin:0.4rem 0 0.8rem"><div class="lab"><span class="nr">Mg</span><select id="nameMg"></select></div></div>
+    <div class="eq" id="coAl"></div>
+    <div class="labels" style="margin-top:0.4rem"><div class="lab"><span class="nr">Al</span><select id="nameAl"></select></div></div>
+    <div class="lock-row"><button class="btn blue" id="eqBcheck">🔎 prüfen</button></div>
+    <div class="check" id="eqBfb"></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">c) Allgemeine Wortgleichung</h3>
+    <div id="gen04" class="gaptext"></div>
+    <div class="lock-row"><button class="btn blue" id="gen04check">🔎 prüfen</button></div>
+    <div class="check" id="gen04fb"></div>
+  </div>
+  <div class="lock hidden" id="lock04">
+    <h3>🔓 Meilenstein 4 geschafft</h3>
+    <p>Notiert das Meilensteinwort in eurem Entwicklungsjournal:</p>
+    <div class="sealword">WASSER</div>
+    <div class="lock-row"><button class="btn" data-next="0-4">Weiter zu Meilenstein 5 →</button></div>
+  </div>
+  <p class="hints-title">💡 Tipps · Entwicklungsjournal Aufgabe 4</p>
+  <details class="hint" data-h="r0c4a"><summary>Tipp 1 · Denkanstoß · Protonen wandern</summary><div class="hint-body">
+    <p>Das Oxonium-Ion H₃O⁺ gibt ein Proton ab, das Hydroxid-Ion OH⁻ nimmt es auf. Aus H₃O⁺ wird H₂O, aus OH⁻ wird …?</p>
+    <details class="hint" data-h="r0c4b"><summary>Tipp 2 · Werkzeug · Zählen</summary><div class="hint-body">
+      <p>Mg(OH)₂ enthält zwei OH-Gruppen. Jede braucht ein Proton aus einem HCl-Molekül. Das Salz enthält Mg²⁺ und so viele Cl⁻, dass die Ladung ausgeglichen ist.</p>
+      <details class="hint" data-h="r0c4c"><summary>Tipp 3 · Lösungsweg</summary><div class="hint-body">
+        <p>H₃O⁺(aq) + OH⁻(aq) → 2 H₂O(l) · Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O (Magnesiumchlorid) · Al(OH)₃ + 3 HCl → AlCl₃ + 3 H₂O (Aluminiumchlorid) · saure Lösung + alkalische Lösung → Salzlösung + Wasser.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc0-4">
+    <h3>🎓 Vertiefung <span class="stars">★★</span></h3>
+    <p>Manche Teams haben in Test B feine Bläschen gesehen. Sie stammen von den Carbonat-Ionen im Hydrotalcit. Welche Gleichung beschreibt das?</p>
+    <div id="l0-4"></div>
+  </div>
+  <div class="card laurel" id="lc0-5">
+    <h3>🎓 Vertiefung <span class="stars">★★★</span></h3>
+    <p>Eine Formeleinheit Hydrotalcit Mg₆Al₂(OH)₁₆CO₃ enthält 16 Hydroxid-Ionen und ein Carbonat-Ion. Ein Carbonat-Ion nimmt zwei Protonen auf. Wie viele Oxonium-Ionen kann eine Formeleinheit insgesamt abfangen?</p>
+    <div id="l0-5"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------ 0.5 Salze -->
+<section class="chapter" id="r0c5">
+  <div class="chap-head"><div class="chap-no">5</div><div><small>06 · MEILENSTEIN 5</small><h2>Salze mit System</h2></div></div>
+  <div class="card story-card story">
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Mira Basu:</span> „Bei jeder Neutralisation entsteht ein Salz. Für Beipackzettel und Behörden müssen Namen und Formeln stimmen, ein Tippfehler kann teuer werden. Trainiert deshalb wie die Profis: erst die Namen mit dem Domino, dann die Formeln mit unserer Formeldrehscheibe.“</span><button class="say figur" type="button" data-audio="feuer-img/stimme-4bf128aa70.mp3" aria-label="Mira Basu anhören" title="Mira Basu anhören">🔊</button></p>
+  </div>
+  <div class="card info">
+    <h3>ℹ️ So heißen Salze, so baut man ihre Formel</h3>
+    <p><b>Name</b> = Metall-Ion + Säurerest-Ion. Die Säure bestimmt den zweiten Teil:</p>
+    <table class="ht" style="margin:0.3rem 0 0.6rem">
+      <tr><td>Salzsäure HCl</td><td>Chlorid Cl⁻</td></tr>
+      <tr><td>Schwefelsäure H₂SO₄</td><td>Sulfat SO₄²⁻</td></tr>
+      <tr><td>Salpetersäure HNO₃</td><td>Nitrat NO₃⁻</td></tr>
+      <tr><td>Kohlensäure H₂CO₃</td><td>Carbonat CO₃²⁻</td></tr>
+      <tr><td>Phosphorsäure H₃PO₄</td><td>Phosphat PO₄³⁻ (auch Hydrogenphosphat HPO₄²⁻, Dihydrogenphosphat H₂PO₄⁻)</td></tr>
+    </table>
+    <p><b>Formel:</b> Die positiven und negativen Ladungen müssen sich ausgleichen. Beispiel Calciumphosphat: Ca²⁺ und PO₄³⁻ → 3 · (2+) = 6+ und 2 · (3−) = 6− → <b>Ca₃(PO₄)₂</b>. Mehratomige Ionen stehen in Klammern, wenn sie mehr als einmal vorkommen.</p>
+  </div>
+  <div class="card task">
+    <h3>🧩 Auftrag</h3>
+    <ol>
+      <li><b>Domino</b> 🧪: Holt euch einen Umschlag mit dem Säure-Base-Domino. Legt die Steine so aneinander, dass ein geschlossenes Rechteck entsteht. Die Silben in den Ecken ergeben der Reihe nach das Lösungswort.</li>
+      <li><b>Formeldrehscheibe</b>: Stellt für sechs Salze die richtige Formel ein. Dreht an den Scheiben und setzt die Anzahl der Ionen.</li>
+      <li>Tippt das Domino-Wort ins Schloss.</li>
+    </ol>
+    <div class="journal">📝 <span><b>Entwicklungsjournal, Aufgabe 5:</b> Notiert die Benennungsregel mit einem Beispiel und tragt die sechs Formeln in die Tabelle ein.</span></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">Formeldrehscheibe</h3>
+    <div class="wdots" id="whDots"></div>
+    <p class="wtask" id="whTask"></p>
+    <div class="wheels">
+      <div class="wheel"><p class="small">Scheibe 1 · Metall-Ion</p><div class="disc"><button class="rot" data-wh="k-">◀</button><b id="whK"></b><button class="rot" data-wh="k+">▶</button></div>
+        <div class="idx">Anzahl <button data-wh="nk-">−</button><b id="whNK">1</b><button data-wh="nk+">+</button></div></div>
+      <div class="wheel"><p class="small">Scheibe 2 · Säurerest-Ion</p><div class="disc"><button class="rot" data-wh="a-">◀</button><b id="whA"></b><button class="rot" data-wh="a+">▶</button></div>
+        <div class="idx">Anzahl <button data-wh="na-">−</button><b id="whNA">1</b><button data-wh="na+">+</button></div></div>
+    </div>
+    <p class="formula" id="whF"></p>
+    <p class="small" style="text-align:center" id="whCharge"></p>
+    <div class="lock-row" style="justify-content:center"><button class="btn blue" id="whCheck">🔎 Formel prüfen</button></div>
+    <div class="check" id="whFb"></div>
+  </div>
+  <div class="lock" id="lock05">
+    <h3>🔒 Meilenstein 5</h3>
+    <p>Tippt das Lösungswort aus dem Domino ein (alle Silben ohne Bindestriche).</p>
+    <div class="lock-row"><input id="code05" maxlength="30" style="width:100%;max-width:22ch;letter-spacing:0.08em" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Domino-Lösungswort"><button class="btn" data-lock="0-5">Abschließen</button></div>
+    <div class="lock-msg" id="msg05"></div>
+  </div>
+  <p class="hints-title">💡 Tipps · Entwicklungsjournal Aufgabe 5</p>
+  <details class="hint" data-h="r0c5a"><summary>Tipp 1 · Denkanstoß · Domino</summary><div class="hint-body">
+    <p>Jeder Stein hat links eine Formel oder einen Namen und rechts etwas anderes. Ein Stein passt an den nächsten, wenn Formel und Name zusammengehören (zum Beispiel „NO₃⁻“ an „Nitrat“).</p>
+    <details class="hint" data-h="r0c5b"><summary>Tipp 2 · Werkzeug · Ladungen ausgleichen</summary><div class="hint-body">
+      <p>Sucht das kleinste gemeinsame Vielfache der beiden Ladungszahlen. Al³⁺ und SO₄²⁻: kgV 6 → 2 Al³⁺ (6+) und 3 SO₄²⁻ (6−) → Al₂(SO₄)₃.</p>
+      <details class="hint" data-h="r0c5c"><summary>Tipp 3 · Lösungsweg</summary><div class="hint-body">
+        <p>Das Domino ergibt „Neu-t-r-a-li-s-at-io-n-s-R-e-ak-ti-on“, also <b>NEUTRALISATIONSREAKTION</b>.</p>
+      </div></details>
+    </div></details>
+  </div></details>
+  <div class="card laurel" id="lc0-6">
+    <h3>🎓 Vertiefung <span class="stars">★★</span></h3>
+    <p>Rubidium steht in der ersten Hauptgruppe. Rubidiumhydroxid-Lösung reagiert mit Schwefelsäure. Welche Formel hat das Salz?</p>
+    <div id="l0-6"></div>
+  </div>
+  <div class="card laurel" id="lc0-7">
+    <h3>🎓 Vertiefung <span class="stars">★★★</span></h3>
+    <p>Bariumhydroxid-Lösung wird mit Phosphorsäure vollständig neutralisiert. Welche Reaktionsgleichung stimmt?</p>
+    <div id="l0-7"></div>
+  </div>
+</section>
+
+<section class="chapter" id="r0end">
+  <div class="card story-card story solo-hide" style="margin-top:1.4rem">
+    <p class="fred" style="font-size:1.6rem;color:var(--coral);text-align:center;font-weight:700">Das Wirkprinzip ist entschlüsselt! 💊</p>
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Mira Basu:</span> „Stark! Ihr wisst jetzt, wie Talcid die Magensäure unschädlich macht: Hydroxid-Ionen und Oxonium-Ionen reagieren zu Wasser, zurück bleibt eine Salzlösung. Genau dieses Produkt ist euer Lösungswort. Wer noch Kraft hat, geht ins Profilabor. Danach schreibt ihr den Text für den Beipackzettel unseres Generikums, und ich prüfe jede und jeden einzeln.“</span><button class="say figur" type="button" data-audio="feuer-img/stimme-e3e3950338.mp3" aria-label="Mira Basu anhören" title="Mira Basu anhören">🔊</button></p>
+  </div>
+  <div class="solword solo-hide"><span style="color:var(--coral-edge);border-color:var(--coral-edge)">SALZ</span></div>
+  <div class="card profi solo-hide">
+    <h3 class="fred">🏆 Profilabor (freiwillig, zählt als Vertiefung)</h3>
+    <p class="small">Für besonders schnelle Teams. Beide Aufgaben bauen auf dem auf, was ihr in den Meilensteinen 3 bis 5 gelöst habt. Ihr könnt sie auch überspringen und nach dem Quiz zurückkommen: Sendet das Zertifikat dann einfach noch einmal.</p>
+  </div>
+  <div class="card laurel solo-hide" id="lc0-8">
+    <h3>🏆 Profiaufgabe 1 <span class="stars">★★★★</span> · Hält die Tablette, was die Fachinformation verspricht?</h3>
+    <p>Laut Fachinformation neutralisiert eine Kautablette mit 500 mg Hydrotalcit <b>mindestens 13 mval</b> Salzsäure [2]. 1 mval entspricht hier 1 mmol HCl. Prüft die Angabe mit der Formel Mg₆Al₂(OH)₁₆CO₃ · 4 H₂O (M = 604 g/mol) und eurem Ergebnis aus der Vertiefung in Meilenstein 4: Eine Formeleinheit fängt 18 Oxonium-Ionen ab.</p>
+    <div id="p0-8"></div>
+    <div class="fb" id="lmsg0-8"></div>
+  </div>
+  <div class="card laurel solo-hide" id="lc0-9">
+    <h3>🏆 Profiaufgabe 2 <span class="stars">★★★★</span> · Welcher Wirkstoff bindet am meisten Säure?</h3>
+    <p>Antazida enthalten verschiedene Wirkstoffe. Berechnet für je <b>1 g</b> Wirkstoff, wie viele Millimol Oxonium-Ionen er abfängt, und bewertet das Ergebnis. Tipp: Erst n = m / M, dann mit der Zahl der aufgenommenen Protonen je Formeleinheit malnehmen.</p>
+    <div id="p0-9"></div>
+    <div class="fb" id="lmsg0-9"></div>
+  </div>
+  <div id="fin0"></div>
+  <details class="card quellen solo-hide"><summary><b>📚 Quellen</b></summary><div id="quellenEnde"></div></details>
+</section>
+
+<!-- =============================================================== SPIELLEITUNG -->
+<section class="card sl hidden" id="slPanel">
+  <h3 class="fred">🎓 Spielleitung</h3>
+  <p class="small">Nur für die Lehrperson. Geöffnet über <span class="mono">?spielleitung</span> und PIN.</p>
+  <table>
+    <tr><th>Meilenstein</th><th>06 · Das Talcid-Prinzip</th></tr>
+    <tr><td>1</td><td>5 Quizfragen → <span class="mono">MAGEN</span></td></tr>
+    <tr><td>2</td><td>Hypothese + Prüfplan, Freigabewort <span class="mono">PUFFER</span></td></tr>
+    <tr><td>3</td><td>Messwerte Talcid und Natronlauge → <span class="mono">NEUTRAL</span></td></tr>
+    <tr><td>4</td><td>Teilchen- und Reaktionsgleichungen → <span class="mono">WASSER</span></td></tr>
+    <tr><td>5</td><td>Formeldrehscheibe + Domino <span class="mono">NEUTRALISATIONSREAKTION</span></td></tr>
+    <tr><td>Wort</td><td class="mono">SALZ</td></tr>
+    <tr><td>Profilabor</td><td>Säurebindung 0,828 mmol → 14,9 mmol → 149 ml · je Gramm: Mg(OH)₂ 34,5 · Al(OH)₃ 38,5 · NaHCO₃ 11,9 mmol</td></tr>
+    <tr><td>Finale</td><td>Beipackzettel → Quiz einzeln (10 komplexe Aufgaben wie Plickers, 12 Min.) → Zertifikat mit Kompetenzen</td></tr>
+  </table>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem">
+    <button class="btn ghost" id="slSkip">⏭ Aktuellen Meilenstein abschließen</button>
+    <button class="btn ghost" id="slDq">↺ Abschlussquiz zurücksetzen</button>
+    <button class="btn ghost" id="slReset">↺ Neues Spiel (alles löschen)</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+  /* ==================================================== KONFIGURATION 06 · Pharmaentwicklung „Feuer im Bauch“
+     Gemeinsamer Motor: 50-engine.js, 58-finale.js, 60-vecpdf.js, 70-cert.js, 75-start.js (in 06 und 07 identisch).
+     Sitzungsinhalt: 40-config.js (diese Datei) und 55-sitzung.js. QUIZ, KOMP und KOMP_KURZ setzt build.py aus Plickers/aufgaben.py ein. */
+  var CFG = {
+    run: 0,                                   // Farbwelt und Kapitel-IDs (r0c1 …); 07 nutzt 1
+    key: "chemie9-feuer-v2", soloKey: "chemie9-feuer-solo-v2",
+    badge: "💊 Talcid-Prinzip",
+    pin: "SODBRENNEN",
+    brand: "NEUTRALAB", lead: "Mira Basu", leadTitle: "Dr. Mira Basu, Entwicklungsleitung NeutraLab", ort: "Berlin-Adlershof",
+    fuss: "Chemie 9 · Säuren und Laugen · 06 Pharmaentwicklung",
+    pdfName: "Zertifikat NeutraLab", shareTitle: "Abschlussquiz NeutraLab",
+    solword: "SALZ",
+    quellen: [
+      "Deutsche Gesellschaft für Gastroenterologie, Verdauungs- und Stoffwechselkrankheiten (DGVS): S2k-Leitlinie Gastroösophageale Refluxkrankheit und eosinophile Ösophagitis, AWMF-Register-Nr. 021-013 (2023).",
+      "Fachinformation Talcid® Kautabletten (Zusammensetzung, Neutralisationskapazität mindestens 13 mval HCl je Kautablette), abrufbar über fachinfo.de.",
+      "Gebrauchsinformation Talcid® Kautabletten (Anwendung ohne ärztlichen Rat höchstens 14 Tage), abrufbar über patienteninfo-service.de.",
+      "S. Arrhenius: Über die Dissociation der in Wasser gelösten Stoffe. Zeitschrift für physikalische Chemie 1 (1887), S. 631–648.",
+      "J. N. Brønsted: Einige Bemerkungen über den Begriff der Säuren und Basen. Recueil des Travaux Chimiques des Pays-Bas 42 (1923), S. 718–728.",
+      "Gesetz über die Werbung auf dem Gebiete des Heilwesens (Heilmittelwerbegesetz, HWG), § 3 Irreführende Werbung."
+    ],
+    /* Vertiefungen 🎓: Kurztitel fürs Zertifikat (nur angenommene und gelöste werden abgebildet, Tipps zählen nicht) */
+    lt: {
+      "0-1": "Kautablette und Oberfläche", "0-2": "Modellversuch Magensäure", "0-3": "Natronlauge oder Hydrotalcit",
+      "0-4": "Carbonat-Gleichung", "0-5": "18 Protonen je Formeleinheit", "0-6": "Rubidiumsulfat", "0-7": "Bariumphosphat",
+      "0-8": "Profi: Säurebindungskapazität", "0-9": "Profi: Antazida im Vergleich"
+    }
+  };
+  var QUIZ = [{"task": "<b>Magensäure trifft auf Hydrotalcit.</b><br>Welche Aussagen stimmen? Wähle alle richtigen.", "stem": "Wähle die richtige Kombination.", "o": ["1, 3, 4", "1, 3", "1, 3, 4, 5", "2, 3, 4"], "w": "Richtig sind 1, 3 und 4. Hydrotalcit löst sich kaum, er reagiert an der Oberfläche. Protonen nehmen nur OH⁻ (eines) und CO₃²⁻ (zwei) auf, Mg²⁺ und Al³⁺ bleiben als Ionen des Salzes übrig.", "k": 0, "options": ["Salzsäure enthält Oxonium-Ionen und Chlorid-Ionen.", "Hydrotalcit löst sich gut in Wasser.", "Die Hydroxid-Ionen des Wirkstoffs nehmen Protonen auf.", "Ein Carbonat-Ion nimmt zwei Protonen auf.", "Die Magnesium-Ionen nehmen Protonen auf."]}, {"task": "<b>Ordne jedem Test den typischen pH-Wert zu.</b>", "stem": "Wähle die richtige Kombination.", "o": ["pH 8 bis 9 (1), pH 5 bis 6 (2), pH 12 (3)", "pH 5 bis 6 (1), pH 8 bis 9 (2), pH 12 (3)", "pH 8 bis 9 (1), pH 12 (2), pH 5 bis 6 (3)", "pH 12 (1), pH 5 bis 6 (2), pH 8 bis 9 (3)"], "w": "A: Die Aufschlämmung ist schwach alkalisch (pH 8 bis 9). B: Talcid hebt den pH nur auf 5 bis 6, weil sich der Feststoff nur löst, solange Säure da ist. C: Schon eine Portion Natronlauge zu viel macht die Lösung stark alkalisch (pH 12).", "k": 1, "lines": [["Test A · Talcid-Pulver in Wasser:", 1], ["Test B · Magensäure nach 6 Portionen Talcid:", 2], ["Test C · Magensäure mit einer Portion Natronlauge zu viel:", 3]], "chips": ["pH 1", "pH 5 bis 6", "pH 8 bis 9", "pH 12"]}, {"task": "<b>Warum ist Hydrotalcit ein Arzneimittel, Natronlauge aber nicht?</b><br>Wähle alle tragfähigen Begründungen.", "stem": "Wähle die richtige Kombination.", "o": ["1, 2, 4", "1, 2", "2, 3, 4", "1, 2, 4, 5"], "w": "Tragfähig sind 1, 2 und 4. Natronlauge neutralisiert sehr wohl (Test C), aber schon ein kleiner Überschuss ist ätzend. Hydrotalcit enthält 16 Hydroxid-Ionen je Formeleinheit, gibt sie aber nur an die Säure ab.", "k": 4, "options": ["Hydrotalcit ist fast unlöslich und reagiert nur, solange Säure da ist.", "Hydrotalcit hebt den pH-Wert nicht über etwa 6.", "Natronlauge reagiert nicht mit der Salzsäure im Magen.", "Ein kleiner Überschuss Natronlauge ist stark alkalisch und ätzend.", "Hydrotalcit enthält keine Hydroxid-Ionen."]}, {"task": "<b>Vervollständige die Neutralisation auf Teilchenebene.</b>", "stem": "Wähle die richtige Kombination.", "o": ["OH⁻(aq) (1), 2 H₂O(l) (2), Oxonium-Ion (3)", "OH⁻(aq) (1), H₂(g) (2), Oxonium-Ion (3)", "OH⁻(aq) (1), 2 H₂O(l) (2), Chlorid-Ion (3)", "Cl⁻(aq) (1), 2 H₂O(l) (2), Oxonium-Ion (3)"], "w": "H₃O⁺(aq) + OH⁻(aq) → 2 H₂O(l). Das Oxonium-Ion gibt ein Proton ab, das Hydroxid-Ion nimmt es auf. Wasserstoffgas entsteht dabei nicht.", "k": 0, "lines": [["H₃O⁺(aq) +", 1, "→", 2], ["Das Proton wandert vom", 3, "zum Hydroxid-Ion."]], "chips": ["OH⁻(aq)", "2 H₂O(l)", "H₂(g)", "Oxonium-Ion", "Chlorid-Ion"]}, {"task": "<b>Gleiche beide Gleichungen aus.</b> Welche Koeffizienten gehören an die Stellen 1 bis 4?", "stem": "Wähle die richtige Kombination.", "o": ["2 (1) · 2 (2) · 3 (3) · 3 (4)", "2 (1) · 1 (2) · 3 (3) · 1 (4)", "2 (1) · 2 (2) · 3 (3) · 1 (4)", "1 (1) · 2 (2) · 3 (3) · 3 (4)"], "w": "Jede OH-Gruppe braucht ein HCl, jedes Paar H⁺ + OH⁻ ergibt ein H₂O: Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O und Al(OH)₃ + 3 HCl → AlCl₃ + 3 H₂O.", "k": 2, "lines": [["Mg(OH)₂ +", -1, "HCl → MgCl₂ +", -2, "H₂O"], ["Al(OH)₃ +", -3, "HCl → AlCl₃ +", -4, "H₂O"]]}, {"task": "<b>In Test B steigen feine Bläschen auf.</b> Sie stammen von den Carbonat-Ionen. Vervollständige die Gleichung.", "stem": "Wähle die richtige Kombination.", "o": ["2 (1), CO₂(g) (2), 3 (3)", "2 (1), CO₂(g) (2), 2 (3)", "1 (1), CO₂(g) (2), 2 (3)", "2 (1), H₂(g) (2), 3 (3)"], "w": "CO₃²⁻(aq) + 2 H₃O⁺(aq) → CO₂(g) + 3 H₂O(l). Das Carbonat-Ion nimmt zwei Protonen auf, es entsteht Kohlenstoffdioxid. Probe: links 6 H und 5 O, rechts 6 H und 5 O, Ladung links 2− + 2+ = 0.", "k": 2, "lines": [["CO₃²⁻(aq) +", 1, "H₃O⁺(aq) →", 2, "+", 3, "H₂O(l)"]], "chips": ["1", "2", "3", "CO₂(g)", "H₂(g)"]}, {"task": "<b>Welche Formeln haben die drei Salze?</b>", "stem": "Wähle die richtige Kombination.", "o": ["Ca(NO₃)₂ (1), Al₂(SO₄)₃ (2), K₃PO₄ (3)", "CaNO₃ (1), Al₂(SO₄)₃ (2), K₃PO₄ (3)", "Ca(NO₃)₂ (1), Al₃(SO₄)₂ (2), K₃PO₄ (3)", "Ca(NO₃)₂ (1), Al₂(SO₄)₃ (2), K(PO₄)₃ (3)"], "w": "Ladungen ausgleichen: Ca²⁺ + 2 NO₃⁻ → Ca(NO₃)₂ · 2 Al³⁺ (6+) + 3 SO₄²⁻ (6−) → Al₂(SO₄)₃ · 3 K⁺ + PO₄³⁻ → K₃PO₄.", "k": 3, "lines": [["Calciumnitrat:", 1], ["Aluminiumsulfat:", 2], ["Kaliumphosphat:", 3]]}, {"task": "<b>Bariumhydroxid-Lösung wird mit Phosphorsäure vollständig neutralisiert.</b> Welche Koeffizienten gehören an die Stellen 1 bis 3?", "stem": "Wähle die richtige Kombination.", "o": ["3 (1) · 2 (2) · 6 (3)", "3 (1) · 2 (2) · 3 (3)", "2 (1) · 3 (2) · 6 (3)", "3 (1) · 1 (2) · 6 (3)"], "w": "Im Salz stehen 3 Ba²⁺ (6+) und 2 PO₄³⁻ (6−). Also 3 Ba(OH)₂ und 2 H₃PO₄: Sechs Protonen treffen auf sechs Hydroxid-Ionen, es entstehen 6 H₂O.", "k": 2, "lines": [[-1, "Ba(OH)₂ +", -2, "H₃PO₄ → Ba₃(PO₄)₂ +", -3, "H₂O"]]}, {"task": "<b>Welche Sätze dürfen so im Beipackzettel eines Antazidums stehen?</b><br>Wähle alle fachlich korrekten und erlaubten.", "stem": "Wähle die richtige Kombination.", "o": ["1, 3, 5", "1, 5", "1, 3, 4, 5", "1, 2, 3"], "w": "Erlaubt und korrekt sind 1, 3 und 5. Antazida lindern, sie heilen keine Ursache. Hydrotalcit hebt den pH-Wert nur auf etwa 5 bis 6, der Magen bleibt sauer. Die 14 Tage stehen so in der Fachinformation [3].", "k": 4, "options": ["Der Wirkstoff neutralisiert überschüssige Magensäure.", "Das Mittel heilt Sodbrennen dauerhaft.", "Bei Beschwerden über 14 Tage ärztlichen Rat einholen.", "Das Mittel macht den Magen vollständig pH-neutral.", "Bei der Reaktion entstehen ein Salz und Wasser."]}, {"task": "<b>Transfer:</b> Andere Mittel gegen Sodbrennen enthalten Calciumcarbonat. Welche Produkte entstehen mit Salzsäure?", "stem": "Wähle die richtige Kombination.", "o": ["CaCl₂ (1), H₂O (2), CO₂ (3)", "CaCl₂ (1), H₂ (2), CO₂ (3)", "Ca(OH)₂ (1), H₂O (2), CO₂ (3)", "CaCl₂ (1), H₂O (2), H₂ (3)"], "w": "CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. Das Salz heißt Calciumchlorid (Ca²⁺ und 2 Cl⁻). Das Carbonat wird wie in Test B zu Kohlenstoffdioxid und Wasser.", "k": 3, "lines": [["CaCO₃ + 2 HCl →", 1, "+", 2, "+", 3]], "chips": ["CaCl₂", "Ca(OH)₂", "H₂O", "CO₂", "H₂"]}], KOMP = ["Ich erkläre die Wirkung eines Antazidums mit Teilchen: Hydroxid-Ionen nehmen Protonen der Oxonium-Ionen auf.", "Ich werte pH-Messungen mit Universalindikator aus und vergleiche zwei Wirkstoffe.", "Ich stelle Neutralisationsgleichungen auf und gleiche sie mit Koeffizienten aus.", "Ich benenne Salze und leite ihre Formeln aus den Ionenladungen ab.", "Ich bewerte Aussagen über ein Arzneimittel fachlich und sprachlich."], KOMP_KURZ = ["Wirkung mit Teilchen erklären", "Messungen auswerten und vergleichen", "Neutralisationsgleichungen aufstellen", "Salze benennen, Formeln ableiten", "Aussagen über Arzneimittel bewerten"];
+  var FIN = {
+    title: "📄 Der Beipackzettel für euer Generikum",
+    intro: "Euer Generikum braucht einen Namen und einen Text für den Abschnitt „So wirkt das Arzneimittel“ im Beipackzettel. Er kommt auf euer Zertifikat. Vorsicht: Für Arzneimittel gelten strenge Regeln. Werbung darf nicht den Eindruck erwecken, dass ein Erfolg sicher eintritt [6].",
+    nameL: "Name eures Generikums", nameP: "z. B. NeutraCalm", slogL: "Kurzer Satz für die Packung", slogP: "z. B. Löscht das Feuer im Bauch",
+    textL: "Text für den Beipackzettel (3 bis 5 Sätze). Er muss vier Dinge enthalten:",
+    crit: [
+      ["Fachbegriff Neutralisation", /neutralis/i, "den Fachbegriff <b>Neutralisation</b>"],
+      ["Teilchen", /hydroxid|oxonium|\bionen?\b|oh-|oh⁻|h3o|h₃o/i, "die beteiligten <b>Teilchen</b> (Hydroxid-Ionen, Oxonium-Ionen)"],
+      ["Salz und Wasser", /^(?=[\s\S]*salz)(?=[\s\S]*wasser)/i, "die Produkte <b>Salz und Wasser</b>"],
+      ["Hinweis", /arzt|ärzt|apothek|länger als|höchstens|dosier|nebenwirk|kinder|schwanger|tage|packungsbeilage|nicht dauerhaft/i, "einen <b>Anwendungshinweis</b> (z. B. bei Beschwerden über 14 Tage zur Ärztin oder zum Arzt [3])"]
+    ],
+    warn: [
+      [/heilt|heilung|heilen/i, "Antazida lindern Beschwerden, sie heilen keine Ursache."],
+      [/ohne nebenwirkung|nebenwirkungsfrei|harmlos|völlig ungefährlich|100 ?% sicher/i, "Jedes Arzneimittel kann Nebenwirkungen haben."],
+      [/chemiefrei|ohne chemie|100 ?% natürlich|rein natürlich/i, "Hydrotalcit ist ein Stoff wie jeder andere, „chemiefrei“ gibt es nicht."],
+      [/ph[- ]?neutral|ph 7|komplett neutral|vollständig neutral/i, "Hydrotalcit hebt den pH-Wert nur auf etwa 5 bis 6. Der Magen bleibt sauer, das ist auch gut so."],
+      [/sofort|in sekunden|garantiert/i, "Versprecht keine Wirkung, die ihr nicht belegen könnt."]
+    ],
+    example: "„NeutraCalm enthält den Wirkstoff Hydrotalcit. Seine Hydroxid-Ionen fangen die Oxonium-Ionen der überschüssigen Magensäure ab, es kommt zur Neutralisation. Dabei entstehen ein Salz und Wasser, die Säure brennt nicht mehr. Hydrotalcit hebt den pH-Wert nur so weit an, dass der Magen weiter verdauen kann. Wenn die Beschwerden länger als 14 Tage anhalten, fragen Sie Ihre Ärztin oder Ihren Arzt.“",
+    placeholder: "NeutraCalm enthält …",
+    boxTitle: "UNSER GENERIKUM",
+    dqTitle: "📋 Miras Abschlussprüfung", dqMin: 12,
+    certTitle: "Pharmaentwicklung",
+    certSub: "haben das Wirkprinzip eines Mittels gegen Sodbrennen untersucht, die Neutralisation auf Teilchenebene erklärt und Salze fachgerecht benannt.",
+    sich: '<h3 class="fred">🧭 Danach: Übung im Plenum (15 Minuten)</h3><p>Wenn eure Zertifikate verschickt sind: Holt euch das Blatt <b>Übungen · Neutralisation und Salze</b>. Bearbeitet Teil A einzeln (10 Minuten). Danach vergleicht eure Lehrperson die Lösungen mit der ganzen Klasse.</p><p class="small" style="margin-top:0.3rem">Schon fertig? Teil B des Übungsblatts (Expertenaufgaben ★★★) oder das 🏆 Profilabor oben.</p>'
+  };
+
+  /* ==================================================== MOTOR (identisch in 06 und 07) · Zustand, Navigation, Bausteine */
+  var RUN = CFG.run, CH = 5;
+  var SOLO = (function () {
+    var m = /[#&]quiz=([^&]+)/.exec(location.hash);
+    if (!m) return null;
+    try { var o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))); return o && o.c && o.team ? o : null; } catch (e) { return null; }
+  })();
+  var KEY = SOLO ? CFG.soloKey : CFG.key;
+  /* Vertiefungen: laurel = gelöst, ltry = angenommen (mindestens ein Versuch). Tipps werden nicht gezählt. */
+  function blank() { return { open: 0, end: false, t0: 0, t1: 0, laurel: {}, ltry: {}, vals: {} }; }
+  var S = { names: ["", "", "", ""], run: RUN, cur: 0, r: {} }; S.r[RUN] = blank();
+  function load() { try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.r && o.r[RUN]) { S = o; S.run = RUN; if (!S.r[RUN].ltry) S.r[RUN].ltry = {}; return true; } } } catch (e) {} return false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function R() { return S.r[RUN]; }
+  function num(s) {
+    s = String(s == null ? "" : s).replace(/\s/g, "").replace(",", ".").replace(/[^0-9.\-]/g, "");
+    if (s === "" || s === "." || s === "-") return NaN;
+    return parseFloat(s);
+  }
+  function de(x, d) { if (x == null || isNaN(x)) return "–"; var s = d == null ? String(Math.round(x * 1000) / 1000) : x.toFixed(d); return s.replace(".", ","); }
+  function deAuto(x) { return x.toFixed(x < 10 ? 2 : 1).replace(/\.?0+$/, "").replace(".", ","); }
+  function norm(s) { return String(s || "").toUpperCase().replace(/[^A-ZÄÖÜ]/g, ""); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  var LIDS = Object.keys(CFG.lt), LMAX = LIDS.length;
+
+  /* ---------------------------------------------------- Navigation */
+  function chapterId(n) { return n === 0 ? "c0" : (n > CH ? "r" + RUN + "end" : "r" + RUN + "c" + n); }
+  function show(n) {
+    document.querySelectorAll(".chapter").forEach(function (c) { c.classList.remove("show"); });
+    $(chapterId(n)).classList.add("show");
+    S.cur = n; save();
+    $("topbar").hidden = (n === 0);
+    $("runBadge").textContent = CFG.badge;
+    renderSeals(); tick();
+    if (n > CH) fillEnd();
+    restore(n);
+    if (HOOKS.onShow) HOOKS.onShow(n);
+    window.scrollTo(0, 0);
+  }
+  function restore(n) {
+    var id = REVEAL[n];
+    if (id && R().open >= n) $(id).classList.remove("hidden");
+  }
+  function renderSeals() {
+    var h = "";
+    for (var i = 1; i <= CH; i++) {
+      var cls = i <= R().open ? "open" : (i === R().open + 1 ? "now" : "");
+      if (i === S.cur) cls = "now";
+      h += '<button class="seal ' + cls + '" data-seal="' + i + '" aria-label="Meilenstein ' + i + '">' + i + "</button>";
+    }
+    if (R().end) h += '<button class="seal ' + (S.cur > CH ? "now" : "open") + '" data-seal="' + (CH + 1) + '" aria-label="Abschluss">🏁</button>';
+    $("seals").innerHTML = h;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-seal]");
+    if (!b) return;
+    var n = Number(b.getAttribute("data-seal"));
+    if (n <= R().open + 1) show(n);
+  });
+  function unlock(n) {
+    if (R().open < n) R().open = n;
+    if (n === CH) { R().end = true; if (!R().t1) R().t1 = Date.now(); }
+    save(); renderSeals();
+  }
+  function goNext(n) { show(n < CH ? n + 1 : CH + 1); }
+  function reveal(n) { unlock(n); $(REVEAL[n]).classList.remove("hidden"); }
+  function lockMsg(id, ok, text) {
+    var m = $(id); m.className = "lock-msg " + (ok ? "ok" : "bad"); m.textContent = text;
+    if (!ok) { var l = m.closest(".lock, .safe"); if (l) { l.classList.remove("shake"); void l.offsetWidth; l.classList.add("shake"); } }
+  }
+  function out(id, cls, html) { var c = $(id); c.className = "check show " + cls; c.innerHTML = html; }
+
+  /* ---------------------------------------------------- Zeit und Vertiefungen (Tipps zählen nicht) */
+  function fmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+  function nLaurel() { return Object.keys(R().laurel).length; }
+  function nTry() { return LIDS.filter(function (id) { return R().ltry[id] || R().laurel[id]; }).length; }
+  function tick() {
+    var r = R(); if (!r.t0) return;
+    $("st-time").textContent = "⏱ " + fmt((r.t1 || Date.now()) - r.t0);
+    $("st-laurel").textContent = "🎓 " + nLaurel() + (nTry() > nLaurel() ? " (+" + (nTry() - nLaurel()) + " angefangen)" : "");
+  }
+  setInterval(tick, 1000);
+  function laurelTry(id) { if (!R().ltry[id]) { R().ltry[id] = 1; save(); tick(); var c = $("lc" + id); if (c) c.classList.add("tried"); } }
+  function laurelDone(id) {
+    R().laurel[id] = 1; R().ltry[id] = 1; save(); tick();
+    var c = $("lc" + id); if (c) c.classList.add("done");
+  }
+  function laurelMsg(id, ok, text) { laurelTry(id); var m = $("lmsg" + id); m.className = "fb " + (ok ? "ok" : "bad"); m.textContent = text; if (ok) laurelDone(id); }
+  function laurelSummary() {
+    var solved = LIDS.filter(function (id) { return R().laurel[id]; });
+    return { tried: nTry(), solved: solved.length, max: LMAX, list: solved.map(function (id) { return CFG.lt[id]; }) };
+  }
+
+  /* ---------------------------------------------------- Bausteine */
+  function mc(container, q, opts, onPick, letters) {
+    var el = typeof container === "string" ? $(container) : container;
+    var h = (q ? "<div class='mcq'>" + q + "</div>" : "") + '<div class="opts">';
+    opts.forEach(function (o, i) {
+      h += '<button class="opt" data-i="' + i + '"><span class="lt">' + (letters ? o.l : String.fromCharCode(65 + i)) + "</span><span>" + o.t + "</span></button>";
+    });
+    h += '</div><div class="fb"></div>';
+    el.innerHTML = h;
+    el.querySelectorAll(".opt").forEach(function (b) {
+      b.addEventListener("click", function () { onPick(Number(b.getAttribute("data-i")), b, el); });
+    });
+  }
+  function markOnly(el, b) { el.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("sel", "ok", "bad"); }); b.classList.add("sel"); }
+  function judge(el, b, ok, text) {
+    el.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("sel", "ok", "bad"); });
+    b.classList.add(ok ? "ok" : "bad");
+    var fb = el.querySelector(".fb"); fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = text || (ok ? "Richtig!" : "Noch nicht.");
+  }
+  function laurelMC(id, opts) {
+    mc("l" + id, "", opts, function (k, b, el) { laurelTry(id); judge(el, b, !!opts[k].ok, opts[k].fb); if (opts[k].ok) laurelDone(id); });
+  }
+  function quiz(container, prefix, Q) {
+    var h = "";
+    Q.forEach(function (_, i) { h += '<div class="q" id="' + prefix + i + '"></div>'; });
+    $(container).innerHTML = h;
+    Q.forEach(function (item, i) { mc(prefix + i, "<p>" + (i + 1) + ". " + item.q + "</p>", item.o, function (k, b, el) { markOnly(el, b); }, true); });
+  }
+  function selectHTML(id, choices, cur) {
+    var h = '<select class="gsel" id="' + id + '"><option value="">…</option>';
+    choices.forEach(function (c) { h += '<option' + (c === cur ? " selected" : "") + ">" + c + "</option>"; });
+    return h + "</select>";
+  }
+  /* Lückentext: def = {w: Wortspeicher, parts: [Text | Index], ok: [[erlaubt]], distinct: [[i,j]]} */
+  function gapText(container, def, key) {
+    var v = R().vals[key] || [], h = "";
+    def.parts.forEach(function (p) { h += typeof p === "number" ? selectHTML(key + "_" + p, def.w, v[p]) : esc(p); });
+    $(container).innerHTML = h;
+    def.ok.forEach(function (_, i) { $(key + "_" + i).addEventListener("change", function () { var a = R().vals[key] || []; a[i] = this.value; R().vals[key] = a; save(); this.classList.remove("ok", "bad"); }); });
+    return function () {
+      var bad = 0;
+      def.ok.forEach(function (acc, i) {
+        var s = $(key + "_" + i), good = acc.indexOf(s.value) >= 0;
+        (def.distinct || []).forEach(function (pr) { if (pr[1] === i && s.value === $(key + "_" + pr[0]).value) good = false; });
+        s.classList.toggle("ok", good); s.classList.toggle("bad", !good); if (!good) bad++;
+      });
+      return bad;
+    };
+  }
+  /* Gleichung mit Koeffizienten: terms = [{c, f} | {fix, f} | "+" | "→"] */
+  function coefEq(container, terms, key) {
+    var saved = (R().vals[key] || {}), h = "";
+    terms.forEach(function (t, i) {
+      if (typeof t === "string") { h += '<span class="op">' + t + "</span>"; return; }
+      if (t.fix) { h += '<span class="term">' + t.f + "</span>"; return; }
+      h += '<span class="term"><select class="csel" data-i="' + i + '" aria-label="Koeffizient vor ' + t.f.replace(/<[^>]+>/g, "") + '">';
+      ["", "2", "3", "4", "6"].forEach(function (c) { h += '<option value="' + c + '"' + (saved[i] === c ? " selected" : "") + ">" + (c || "1") + "</option>"; });
+      h += "</select>" + t.f + "</span>";
+    });
+    $(container).innerHTML = h;
+    $(container).querySelectorAll(".csel").forEach(function (s) {
+      s.addEventListener("change", function () { var v = R().vals[key] || {}; v[s.getAttribute("data-i")] = s.value; R().vals[key] = v; save(); s.classList.remove("ok", "bad"); });
+    });
+    return function () {
+      var ok = true;
+      $(container).querySelectorAll(".csel").forEach(function (s) {
+        var t = terms[Number(s.getAttribute("data-i"))], want = t.c === 1 ? "" : String(t.c), good = s.value === want;
+        s.classList.toggle("ok", good); s.classList.toggle("bad", !good); if (!good) ok = false;
+      });
+      return ok;
+    };
+  }
+  function softStop(key, sig, outId, html) {
+    var v = R().vals; if (v[key] === sig) return false;
+    v[key] = sig; save(); out(outId, "warn", html); return true;
+  }
+  function plainSelect(id, list, cur, ph) {
+    var s = $(id);
+    s.innerHTML = '<option value="">' + (ph || "…") + "</option>" + list.map(function (x) { return "<option" + (x === cur ? " selected" : "") + ">" + x + "</option>"; }).join("");
+  }
+
+  /* ---------------------------------------------------- Profilabor: mehrschrittige Rechen- und Bewertungsaufgaben
+     def = {id, steps: [{t, unit, want, tol} | {t, sel: [...], ok}], done: Text}; zählt als Vertiefung 🎓 */
+  function profi(def) {
+    var box = $("p" + def.id), st = function () { var v = R().vals; if (!v.profi) v.profi = {}; if (!v.profi[def.id]) v.profi[def.id] = {}; return v.profi[def.id]; };
+    var cur = st(), h = '<div class="calc">';
+    def.steps.forEach(function (s, i) {
+      h += '<span class="no">' + (i + 1) + '</span><div class="row"><span class="f">' + s.t + "</span>";
+      if (s.sel) h += '<select class="gsel" data-pf="' + i + '"><option value="">…</option>' + s.sel.map(function (o) { return "<option" + (cur[i] === o ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select>";
+      else h += '<input class="inl" style="width:9ch" data-pf="' + i + '" inputmode="decimal" autocomplete="off" value="' + esc(cur[i] || "") + '"><span class="f">' + s.unit + "</span>";
+      h += "</div>";
+    });
+    box.innerHTML = h + '</div><div class="lock-row"><button class="btn blue" data-pfcheck="1">🔎 prüfen</button></div>';
+    box.addEventListener("input", function (e) { var t = e.target.closest("[data-pf]"); if (!t) return; st()[t.getAttribute("data-pf")] = t.value; t.classList.remove("ok", "bad"); save(); });
+    box.addEventListener("change", function (e) { var t = e.target.closest("select[data-pf]"); if (t) t.dispatchEvent(new Event("input", { bubbles: true })); });
+    box.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-pfcheck]")) return;
+      var v = st(), bad = 0, first = -1;
+      def.steps.forEach(function (s, i) {
+        var good = s.sel ? v[i] === s.ok : Math.abs(num(v[i]) - s.want) <= (s.tol || Math.max(0.03 * Math.abs(s.want), 0.01));
+        var el = box.querySelector('[data-pf="' + i + '"]'); el.classList.toggle("ok", good); el.classList.toggle("bad", !good);
+        if (!good) { bad++; if (first < 0) first = i; }
+      });
+      laurelMsg(def.id, !bad, !bad ? def.done : bad + " Schritt(e) passen noch nicht (rot). " + (def.steps[first].hint || "Rechnet Schritt " + (first + 1) + " noch einmal nach."));
+    });
+  }
+
+  /* ==================================================== SITZUNG 06 · DAS TALCID-PRINZIP (Inhalt) */
+  var REVEAL = { 3: "lock03", 4: "lock04" };
+  /* ==================================================== SITZUNG 1 · DAS TALCID-PRINZIP */
+  quiz("quiz01", "q01_", [
+    { q: "Welcher Stoff macht den Magensaft sauer?", o: [
+      { l: "K", t: "Kohlensäure aus kohlensäurehaltigen Getränken" },
+      { l: "M", t: "Salzsäure aus den Zellen der Magenwand" },
+      { l: "Z", t: "Zitronensäure aus Obst und Gemüse" }] },
+    { q: "Welche Teilchen liegen in Salzsäure vor?", o: [
+      { l: "U", t: "Wasserstoff-Atome H und Chlor-Atome Cl" },
+      { l: "T", t: "HCl-Moleküle, die nicht mit Wasser reagieren" },
+      { l: "A", t: "Oxonium-Ionen H₃O⁺ und Chlorid-Ionen Cl⁻" }] },
+    { q: "Warum brennt es in der Speiseröhre, während sich der Magen nicht selbst verätzt?", o: [
+      { l: "G", t: "Eine Schleimschicht schützt die Magenwand, der Speiseröhre fehlt sie." },
+      { l: "R", t: "Im Magen ist die Säure verdünnter als oben in der Speiseröhre." },
+      { l: "O", t: "Die Speiseröhre bildet selbst zusätzliche Salzsäure nach." }] },
+    { q: "Welche Ionen im Hydrotalcit können Oxonium-Ionen abfangen?", o: [
+      { l: "I", t: "Magnesium-Ionen und Aluminium-Ionen" },
+      { l: "E", t: "Hydroxid-Ionen und Carbonat-Ionen" },
+      { l: "L", t: "Chlorid-Ionen und Natrium-Ionen" }] },
+    { q: "Welcher pH-Wert ist für Magensaft typisch?", o: [
+      { l: "S", t: "pH 7, also genau neutral" },
+      { l: "D", t: "pH 12 bis 13, stark alkalisch" },
+      { l: "N", t: "pH 1 bis 2, stark sauer" }] }
+  ]);
+  laurelMC("0-1", [
+    { t: "Zerkaut wirkt der Wirkstoff länger, weil er langsamer in den Darm gelangt.", fb: "Es geht nicht um die Dauer, sondern darum, wie schnell die Säure gebunden wird." },
+    { t: "Zerkaut ist die Oberfläche viel größer, der fast unlösliche Wirkstoff reagiert schneller.", ok: 1, fb: "Genau! Hydrotalcit reagiert nur an der Oberfläche der Körnchen. Fein verteilt geht es schneller, deshalb mörsert ihr im Versuch." },
+    { t: "Zerkaut löst sich der Wirkstoff vollständig in Wasser und wird dadurch alkalischer.", fb: "Hydrotalcit löst sich kaum, auch zerkaut nicht. Entscheidend ist die Oberfläche." },
+    { t: "Zerkaut gelangt mehr Wirkstoff ins Blut und wirkt dadurch im ganzen Körper.", fb: "Antazida wirken direkt im Magen, nicht über das Blut." }
+  ]);
+
+  /* ---- 0.2 Hypothese und Plan */
+  var GAP02 = { w: ["Hydroxid-Ionen", "Chlorid-Ionen", "Oxonium-Ionen", "Wasser", "Wasserstoff", "steigt", "sinkt", "sauer", "alkalisch", "Neutralisation", "Verbrennung"],
+    parts: ["Vermutlich enthält Hydrotalcit ", 0, ", die mit den ", 1, " der Magensäure zu ", 2, " reagieren. Dadurch ", 3,
+            " der pH-Wert der Magensäure, sie wird weniger ", 4, ". Diese Reaktion heißt ", 5, "."],
+    ok: [["Hydroxid-Ionen"], ["Oxonium-Ionen"], ["Wasser"], ["steigt"], ["sauer"], ["Neutralisation"]] };
+  var chkGap02;
+  $("gap02check").addEventListener("click", function () {
+    var bad = chkGap02();
+    if (!bad) { R().vals.gapOk = 1; save(); out("gap02fb", "ok", "Fachlich sauber formuliert. Jetzt muss sich die Hypothese im Reagenzglas bewähren."); }
+    else out("gap02fb", "bad", bad + " Lücke(n) passen noch nicht (rot). Tipp 1 hilft.");
+  });
+  var WITH = ["Talcid-Pulver in Wasser, Universalindikator", "Talcid-Pulver portionsweise in Magensäure mit Universalindikator", "Natronlauge portionsweise in Magensäure mit Universalindikator"];
+  var EXPT = ["grün bis blaugrün (schwach alkalisch)", "von rot nach orange bis gelb", "über grün nach blau (stark alkalisch)"];
+  var PLAN = [{ q: "Reagiert Talcid in Wasser alkalisch?", w: 0, e: 0 }, { q: "Hebt Talcid den pH-Wert der Magensäure?", w: 1, e: 1 }, { q: "Wirkt Natronlauge genauso?", w: 2, e: 2 }];
+  function renderPlan() {
+    var v = R().vals.plan || {}, h = '<div class="plan">';
+    PLAN.forEach(function (p, i) { h += '<div class="prow"><b>' + p.q + "</b>" + selectHTML("pw" + i, WITH, v["w" + i]) + selectHTML("pe" + i, EXPT, v["e" + i]) + "</div>"; });
+    $("plan02").innerHTML = h + "</div>";
+    PLAN.forEach(function (_, i) { ["w", "e"].forEach(function (k) { $("p" + k + i).addEventListener("change", function () { var o = R().vals.plan || {}; o[k + i] = this.value; R().vals.plan = o; save(); this.classList.remove("ok", "bad"); }); }); });
+  }
+  $("plan02check").addEventListener("click", function () {
+    var bad = 0;
+    PLAN.forEach(function (p, i) {
+      var a = $("pw" + i), b = $("pe" + i), ga = a.value === WITH[p.w], gb = b.value === EXPT[p.e];
+      a.classList.toggle("ok", ga); a.classList.toggle("bad", !ga); b.classList.toggle("ok", gb); b.classList.toggle("bad", !gb);
+      if (!ga) bad++; if (!gb) bad++;
+    });
+    if (!bad) { R().vals.planOk = 1; save(); out("plan02fb", "ok", "Der Prüfplan steht. Zeigt ihn im Journal eurer Lehrperson und holt euch das Freigabewort."); }
+    else out("plan02fb", "bad", bad + " Feld(er) passen noch nicht (rot).");
+  });
+  laurelMC("0-2", [
+    { t: "Konzentrierte Salzsäure reagiert gar nicht mit Hydrotalcit, verdünnte schon.", fb: "Reagieren würde sie, sogar heftig. Es geht um zwei andere Gründe." },
+    { t: "Magensaft hat etwa pH 1 bis 2, das entspricht ungefähr c = 0,01 bis 0,1 mol/l. Konzentrierte Säure wäre unrealistisch und gefährlich.", ok: 1, fb: "Genau! Ein Modellversuch soll die Wirklichkeit nachstellen, und verdünnte Säure ist viel sicherer." },
+    { t: "Verdünnte Salzsäure ist billiger, das Ergebnis wäre mit konzentrierter Säure aber dasselbe.", fb: "Das Ergebnis wäre nicht dasselbe: Viel mehr Säure bräuchte viel mehr Wirkstoff." },
+    { t: "Konzentrierte Salzsäure ist alkalisch und würde den Indikator blau färben.", fb: "Salzsäure ist in jeder Konzentration sauer." }
+  ]);
+
+  /* ---- 0.3 Labor */
+  $("check03").addEventListener("click", function () {
+    var a = num($("phA").value), b0 = num($("phB0").value), b6 = num($("phB6").value), nc = num($("nC").value), ob = $("obsB").value, og = $("obsG").value, oc = $("obsC").value, src = $("src03").value;
+    if ([a, b0, b6, nc].some(isNaN) || !ob || !og || !oc) { out("fb03", "bad", "Bitte alle vier Zahlen eintragen und alle Beobachtungen auswählen."); return; }
+    if (!src) { out("fb03", "bad", "Wählt noch aus, ob eure Werte aus dem Labor oder aus der Simulation stammen."); return; }
+    var v = R().vals; v.phA = a; v.phB0 = b0; v.phB6 = b6; v.nC = nc; v.obsG = og; v.src = src; save();
+    var probs = [];
+    if (a < 7.5 || a > 10.5) probs.push("Test A: Hydrotalcit in Wasser ist schwach alkalisch (pH 8 bis 9). Habt ihr gut geschüttelt und gegen ein weißes Blatt geschaut?");
+    if (b0 > 2.5) probs.push("Test B: Künstliche Magensäure mit c = 0,1 mol/l hat etwa pH 1.");
+    if (b6 <= b0) probs.push("Test B: Der pH-Wert ist nicht gestiegen. Habt ihr nach jeder Portion geschwenkt und gewartet?");
+    if (b6 > 7.5) probs.push("Test B: Ein pH über 7 ist für Talcid ungewöhnlich. Wart ihr vielleicht beim Natronlauge-Glas?");
+    if (ob !== "a") probs.push("Passt eure Farbbeschreibung in Test B zu euren pH-Werten?");
+    if (nc < 3 || nc > 5) probs.push("Test C: 2 ml Magensäure brauchen etwa 2 ml Natronlauge gleicher Konzentration, also etwa 4 Portionen.");
+    if (oc !== "blau") probs.push("Test C: Nach dem Neutralpunkt macht schon wenig Natronlauge die Lösung stark alkalisch. Schaut noch einmal hin.");
+    if (probs.length && softStop("soft03", [a, b0, b6, nc, ob, oc].join("|"), "fb03", probs.join(" ") + "<br>Wenn eure Werte wirklich so waren, tippt noch einmal auf Prüfen und sprecht danach mit der Lehrperson.")) return;
+    out("fb03", "ok", "Sauber dokumentiert! Talcid hebt den pH von " + deAuto(b0) + " auf " + deAuto(b6) + " und hört dann auf. Natronlauge schießt nach " + deAuto(nc) + " Portionen über grün hinaus ins Alkalische.");
+    reveal(3);
+  });
+  laurelMC("0-3", [
+    { t: "Natronlauge reagiert langsamer als Hydrotalcit, deshalb würde das Brennen zu lange dauern.", fb: "Natronlauge reagiert sofort, das habt ihr in Test C gesehen." },
+    { t: "Natronlauge ist gelöst und ätzend. Schon ein kleiner Überschuss macht den Magen stark alkalisch. Hydrotalcit hebt den pH nur bis etwa 5 und schützt so vor Überdosierung.", ok: 1, fb: "Genau! Außerdem braucht die Verdauung etwas Säure: Talcid lindert, ohne den Magen ganz zu neutralisieren." },
+    { t: "Natronlauge bildet bei der Neutralisation kein Salz, sondern nur Wasser.", fb: "Auch hier entsteht ein Salz, nämlich Natriumchlorid." },
+    { t: "Natronlauge ist sauer und würde das Sodbrennen sogar verstärken.", fb: "Natronlauge ist stark alkalisch, das zeigte die blaue Farbe." }
+  ]);
+
+  /* ---- 0.4 Neutralisation */
+  var TP = ["H₃O⁺(aq)", "OH⁻(aq)", "2 H₂O(l)", "H₂(g)", "Cl⁻(aq)", "H₂O₂(l)"];
+  function renderEqT() {
+    var v = R().vals.eqT || [];
+    $("eqT").innerHTML = selectHTML("eT0", TP, v[0]) + '<span class="op">+</span>' + selectHTML("eT1", TP, v[1]) + '<span class="op">→</span>' + selectHTML("eT2", TP, v[2]);
+    [0, 1, 2].forEach(function (i) { $("eT" + i).addEventListener("change", function () { var a = R().vals.eqT || []; a[i] = this.value; R().vals.eqT = a; save(); this.classList.remove("ok", "bad"); }); });
+  }
+  $("eqTcheck").addEventListener("click", function () {
+    var a = $("eT0"), b = $("eT1"), c = $("eT2");
+    var left = [a.value, b.value].sort().join("+") === ["H₃O⁺(aq)", "OH⁻(aq)"].sort().join("+"), right = c.value === "2 H₂O(l)";
+    [a, b].forEach(function (s) { s.classList.toggle("ok", left); s.classList.toggle("bad", !left); }); c.classList.toggle("ok", right); c.classList.toggle("bad", !right);
+    if (left && right) { R().vals.eqTOk = 1; save(); out("eqTfb", "ok", "H₃O⁺(aq) + OH⁻(aq) → 2 H₂O(l). Das Proton wandert vom Oxonium-Ion zum Hydroxid-Ion. Das ist der Kern jeder Neutralisation."); check04(); }
+    else out("eqTfb", "bad", "Noch nicht. Links stehen die beiden Ionen, die sich treffen. Rechts steht, was aus ihnen wird.");
+  });
+  var EQMG = [{ fix: 1, f: "Mg(OH)₂" }, "+", { c: 2, f: "HCl" }, "→", { fix: 1, f: "MgCl₂" }, "+", { c: 2, f: "H₂O" }];
+  var EQAL = [{ fix: 1, f: "Al(OH)₃" }, "+", { c: 3, f: "HCl" }, "→", { fix: 1, f: "AlCl₃" }, "+", { c: 3, f: "H₂O" }];
+  var SALTN = ["Magnesiumchlorid", "Magnesiumchlorat", "Magnesiumhydrochlorid", "Aluminiumchlorid", "Aluminiumchlorat", "Aluminiumhydroxidchlorid"];
+  var chkMg, chkAl;
+  $("eqBcheck").addEventListener("click", function () {
+    var a = chkMg(), b = chkAl(), nm = $("nameMg"), na = $("nameAl"), g1 = nm.value === "Magnesiumchlorid", g2 = na.value === "Aluminiumchlorid";
+    nm.classList.toggle("ok", g1); nm.classList.toggle("bad", !g1); na.classList.toggle("ok", g2); na.classList.toggle("bad", !g2);
+    R().vals.nameMg = nm.value; R().vals.nameAl = na.value; save();
+    if (a && b && g1 && g2) { R().vals.eqBOk = 1; save(); out("eqBfb", "ok", "Beide Gleichungen stimmen. Aluminiumhydroxid fängt pro Formeleinheit drei Protonen ab, Magnesiumhydroxid zwei."); check04(); }
+    else out("eqBfb", "bad", "Noch nicht ganz (rot). Zählt die OH-Gruppen: Jede braucht ein HCl, und jedes Paar H⁺ + OH⁻ ergibt ein H₂O.");
+  });
+  var GEN04 = { w: ["saure Lösung", "alkalische Lösung", "Salzlösung", "Wasser", "Wasserstoff", "Sauerstoff"],
+    parts: ["", 0, " + ", 1, " → ", 2, " + ", 3], ok: [["saure Lösung", "alkalische Lösung"], ["saure Lösung", "alkalische Lösung"], ["Salzlösung"], ["Wasser"]], distinct: [[0, 1]] };
+  var chkGen04;
+  $("gen04check").addEventListener("click", function () {
+    var bad = chkGen04();
+    if (!bad) { R().vals.genOk = 1; save(); out("gen04fb", "ok", "Saure Lösung + alkalische Lösung → Salzlösung + Wasser."); check04(); }
+    else out("gen04fb", "bad", bad + " Lücke(n) passen noch nicht.");
+  });
+  function check04() { var v = R().vals; if (v.eqTOk && v.eqBOk && v.genOk) reveal(4); }
+  laurelMC("0-4", [
+    { t: "CO₃²⁻(aq) + 2 H₃O⁺(aq) → CO₂(g) + 3 H₂O(l)", ok: 1, fb: "Richtig! Das Carbonat-Ion nimmt zwei Protonen auf, es entsteht Kohlenstoffdioxid. Daher die Bläschen." },
+    { t: "CO₃²⁻(aq) + 2 H₃O⁺(aq) → CO(g) + O₂(g) + 2 H₂O(l)", fb: "Zählt die Atome. Und Kohlenstoffmonoxid entsteht hier nicht." },
+    { t: "CO₃²⁻(aq) + H₃O⁺(aq) → H₂(g) + CO₂(g) + OH⁻(aq)", fb: "Wasserstoff entsteht nicht, und die Ladungen gehen nicht auf." },
+    { t: "CO₃²⁻(aq) + 2 Cl⁻(aq) → CO₂(g) + Cl₂O(aq)", fb: "Chlorid-Ionen reagieren nicht. Es sind die Oxonium-Ionen." }
+  ]);
+  laurelMC("0-5", [
+    { t: "16", fb: "Die Hydroxid-Ionen habt ihr. Das Carbonat-Ion kommt noch dazu." },
+    { t: "17", fb: "Ein Carbonat-Ion nimmt zwei Protonen auf, nicht eines." },
+    { t: "18", ok: 1, fb: "Richtig! 16 + 2 = 18. Deshalb bindet schon eine Tablette viel Säure." },
+    { t: "24", fb: "Magnesium- und Aluminium-Ionen nehmen keine Protonen auf." }
+  ]);
+
+  /* ---- 0.5 Formeldrehscheibe */
+  var KAT = [["Na", 1, "Natrium"], ["K", 1, "Kalium"], ["Mg", 2, "Magnesium"], ["Ca", 2, "Calcium"], ["Ba", 2, "Barium"], ["Al", 3, "Aluminium"]];
+  var ANI = [["Cl", 1, "chlorid"], ["NO₃", 1, "nitrat"], ["SO₄", 2, "sulfat"], ["CO₃", 2, "carbonat"], ["PO₄", 3, "phosphat"]];
+  var WTASK = [[3, 0], [0, 2], [5, 2], [2, 4], [1, 1], [4, 3]]; // Calciumchlorid, Natriumsulfat, Aluminiumsulfat, Magnesiumphosphat, Kaliumnitrat, Bariumcarbonat
+  var SUBD = "₀₁₂₃₄₅₆₇₈₉";
+  function sub(n) { return n === 1 ? "" : String(n).split("").map(function (d) { return SUBD[+d]; }).join(""); }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function W() { var v = R().vals; if (!v.wh) v.wh = { i: 0, k: 0, a: 0, nk: 1, na: 1, done: [] }; return v.wh; }
+  function formulaOf(k, nk, a, na) { var an = ANI[a][0]; return KAT[k][0] + sub(nk) + (na > 1 && an.length > 2 ? "(" + an + ")" + sub(na) : an + sub(na)); }
+  function renderWheel() {
+    var w = W(), allDone = w.done.length >= WTASK.length;
+    $("whDots").innerHTML = WTASK.map(function (_, i) { return '<i class="' + (w.done.indexOf(i) >= 0 ? "ok" : i === w.i && !allDone ? "now" : "") + '"></i>'; }).join("");
+    var t = WTASK[w.i];
+    $("whTask").textContent = allDone ? "Alle sechs Formeln stimmen! 🎉" : "Salz " + (w.i + 1) + " von 6: " + KAT[t[0]][2] + ANI[t[1]][2];
+    $("whK").textContent = KAT[w.k][0] + (KAT[w.k][1] > 1 ? "⁰¹²³"[KAT[w.k][1]] : "") + "⁺";
+    $("whA").textContent = ANI[w.a][0] + (ANI[w.a][1] > 1 ? "⁰¹²³"[ANI[w.a][1]] : "") + "⁻";
+    $("whNK").textContent = w.nk; $("whNA").textContent = w.na;
+    $("whF").textContent = formulaOf(w.k, w.nk, w.a, w.na);
+    var p = KAT[w.k][1] * w.nk, m = ANI[w.a][1] * w.na;
+    $("whCharge").textContent = "Ladungen: " + p + "+ und " + m + "− " + (p === m ? "✓ ausgeglichen" : "✗ nicht ausgeglichen");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-wh]"); if (!b) return;
+    var w = W(), c = b.getAttribute("data-wh");
+    if (c === "k+") w.k = (w.k + 1) % KAT.length; if (c === "k-") w.k = (w.k + KAT.length - 1) % KAT.length;
+    if (c === "a+") w.a = (w.a + 1) % ANI.length; if (c === "a-") w.a = (w.a + ANI.length - 1) % ANI.length;
+    if (c === "nk+") w.nk = Math.min(4, w.nk + 1); if (c === "nk-") w.nk = Math.max(1, w.nk - 1);
+    if (c === "na+") w.na = Math.min(4, w.na + 1); if (c === "na-") w.na = Math.max(1, w.na - 1);
+    $("whFb").className = "check"; save(); renderWheel();
+  });
+  $("whCheck").addEventListener("click", function () {
+    var w = W(); if (w.done.length >= WTASK.length) return;
+    var t = WTASK[w.i], qk = KAT[t[0]][1], qa = ANI[t[1]][1], l = qk * qa / gcd(qk, qa);
+    if (w.k !== t[0] || w.a !== t[1]) { out("whFb", "bad", "Die Scheiben zeigen noch nicht die richtigen Ionen. Gesucht: " + KAT[t[0]][2] + ANI[t[1]][2] + "."); return; }
+    if (w.nk !== l / qk || w.na !== l / qa) { out("whFb", "bad", "Die Ionen stimmen, aber die Anzahl noch nicht. Die Ladungen müssen sich ausgleichen, und zwar mit den kleinstmöglichen Zahlen."); return; }
+    var f = formulaOf(w.k, w.nk, w.a, w.na);
+    if (w.done.indexOf(w.i) < 0) w.done.push(w.i);
+    out("whFb", "ok", "Richtig: " + KAT[t[0]][2] + ANI[t[1]][2] + " = " + f + ". Notiert die Formel im Journal.");
+    if (w.done.length < WTASK.length) { w.i = (w.i + 1) % WTASK.length; while (w.done.indexOf(w.i) >= 0) w.i = (w.i + 1) % WTASK.length; w.nk = 1; w.na = 1; }
+    save(); setTimeout(renderWheel, 900);
+  });
+  laurelMC("0-6", [
+    { t: "Rb(SO₄)₂", fb: "Rubidium bildet Rb⁺, Sulfat ist SO₄²⁻. Wer braucht hier zwei?" },
+    { t: "Rb₂SO₄", ok: 1, fb: "Richtig! Zwei Rb⁺ gleichen ein SO₄²⁻ aus." },
+    { t: "RbSO₄", fb: "Die Ladungen gehen nicht auf: 1+ und 2−." },
+    { t: "Rb₃SO₄", fb: "Drei Rb⁺ wären 3+, das Sulfat-Ion hat nur 2−." }
+  ]);
+  laurelMC("0-7", [
+    { t: "3 Ba(OH)₂ + 2 H₃PO₄ → Ba₃(PO₄)₂ + 6 H₂O", ok: 1, fb: "Richtig! 3 Ba²⁺ (6+) und 2 PO₄³⁻ (6−), sechs Protonen treffen auf sechs Hydroxid-Ionen." },
+    { t: "Ba(OH)₂ + H₃PO₄ → BaPO₄ + 2 H₂O", fb: "BaPO₄ hat 2+ und 3−, das geht nicht auf." },
+    { t: "2 Ba(OH)₂ + 3 H₃PO₄ → Ba₂(PO₄)₃ + 6 H₂O", fb: "2 Ba²⁺ = 4+, 3 PO₄³⁻ = 9−. Andersherum wird ein Schuh daraus." },
+    { t: "3 Ba(OH)₂ + 2 H₃PO₄ → Ba₃(PO₄)₂ + 3 H₂O", fb: "Die Formel des Salzes stimmt, aber zählt die Wassermoleküle: 6 OH⁻ brauchen 6 Protonen." }
+  ]);
+
+
+  /* ==================================================== Simulation Sitzung 1 (Abb. 2) */
+  var UIC = ["#d7263d", "#e2452f", "#ef6a2e", "#f39c2a", "#f2cf3a", "#c9d841", "#4caf50", "#2a9d8f", "#2a7fb0", "#2f5fc0", "#4b3fa8", "#5a3299", "#6a2c91", "#6a2c91"];
+  function uiColor(ph) {
+    var x = Math.max(1, Math.min(14, ph)) - 1, i = Math.floor(x), f = x - i, a = UIC[i], b = UIC[Math.min(13, i + 1)];
+    function h(s, j) { return parseInt(s.substr(1 + 2 * j, 2), 16); }
+    return "rgb(" + [0, 1, 2].map(function (j) { return Math.round(h(a, j) + (h(b, j) - h(a, j)) * f); }).join(",") + ")";
+  }
+  var PH_B = [1.0, 2.4, 3.6, 4.4, 5.0, 5.4, 5.7], PH_C = [1.0, 1.3, 1.6, 2.1, 7.0, 11.8, 12.1];
+  function LAB() { var v = R().vals; if (!v.lab) v.lab = { tab: "A", a: 0, b: 0, c: 0 }; return v.lab; }
+  var LTABS = { A: "Test A · Talcid in Wasser", B: "Test B · Talcid in Magensäure", C: "Test C · Natronlauge in Magensäure" };
+  function labCtrl() {
+    var L = LAB();
+    $("labTabs").innerHTML = Object.keys(LTABS).map(function (t) { return '<button class="sz-tab' + (L.tab === t ? " on" : "") + '" data-ltab="' + t + '">' + LTABS[t] + "</button>"; }).join("");
+    var h = "";
+    if (L.tab === "A") h = '<button class="btn ghost" data-lact="a">🥄 Spatelspitze Talcid-Pulver zugeben</button>';
+    if (L.tab === "B") h = '<button class="btn ghost" data-lact="b"' + (L.b >= 6 ? " disabled" : "") + ">🥄 + 1 Spatelspitze (" + L.b + " von 6)</button>";
+    if (L.tab === "C") h = '<button class="btn ghost" data-lact="c"' + (L.c >= 6 ? " disabled" : "") + ">💧 + 0,5 ml Natronlauge (" + L.c + " Portionen)</button>";
+    $("labCtrl").innerHTML = h + '<button class="btn ghost" data-lact="r">↺ von vorn</button>';
+  }
+  var bubbles = [], anim = null;
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-ltab]"), a = e.target.closest("[data-lact]"), L = LAB();
+    if (t) { L.tab = t.getAttribute("data-ltab"); save(); labDraw(); return; }
+    if (!a) return;
+    var w = a.getAttribute("data-lact");
+    if (w === "a") L.a = 1; if (w === "b" && L.b < 6) { L.b++; for (var i = 0; i < 6; i++) bubbles.push({ x: 560 + Math.random() * 120, y: 470, v: 1 + Math.random() * 2 }); }
+    if (w === "c" && L.c < 6) L.c++;
+    if (w === "r") { if (L.tab === "A") L.a = 0; if (L.tab === "B") L.b = 0; if (L.tab === "C") L.c = 0; }
+    save(); labDraw();
+    if (bubbles.length && !anim) anim = setInterval(function () { bubbles.forEach(function (b) { b.y -= b.v; }); bubbles = bubbles.filter(function (b) { return b.y > 330; }); labDraw(true); if (!bubbles.length) { clearInterval(anim); anim = null; } }, 40);
+  });
+  function labDraw(noCtrl) {
+    var cv = $("labCanvas"); if (!cv) return; if (!noCtrl) labCtrl();
+    var c = cv.getContext("2d"), L = LAB(), ph, cloudy = 0, label, vessel;
+    c.clearRect(0, 0, 1200, 620); c.fillStyle = "#f6efe9"; c.fillRect(0, 0, 1200, 620); c.fillStyle = "#c9b7a8"; c.fillRect(0, 540, 1200, 80);
+    if (L.tab === "A") { ph = L.a ? 8.6 : 7.0; cloudy = L.a ? 0.35 : 0; label = L.a ? "Aufschlämmung, trüb" : "Wasser + Universalindikator"; vessel = "tube"; }
+    if (L.tab === "B") { ph = PH_B[L.b]; cloudy = Math.min(0.4, L.b * 0.07); label = "20 ml Magensäure · " + L.b + " Portionen Talcid"; vessel = "beaker"; }
+    if (L.tab === "C") { ph = PH_C[L.c]; label = "2 ml Magensäure · " + de(L.c * 0.5, 1) + " ml Natronlauge"; vessel = "tube"; }
+    var col = uiColor(ph);
+    c.lineWidth = 6; c.strokeStyle = "#4a5a66";
+    if (vessel === "tube") {
+      c.fillStyle = "#8a6a4a"; c.fillRect(470, 470, 260, 24);
+      c.beginPath(); c.moveTo(560, 120); c.lineTo(560, 470); c.arc(600, 470, 40, Math.PI, 0, true); c.lineTo(640, 120); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(563, 300); c.lineTo(563, 470); c.arc(600, 470, 37, Math.PI, 0, true); c.lineTo(637, 300); c.closePath(); c.fill();
+      if (cloudy) { c.fillStyle = "rgba(255,255,255," + cloudy + ")"; c.fill(); }
+    } else {
+      c.beginPath(); c.moveTo(500, 260); c.lineTo(500, 520); c.lineTo(740, 520); c.lineTo(740, 260); c.stroke();
+      c.fillStyle = col; c.fillRect(503, 380, 234, 137);
+      if (cloudy) { c.fillStyle = "rgba(255,255,255," + cloudy + ")"; c.fillRect(503, 380, 234, 137); }
+      c.fillStyle = "rgba(255,255,255,0.85)"; bubbles.forEach(function (b) { c.beginPath(); c.arc(b.x, b.y, 4, 0, 2 * Math.PI); c.fill(); });
+      if (L.b) { c.fillStyle = "rgba(255,255,255,0.8)"; for (var i = 0; i < L.b * 4; i++) c.fillRect(515 + (i * 37) % 210, 505 + (i % 3) * 3, 8, 4); }
+    }
+    // Farbskala mit Marker
+    var sx = 820, sy = 150, sw = 30, sh = 26;
+    c.font = "bold 22px Nunito, sans-serif"; c.fillStyle = "#2a1f1d"; c.textAlign = "left"; c.fillText("Farbskala", sx, sy - 16);
+    for (var p = 1; p <= 14; p++) { c.fillStyle = UIC[p - 1]; c.fillRect(sx + 60, sy + (p - 1) * sh, sw * 2, sh - 2); c.fillStyle = "#2a1f1d"; c.font = "18px JetBrains Mono, monospace"; c.fillText(String(p), sx + 20, sy + (p - 1) * sh + 19); }
+    c.fillStyle = col; c.strokeStyle = "#2a1f1d"; c.lineWidth = 3; c.beginPath(); c.roundRect(sx + 150, sy + 120, 120, 90, 12); c.fill(); c.stroke();
+    c.fillStyle = "#2a1f1d"; c.font = "18px Nunito, sans-serif"; c.fillText("eure Probe", sx + 160, sy + 235);
+    c.font = "bold 26px Nunito, sans-serif"; c.fillText(LTABS[L.tab], 60, 70);
+    c.font = "22px Nunito, sans-serif"; c.fillText(label, 60, 108);
+    if (L.tab === "C" && L.c >= 5) { c.fillStyle = "#a63a37"; c.font = "bold 22px Nunito, sans-serif"; c.fillText("Eine Portion zu viel: stark alkalisch!", 60, 150); }
+    if (L.tab === "B" && L.b >= 1) { c.fillStyle = "#2a1f1d"; c.font = "20px Nunito, sans-serif"; c.fillText("schwenken, 30 s warten …", 60, 150); }
+  }
+
+
+  /* ---------------------------------------------------- Schlösser */
+  var LOCKS = {
+    "0-1": { code: "code01", ok: ["MAGEN"], msg: "msg01" },
+    "0-2": { code: "code02", ok: ["PUFFER"], msg: "msg02", gate: function () { var v = R().vals; if (!v.gapOk || !v.planOk) { lockMsg("msg02", false, "Prüft zuerst oben Hypothese und Prüfplan."); return false; } return true; } },
+    "0-5": { code: "code05", ok: ["NEUTRALISATIONSREAKTION", "NEUTRALISATIONSREAKTIONEN"], msg: "msg05", gate: function () { if (W().done.length < WTASK.length) { lockMsg("msg05", false, "Stellt zuerst alle sechs Formeln an der Formeldrehscheibe richtig ein (" + W().done.length + " von 6)."); return false; } return true; } }
+  };
+
+  /* ---------------------------------------------------- 🏆 Profilabor (baut auf Meilenstein 3 bis 5 auf, zählt als Vertiefung) */
+  var PROFI = [
+    { id: "0-8", steps: [
+      { t: "n(Hydrotalcit) = m / M = 500 mg / 604 g/mol =", unit: "mmol", want: 0.828, tol: 0.02, hint: "mg geteilt durch g/mol ergibt mmol." },
+      { t: "n(H₃O⁺) = 18 · n(Hydrotalcit) =", unit: "mmol", want: 14.9, tol: 0.3, hint: "Eine Formeleinheit fängt 18 Oxonium-Ionen ab (Vertiefung in Meilenstein 4)." },
+      { t: "V(Magensäure) = n / c mit c = 0,1 mol/l = 0,1 mmol/ml:", unit: "ml", want: 149, tol: 4, hint: "14,9 mmol geteilt durch 0,1 mmol/ml." },
+      { t: "Die Angabe „mindestens 13 mval“ der Fachinformation [2] ist …", sel: [
+        "plausibel, die Formel liefert knapp 15 mmol, also etwas mehr.",
+        "falsch, die Formel liefert nur etwa 1 mmol, also viel weniger.",
+        "falsch, die Formel liefert etwa 270 mmol, also viel mehr.",
+        "nicht prüfbar, weil man mval nie in mmol umrechnen kann."], ok: "plausibel, die Formel liefert knapp 15 mmol, also etwas mehr.", hint: "Vergleicht euer Ergebnis aus Schritt 2 mit 13." }
+    ], done: "Stark! Theoretisch bindet eine Tablette knapp 15 mmol Oxonium-Ionen, das sind etwa 150 ml künstliche Magensäure. Die Fachinformation nennt vorsichtig „mindestens 13 mval“, denn im Magen reagiert nicht jede Formeleinheit vollständig." },
+    { id: "0-9", steps: [
+      { t: "Mg(OH)₂ (M = 58 g/mol): abgefangene H₃O⁺ je Gramm =", unit: "mmol", want: 34.5, tol: 0.8, hint: "1 g / 58 g/mol = 17,2 mmol Formeleinheiten, jede mit 2 OH⁻." },
+      { t: "Al(OH)₃ (M = 78 g/mol): abgefangene H₃O⁺ je Gramm =", unit: "mmol", want: 38.5, tol: 0.8, hint: "Jede Formeleinheit Al(OH)₃ hat 3 OH⁻." },
+      { t: "NaHCO₃ (Natron, M = 84 g/mol, NaHCO₃ + HCl → NaCl + H₂O + CO₂):", unit: "mmol", want: 11.9, tol: 0.4, hint: "Natron nimmt je Formeleinheit ein Proton auf." },
+      { t: "Eure Bewertung:", sel: [
+        "Al(OH)₃ bindet je Gramm am meisten, Natron am wenigsten und es bildet CO₂.",
+        "Natron bindet je Gramm am meisten, weil es sich gut löst und schnell reagiert.",
+        "Alle drei binden je Gramm gleich viel, weil jedes Teilchen ein Proton aufnimmt.",
+        "Mg(OH)₂ bindet je Gramm am meisten, weil Magnesium leichter als Aluminium ist."], ok: "Al(OH)₃ bindet je Gramm am meisten, Natron am wenigsten und es bildet CO₂.", hint: "Vergleicht eure drei Zahlen." }
+    ], done: "Richtig: Al(OH)₃ 38,5 · Mg(OH)₂ 34,5 · NaHCO₃ 11,9 mmol je Gramm. Natron bindet wenig Säure und setzt Kohlenstoffdioxid frei (Aufstoßen). Deshalb kombinieren viele Mittel Magnesium- und Aluminium-Ionen mit Hydroxid-Ionen, so wie Hydrotalcit." }
+  ];
+
+  /* ---------------------------------------------------- Belege aus dem Labor fürs Zertifikat (Teamdaten) */
+  function labRows() {
+    var v0 = R().vals, m = v0.mk || {}, nForm = v0.wh ? v0.wh.done.length : 0;
+    var s1 = v0.phB6 != null ? "Talcid in Magensäure: pH " + deAuto(v0.phB0) + " → " + deAuto(v0.phB6) + ", Natronlauge nach " + deAuto(v0.nC) + " Portionen blau (" + srcText(v0.src) + ")" : "Talcid-Versuch (anderes iPad)";
+    return [
+      ["Erkenntnisse gewinnen", s1],
+      ["Fachwissen nutzen", "H₃O⁺ + OH⁻ → 2 H₂O · Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O · " + nForm + " von 6 Salzformeln"],
+      ["Kommunizieren", m.name ? "Beipackzettel für „" + m.name + "“ · " + mkCrit(m.text).filter(Boolean).length + " von 4 Kriterien" : "–"]
+    ];
+  }
+  function certExtra() { var v0 = R().vals; return { src: srcText(v0.src) }; }
+
+  /* ---------------------------------------------------- Hooks für den Motor */
+  var HOOKS = {
+    onShow: function (n) { if (n === 3) labDraw(); },
+    renderRun: function () {
+      chkGap02 = gapText("gap02", GAP02, "gap"); renderPlan(); renderEqT();
+      chkMg = coefEq("coMg", EQMG, "coMg"); chkAl = coefEq("coAl", EQAL, "coAl");
+      plainSelect("nameMg", SALTN.slice(0, 3), R().vals.nameMg, "Name des Salzes MgCl₂"); plainSelect("nameAl", SALTN.slice(3), R().vals.nameAl, "Name des Salzes AlCl₃");
+      chkGen04 = gapText("gen04", GEN04, "gen"); renderWheel();
+      var w = R().vals; [["phA", "phA"], ["phB0", "phB0"], ["phB6", "phB6"], ["nC", "nC"]].forEach(function (p) { if (w[p[1]] != null) $(p[0]).value = deAuto(w[p[1]]); });
+      if (w.src) $("src03").value = w.src; if (w.obsG) $("obsG").value = w.obsG;
+      labCtrl();
+    },
+    slSkip: function (v, cur) {
+      v.gapOk = v.planOk = v.eqTOk = v.eqBOk = v.genOk = 1;
+      if (cur === 3 && v.phB6 == null) { v.phA = 8.5; v.phB0 = 1; v.phB6 = 5.5; v.nC = 4; v.src = "sim"; }
+      if (cur === 5) { W().done = [0, 1, 2, 3, 4, 5]; }
+    }
+  };
+
+  /* ---------------------------------------------------- Zertifikat: Farben, Icon, Kasten */
+  var CERT_COL = { acc: "#a63a37", dark: "#7a2a27" };
+  var IC_STOM = P2D("M70,10 C70,30 66,38 60,46 C44,66 52,104 92,106 C132,108 150,80 140,58 C132,42 112,44 104,56 C98,64 96,52 96,40 L96,10"),
+    IC_FLAME = P2D("M78,16 C70,30 92,30 84,46 C96,40 94,26 88,18 C86,26 82,24 78,16 Z");
+  function certIcon(c) {
+    c.save(); c.translate(148.5 - 19, 13.5); c.scale(0.19, 0.19);
+    c.fillStyle = "#fbe8e6"; c.fill(IC_STOM); c.strokeStyle = "#a63a37"; c.lineWidth = 4; c.stroke(IC_STOM);
+    c.fillStyle = "#fde3c4"; c.fill(IC_FLAME); c.lineWidth = 2; c.stroke(IC_FLAME);
+    c.restore();
+  }
+  function certProdLine(cd) { return cd.prod; }
+  function certBoxExtra(cd, put) { if (cd.slogan) put(cd.slogan, true); }
+
+  /* ==================================================== MOTOR · Schlösser, Finale (Text, Abschlussquiz, Zertifikat) */
+  function checkLock(id, code, accept, msgId, extraOk) {
+    var v = norm($(code).value);
+    if (extraOk && !extraOk()) return;
+    if (accept.indexOf(v) >= 0) { lockMsg(msgId, true, "Meilenstein erreicht! Die nächste Aufgabe öffnet sich …"); var n = Number(id.split("-")[1]); unlock(n); setTimeout(function () { goNext(n); }, 900); }
+    else lockMsg(msgId, false, v.length ? "Falscher Code. Prüft eure Antworten noch einmal." : "Bitte zuerst einen Code eintippen.");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lock]"); if (b) { var id = b.getAttribute("data-lock"), L = LOCKS[id]; checkLock(id, L.code, L.ok, L.msg, L.gate); return; }
+    var nx = e.target.closest("[data-next]"); if (nx) { goNext(Number(nx.getAttribute("data-next").split("-")[1])); }
+  });
+  Object.keys(LOCKS).forEach(function (id) {
+    var L = LOCKS[id];
+    $(L.code).addEventListener("keydown", function (e) { if (e.key === "Enter") checkLock(id, L.code, L.ok, L.msg, L.gate); });
+  });
+  PROFI.forEach(profi);
+
+  function aufzDe(l) { return l.length < 2 ? (l[0] || "Unser Team") : l.slice(0, -1).join(", ") + " und " + l[l.length - 1]; }
+  var DQ_NAMEN = (function () {
+    var KEYN = "chemie9-klassenliste", m = /[#&]namen=([^&]*)/.exec(location.hash), list = [];
+    try {
+      if (m) {
+        list = decodeURIComponent(m[1]).split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+        localStorage.setItem(KEYN, JSON.stringify(list));
+        history.replaceState(null, "", location.pathname + location.search);
+      } else list = JSON.parse(localStorage.getItem(KEYN) || "[]");
+    } catch (e) {}
+    return list.sort(function (a, b) { return a.localeCompare(b, "de"); });
+  })();
+  function X(id) { return $(id + RUN); }
+  function finaleHTML() {
+    var f = FIN, k = RUN, n = QUIZ.length;
+    return '<div class="card task solo-hide" id="mk' + k + '"><h3>' + f.title + "</h3><p>" + f.intro + "</p>" +
+      '<div class="mk-grid"><label class="mfield' + (f.slogL ? "" : " mk-wide") + '">' + f.nameL + '<input id="mkName' + k + '" maxlength="40" autocomplete="off" placeholder="' + f.nameP + '"></label>' +
+      (f.slogL ? '<label class="mfield">' + f.slogL + '<input id="mkSlogan' + k + '" maxlength="70" autocomplete="off" placeholder="' + f.slogP + '"></label>' : "") + "</div>" +
+      '<p style="margin-top:0.6rem"><b>' + f.textL + "</b></p><ol>" + f.crit.map(function (c) { return "<li>" + c[2] + "</li>"; }).join("") + "</ol>" +
+      '<textarea class="txt" id="mkText' + k + '" rows="5" placeholder="' + f.placeholder + '"></textarea><div class="mk-crit" id="mkCrit' + k + '"></div>' +
+      '<div class="lock-row"><button class="btn blue" data-mkcheck="1">✅ Text freigeben</button></div><div class="check" id="mkFb' + k + '"></div>' +
+      '<details class="hint"><summary>Beispiel ansehen (erst nach dem eigenen Versuch!)</summary><div class="hint-body"><p>' + f.example + "</p></div></details></div>" +
+      '<div class="card dq hidden" id="dq' + k + '"><h3 class="fred">' + f.dqTitle + "</h3><p>Bevor die Zertifikate ausgestellt werden, prüft " + CFG.lead.split(" ")[0] + " <b>jede und jeden einzeln</b>: <b>" + n + " komplexe Aufgaben</b> wie im Plickers-Quiz, <b>" + f.dqMin + " Minuten</b>. Löst bei jeder Aufgabe zuerst alle nummerierten Teile im Kopf oder auf Schmierpapier, dann wählt ihr die passende Kombination. Das <b>persönliche Zertifikat</b> zeigt danach, welche Kompetenzen ihr belegt habt.</p>" +
+      '<div id="dqSetup' + k + '"><p class="dq-part" style="border-top:0;margin-top:0.6rem">👥 Wer gehört zum Team?</p><div class="dq-grid">' +
+      [0, 1, 2, 3].map(function (i) { return "<label>Teammitglied " + (i + 1) + (i === 3 ? " (bei Viererteams)" : "") + '<select id="dqN' + i + "_" + k + '"></select></label>'; }).join("") + "</div>" +
+      '<div class="lock-row"><button class="btn acc" data-dqstart="1">👥 Team speichern</button></div><div class="check" id="dqSetupFb' + k + '"></div></div>' +
+      '<div id="dqPeople' + k + '" class="hidden"><div class="check" id="dqMsg' + k + '"></div><p class="dq-part" style="border-top:0;margin-top:0.6rem">✍️ Einzeln nacheinander an diesem iPad</p><p class="small">Wer dran ist, tippt auf den eigenen Namen. Die anderen schauen nicht mit.</p><div id="dqList' + k + '"></div><p class="small" id="dqRevealNote' + k + '"></p>' +
+      '<div id="dqShareWrap' + k + '"><p class="dq-part">📲 Oder gleichzeitig auf eigenen Geräten</p><p class="small">Schickt den Quiz-Link per AirDrop an eure eigenen iPads. Dort wählt jede Person ihren Namen, schreibt das Quiz und sendet ihr Zertifikat selbst.</p><div class="lock-row"><button class="btn ghost" data-dqshare="1">📲 Quiz-Link senden</button></div><p class="small" id="dqShareMsg' + k + '" style="font-weight:700;word-break:break-all"></p></div></div>' +
+      '<div id="dqRun' + k + '" class="hidden"><div class="dq-timer" id="dqTimerBox' + k + '"><span id="dqTeam' + k + '"></span><b id="dqTimer' + k + '"></b></div><p class="small">Tippe bei jeder Aufgabe <b>eine</b> Kombination an. Du kannst sie bis zum Abgeben ändern. Wenn die Zeit um ist, wird automatisch abgegeben.</p><div id="dqQs' + k + '"></div>' +
+      '<div class="lock-row"><button class="btn green" id="dqSubmit' + k + '" data-dqsubmit="1">✅ Antworten abgeben</button><button class="btn ghost hidden" id="dqClose' + k + '" data-dqclose="1">← zurück zur Übersicht</button><span class="small" id="dqCount' + k + '"></span></div><div class="check" id="dqFb' + k + '"></div></div></div>' +
+      '<div class="card cert hidden" id="cert' + k + '"><p class="small mono">ZERTIFIKAT · ' + CFG.brand + '</p><h2>' + f.certTitle + '</h2><p class="names" id="certNames' + k + '">…</p><p>' + f.certSub + '</p><div class="cap" aria-hidden="true">🎓</div><div id="certTab' + k + '"></div>' +
+      '<div class="ad-box"><p class="small mono">' + f.boxTitle + '</p><p class="ad-name" id="certProd' + k + '"></p><p class="ad-slogan" id="certSlogan' + k + '"></p><p id="certAd' + k + '"></p></div>' +
+      '<div class="lock-row" style="justify-content:center;margin-top:0.8rem;flex-wrap:wrap" id="certPdfs' + k + '"></div><p class="small">Im Teilen-Menü auf <b>AirDrop</b> tippen und das MacBook Air eurer Lehrperson wählen.</p><p class="small" id="certPdfMsg' + k + '" style="font-weight:700"></p></div>' +
+      '<div class="card sicherung">' + f.sich + "</div>";
+  }
+  $("fin" + RUN).innerHTML = finaleHTML();
+
+  /* ---- Text (Beipackzettel bzw. Prüfbericht), Pflicht vor dem Quiz */
+  function MK() { var v = R().vals; if (!v.mk) v.mk = {}; return v.mk; }
+  function mkCrit(t) { return FIN.crit.map(function (c) { return c[1].test(t || ""); }); }
+  function mkWarn(t) { return FIN.warn.filter(function (g) { return g[0].test(t || ""); }).map(function (g) { return g[1]; }); }
+  function nSentences(t) { return (String(t || "").trim().match(/[^.!?…]+[.!?…]+/g) || []).length; }
+  function renderMk() {
+    var m = MK(), k = RUN;
+    [["mkName", "name"], ["mkSlogan", "slogan"], ["mkText", "text"]].forEach(function (p) { var el = $(p[0] + k); if (el && document.activeElement !== el) el.value = m[p[1]] || ""; });
+    var cr = mkCrit(m.text);
+    X("mkCrit").innerHTML = FIN.crit.map(function (c, i) { return '<span class="' + (cr[i] ? "on" : "") + '">' + (cr[i] ? "✓ " : "○ ") + c[0] + "</span>"; }).join("");
+    var lock = anyStarted();
+    ["mkName", "mkSlogan", "mkText"].forEach(function (id) { var el = $(id + k); if (el) el.disabled = lock; });
+    X("mk").querySelector("[data-mkcheck]").classList.toggle("hidden", lock);
+    X("dq").classList.toggle("hidden", !m.ok && !SOLO);
+  }
+  function mkEdit() {
+    var m = MK(), k = RUN;
+    m.name = $("mkName" + k).value.trim(); m.slogan = $("mkSlogan" + k) ? $("mkSlogan" + k).value.trim() : ""; m.text = $("mkText" + k).value;
+    if (m.ok && !anyStarted()) { m.ok = 0; X("mkFb").className = "check"; }
+    save(); renderMk();
+  }
+  document.addEventListener("input", function (e) { if (e.target.id && /^mk(Name|Slogan|Text)\d$/.test(e.target.id)) mkEdit(); });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-mkcheck]")) return;
+    mkEdit();
+    var m = MK(), t = m.text || "", fb = "mkFb" + RUN, who = CFG.lead.split(" ")[0];
+    if (m.name.length < 2) { out(fb, "bad", "Füllt zuerst das Feld „" + FIN.nameL + "“ aus."); return; }
+    if (FIN.slogL && m.slogan.length < 4) { out(fb, "bad", "Schreibt noch einen kurzen Satz für die Packung."); return; }
+    if (nSentences(t) < 3) { out(fb, "bad", "Der Text braucht mindestens 3 Sätze (jeweils mit Punkt am Ende)."); return; }
+    var cr = mkCrit(t), miss = FIN.crit.filter(function (_, i) { return !cr[i]; }).map(function (c) { return c[0]; }), w = mkWarn(t + " " + (m.slogan || ""));
+    if (w.length || miss.length) {
+      var h = (w.length ? "<b>Achtung:</b> " + w.join(" ") + "<br>" : "") + (miss.length ? who + " findet noch nicht: <b>" + miss.join(", ") + "</b>.<br>" : "") + "Überarbeitet den Text. Wenn ihr sicher seid, dass alles stimmt, tippt noch einmal auf Freigeben.";
+      if (softStop("softMk", t + "|" + m.slogan + "|" + m.name, fb, h)) return;
+    }
+    m.ok = 1; m.crit = cr.filter(Boolean).length; save();
+    out(fb, "ok", who + " gibt den Text frei: " + m.crit + " von 4 Kriterien erfüllt. Jetzt kommt die Abschlussprüfung.");
+    renderMk(); renderDQ();
+    setTimeout(function () { X("dq").scrollIntoView({ behavior: "smooth", block: "start" }); }, 400);
+  });
+
+  /* ---- Abschlussquiz: komplexe Aufgaben aus Plickers/aufgaben.py (dieselben wie Plickers-Set und Self-check .gs) */
+  function cqHTML(q, i) {
+    var h = '<p class="cq-head"><b>' + (i + 1) + ".</b> <span class='cq-k'>" + esc(KOMP_KURZ[q.k]) + '</span></p><div class="cq-task">' + q.task + "</div>";
+    if (q.poster) h += '<img class="cq-poster" src="' + q.poster + '" alt="Abbildung zur Aufgabe ' + (i + 1) + '">';
+    if (q.options) h += '<div class="cq-opts">' + q.options.map(function (o, j) { return '<div><span class="nr">' + (j + 1) + "</span><span>" + esc(o) + "</span></div>"; }).join("") + "</div>";
+    if (q.lines) h += q.lines.map(function (l) { return '<p class="cq-line">' + l.map(function (p) { return typeof p === "number" ? (p > 0 ? '<span class="cq-gap"><span class="nr">' + p + "</span></span>" : '<span class="nr">' + (-p) + "</span>") : esc(p); }).join(" ") + "</p>"; }).join("");
+    if (q.chips) h += '<div class="cq-chips">' + q.chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>";
+    return h + '<p class="small cq-stem">' + esc(q.stem) + "</p>";
+  }
+  var dqTimer = null, DQN = 4, dqShown = null;
+  function DQS() { var v = R().vals; if (!v.dq || !v.dq.p) v.dq = { team: [], p: {} }; if (SOLO && !v.dq.team.length) v.dq.team = SOLO.team.slice(); return v.dq; }
+  function P(n) { var d = DQS(); if (!d.p[n]) d.p[n] = { ans: {} }; return d.p[n]; }
+  function teamSet() { return DQS().team.length > 0; }
+  function running() { var d = DQS(); return d.cur && d.p[d.cur] && d.p[d.cur].t0 && !d.p[d.cur].done ? d.cur : null; }
+  function anyStarted() { var d = DQS(); return Object.keys(d.p).some(function (n) { return d.p[n].t0; }); }
+  function doneNames() { var d = DQS(); return d.team.filter(function (n) { return d.p[n] && d.p[n].done; }); }
+  function allDone() { var d = DQS(); return SOLO ? doneNames().length > 0 : d.team.length > 0 && doneNames().length === d.team.length; }
+  function dqLeft(p) { return p.t0 ? FIN.dqMin * 60000 - (Date.now() - p.t0) : FIN.dqMin * 60000; }
+  function renderSetup() {
+    for (var i = 0; i < DQN; i++) {
+      var sel = $("dqN" + i + "_" + RUN);
+      if (!DQ_NAMEN.length) {
+        if (sel.tagName === "SELECT") {
+          var inp = document.createElement("input");
+          inp.id = sel.id; inp.maxLength = 24; inp.autocomplete = "off"; inp.placeholder = i < 1 ? "Vorname" : "Vorname (optional)";
+          sel.parentNode.replaceChild(inp, sel); sel = inp;
+          if (S.names[i]) sel.value = S.names[i].trim();
+        }
+        continue;
+      }
+      if (!sel.options.length) sel.innerHTML = '<option value="">' + (i < 1 ? "– Name wählen –" : "– niemand –") + "</option>" + DQ_NAMEN.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("");
+      if (!sel.value && S.names[i]) {
+        var t = S.names[i].trim().toLowerCase();
+        var hit = DQ_NAMEN.filter(function (n) { return n.toLowerCase() === t; })[0] || DQ_NAMEN.filter(function (n) { return t && n.toLowerCase().indexOf(t) === 0; })[0];
+        if (hit) sel.value = hit;
+      }
+    }
+  }
+  function renderPeople() {
+    var d = DQS(), run = running(), h = "", n0 = QUIZ.length;
+    d.team.forEach(function (n) {
+      var p = d.p[n] || {}, st, btn;
+      if (p.done) { st = "✓ " + p.score + " von " + n0 + " Punkten"; btn = '<button class="btn acc" data-dqpdf="' + esc(n) + '">📄 Zertifikat senden</button>' + (allDone() ? ' <button class="btn ghost" data-dqrev="' + esc(n) + '">🔎 Lösungen</button>' : ""); }
+      else if (run) { st = n === run ? "schreibt gerade" : "wartet"; btn = ""; }
+      else if (d.arm === n) { st = "Nur " + esc(n) + " selbst startet."; btn = '<button class="btn green" data-dqgo="' + esc(n) + '">▶ Ja, ich bin ' + esc(n) + ": los (" + FIN.dqMin + " Min.)</button>"; }
+      else { st = "noch offen"; btn = '<button class="btn blue" data-dqarm="' + esc(n) + '">▶ Quiz starten</button>'; }
+      h += '<div class="dq-row"><b>' + esc(n) + '</b><span class="small">' + st + "</span><span>" + btn + "</span></div>";
+    });
+    X("dqList").innerHTML = h;
+    X("dqShareWrap").classList.toggle("hidden", !!SOLO);
+    X("dqRevealNote").textContent = allDone() || SOLO ? "" : "Die Lösungen erscheinen, wenn alle aus dem Team abgegeben haben.";
+  }
+  function renderQs(n, review) {
+    var p = P(n), k = RUN;
+    if (dqShown !== n + (review ? "#r" : "")) {
+      X("dqQs").innerHTML = QUIZ.map(function (_, i) { return '<div class="q cq" id="dq' + k + "_" + i + '"></div>'; }).join("");
+      QUIZ.forEach(function (q, i) {
+        mc("dq" + k + "_" + i, cqHTML(q, i), p.order[i].map(function (j) { return { t: esc(q.o[j]) }; }), function (pos, b, el) {
+          var cur = running(); if (!cur || cur !== n) return;
+          markOnly(el, b); P(n).ans[i] = P(n).order[i][pos]; save(); dqCount();
+        });
+      });
+      dqShown = n + (review ? "#r" : "");
+    }
+    QUIZ.forEach(function (q, i) {
+      var el = $("dq" + k + "_" + i), pick = p.ans[i];
+      el.querySelectorAll(".opt").forEach(function (b, pos) {
+        var j = p.order[i][pos];
+        b.classList.remove("sel", "ok", "bad"); b.disabled = !!review;
+        if (review) { if (j === 0) b.classList.add("ok"); else if (j === pick) b.classList.add("bad"); }
+        else if (j === pick) b.classList.add("sel");
+      });
+      var fb = el.querySelector(".fb");
+      if (review) { var ok = pick === 0; fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "Richtig! " : (pick == null ? "Nicht beantwortet. " : "Leider nicht. ")) + q.w; }
+      else { fb.className = "fb"; fb.textContent = ""; }
+    });
+  }
+  function renderDQ() {
+    var d = DQS(), run = running(), rev = d.review && d.p[d.review] && d.p[d.review].done && allDone() ? d.review : null;
+    X("dqSetup").classList.toggle("hidden", teamSet());
+    X("dqPeople").classList.toggle("hidden", !teamSet() || !!run || !!rev);
+    X("dqRun").classList.toggle("hidden", !run && !rev);
+    if (!teamSet()) { renderSetup(); return d; }
+    if (run) {
+      renderQs(run, false);
+      X("dqTeam").textContent = "✍️ " + run + " · allein";
+      X("dqSubmit").classList.remove("hidden"); X("dqClose").classList.add("hidden");
+      dqCount();
+      if (!dqTimer) { dqTimer = setInterval(dqTick, 1000); dqTick(); }
+    } else {
+      if (dqTimer) { clearInterval(dqTimer); dqTimer = null; }
+      if (rev) {
+        renderQs(rev, true);
+        X("dqTeam").textContent = "🔎 Lösungen von " + rev; X("dqTimer").textContent = P(rev).score + "/" + QUIZ.length; X("dqTimerBox").classList.remove("low");
+        X("dqSubmit").classList.add("hidden"); X("dqClose").classList.remove("hidden"); X("dqCount").textContent = "";
+      }
+      renderPeople();
+    }
+    return d;
+  }
+  function dqCount() { var r = running(); X("dqCount").textContent = r ? Object.keys(P(r).ans).length + " von " + QUIZ.length + " beantwortet" : ""; }
+  function dqTick() {
+    var r = running(); if (!r) return;
+    var left = dqLeft(P(r));
+    X("dqTimer").textContent = "⏱ " + fmt(Math.max(0, left));
+    X("dqTimerBox").classList.toggle("low", left < 60000);
+    if (left <= 0) dqSubmit(true);
+  }
+  function dqSubmit(auto) {
+    var n = running(); if (!n) return;
+    var p = P(n), kk = Object.keys(p.ans).length;
+    if (!auto && kk < QUIZ.length && p.warned !== kk) {
+      p.warned = kk; var c = X("dqFb"); c.className = "check show warn";
+      c.textContent = "Du hast erst " + kk + " von " + QUIZ.length + " Aufgaben beantwortet. Fehlende zählen als falsch. Tippe noch einmal auf Abgeben, wenn du wirklich fertig bist.";
+      return;
+    }
+    p.done = true; p.t1 = Date.now();
+    p.score = QUIZ.reduce(function (s, q, i) { return s + (p.ans[i] === 0 ? 1 : 0); }, 0);
+    DQS().cur = null; save();
+    X("dqFb").className = "check";
+    var c2 = X("dqMsg"); c2.className = "check show " + (auto ? "warn" : "ok");
+    c2.textContent = (auto ? "Die Zeit ist um. " : "Abgegeben. ") + n + ": " + p.score + " von " + QUIZ.length + " Punkten. " + (SOLO ? "Dein Zertifikat steht unten." : "Gebt das iPad an die nächste Person weiter. Das Zertifikat steht unten.");
+    fillEnd(); renderMk();
+    X("dq").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-dqsubmit]")) { dqSubmit(false); return; }
+    if (e.target.closest("[data-dqclose]")) { DQS().review = null; save(); renderDQ(); return; }
+    if (e.target.closest("[data-dqstart]")) {
+      var d = DQS(), c = X("dqSetupFb");
+      var team = [0, 1, 2, 3].map(function (i) { return $("dqN" + i + "_" + RUN).value.trim(); }).filter(function (x) { return x; });
+      if (!team.length) { c.className = "check show bad"; c.textContent = "Wählt alle Teammitglieder aus."; return; }
+      if (team.length !== new Set(team.map(function (x) { return x.toLowerCase(); })).size) { c.className = "check show bad"; c.textContent = "Jeder Name darf nur einmal vorkommen."; return; }
+      d.team = team; save(); c.className = "check";
+      renderDQ(); renderMk(); return;
+    }
+    if (e.target.closest("[data-dqshare]")) {
+      var url = quizLink(), m = X("dqShareMsg");
+      if (navigator.share) navigator.share({ url: url, title: CFG.shareTitle }).then(function () { m.textContent = "Gesendet. Öffnet den Link auf euren eigenen Geräten."; }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { m.textContent = "Link kopiert."; });
+      else m.textContent = url;
+      return;
+    }
+    var b = e.target.closest("[data-dqarm],[data-dqgo],[data-dqpdf],[data-dqrev]"); if (!b) return;
+    var d2 = DQS();
+    if (b.hasAttribute("data-dqarm")) { if (running()) return; d2.arm = b.getAttribute("data-dqarm"); save(); renderDQ(); return; }
+    if (b.hasAttribute("data-dqgo")) {
+      var n = b.getAttribute("data-dqgo"); if (running()) return;
+      var p = P(n); if (p.done) return;
+      p.order = QUIZ.map(function (q) { var a = q.o.map(function (_, j) { return j; }); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; });
+      p.ans = {}; p.t0 = Date.now(); d2.cur = n; d2.arm = null; save();
+      X("dqMsg").className = "check"; dqShown = null;
+      renderDQ(); renderMk(); X("dqRun").scrollIntoView({ behavior: "smooth", block: "start" }); return;
+    }
+    if (b.hasAttribute("data-dqrev")) { d2.review = b.getAttribute("data-dqrev"); save(); dqShown = null; renderDQ(); X("dqRun").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (b.hasAttribute("data-dqpdf")) sendPdf(b.getAttribute("data-dqpdf"));
+  });
+  function quizLink() {
+    var o = { v: 2, team: DQS().team, c: certData(null) };
+    delete o.c.person; delete o.c.punkte; delete o.c.komp;
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return location.href.split("#")[0].split("?")[0] + "#quiz=" + b64;
+  }
+
+  /* ---- Zertifikatsdaten; person = null liefert nur Teamdaten */
+  function srcText(s) { return s === "sim" ? "Simulation" : s === "labor" ? "Labor" : ""; }
+  function kompOf(person) {
+    var p = person && DQS().p[person];
+    if (!p || !p.done) return null;
+    return KOMP.map(function (t, i) {
+      var idx = QUIZ.map(function (q, j) { return q.k === i ? j : -1; }).filter(function (j) { return j >= 0; });
+      return { t: t, kurz: KOMP_KURZ[i], n: idx.length, ok: idx.filter(function (j) { return p.ans[j] === 0; }).length };
+    });
+  }
+  function certData(person) {
+    var d = DQS(), base;
+    if (SOLO) base = JSON.parse(JSON.stringify(SOLO.c));
+    else {
+      var m = MK(), team = d.team.length ? d.team.slice() : S.names.filter(function (x) { return x; });
+      base = { team: team, lt: laurelSummary(), rows: labRows(), open: R().open,
+        prod: m.name || "", slogan: m.slogan || "", ad: (m.text || "").trim(), crit: mkCrit(m.text).filter(Boolean).length };
+      var ex = certExtra(); Object.keys(ex).forEach(function (k) { base[k] = ex[k]; });
+    }
+    base.person = person || null;
+    base.punkte = person && d.p[person] && d.p[person].done ? d.p[person].score : null;
+    base.komp = kompOf(person);
+    base.fragen = QUIZ.length; base.min = FIN.dqMin;
+    return base;
+  }
+  function kompMark(k) { return k.ok === k.n ? "●" : k.ok > 0 ? "◐" : "○"; }
+  function fillEnd() {
+    renderMk(); renderDQ();
+    var c = certData(null), done = doneNames();
+    X("cert").classList.toggle("hidden", !done.length);
+    X("certNames").textContent = aufzDe(c.team);
+    var h = '<table><tr><th colspan="2">Neu erworbene Kompetenzen (belegt im Abschlussquiz)</th></tr>' +
+      KOMP.map(function (t, i) {
+        return "<tr><td>" + esc(t) + '</td><td class="mono">' + done.map(function (n) { var k = kompOf(n)[i]; return esc(n.split(" ")[0]) + " " + kompMark(k); }).join(" · ") + "</td></tr>";
+      }).join("") +
+      '<tr><th colspan="2">Belege aus dem Labor (Team)</th></tr>' + c.rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") +
+      '<tr><th colspan="2">Leistungen</th></tr><tr><td>Vertiefungen 🎓</td><td>' + (c.lt.tried ? c.lt.tried + " angenommen, " + c.lt.solved + " gelöst" + (c.lt.list.length ? ": " + esc(c.lt.list.join(" · ")) : "") : "keine angenommen") + "</td></tr>" +
+      '<tr><td>Abschlussquiz 📋</td><td class="mono">' + done.map(function (n) { return esc(n) + " " + P(n).score; }).join(" · ") + " (von " + QUIZ.length + ", einzeln)</td></tr></table>" +
+      '<p class="small">● alle Aufgaben zur Kompetenz richtig · ◐ teilweise · ○ noch nicht belegt</p>';
+    X("certTab").innerHTML = h;
+    X("certPdfs").innerHTML = done.map(function (n) { return '<button class="btn acc" data-dqpdf="' + esc(n) + '">📄 Zertifikat für ' + esc(n) + " senden</button>"; }).join(" ");
+    X("certProd").textContent = certProdLine(c);
+    X("certSlogan").textContent = c.slogan ? "„" + c.slogan + "“" : ""; X("certAd").textContent = c.ad;
+  }
+
+  /* ---- Zertifikat als Vektor-PDF (AirDrop über das Teilen-Menü) */
+  // ---------- Vektor-PDF aus Canvas-Zeichenbefehlen (Baustein aus Rosas Säurelabor bzw. der Duftwerkstatt) ----------
+  const PDF_SANS = 'Helvetica, Arial, sans-serif', PDF_MONO = 'Courier, "Courier New", monospace', PDF_SERIF = 'Times, "Times New Roman", serif';
+  function P2D(d){ const p = new Path2D(d); p.d = d; return p; }
+  function vecPdf(draw, wPx, hPx, title, subject){
+    const PW = 841.89, PH = PW * hPx / wPx, k = PW / wPx;
+    const n = v => (Math.round(v * 1000) / 1000).toString();
+    const mc = document.createElement('canvas').getContext('2d');
+    const out = [], imgs = [], fontsUsed = [];
+    let S = { m:[1, 0, 0, 1, 0, 0], fill:'#000', stroke:'#000', lw:1, font:'10px sans-serif', align:'left', ls:0, dash:[], cap:0, join:0, alpha:1 };
+    const stack = []; let path = [], cur = null, start = null;
+    const T = (x, y) => [S.m[0] * x + S.m[2] * y + S.m[4], S.m[1] * x + S.m[3] * y + S.m[5]];
+    const sc = () => Math.sqrt(Math.abs(S.m[0] * S.m[3] - S.m[1] * S.m[2]));
+    const D = (x, y) => { const [u, v] = T(x, y); return n(u * k) + ' ' + n((hPx - v) * k); };
+    const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+    function col(c){
+      let r = 0, g = 0, b = 0, a = 1; c = String(c).trim();
+      if (c[0] === '#'){ if (c.length === 4) c = '#' + [...c.slice(1)].map(x => x + x).join(''); r = parseInt(c.slice(1, 3), 16); g = parseInt(c.slice(3, 5), 16); b = parseInt(c.slice(5, 7), 16); }
+      else { const m = c.match(/rgba?\(([^)]+)\)/); if (m){ const p = m[1].split(',').map(parseFloat); [r, g, b] = p; if (p.length > 3) a = p[3]; } else if (c === '#fff' || c === 'white') r = g = b = 255; }
+      a *= S.alpha;   // Transparenz auf weißem Grund vorab mischen
+      return [r, g, b].map(v => n(1 - a * (1 - v / 255))).join(' ');
+    }
+    function fontInfo(css){
+      const m = css.match(/^(.*?)(\d*\.?\d+)px\s+(.+)$/) || ['', '', '10', 'sans-serif'];
+      const pre = m[1], size = parseFloat(m[2]), fam = m[3];
+      const bold = /bold|[6-9]00/.test(pre), ital = /italic|oblique/.test(pre);
+      const base = /courier|menlo|mono/i.test(fam) ? 'mono' : /times|serif|cursive|script|snell|chancery/i.test(fam) && !/sans-serif/i.test(fam) ? 'serif' : 'sans';
+      const name = base === 'mono' ? 'Courier' + (bold || ital ? '-' + (bold ? 'Bold' : '') + (ital ? 'Oblique' : '') : '')
+        : base === 'serif' ? 'Times-' + (bold && ital ? 'BoldItalic' : bold ? 'Bold' : ital ? 'Italic' : 'Roman')
+        : 'Helvetica' + (bold || ital ? '-' + (bold ? 'Bold' : '') + (ital ? 'Oblique' : '') : '');
+      const cssStd = `${ital ? 'italic ' : ''}${bold ? 'bold ' : ''}${size}px ${base === 'mono' ? PDF_MONO : base === 'serif' ? PDF_SERIF : PDF_SANS}`;
+      return { size, name, cssStd };
+    }
+    const width = (s, f) => { mc.font = f.cssStd; return mc.measureText(s).width + S.ls * [...s].length; };
+    const WA = { '€':0x80, '‚':0x82, '„':0x84, '…':0x85, '‘':0x91, '’':0x92, '“':0x93, '”':0x94, '•':0x95, '–':0x96, '—':0x97 };
+    // Griechisch und Mathezeichen über die eingebaute Schrift Symbol
+    const GR = {}; [...'αβγδεζηθικλμνξοπρςστυφχψω'].forEach((c, i) => { GR[c] = 'abgdezhqiklmnxoprVstufcyw'.charCodeAt(i); });
+    [...'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'].forEach((c, i) => { GR[c] = 'ABGDEZHQIKLMNXOPRSTUFCYW'.charCodeAt(i); });
+    Object.assign(GR, { '−':0x2D, '≤':0xA3, '≥':0xB3, '≈':0xBB, '≠':0xB9, '∞':0xA5, '→':0xAE, '←':0xAC, '↔':0xAB, '⇒':0xDE, '∙':0xD7, '√':0xD6, '∑':0xE5 });
+    const waCode = ch => { const c = ch.codePointAt(0); return c < 0x80 || (c >= 0xA0 && c <= 0xFF) ? c : WA[ch] || null; };
+    // Symbole als Vektorpfade im Em-Quadrat (x nach rechts, y nach oben, Grundlinie 0)
+    const SYM = {
+      '✓':{ s:[[.1, .38, .36, .1, .9, .72]] }, '✔':{ s:[[.1, .38, .36, .1, .9, .72]] },
+      '✗':{ s:[[.15, .1, .8, .7], [.15, .7, .8, .1]] }, '✘':{ s:[[.15, .1, .8, .7], [.15, .7, .8, .1]] },
+      '▸':{ f:[[.18, .1, .18, .62, .72, .36]] }, '▶':{ f:[[.12, 0, .12, .72, .85, .36]] },
+      '☐':{ s:[[.1, -.02, .78, -.02, .78, .66, .1, .66, .1, -.02]] },
+      '★':{ f:[[.5, .78, .61, .47, .94, .46, .68, .26, .77, -.06, .5, .13, .23, -.06, .32, .26, .06, .46, .39, .47]] },
+      '→':{ s:[[.08, .3, .86, .3], [.6, .52, .86, .3, .6, .08]] }
+    };
+    function addFont(name){ if (!fontsUsed.includes(name)) fontsUsed.push(name); return 'F' + (fontsUsed.indexOf(name) + 1); }
+    function fillText(s, x, y){
+      const f = fontInfo(S.font), total = width(s, f);
+      let x0 = S.align === 'center' ? x - total / 2 : S.align === 'right' || S.align === 'end' ? x - total : x;
+      const runs = []; for (const ch of s){ const t = waCode(ch) != null ? 'w' : GR[ch] ? 'g' : SYM[ch] ? 's' : 'r'; const last = runs[runs.length - 1]; if (last && last.t === t && t !== 's') last.s += ch; else runs.push({ t, s:ch }); }
+      const em = f.size * sc() * k, c = col(S.fill);
+      for (const r of runs){
+        const w = width(r.s, f), [u, v] = T(x0, y), X = u * k, Y = (hPx - v) * k;
+        if (r.t === 'w' || r.t === 'g'){
+          const g = r.t === 'g', hex = [...r.s].map(ch => (g ? GR[ch] : waCode(ch)).toString(16).padStart(2, '0')).join('');
+          out.push(`BT /${addFont(g ? 'Symbol' : f.name)} ${n(em)} Tf ${n(S.ls * sc() * k)} Tc ${c} rg 1 0 0 1 ${n(X)} ${n(Y)} Tm <${hex}> Tj ET`);
+        } else if (r.t === 's'){
+          const g = SYM[r.s], ox = X + (w * sc() * k - .9 * em) / 2, P = (a, b) => n(ox + a * em) + ' ' + n(Y + b * em);
+          for (const pl of g.s || []){ let d = `${P(pl[0], pl[1])} m`; for (let i = 2; i < pl.length; i += 2) d += ` ${P(pl[i], pl[i + 1])} l`; out.push(`${c} RG ${n(em * .1)} w 1 J 1 j [] 0 d ${d} S`); }
+          for (const pl of g.f || []){ let d = `${P(pl[0], pl[1])} m`; for (let i = 2; i < pl.length; i += 2) d += ` ${P(pl[i], pl[i + 1])} l`; out.push(`${c} rg ${d} h f`); }
+        } else {
+          // Rückfall: dieser Abschnitt als Bild (etwa 24 Pixel pro Millimeter)
+          const cvx = document.createElement('canvas'), pxMm = wPx / (PW / 72 * 25.4);
+          const res = 24 * sc() / pxMm, wpx = Math.ceil((w + f.size * .2) * res), hpx = Math.ceil(f.size * 1.45 * res);
+          cvx.width = wpx; cvx.height = hpx; const cc = cvx.getContext('2d'); cc.fillStyle = '#fff'; cc.fillRect(0, 0, wpx, hpx);
+          cc.scale(res, res); cc.font = f.cssStd; cc.fillStyle = S.fill; cc.fillText(r.s, f.size * .1, f.size * 1.1);
+          const bin = atob(cvx.toDataURL('image/jpeg', .95).split(',')[1]), jpg = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+          imgs.push({ jpg, w:wpx, h:hpx });
+          const [ul, vt] = T(x0 - f.size * .1, y - f.size * 1.1), bw = wpx / res * sc() * k, bh = hpx / res * sc() * k;
+          out.push(`q ${n(bw)} 0 0 ${n(bh)} ${n(ul * k)} ${n((hPx - vt) * k - bh)} cm /Im${imgs.length} Do Q`);
+        }
+        x0 += w;
+      }
+    }
+    // SVG-Pfaddaten (für Path2D-Formen) in Pfadbefehle übersetzen
+    function svgPath(d){
+      const tok = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [], res = [];
+      let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0, cx = 0, cy = 0;
+      const num = () => parseFloat(tok[i++]);
+      while (i < tok.length){
+        if (/[a-zA-Z]/.test(tok[i])) cmd = tok[i++];
+        const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase(), ox = rel ? x : 0, oy = rel ? y : 0;
+        if (C === 'M'){ x = ox + num(); y = oy + num(); sx = x; sy = y; res.push(`${D(x, y)} m`); cmd = rel ? 'l' : 'L'; }
+        else if (C === 'L'){ x = ox + num(); y = oy + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'H'){ x = (rel ? x : 0) + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'V'){ y = (rel ? y : 0) + num(); res.push(`${D(x, y)} l`); }
+        else if (C === 'C'){ const a = [ox + num(), oy + num(), ox + num(), oy + num(), ox + num(), oy + num()]; res.push(`${D(a[0], a[1])} ${D(a[2], a[3])} ${D(a[4], a[5])} c`); cx = a[2]; cy = a[3]; x = a[4]; y = a[5]; continue; }
+        else if (C === 'S'){ const a = [2 * x - cx, 2 * y - cy, ox + num(), oy + num(), ox + num(), oy + num()]; res.push(`${D(a[0], a[1])} ${D(a[2], a[3])} ${D(a[4], a[5])} c`); cx = a[2]; cy = a[3]; x = a[4]; y = a[5]; continue; }
+        else if (C === 'Q'){ const qx = ox + num(), qy = oy + num(), ex = ox + num(), ey = oy + num(); res.push(`${D(x + 2 / 3 * (qx - x), y + 2 / 3 * (qy - y))} ${D(ex + 2 / 3 * (qx - ex), ey + 2 / 3 * (qy - ey))} ${D(ex, ey)} c`); x = ex; y = ey; }
+        else if (C === 'Z'){ res.push('h'); x = sx; y = sy; }
+        else i++;
+        cx = x; cy = y;
+      }
+      return res.join(' ');
+    }
+    const strokeState = () => `${col(S.stroke)} RG ${n(S.lw * sc() * k)} w ${S.cap} J ${S.join} j [${S.dash.map(d => n(d * sc() * k)).join(' ')}] 0 d`;
+    function arcTo(x, y, r, a0, a1, ccw){
+      let sweep = a1 - a0;
+      if (!ccw && sweep < 0) sweep = sweep % (2 * Math.PI) + 2 * Math.PI; if (ccw && sweep > 0) sweep = sweep % (2 * Math.PI) - 2 * Math.PI;
+      if (Math.abs(sweep) > 2 * Math.PI) sweep = Math.sign(sweep) * 2 * Math.PI;
+      const segs = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2))), da = sweep / segs, h = 4 / 3 * Math.tan(da / 4);
+      const p0 = [x + r * Math.cos(a0), y + r * Math.sin(a0)];
+      path.push(`${D(p0[0], p0[1])} ${cur ? 'l' : 'm'}`); if (!cur) start = p0;
+      let a = a0;
+      for (let s = 0; s < segs; s++){
+        const b = a + da, c1 = [x + r * (Math.cos(a) - h * Math.sin(a)), y + r * (Math.sin(a) + h * Math.cos(a))], c2 = [x + r * (Math.cos(b) + h * Math.sin(b)), y + r * (Math.sin(b) - h * Math.cos(b))], e = [x + r * Math.cos(b), y + r * Math.sin(b)];
+        path.push(`${D(c1[0], c1[1])} ${D(c2[0], c2[1])} ${D(e[0], e[1])} c`); a = b; cur = e;
+      }
+    }
+    const ctx = {
+      get fillStyle(){ return S.fill; }, set fillStyle(v){ S.fill = v; },
+      get strokeStyle(){ return S.stroke; }, set strokeStyle(v){ S.stroke = v; },
+      get lineWidth(){ return S.lw; }, set lineWidth(v){ S.lw = v; },
+      get font(){ return S.font; }, set font(v){ S.font = v; },
+      get textAlign(){ return S.align; }, set textAlign(v){ S.align = v; },
+      get letterSpacing(){ return S.ls + 'px'; }, set letterSpacing(v){ S.ls = parseFloat(v) || 0; },
+      get lineCap(){ return S.cap; }, set lineCap(v){ S.cap = { butt:0, round:1, square:2 }[v] || 0; },
+      get lineJoin(){ return S.join; }, set lineJoin(v){ S.join = { miter:0, round:1, bevel:2 }[v] || 0; },
+      get globalAlpha(){ return S.alpha; }, set globalAlpha(v){ S.alpha = v; },
+      textBaseline:'alphabetic',
+      save(){ stack.push({ ...S, m:S.m.slice(), dash:S.dash.slice() }); },
+      restore(){ if (stack.length) S = stack.pop(); },
+      setTransform(a, b, c, d, e, f){ S.m = [a, b, c, d, e, f]; },
+      transform(a, b, c, d, e, f){ S.m = mul(S.m, [a, b, c, d, e, f]); },
+      translate(x, y){ S.m = mul(S.m, [1, 0, 0, 1, x, y]); },
+      scale(x, y){ S.m = mul(S.m, [x, 0, 0, y, 0, 0]); },
+      rotate(a){ const c = Math.cos(a), s = Math.sin(a); S.m = mul(S.m, [c, s, -s, c, 0, 0]); },
+      setLineDash(a){ S.dash = (a || []).slice(); }, getLineDash(){ return S.dash.slice(); },
+      beginPath(){ path = []; cur = null; },
+      moveTo(x, y){ path.push(`${D(x, y)} m`); cur = start = [x, y]; },
+      lineTo(x, y){ path.push(`${D(x, y)} ${cur ? 'l' : 'm'}`); if (!cur) start = [x, y]; cur = [x, y]; },
+      bezierCurveTo(a, b, c, d, e, f){ path.push(`${D(a, b)} ${D(c, d)} ${D(e, f)} c`); cur = [e, f]; },
+      quadraticCurveTo(qx, qy, x, y){ const [px, py] = cur || [qx, qy]; path.push(`${D(px + 2 / 3 * (qx - px), py + 2 / 3 * (qy - py))} ${D(x + 2 / 3 * (qx - x), y + 2 / 3 * (qy - y))} ${D(x, y)} c`); cur = [x, y]; },
+      closePath(){ path.push('h'); cur = start; },
+      rect(x, y, w, h){ path.push(`${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h`); cur = start = [x, y]; },
+      roundRect(x, y, w, h, r){
+        r = Math.min(Array.isArray(r) ? r[0] : (r || 0), Math.abs(w) / 2, Math.abs(h) / 2); const q = r * (1 - .5523);
+        path.push(`${D(x + r, y)} m ${D(x + w - r, y)} l ${D(x + w - q, y)} ${D(x + w, y + q)} ${D(x + w, y + r)} c ${D(x + w, y + h - r)} l ${D(x + w, y + h - q)} ${D(x + w - q, y + h)} ${D(x + w - r, y + h)} c ${D(x + r, y + h)} l ${D(x + q, y + h)} ${D(x, y + h - q)} ${D(x, y + h - r)} c ${D(x, y + r)} l ${D(x, y + q)} ${D(x + q, y)} ${D(x + r, y)} c h`);
+        cur = start = [x, y];
+      },
+      arc(x, y, r, a0, a1, ccw){ arcTo(x, y, Math.max(r, 0), a0, a1, ccw); },
+      ellipse(x, y, rx, ry, rot, a0, a1, ccw){ ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(rx, ry); arcTo(0, 0, 1, a0, a1, ccw); ctx.restore(); },
+      fill(p){ const d = p && p.d ? svgPath(p.d) : path.join(' '); if (d) out.push(`${col(S.fill)} rg ${d} f`); },
+      stroke(p){ const d = p && p.d ? svgPath(p.d) : path.join(' '); if (d) out.push(`${strokeState()} ${d} S`); },
+      fillRect(x, y, w, h){ out.push(`${col(S.fill)} rg ${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h f`); },
+      strokeRect(x, y, w, h){ out.push(`${strokeState()} ${D(x, y)} m ${D(x + w, y)} l ${D(x + w, y + h)} l ${D(x, y + h)} l h S`); },
+      clearRect(){},
+      fillText(s, x, y){ fillText(String(s), x, y); },
+      measureText(s){ return { width:width(String(s), fontInfo(S.font)) }; }
+    };
+    draw({ width:wPx, height:hPx, getContext:() => ctx });
+    // Datei zusammensetzen
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (i, body) => { offs[i] = len; add(`${i} 0 obj\n${body}\nendobj\n`); };
+    const content = out.join('\n'), nF = fontsUsed.length, img0 = 5 + nF;
+    add('%PDF-1.4\n'); add(new Uint8Array([37, 199, 236, 143, 162, 10]));
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Resources << /Font << ${fontsUsed.map((f, i) => `/F${i + 1} ${5 + i} 0 R`).join(' ')} >>${imgs.length ? ' /XObject << ' + imgs.map((m, i) => `/Im${i + 1} ${img0 + i} 0 R`).join(' ') + ' >>' : ''} >> /Contents 4 0 R >>`);
+    obj(4, `<< /Length ${enc.encode(content).length} >>\nstream\n${content}\nendstream`);
+    fontsUsed.forEach((f, i) => obj(5 + i, `<< /Type /Font /Subtype /Type1 /BaseFont /${f}${f === 'Symbol' ? '' : ' /Encoding /WinAnsiEncoding'} >>`));
+    imgs.forEach((m, i) => { offs[img0 + i] = len; add(`${img0 + i} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${m.w} /Height ${m.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${m.jpg.length} >>\nstream\n`); add(m.jpg); add('\nendstream\nendobj\n'); });
+    const info = img0 + imgs.length;
+    const u16 = t => '<FEFF' + [...String(t)].map(ch => { const c = ch.codePointAt(0); return c > 0xFFFF ? '' : c.toString(16).padStart(4, '0'); }).join('').toUpperCase() + '>';
+    obj(info, `<< /Title ${u16(title || '')}${subject ? ' /Subject ' + u16(subject) : ''} /Creator (Lernpfad Feuer im Bauch NeutraLab) >>`);
+    const xref = len;
+    add(`xref\n0 ${info + 1}\n0000000000 65535 f \n` + Array.from({ length:info }, (_, i) => String(offs[i + 1]).padStart(10, '0') + ' 00000 n \n').join(''));
+    add(`trailer\n<< /Size ${info + 1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    return new Blob(parts, { type:'application/pdf' });
+  }
+  // Freitext auf Zeichen der PDF-Standardschriften beschränken (nie Rasterbild): Indizes werden zu Ziffern, Emojis fallen weg
+  var PDF_OK = "€‚„…‘’“”•–—−≤≥≈→★✓";
+  function pdfSafe(t) {
+    return Array.from(String(t || "")).map(function (ch) {
+      var i = "₀₁₂₃₄₅₆₇₈₉".indexOf(ch); if (i >= 0) return String(i);
+      i = "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch); if (i >= 0) return String(i);
+      if (ch === "⁺") return "+"; if (ch === "⁻") return "-";
+      var c = ch.codePointAt(0);
+      return c < 0x80 || (c >= 0xA0 && c <= 0xFF) || PDF_OK.indexOf(ch) >= 0 ? ch : "";
+    }).join("").replace(/\s+/g, " ").trim();
+  }
+
+  /* ==================================================== MOTOR · Zertifikat als Vektor-PDF (A4 quer, tonerfreundlich, AirDrop)
+     Inhalt: neu erworbene Kompetenzen (je Person aus dem Abschlussquiz), Belege aus dem Labor (Team), Vertiefungen
+     (nur angenommene und gelöste, Tipps zählen nicht), Quizpunkte, Kasten mit Teamtext. Icon: certIcon() aus 55-sitzung.js */
+  var HAT_TOP = P2D("M0 -1.7 L2.8 -0.65 L0 0.4 L-2.8 -0.65 Z"), HAT_CAP = P2D("M-1.6 -0.05 L-1.6 1.1 C-0.8 1.8 0.8 1.8 1.6 1.1 L1.6 -0.05");
+  function drawCert(cv) {
+    var c = cv.getContext("2d"), u = cv.width / 297, cd = certData(CERT_P);
+    var ACC = CERT_COL.acc, ACCD = CERT_COL.dark, GRUEN = "#2e7d4f", ZART = "#efe1db", TINTE = "#2a1f1d", TW = "#6b5a55";
+    var SANS = PDF_SANS, MONO = PDF_MONO;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height); c.setTransform(u, 0, 0, u, 0, 0);
+    c.lineJoin = "round"; c.lineCap = "round";
+    function rr(x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+    function T(s, x, y, size, col, font, align, weight) { c.font = (weight || "") + " " + size + "px " + font; c.fillStyle = col; c.textAlign = align || "center"; c.fillText(s, x, y); }
+    function Wd(s, size, font, weight) { c.font = (weight || "") + " " + size + "px " + font; return c.measureText(s).width; }
+    function chem(s, x, y, size, col, weight) {
+      var run = "", mode = 0;
+      function flush() {
+        if (!run) return;
+        var sz = mode ? size * 0.68 : size, dy = mode === 1 ? size * 0.28 : mode === 2 ? -size * 0.4 : 0;
+        T(run, x, y + dy, sz, col, SANS, "left", weight); x += Wd(run, sz, SANS, weight); run = "";
+      }
+      Array.from(s).forEach(function (ch) {
+        var sb = "₀₁₂₃₄₅₆₇₈₉".indexOf(ch), sp = "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(ch), m = sb >= 0 ? 1 : (sp >= 0 || ch === "⁺" || ch === "⁻") ? 2 : 0;
+        var o = sb >= 0 ? String(sb) : sp >= 0 ? String(sp) : ch === "⁺" ? "+" : ch === "⁻" ? "–" : ch;
+        if (m !== mode) { flush(); mode = m; }
+        run += o;
+      });
+      flush(); return x;
+    }
+    var CHEM = /[₀-₉⁰-⁹⁺⁻]/;
+    function line(s, x, y, size, col, weight) { if (CHEM.test(s)) chem(s, x, y, size, col, weight); else T(pdfSafe(s), x, y, size, col, SANS, "left", weight); }
+    function wrap(t, maxW, size, font, weight) {
+      var words = String(t).split(" "), lines = [], cur = "";
+      words.forEach(function (w) { var test = cur ? cur + " " + w : w; if (Wd(test.replace(/[₀-₉⁰-⁹⁺⁻]/g, "x"), size, font, weight) > maxW && cur) { lines.push(cur); cur = w; } else cur = test; });
+      if (cur) lines.push(cur); return lines;
+    }
+    function hat(x, y, on, s) {
+      c.save(); c.translate(x, y); c.scale(s, s);
+      c.fillStyle = on ? "#ece3ff" : "#ffffff"; c.fill(HAT_CAP); c.strokeStyle = on ? "#5b3bb5" : "#9a8fb8"; c.lineWidth = 0.32; c.stroke(HAT_CAP);
+      c.fillStyle = on ? "#ece3ff" : "#ffffff"; c.fill(HAT_TOP); c.stroke(HAT_TOP);
+      c.beginPath(); c.moveTo(0, -0.65); c.lineTo(2.2, -0.2); c.lineTo(2.2, 1.0); c.lineWidth = 0.22; c.stroke();
+      c.restore();
+    }
+    function dot(x, y, k) { // ● alle richtig, ◐ teilweise, ○ offen (schwarz-weiß lesbar)
+      c.beginPath(); c.arc(x, y, 1.45, 0, 2 * Math.PI); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = ACCD; c.lineWidth = 0.35; c.stroke();
+      if (k.ok === k.n) { c.beginPath(); c.arc(x, y, 1.45, 0, 2 * Math.PI); c.fillStyle = ACCD; c.fill(); }
+      else if (k.ok > 0) { c.beginPath(); c.moveTo(x, y - 1.45); c.arc(x, y, 1.45, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fillStyle = ACCD; c.fill(); }
+    }
+    rr(10, 10, 277, 190, 5); c.strokeStyle = ACC; c.lineWidth = 0.56; c.stroke();
+    rr(11.8, 11.8, 273.4, 186.4, 3.5); c.strokeStyle = GRUEN; c.lineWidth = 0.22; c.stroke();
+    certIcon(c);
+    c.save(); c.letterSpacing = "1px"; T("ZERTIFIKAT · " + CFG.brand, 148.5, 37.5, 3.4, TW, MONO, "center", "bold"); c.restore();
+    T(FIN.certTitle, 148.5, 48.5, 9.2, ACC, SANS, "center", "bold");
+    var wer = pdfSafe(cd.person || aufzDe(cd.team)), fs = 9; while (Wd(wer, fs, SANS, "bold") > 250 && fs > 5) fs -= 0.25;
+    T(wer, 148.5, 59.5, fs, TINTE, SANS, "center", "bold");
+    var andere = cd.team.filter(function (n) { return n !== cd.person; });
+    var satz = (cd.person ? "hat" : "haben") + (andere.length && cd.person ? " im Team mit " + pdfSafe(aufzDe(andere)) : "") + " " + FIN.certSub.replace(/^haben /, "");
+    wrap(satz, 250, 3.9, SANS).slice(0, 2).forEach(function (ln, i) { T(ln, 148.5, 66.5 + i * 5.3, 3.9, TINTE, SANS); });
+
+    var X0 = 20, XV = 58, WL = 150, WV = WL - (XV - X0), y = 81;
+    function head(s) { T(s, X0, y, 2.9, ACC, MONO, "left", "bold"); y += 5; }
+    function rule() { c.beginPath(); c.moveTo(X0, y - 3); c.lineTo(X0 + WL, y - 3); c.strokeStyle = ZART; c.lineWidth = 0.25; c.stroke(); }
+    head("NEU ERWORBENE KOMPETENZEN · BELEGT IM ABSCHLUSSQUIZ");
+    (cd.komp || []).forEach(function (k) {
+      dot(X0 + 1.6, y - 1.1, k);
+      var ls = wrap(k.t, WL - 7, 3.15, SANS);
+      ls.forEach(function (ln, i) { line(ln, X0 + 5, y + i * 3.9, 3.15, TINTE); });
+      T(k.ok + "/" + k.n, X0 + WL, y, 2.8, TW, MONO, "right", "bold");
+      y += ls.length * 3.9 + 1.5;
+    });
+    T("● alle Aufgaben richtig   ◐ teilweise   ○ noch offen", X0 + 5, y, 2.5, TW, SANS, "left"); y += 6;
+    head("BELEGE AUS DEM LABOR · TEAM");
+    cd.rows.forEach(function (r) {
+      T(r[0], X0, y, 2.9, TW, SANS, "left", "bold");
+      var ls = CHEM.test(r[1]) ? r[1].split(" · ").reduce(function (a, p) { var l = a.length ? a[a.length - 1] : null; if (l != null && Wd((l + " · " + p).replace(/[₀-₉⁰-⁹⁺⁻]/g, "x"), 3.05, SANS) <= WV) a[a.length - 1] = l + " · " + p; else a.push(p); return a; }, []) : wrap(pdfSafe(r[1]), WV, 3.05, SANS);
+      ls.slice(0, 2).forEach(function (ln, i) { line(ln, XV, y + i * 3.8, 3.05, TINTE); });
+      y += Math.min(2, ls.length) * 3.8 + 1.2; rule(); y += 1;
+    });
+    y += 2; head("LEISTUNGEN");
+    T("Vertiefungen", X0, y, 2.9, TW, SANS, "left", "bold");
+    var lt = cd.lt || { tried: 0, solved: 0, list: [] }, hx = XV;
+    for (var j = 0; j < lt.tried; j++) hat(hx + j * 5.2 + 2.6, y - 1.2, j < lt.solved, 0.8);
+    hx += Math.max(1, lt.tried) * 5.2 + 3;
+    T(lt.tried ? lt.tried + " angenommen · " + lt.solved + " gelöst" : "keine angenommen", hx, y, 3.05, TINTE, SANS, "left", "bold");
+    y += 3.9;
+    if (lt.list.length) { wrap("Gelöst: " + lt.list.join(" · "), WV, 2.8, SANS).slice(0, 2).forEach(function (ln) { T(pdfSafe(ln), XV, y, 2.8, TW, SANS, "left"); y += 3.4; }); }
+    y += 0.6; rule(); y += 1.2;
+    T("Abschlussquiz", X0, y, 2.9, TW, SANS, "left", "bold");
+    T(cd.punkte != null ? cd.punkte + " von " + cd.fragen + " Punkten (komplexe Aufgaben, einzeln, " + cd.min + " Minuten)" : "–", XV, y, 3.05, TINTE, SANS, "left");
+
+    var BX = 180, BY = 80, BW = 97, BH = 84;
+    rr(BX, BY, BW, BH, 3); c.setLineDash([1.4, 1]); c.strokeStyle = ACC; c.lineWidth = 0.3; c.stroke(); c.setLineDash([]);
+    T(FIN.boxTitle, BX + 5, BY + 6.5, 3, TW, MONO, "left", "bold");
+    var name = certProdLine(cd) || "–", ns = 8; name = pdfSafe(name); while (Wd(name, ns, SANS, "bold") > BW - 10 && ns > 4) ns -= 0.25;
+    T(name, BX + 5, BY + 15, ns, ACC, SANS, "left", "bold");
+    var yy = BY + 21;
+    certBoxExtra(cd, function (s, italic) {
+      if (italic) wrap("„" + pdfSafe(s) + "“", BW - 10, 4, PDF_SERIF, "italic").slice(0, 2).forEach(function (ln) { T(ln, BX + 5, yy, 4, TINTE, PDF_SERIF, "left", "italic"); yy += 4.6; });
+      else { T(pdfSafe(s), BX + 5, yy, 3.2, TW, SANS, "left"); yy += 5.2; }
+    });
+    var lines = wrap(pdfSafe(cd.ad), BW - 10, 3.1, SANS), maxL = Math.floor((BY + BH - 4 - yy) / 4);
+    if (lines.length > maxL) { lines = lines.slice(0, maxL); lines[maxL - 1] = lines[maxL - 1].replace(/\s*\S*$/, "") + " …"; }
+    lines.forEach(function (ln) { T(ln, BX + 5, yy + 1, 3.1, TINTE, SANS, "left"); yy += 4; });
+    var datum = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+    T(CFG.ort + ", " + datum, 180, 188, 3.2, TW, SANS, "left");
+    T(CFG.fuss, 180, 193, 3.2, TW, SANS, "left");
+    T(CFG.lead, 245, 175, 10, ACCD, PDF_SERIF, "center", "italic bold");
+    c.beginPath(); c.moveTo(208, 178.5); c.lineTo(282, 178.5); c.strokeStyle = TW; c.lineWidth = 0.2; c.stroke();
+    T(CFG.leadTitle, 245, 182.5, 3.1, TW, SANS, "center");
+    c.textAlign = "left";
+  }
+  var CERT_P = null;
+  function certPdf(person) {
+    CERT_P = person; var cd = certData(person);
+    var name = CFG.pdfName + " " + person + ".pdf";
+    var daten = JSON.stringify({ person: person, team: cd.team, kompetenzen: (cd.komp || []).map(function (k) { return k.kurz + " " + k.ok + "/" + k.n; }),
+      vertiefungen: cd.lt, punkte: cd.punkte, fragen: cd.fragen, text: cd.ad, name: cd.prod, kriterien: cd.crit, quelle: cd.src || "", vep: cd.vep || null, beta: cd.beta || null });
+    return new File([vecPdf(drawCert, 1188, 840, name.replace(/\.pdf$/, ""), daten)], name, { type: "application/pdf" });
+  }
+  function certDownload(file) {
+    var url = URL.createObjectURL(file), a = document.createElement("a");
+    a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    X("certPdfMsg").textContent = "Gespeichert als „" + file.name + "“ (Dateien/Downloads). Von dort per AirDrop senden.";
+  }
+  function sendPdf(person) {
+    var file = certPdf(person), m = X("certPdfMsg");
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: CFG.pdfName })
+        .then(function () { m.textContent = "Zertifikat für " + person + " gesendet."; })
+        .catch(function (e) { if (e && e.name === "AbortError") m.textContent = "Abgebrochen. Tippt noch einmal auf den Knopf."; else certDownload(file); });
+    } else certDownload(file);
+  }
+  window.__lernpfad = { certPdf: certPdf, S: function () { return S; } };
+
+  /* ==================================================== MOTOR · Start, Spielleitung, Laden */
+  function readNames() { S.names = [1, 2, 3, 4].map(function (i) { return $("name" + i).value.trim(); }); }
+  function startRun() {
+    readNames();
+    var r = R(); if (!r.t0) r.t0 = Date.now();
+    save(); renderRun();
+    show(r.end ? CH + 1 : Math.max(1, Math.min(CH, r.open + 1)));
+  }
+  function renderStart() {
+    [1, 2, 3, 4].forEach(function (i) { $("name" + i).value = S.names[i - 1] || ""; });
+    var z = R();
+    $("s0state").textContent = z.end ? "✓ geschafft · Lösungswort " + CFG.solword : (z.open ? "Meilenstein " + z.open + " von 5 erreicht" : "");
+    $("start0").textContent = z.t0 ? (z.end ? "▶ Lernpfad ansehen" : "▶ weiterspielen") : "▶ Lernpfad starten";
+  }
+  function renderRun() { HOOKS.renderRun(); renderMk(); }
+  $("start0").addEventListener("click", startRun);
+  var QH = "<ol class='ql'>" + CFG.quellen.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>";
+  ["quellenStart", "quellenEnde"].forEach(function (id) { if ($(id)) $(id).innerHTML = QH; });
+
+  /* ---- Spielleitung (?spielleitung, PIN) */
+  if (/[?&]spielleitung\b/.test(location.search)) {
+    var p = $("slPanel"); p.classList.remove("hidden");
+    var pin = document.createElement("div");
+    pin.innerHTML = '<div class="lock-row" id="slPin"><input id="slPinIn" type="password" placeholder="PIN" style="font-family:JetBrains Mono,monospace;padding:0.5rem;border-radius:10px;border:2px solid #8a5cf0"><button class="btn ghost" id="slPinBtn">Öffnen</button></div>';
+    Array.prototype.forEach.call(p.children, function (c) { if (c.tagName !== "H3") c.classList.add("hidden"); });
+    p.appendChild(pin);
+    var openSL = function () { if (norm($("slPinIn").value) === CFG.pin) { Array.prototype.forEach.call(p.children, function (c) { c.classList.remove("hidden"); }); pin.remove(); } };
+    $("slPinBtn").addEventListener("click", openSL);
+    $("slPinIn").addEventListener("keydown", function (e) { if (e.key === "Enter") openSL(); });
+    $("slSkip").addEventListener("click", function () {
+      if (S.cur < 1 || S.cur > CH) return;
+      HOOKS.slSkip(R().vals, S.cur); save();
+      unlock(S.cur); goNext(S.cur);
+    });
+    $("slDq").addEventListener("click", function () { delete R().vals.dq; save(); location.reload(); });
+    $("slReset").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} location.href = location.pathname + "?spielleitung"; });
+  }
+
+  document.body.classList.toggle("run1", RUN === 1);
+  /* ---- Laden */
+  if (load()) {
+    Object.keys(R().laurel).forEach(function (id) { var c = $("lc" + id); if (c) c.classList.add("done"); });
+    Object.keys(R().ltry).forEach(function (id) { var c = $("lc" + id); if (c) c.classList.add("tried"); });
+  }
+  renderRun();
+  renderStart();
+  if (SOLO) { document.body.classList.add("solo"); show(CH + 1); }
+})();
+
+// Vorlese-Knöpfe: ein Klick spielt, zweiter Klick stoppt; nur eine Stimme gleichzeitig
+(() => {
+  const player = new Audio(); let active = null;
+  const reset = () => { if (active) { active.classList.remove('playing'); active.textContent = '🔊'; } active = null; };
+  player.addEventListener('ended', reset);
+  document.querySelectorAll('.say').forEach(btn => btn.addEventListener('click', () => {
+    if (active === btn) { player.pause(); reset(); return; }
+    reset(); player.src = btn.dataset.audio; player.currentTime = 0;
+    player.play().then(() => { active = btn; btn.classList.add('playing'); btn.textContent = '⏸'; }).catch(reset);
+  }));
+})();
+
+</script>
+</body>
+</html>
