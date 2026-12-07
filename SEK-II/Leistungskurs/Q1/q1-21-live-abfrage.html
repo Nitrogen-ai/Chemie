@@ -111,6 +111,7 @@ kbd { font-family: var(--mono); font-size: 0.8em; background: var(--panel-2); bo
 .opt.right .lt { background: var(--green); color: #fff; }
 .opt.right .fill { background: var(--green-soft); }
 .answers.revealed .opt:not(.right) { opacity: 0.62; }
+.answers.revealed.survey .opt { opacity: 1; }
 .part { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.75rem; white-space: nowrap; }
 .opt .txt .part:only-child { display: flex; align-items: flex-start; white-space: normal; margin-right: 0; gap: 0.5rem; }
 .opt .txt .part:only-child .n { margin-top: 0.2em; }
@@ -1596,13 +1597,26 @@ LIBRARY.call(window);
 <script>
 /* ============ Fragen und Kurse ============ */
 var QUIZ = {
- "id": "21-ein-leeres-orbital",
+ "id": "21-ein-leeres-orbital-vorab",
  "title": "21 Ein leeres Orbital",
  "goal": "Ich erkläre die elektrophile Addition mit dem leeren p-Orbital des Carbokations.",
  "courses": {
   "Chemie LK": 13
  },
  "questions": [
+  {
+   "text": "Vorab · Gibt es noch offene Fragen zur Sitzung 20?",
+   "prompt": "Wählen Sie eine Antwort.",
+   "choices": [
+    "Nein, die Lernziele konnte ich im Großen und Ganzen erreichen. (1)",
+    "Ja, Lernziel 1 (Harzdrucker: mit Licht Schicht für Schicht drucken) würde ich gerne noch besprechen. (2)",
+    "Ja, Lernziel 2 (Repetiereinheiten von PE, PVC, PS und PMMA) würde ich gerne noch besprechen. (3)",
+    "Ja, Lernziel 3 (Mechanismus: Kettenstart, Kettenwachstum, Kettenabbruch) würde ich gerne noch besprechen. (4)"
+   ],
+   "correct": -1,
+   "info": "Umfrage ohne richtige Antwort. Wer ein Lernziel nennt, bekommt es kurz im Plenum oder über die Fragen auf der Webseite 20.",
+   "html": "<!doctype html><meta charset=\"utf-8\"><style>\n*{box-sizing:border-box;margin:0;padding:0}\nhtml,body{width:1920px;height:1080px;overflow:hidden;background:#181d21}\nbody{font-family:'Avenir Next',sans-serif;font-weight:500;color:#fff;display:flex;flex-direction:column}\n.bar{height:92px;flex:none;background:#283237;color:#b4bac0;font-size:38px;line-height:92px;text-align:center}\n.main{flex:1;min-height:0;display:flex;gap:64px;padding:40px 80px;align-items:center}\n.poster{height:100%;max-width:49%;object-fit:contain;flex:none;display:block}\n.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:30px}\n.task{font-size:46px;line-height:1.28}\n.text{font-size:40px;line-height:1.35;color:#b7bcc0}\n.line{line-height:1.45;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}\n.dot{margin-left:-8px}\n.opts{display:grid;gap:22px}\n.opt{min-height:112px;background:#283237;border:4px solid #2a63d9;border-radius:14px;display:flex;align-items:center;gap:28px;padding:10px 30px;font-size:44px}\n.withposter .opt{min-height:112px;font-size:42px;padding:6px 24px;gap:24px}\n.withposter .task,.withposter .line{font-size:42px}\n.gap{width:150px;height:78px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}\n.gap.dashed{border:2.5px dashed #d5d8da}\n.gap.drop{background:#283237;border:3px solid #2a63d9}\n.num{width:76px;height:76px;border-radius:50%;border:5px solid #fff;color:#fff;font-size:42px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.55);font-variant-numeric:lining-nums}\n.tiles{display:flex;justify-content:center;gap:36px}\n.tile{position:relative;width:360px;height:360px;background:#283a2d;border:4px solid #3f9142;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:56px;text-align:center;padding:16px}\n.tile.short{height:240px}\n.tile img{width:318px;height:318px;object-fit:cover;display:block}\n.tile .num{position:absolute;top:-22px;left:-22px}\n.boxes{display:flex;gap:36px}\n.box{flex:1;height:190px;border:2.5px dashed #7c8387;border-radius:12px;font-size:46px;text-align:center;padding-top:30px}\n.words{display:flex;flex-wrap:wrap;gap:22px}\n.chips{min-height:150px;flex:none;background:#58656e;display:flex;align-items:center;justify-content:center;gap:28px;padding:14px 40px}\n.chip{background:#283237;border:4px solid #2a63d9;border-radius:14px;padding:12px 26px;font-size:42px;display:flex;align-items:center;gap:16px;white-space:nowrap}\n.chip .num{width:60px;height:60px;font-size:34px;border-width:4px}\n<\/style><div class=\"bar\">Ich erkläre die elektrophile Addition mit dem leeren p-Orbital des Carbokations.<\/div><div class=\"main full\"><div class=\"col\"><div class=\"task\"><b>Vorab · Gibt es noch offene Fragen zur Sitzung 20?<\/b><\/div><div class=\"text\">Schneeflocken aus Licht · radikalische Polymerisation<\/div><div class=\"opts\" style=\"grid-template-columns:repeat(1,1fr)\"><div class=\"opt\"><span class=\"num\" style=\"background:#3675d8\">1<\/span><span>Nein, die Lernziele konnte ich im Großen und Ganzen erreichen.<\/span><\/div><div class=\"opt\"><span class=\"num\" style=\"background:#d16b2f\">2<\/span><span>Ja, Lernziel 1 (Harzdrucker: mit Licht Schicht für Schicht drucken) würde ich gerne noch besprechen.<\/span><\/div><div class=\"opt\"><span class=\"num\" style=\"background:#8e3bd2\">3<\/span><span>Ja, Lernziel 2 (Repetiereinheiten von PE, PVC, PS und PMMA) würde ich gerne noch besprechen.<\/span><\/div><div class=\"opt\"><span class=\"num\" style=\"background:#4eab65\">4<\/span><span>Ja, Lernziel 3 (Mechanismus: Kettenstart, Kettenwachstum, Kettenabbruch) würde ich gerne noch besprechen.<\/span><\/div><\/div><\/div><\/div>"
+  },
   {
    "text": "Einstieg · Was unterscheidet das Ethylkation vom Ethylradikal?",
    "prompt": "Wählen Sie die richtige Antwort.",
@@ -1857,6 +1871,9 @@ var QUIZ = {
   function save() { S.updated = Date.now(); try { localStorage.setItem(key(), JSON.stringify(S)); } catch (e) {} }
   function ans(q) { return S.answers[q] || (S.answers[q] = {}); }
   function present() { return roster.filter(function (p) { return !S.absent[p.nr]; }); }
+  /* Umfragefrage: correct < 0, keine richtige Antwort, zählt nicht für Quote und Nachholen */
+  function survey(q) { return !(q.correct >= 0); }
+  function graded() { return QUIZ.questions.filter(function (q) { return !survey(q); }).length; }
   /* Status für Übersicht und CSV */
   function statusOf(nr) { return S.absent[nr] ? "abwesend" : (S.nocard[nr] ? "ohne Karte" : "anwesend"); }
   function nachholen(nr, open) {
@@ -1974,14 +1991,14 @@ var QUIZ = {
   }
 
   function renderLive() {
-    var a = ans(qi), rev = !!S.revealed[qi], right = LET[QUIZ.questions[qi].correct];
+    var a = ans(qi), rev = !!S.revealed[qi], right = LET[QUIZ.questions[qi].correct], sv = survey(QUIZ.questions[qi]);
     var h = "";
     roster.forEach(function (p) {
       var v = a[p.nr], cls = "tile", st = "";
       if (S.absent[p.nr]) cls += " absent";
       else if (S.nocard[p.nr] && !v) { cls += " nocard"; st = "o. K."; }
       else if (v) {
-        if (rev && namesShown) { cls += v === right ? " ok" : " bad"; st = v; }
+        if (rev && namesShown) { cls += sv ? " done" : (v === right ? " ok" : " bad"); st = v; }
         else { cls += " done"; st = "✓"; }
       }
       h += '<button class="' + cls + '" data-nr="' + p.nr + '" title="' + esc(p.full) + '"><span class="no">' + p.nr + '</span><span class="nm">' + esc(p.short) + '</span><span class="st">' + st + "</span></button>";
@@ -2005,7 +2022,7 @@ var QUIZ = {
     var rev = !!S.revealed[qi], q = QUIZ.questions[qi], a = ans(qi), counts = [0, 0, 0, 0], total = 0;
     Object.keys(a).forEach(function (nr) { if (S.absent[nr]) return; var k = LET.indexOf(a[nr]); if (k >= 0) { counts[k]++; total++; } });
     var max = Math.max.apply(null, counts) || 1, n = q.choices.length;
-    var h = "<h3>Frage " + (qi + 1) + " · " + total + " Antwort" + (total === 1 ? "" : "en") + " (ohne Abwesende)" + (rev ? "" : " · noch nicht aufgelöst") + '</h3><div class="bars" style="grid-template-columns:repeat(' + n + ',1fr)">';
+    var h = "<h3>Frage " + (qi + 1) + " · " + total + " Antwort" + (total === 1 ? "" : "en") + " (ohne Abwesende)" + (survey(q) ? " · Umfrage" : rev ? "" : " · noch nicht aufgelöst") + '</h3><div class="bars" style="grid-template-columns:repeat(' + n + ',1fr)">';
     for (var i = 0; i < n; i++) {
       var pct = total ? Math.round(100 * counts[i] / total) : 0;
       h += '<div class="barcol' + (rev && i === q.correct ? " right" : "") + '"><div class="val">' + counts[i] + "<small>" + pct + ' %</small></div><div class="bar" style="height:' + (78 * counts[i] / max) + '%"></div></div>';
@@ -2018,7 +2035,7 @@ var QUIZ = {
     var rev = !!S.revealed[qi], q = QUIZ.questions[qi], a = ans(qi);
     var pres = present(), counts = [0, 0, 0, 0], total = 0;
     Object.keys(a).forEach(function (nr) { if (S.absent[nr]) return; var k = LET.indexOf(a[nr]); if (k >= 0) { counts[k]++; total++; } });
-    $("answers").classList.toggle("revealed", rev);
+    $("answers").classList.toggle("revealed", rev); $("answers").classList.toggle("survey", survey(q));
     $("answers").querySelectorAll(".opt").forEach(function (o, i) {
       o.classList.toggle("right", rev && i === q.correct);
       var pct = total ? Math.round(100 * counts[i] / total) : 0;
@@ -2345,17 +2362,17 @@ var QUIZ = {
     roster.forEach(function (p) {
       var ok = 0, n = 0, cells = "";
       Q.forEach(function (q, i) {
-        var v = (S.answers[i] || {})[p.nr], right = v && v === LET[q.correct];
-        if (v) { n++; if (!S.absent[p.nr]) { perQ[i].n++; if (right) perQ[i].ok++; } if (right) ok++; }
-        cells += '<td class="l ' + (v ? (right ? "ok" : "bad") : "") + '">' + (v || "–") + "</td>";
+        var v = (S.answers[i] || {})[p.nr], sv = survey(q), right = v && !sv && v === LET[q.correct];
+        if (v && !sv) { n++; if (!S.absent[p.nr]) { perQ[i].n++; if (right) perQ[i].ok++; } if (right) ok++; }
+        cells += '<td class="l ' + (v && !sv ? (right ? "ok" : "bad") : "") + '">' + (v || "–") + "</td>";
       });
-      var nh = nachholen(p.nr, Q.length - n);
+      var nh = nachholen(p.nr, graded() - n);
       h += "<tr" + (S.absent[p.nr] ? ' class="absent"' : "") + "><td>" + p.nr + '</td><td class="nm">' + esc(p.full) + '</td><td class="stat">' + statusOf(p.nr) + "</td>" + cells + "<td>" + ok + " / " + n + "</td><td>" + (n && !S.absent[p.nr] ? Math.round(100 * ok / n) + " %" : "–") + '</td><td class="nach ' + nh.k + '">' + nh.t + "</td></tr>";
     });
     h += '</tbody><tfoot><tr><td></td><td class="nm">richtig je Frage (ohne Abwesende)</td><td></td>';
-    perQ.forEach(function (x) { h += "<td>" + (x.n ? Math.round(100 * x.ok / x.n) + " %" : "–") + "</td>"; });
+    perQ.forEach(function (x, i) { h += "<td>" + (survey(Q[i]) ? "Umfrage" : x.n ? Math.round(100 * x.ok / x.n) + " %" : "–") + "</td>"; });
     h += "<td></td><td></td><td></td></tr><tr><td></td><td class=\"nm\">Lösung</td><td></td>";
-    Q.forEach(function (q) { h += "<td>" + LET[q.correct] + "</td>"; });
+    Q.forEach(function (q) { h += "<td>" + (survey(q) ? "–" : LET[q.correct]) + "</td>"; });
     h += "<td></td><td></td><td></td></tr></tfoot>";
     $("ovTable").innerHTML = h;
   }
@@ -2374,16 +2391,21 @@ var QUIZ = {
     roster.forEach(function (p) {
       var ok = 0, n = 0, cells = Q.map(function (q, i) {
         var v = (S.answers[i] || {})[p.nr] || "";
-        if (v) { n++; if (v === LET[q.correct]) ok++; if (!S.absent[p.nr]) { perQ[i].n++; if (v === LET[q.correct]) perQ[i].ok++; } }
+        if (v && !survey(q)) { n++; if (v === LET[q.correct]) ok++; if (!S.absent[p.nr]) { perQ[i].n++; if (v === LET[q.correct]) perQ[i].ok++; } }
         return v;
       });
-      var nh = nachholen(p.nr, Q.length - n); cnt[nh.k]++;
+      var nh = nachholen(p.nr, graded() - n); cnt[nh.k]++;
       var quote = n && !S.absent[p.nr] ? (ok / n).toFixed(2).replace(".", ",") : "";
-      rows.push([day, course, p.nr, p.full, statusOf(p.nr)].concat(cells, [ok, n, Q.length - n, quote, nh.t, nh.h]));
+      rows.push([day, course, p.nr, p.full, statusOf(p.nr)].concat(cells, [ok, n, graded() - n, quote, nh.t, nh.h]));
     });
     rows.push([]);
-    rows.push(["", "", "", "Lösung", ""].concat(Q.map(function (q) { return LET[q.correct]; })));
-    rows.push(["", "", "", "richtig je Frage (ohne Abwesende)", ""].concat(perQ.map(function (x) { return x.n ? (x.ok / x.n).toFixed(2).replace(".", ",") : ""; })));
+    rows.push(["", "", "", "Lösung", ""].concat(Q.map(function (q) { return survey(q) ? "Umfrage" : LET[q.correct]; })));
+    rows.push(["", "", "", "richtig je Frage (ohne Abwesende)", ""].concat(perQ.map(function (x, i) { return survey(Q[i]) ? "" : x.n ? (x.ok / x.n).toFixed(2).replace(".", ",") : ""; })));
+    Q.forEach(function (q, i) {
+      if (!survey(q)) return;
+      var c = [0, 0, 0, 0]; roster.forEach(function (p) { var v = (S.answers[i] || {})[p.nr]; if (v && !S.absent[p.nr]) c[LET.indexOf(v)]++; });
+      rows.push(["", "", "", "Umfrage F" + (i + 1) + ": " + q.text, ""].concat(q.choices.map(function (t, k) { return LET[k] + " " + c[k] + " · " + t; })));
+    });
     rows.push([]);
     rows.push(["", "", "", "muss nachholen", cnt.muss, "abwesend"]);
     rows.push(["", "", "", "kann nachholen", cnt.kann, "anwesend ohne Karte oder Fragen ohne Antwort"]);
