@@ -1037,15 +1037,20 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     choices.forEach(function (c) { h += '<option' + (c === cur ? " selected" : "") + ">" + c + "</option>"; });
     return h + "</select>";
   }
-  /* Lückentext: def = {w: Wortspeicher, parts: [Text | Index], ok: [[erlaubt]], distinct: [[i,j]]} */
+  /* Lückentext: def = {w: Wortspeicher, parts: [Text | Index], ok: [[erlaubt]], distinct: [[i,j]], swap: [[i,j]]}
+     swap: Lücken i und j dürfen vertauscht sein (z. B. Produkte einer Wortgleichung). */
   function gapText(container, def, key) {
     var v = R().vals[key] || [], h = "";
     def.parts.forEach(function (p) { h += typeof p === "number" ? selectHTML(key + "_" + p, def.w, v[p]) : esc(p); });
     $(container).innerHTML = h;
     def.ok.forEach(function (_, i) { $(key + "_" + i).addEventListener("change", function () { var a = R().vals[key] || []; a[i] = this.value; R().vals[key] = a; save(); this.classList.remove("ok", "bad"); }); });
     return function () {
-      var bad = 0;
-      def.ok.forEach(function (acc, i) {
+      var bad = 0, accs = def.ok.slice(), val = def.ok.map(function (_, i) { return $(key + "_" + i).value; });
+      (def.swap || []).forEach(function (pr) {
+        var x = pr[0], y = pr[1], fits = function (i, w) { return def.ok[i].indexOf(w) >= 0; };
+        if (!(fits(x, val[x]) && fits(y, val[y])) && fits(y, val[x]) && fits(x, val[y])) { accs[x] = def.ok[y]; accs[y] = def.ok[x]; }
+      });
+      accs.forEach(function (acc, i) {
         var s = $(key + "_" + i), good = acc.indexOf(s.value) >= 0;
         (def.distinct || []).forEach(function (pr) { if (pr[1] === i && s.value === $(key + "_" + pr[0]).value) good = false; });
         s.classList.toggle("ok", good); s.classList.toggle("bad", !good); if (!good) bad++;
