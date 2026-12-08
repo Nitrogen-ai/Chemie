@@ -8,7 +8,7 @@
   Live-Abfrage mit Abstimmkarten (wie Plickers, aber eigene Karten und eigene Kamera).
   Alles offline in dieser einen Datei. Kamera: Laptop-Webcam, externe Webcam oder iPhone (Continuity Camera).
   Karten: abstimmkarten-1-40.html drucken. Kartennummer = Nummer in der Kursliste (wie bei Plickers).
-  Daten (Fragen, Kurse) stehen im Block "var QUIZ". Erkennung: js-aruco2 (MIT/BSD), Marker 1–16 aus AprilTag 16h5 (BSD), 17–40 ergänzt.
+  Daten (Fragen, Kurse) stehen im Block "var QUIZ". Direktlink zu einer Frage: datei.html#q=3 (optional &kurs=Name). Erkennung: js-aruco2 (MIT/BSD), Marker 1–16 aus AprilTag 16h5 (BSD), 17–40 ergänzt.
 -->
 <style>
 :root {
@@ -142,12 +142,14 @@ kbd { font-family: var(--mono); font-size: 0.8em; background: var(--panel-2); bo
 
 .cam { position: relative; width: 17rem; aspect-ratio: 16 / 9; background: #0c0e10; border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
 .cam video, .cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cam video { object-fit: fill; }
+.cam video { object-fit: contain; }
+.cam.mirror video { transform: scaleX(-1); }
 .cam .msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0.6rem; color: var(--dim); font-size: 0.85rem; }
 .cam .state { position: absolute; left: 0.4rem; top: 0.4rem; font-size: 0.72rem; font-weight: 700; background: rgba(0, 0, 0, 0.6); border-radius: 0.35rem; padding: 0.1rem 0.4rem; }
 .cam .close { position: absolute; right: 0.4rem; top: 0.4rem; display: none; }
-.cam.big { position: fixed; z-index: 30; width: min(80vw, 142vh); left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.75); }
-.cam.big .close { display: inline-flex; }
+.cam.big { position: fixed; z-index: 30; width: min(80vw, calc(85vh * var(--ar, 1.7778))); left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.75); }
+.cam .mir { position: absolute; right: 7.2rem; top: 0.4rem; display: none; }
+.cam.big .close, .cam.big .mir { display: inline-flex; }
 .cam.big .state { font-size: 1rem; }
 .cam.mini-hidden { display: none; }
 .test-list { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); font-family: var(--mono); font-size: 0.95rem; padding: 0.4rem 0.7rem; display: none; }
@@ -209,6 +211,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
         <select id="camSelect" aria-label="Kamera wählen"><option value="">Standardkamera</option></select>
         <button class="btn" id="btnTest">Kamera testen</button>
         <button class="btn" id="btnCamSwitch2" title="Kamera wechseln">🔄 Wechseln</button>
+        <button class="btn" id="btnMirror2" title="Kamerabild spiegeln, wird je Kamera gemerkt (M)">↔ Spiegeln</button>
         <span class="small" id="camInfo">Noch nicht gestartet.</span>
       </div>
       <div class="row">
@@ -221,7 +224,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
 
     <div class="panel">
       <h2>👥 Kurse und Namenslisten</h2>
-      <p class="small">Kursliste als .csv einlesen (z. B. Export aus der Schulverwaltung oder Vornamen_Klassen.csv) oder Namen einfügen, ein Name pro Zeile. Reihenfolge = Kartennummer, eine Spalte „Nr“ wird beachtet. Bis 40 Personen. Die Liste bleibt nur in diesem Browser.</p>
+      <p class="small">Kursliste als .csv einlesen (z. B. Export aus der Schulverwaltung oder Vornamen_Klassen.csv) oder Namen einfügen, ein Name pro Zeile. Reihenfolge = Kartennummer, eine Spalte „Nr“ wird beachtet, eine Zeile „–“ = Karte gehört nicht zum Kurs. Bis 40 Karten. Die Liste bleibt nur in diesem Browser.</p>
       <div class="row">
         <select id="namesCourse" aria-label="Kurs"></select>
         <input id="namesNew" placeholder="Name des neuen Kurses" aria-label="Name des neuen Kurses" style="background:var(--panel-2);border:1px solid var(--line);border-radius:0.5rem;padding:0.45rem 0.6rem;width:14rem">
@@ -259,6 +262,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
       <button class="btn" id="btnNext" title="Nächste Frage (→)" aria-label="Nächste Frage">▶</button>
       <button class="btn" id="btnScan" title="Scan starten/stoppen (S)">📷 Scannen</button>
       <button class="btn" id="btnCamSwitch" title="Kamera wechseln, z. B. Front- und Rückkamera am Tablet (C)">🔄 Kamera</button>
+      <button class="btn" id="btnMirror" title="Kamerabild spiegeln, wird je Kamera gemerkt (M)" aria-label="Kamerabild spiegeln">↔</button>
       <button class="btn" id="btnReveal" title="Auflösen (R)">✓ Auflösen</button>
       <button class="btn" id="btnNames" title="Antworten bei den Namen zeigen (N)">👥 Namen</button>
       <button class="btn" id="btnChart" title="Balkendiagramm der Antworten (G)">📶 Diagramm</button>
@@ -286,6 +290,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
       <canvas id="overlay"></canvas>
       <div class="msg" id="camMsg">Kamera aus<br><kbd>S</kbd> startet den Scan</div>
       <span class="state" id="camState"></span>
+      <button class="btn mir" id="camMirror" title="Kamerabild spiegeln (M)">↔ Spiegeln</button>
       <button class="btn close" id="camClose">✕ Schließen</button>
       <div class="test-list" id="testList"></div>
     </div>
@@ -319,6 +324,7 @@ table.ov tfoot td { font-weight: 700; color: var(--dim); border-top: 2px solid v
     <span><kbd>E</kbd></span><span>Erklärung einblenden</span>
     <span><kbd>K</kbd></span><span>Kamerabild groß / klein / aus</span>
     <span><kbd>C</kbd></span><span>Kamera wechseln (Front-/Rückkamera)</span>
+    <span><kbd>M</kbd></span><span>Kamerabild spiegeln (nur die Anzeige, je Kamera gemerkt)</span>
     <span><kbd>Ü</kbd> <kbd>O</kbd></span><span>Übersicht aller Fragen</span>
     <span><kbd>F</kbd></span><span>Vollbild</span>
     <span><kbd>⌂</kbd> <kbd>Q</kbd></span><span>zurück zur Kurswahl (Ergebnisse bleiben gespeichert)</span>
@@ -1741,6 +1747,9 @@ var QUIZ = {
     var o = ownLists(); if (o[k]) return o[k];
     try { return JSON.parse(localStorage.getItem("liveabfrage:namen:" + k) || "null"); } catch (e) { return null; }
   }
+  var GAP = "–";
+  function byNr(nr) { for (var i = 0; i < roster.length; i++) if (roster[i].nr === nr) return roster[i]; return null; }
+  function cardRange(list) { if (!list.length) return "keine Karten"; var a = list[0].nr, b = list[list.length - 1].nr; return "Karten " + a + "–" + b + (b - a + 1 > list.length ? " (mit Lücken)" : ""); }
   function buildCourses() {
     COURSES = {};
     var keys = Object.keys(QUIZ.courses); Object.keys(ownLists()).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
@@ -1749,12 +1758,15 @@ var QUIZ = {
       if (loc && loc.length) { full = loc.slice(); if (typeof base === "number") while (full.length < base) full.push(""); }
       else if (typeof base === "number") { full = []; for (var j = 0; j < base; j++) full.push(""); }
       else full = (base || []).slice();
-      full = full.slice(0, 40).map(function (n, i) { return n && n.trim() ? n.trim() : "Karte " + (i + 1); });
-      var first = full.map(function (n) { return n.split(" ")[0]; });
-      COURSES[k] = full.map(function (n, i) {
+      /* null = Lücke: Karte gehört nicht zum Kurs (z. B. Kartennummern einer geteilten Klasse), Nummer bleibt Kartennummer */
+      full = full.slice(0, 40).map(function (n, i) { return n === null || n === GAP ? null : (n && n.trim() ? n.trim() : "Karte " + (i + 1)); });
+      var first = full.map(function (n) { return n ? n.split(" ")[0] : null; });
+      COURSES[k] = [];
+      full.forEach(function (n, i) {
+        if (n === null) return;
         var f = first[i], dup = first.filter(function (x) { return x === f; }).length > 1, parts = n.split(" ");
         var isCard = /^Karte \d+$/.test(n);
-        return { nr: i + 1, full: n, short: isCard ? n : (dup && parts.length > 1 ? f + " " + parts[parts.length - 1].charAt(0) + "." : f) };
+        COURSES[k].push({ nr: i + 1, full: n, short: isCard ? n : (dup && parts.length > 1 ? f + " " + parts[parts.length - 1].charAt(0) + "." : f) });
       });
       COURSES[k].own = !!(loc && loc.length);
     });
@@ -1794,7 +1806,7 @@ var QUIZ = {
       var nr = iNr >= 0 ? parseInt(r[iNr], 10) : (!header && /^\d+$/.test(r[0]) ? parseInt(r[0], 10) : NaN);
       if (nr >= 1 && nr <= 40 && !out[nr - 1]) out[nr - 1] = name; else out.push(name);
     });
-    for (var j = 0; j < out.length; j++) if (!out[j]) out[j] = "";
+    for (var j = 0; j < out.length; j++) if (out[j] == null) out[j] = iNr >= 0 ? null : "";
     return out;
   }
   function namesTarget() { var v = $("namesCourse").value; return v === NEW ? $("namesNew").value.trim() : v; }
@@ -1808,7 +1820,9 @@ var QUIZ = {
   function showNames() {
     var k = $("namesCourse").value, isNew = k === NEW;
     $("namesNew").classList.toggle("hidden", !isNew);
-    $("namesText").value = isNew ? "" : COURSES[k].map(function (p) { return /^Karte \d+$/.test(p.full) ? "" : p.full; }).join("\n").replace(/\n+$/, "");
+    var lines = [];
+    if (!isNew) { COURSES[k].forEach(function (p) { lines[p.nr - 1] = /^Karte \d+$/.test(p.full) ? "" : p.full; }); for (var j = 0; j < lines.length; j++) if (lines[j] == null) lines[j] = GAP; }
+    $("namesText").value = lines.join("\n").replace(/\n+$/, "");
     $("namesClear").disabled = isNew || !COURSES[k].own;
     $("namesInfo").textContent = isNew ? "Kursnamen eingeben, Liste einlesen, speichern." : (COURSES[k].own ? "Eigene Liste aktiv." : "Liste aus der Datei.");
   }
@@ -1838,13 +1852,13 @@ var QUIZ = {
   function useCSV(txt, fname) {
     var list = parseCSV(txt);
     if (!list.length) { toast("Keine Namen in der Datei gefunden"); return; }
-    $("namesText").value = list.join("\n");
+    $("namesText").value = list.map(function (x) { return x === null ? GAP : x; }).join("\n");
     if ($("namesCourse").value === NEW && !$("namesNew").value.trim()) $("namesNew").value = fname.replace(/\.[^.]+$/, "");
     $("namesInfo").textContent = list.filter(Boolean).length + " Namen aus " + fname + " gelesen" + (list.length > 40 ? ", nur die ersten 40 werden übernommen" : "") + ". Prüfen, dann speichern.";
   }
   $("namesSave").addEventListener("click", function () {
     var k = namesTarget(); if (!k) { toast("Bitte einen Kursnamen eingeben"); $("namesNew").focus(); return; }
-    var list = $("namesText").value.split(/\r?\n/).map(function (x) { return x.trim(); });
+    var list = $("namesText").value.split(/\r?\n/).map(function (x) { x = x.trim(); return x === GAP || x === "-" ? null : x; });
     while (list.length && !list[list.length - 1]) list.pop();
     if (!list.length) { toast("Die Liste ist leer"); return; }
     var o = ownLists(); o[k] = list.slice(0, 40); saveOwn(o);
@@ -1859,7 +1873,7 @@ var QUIZ = {
 
   /* ---------------------------------------------------------- Zustand */
   var OPT_KEY = "liveabfrage:optionen";
-  var opts = { cam: "", face: "", auto: false, zoom: true };
+  var opts = { cam: "", face: "", auto: false, zoom: true, mirror: {} };
   try { Object.assign(opts, JSON.parse(localStorage.getItem(OPT_KEY) || "{}")); } catch (e) {}
   function saveOpts() { try { localStorage.setItem(OPT_KEY, JSON.stringify(opts)); } catch (e) {} }
 
@@ -1902,7 +1916,7 @@ var QUIZ = {
         }
       } catch (e) {}
       var noNames = COURSES[k].every(function (p) { return /^Karte \d+$/.test(p.full); });
-      h += '<button class="course" data-course="' + esc(k) + '"><b>' + esc(k) + "</b><span>" + COURSES[k].length + " Personen · Karten 1–" + COURSES[k].length + "</span>" + (COURSES[k].own ? '<span class="own">eigene Namensliste</span>' : "") + (noNames ? '<span class="warn">noch ohne Namen</span>' : "") + info + "</button>";
+      h += '<button class="course" data-course="' + esc(k) + '"><b>' + esc(k) + "</b><span>" + COURSES[k].length + " Personen · " + cardRange(COURSES[k]) + "</span>" + (COURSES[k].own ? '<span class="own">eigene Namensliste</span>' : "") + (noNames ? '<span class="warn">noch ohne Namen</span>' : "") + info + "</button>";
     });
     $("courses").innerHTML = h;
     var missing = Object.keys(COURSES).filter(function (k) { return COURSES[k].every(function (p) { return /^Karte \d+$/.test(p.full); }); });
@@ -2085,7 +2099,7 @@ var QUIZ = {
   $("roster").addEventListener("click", function (e) {
     var t = e.target.closest("[data-nr]"); if (!t) return;
     pickNr = +t.getAttribute("data-nr");
-    var p = roster[pickNr - 1], cur = ans(qi)[pickNr];
+    var p = byNr(pickNr), cur = ans(qi)[pickNr];
     var h = "<p>" + esc(p.full) + " · Karte " + pickNr + '</p><div class="row">';
     LET.forEach(function (l) { h += '<button class="btn' + (cur === l ? " on" : "") + '" data-set="' + l + '">' + l + "</button>"; });
     h += '<button class="btn" data-set="">Löschen</button></div><div class="row" style="margin-top:0.35rem">' +
@@ -2121,6 +2135,7 @@ var QUIZ = {
     var k = e.key;
     if (k === "Escape" && zoomed) { setZoom(false); return; }
     if (k === "Escape") { closePicker(); $("help").classList.add("hidden"); if (camera.testing) stopTest(); else if (camView === "big") setCamView("small"); return; }
+    if (k === "m" || k === "M") { toggleMirror(); return; }
     if (camera.testing) return;
     if (k === "h" || k === "H" || k === "?") { $("help").classList.toggle("hidden"); return; }
     var inQuiz = !$("quiz").classList.contains("hidden"), inOv = !$("overview").classList.contains("hidden");
@@ -2178,6 +2193,34 @@ var QUIZ = {
     if (camera.stream) { camera.stream.getTracks().forEach(function (t) { t.stop(); }); camera.stream = null; startCamera(); }
   });
 
+  /* Kamerabild nie verzerren: Kasten bekommt das echte Seitenverhältnis, auch wenn die Kamera später das Format wechselt */
+  function applyAspect() {
+    var v = $("video"); if (!v.videoWidth) return;
+    camera.w = v.videoWidth; camera.h = v.videoHeight;
+    $("cam").style.aspectRatio = camera.w + " / " + camera.h;
+    $("cam").style.setProperty("--ar", String(camera.w / camera.h));
+    drawOverlay(null);
+  }
+  $("video").addEventListener("resize", applyAspect);
+  /* Spiegeln nur in der Anzeige (Erkennung kennt gespiegelte Karten ohnehin), je Kamera gemerkt */
+  function mirrored() { return !!(opts.mirror || {})[camera.deviceId || opts.cam || opts.face || "std"]; }
+  function applyMirror() {
+    var on = mirrored();
+    $("cam").classList.toggle("mirror", on);
+    $("btnMirror").classList.toggle("on", on); $("btnMirror2").classList.toggle("on", on); $("camMirror").classList.toggle("on", on);
+    drawOverlay(null);
+  }
+  function toggleMirror() {
+    var id = camera.deviceId || opts.cam || opts.face || "std";
+    opts.mirror = opts.mirror || {};
+    if (opts.mirror[id]) delete opts.mirror[id]; else opts.mirror[id] = true;
+    saveOpts(); applyMirror();
+    toast(mirrored() ? "Kamerabild gespiegelt" : "Kamerabild normal");
+  }
+  $("btnMirror").addEventListener("click", toggleMirror);
+  $("btnMirror2").addEventListener("click", toggleMirror);
+  $("camMirror").addEventListener("click", toggleMirror);
+
   function camText(t) { $("camMsg").innerHTML = t; $("camMsg").classList.toggle("hidden", !t); }
   function startCamera() {
     if (camera.stream) return Promise.resolve(camera.stream);
@@ -2199,11 +2242,11 @@ var QUIZ = {
       return new Promise(function (res) { v.onloadedmetadata = function () { v.play(); res(stream); }; });
     }).then(function (stream) {
       var v = $("video");
-      camera.w = v.videoWidth; camera.h = v.videoHeight;
-      $("cam").style.aspectRatio = camera.w + " / " + camera.h;
+      applyAspect();
       camText("");
       var tr = stream.getVideoTracks()[0] || {}, label = tr.label || "Kamera";
       camera.deviceId = (tr.getSettings && tr.getSettings().deviceId) || "";
+      applyMirror();
       $("camInfo").textContent = label + " · " + camera.w + " × " + camera.h + (camera.h < 1000 ? " (für große Räume besser 1080p)" : "");
       listCameras();
       if (!camera.worker && camera.worker !== false) camera.worker = makeWorker() || false;
@@ -2248,7 +2291,7 @@ var QUIZ = {
       if (!s || s.a !== m.a || now - s.t > 1500) s = confirm[m.nr] = { a: m.a, n: 0, exact: 0, t: now };
       s.n++; s.t = now; if (!m.dist) s.exact++;
       m.ok = s.n >= 3 || (s.n >= 2 && s.exact >= 1);
-      if (m.ok && scanning && m.nr <= roster.length) setAnswer(m.nr, m.a, true);
+      if (m.ok && scanning && byNr(m.nr)) setAnswer(m.nr, m.a, true);
     });
     drawOverlay(r);
     var stateTxt = (scanning ? "● SCAN" : camera.testing ? "TEST" : "") + " · " + r.list.length + " Karten im Bild · " + Math.round(camera.fps) + " fps";
@@ -2264,15 +2307,16 @@ var QUIZ = {
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     var g = cv.getContext("2d"); g.clearRect(0, 0, W, H);
     if (!r) return;
-    var sx = W / r.w, sy = H / r.h, big = camView === "big";
+    var sc = Math.min(W / r.w, H / r.h), ox = (W - r.w * sc) / 2, oy = (H - r.h * sc) / 2, mir = mirrored(), big = camView === "big";
+    var X = function (x) { x = ox + x * sc; return mir ? W - x : x; }, Y = function (y) { return oy + y * sc; };
     g.lineWidth = Math.max(2, (big ? 4 : 2) * dpr);
     g.font = "700 " + Math.round((big ? 22 : 12) * dpr) + "px " + getComputedStyle(document.body).fontFamily;
     g.textAlign = "center"; g.textBaseline = "middle";
     r.list.forEach(function (m) {
       var c = m.corners, col = m.ok ? "#3aa776" : "#e9b03b";
       g.strokeStyle = col; g.beginPath();
-      c.forEach(function (p, i) { i ? g.lineTo(p.x * sx, p.y * sy) : g.moveTo(p.x * sx, p.y * sy); }); g.closePath(); g.stroke();
-      var cx = (c[0].x + c[1].x + c[2].x + c[3].x) / 4 * sx, cy = (c[0].y + c[1].y + c[2].y + c[3].y) / 4 * sy;
+      c.forEach(function (p, i) { i ? g.lineTo(X(p.x), Y(p.y)) : g.moveTo(X(p.x), Y(p.y)); }); g.closePath(); g.stroke();
+      var cx = X((c[0].x + c[1].x + c[2].x + c[3].x) / 4), cy = Y((c[0].y + c[1].y + c[2].y + c[3].y) / 4);
       var label = camera.testing ? m.nr + " · " + m.a : String(m.nr);
       var tw = g.measureText(label).width + 10 * dpr, th = (big ? 30 : 17) * dpr;
       g.fillStyle = col; g.fillRect(cx - tw / 2, cy - th / 2, tw, th);
@@ -2421,6 +2465,17 @@ var QUIZ = {
   window.addEventListener("resize", function () { drawOverlay(null); });
   renderCourses();
   listCameras();
+  /* Direktlink: …html#q=5 öffnet Frage 5; bei nur einem Kurs (oder #kurs=Name) gleich im Kurs */
+  function fromHash() {
+    var h = new URLSearchParams(location.hash.slice(1)), n = parseInt(h.get("q"), 10), ks = Object.keys(COURSES);
+    if (!(n >= 1 && n <= QUIZ.questions.length)) return;
+    var k = h.get("kurs") && COURSES[h.get("kurs")] ? h.get("kurs") : (course || (ks.length === 1 ? ks[0] : null));
+    if (!k) { toast("Kurs wählen, dann Frage " + n); return; }
+    if (course !== k) openCourse(k);
+    if (n - 1 !== qi) go(n - 1);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 })();
 </script>
 </body>
