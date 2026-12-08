@@ -1155,10 +1155,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { l: "N", t: "pH 1 bis 2, stark sauer" }] }
   ]);
   laurelMC("0-1", [
-    { t: "Zerkaut wirkt der Wirkstoff länger, weil er langsamer in den Darm gelangt.", fb: "Es geht nicht um die Dauer, sondern darum, wie schnell die Säure gebunden wird." },
-    { t: "Zerkaut ist die Oberfläche viel größer, der fast unlösliche Wirkstoff reagiert schneller.", ok: 1, fb: "Genau! Hydrotalcit reagiert nur an der Oberfläche der Körnchen. Fein verteilt geht es schneller, deshalb mörsert ihr im Versuch." },
-    { t: "Zerkaut löst sich der Wirkstoff vollständig in Wasser und wird dadurch alkalischer.", fb: "Hydrotalcit löst sich kaum, auch zerkaut nicht. Entscheidend ist die Oberfläche." },
-    { t: "Zerkaut gelangt mehr Wirkstoff ins Blut und wirkt dadurch im ganzen Körper.", fb: "Antazida wirken direkt im Magen, nicht über das Blut." }
+    { t: "Zerkaut wirkt der Wirkstoff länger, weil er langsamer aus dem Magen in den Darm gelangt.", fb: "Es geht nicht um die Dauer, sondern darum, wie schnell die Säure gebunden wird." },
+    { t: "Zerkaut löst sich der Wirkstoff vollständig in Wasser und wird dadurch deutlich alkalischer.", fb: "Hydrotalcit löst sich kaum, auch zerkaut nicht. Entscheidend ist die Oberfläche." },
+    { t: "Zerkaut gelangt mehr Wirkstoff ins Blut und wirkt dadurch im ganzen Körper.", fb: "Antazida wirken direkt im Magen, nicht über das Blut." },
+    { t: "Zerkaut ist die Oberfläche viel größer, der fast unlösliche Wirkstoff reagiert schneller.", ok: 1, fb: "Genau! Hydrotalcit reagiert nur an der Oberfläche der Körnchen. Fein verteilt geht es schneller, deshalb mörsert ihr im Versuch." }
   ]);
 
   /* ---- 0.2 Hypothese und Plan */
@@ -1192,10 +1192,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     else out("plan02fb", "bad", bad + " Feld(er) passen noch nicht (rot).");
   });
   laurelMC("0-2", [
-    { t: "Konzentrierte Salzsäure reagiert gar nicht mit Hydrotalcit, verdünnte schon.", fb: "Reagieren würde sie, sogar heftig. Es geht um zwei andere Gründe." },
     { t: "Magensaft hat etwa pH 1 bis 2, das entspricht ungefähr c = 0,01 bis 0,1 mol/l. Konzentrierte Säure wäre unrealistisch und gefährlich.", ok: 1, fb: "Genau! Ein Modellversuch soll die Wirklichkeit nachstellen, und verdünnte Säure ist viel sicherer." },
-    { t: "Verdünnte Salzsäure ist billiger, das Ergebnis wäre mit konzentrierter Säure aber dasselbe.", fb: "Das Ergebnis wäre nicht dasselbe: Viel mehr Säure bräuchte viel mehr Wirkstoff." },
-    { t: "Konzentrierte Salzsäure ist alkalisch und würde den Indikator blau färben.", fb: "Salzsäure ist in jeder Konzentration sauer." }
+    { t: "Konzentrierte Salzsäure reagiert gar nicht mit Hydrotalcit, verdünnte schon. Mit konzentrierter Säure gäbe es keinen Farbumschlag.", fb: "Reagieren würde sie, sogar heftig. Es geht um zwei andere Gründe." },
+    { t: "Verdünnte Salzsäure ist billiger als konzentrierte. Das Ergebnis wäre mit konzentrierter Säure dasselbe, nur der Umschlag käme früher.", fb: "Das Ergebnis wäre nicht dasselbe: Viel mehr Säure bräuchte viel mehr Wirkstoff." },
+    { t: "Magensaft hat etwa pH 5 bis 6, das entspricht ungefähr c = 0,00001 mol/l. Konzentrierte Säure würde den Indikator zerstören.", fb: "Magensaft ist viel saurer, pH 1 bis 2. Und der Indikator wird nicht zerstört." }
   ]);
 
   /* ---- 0.3 Labor */
@@ -1217,10 +1217,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     reveal(3);
   });
   laurelMC("0-3", [
-    { t: "Natronlauge reagiert langsamer als Hydrotalcit, deshalb würde das Brennen zu lange dauern.", fb: "Natronlauge reagiert sofort, das habt ihr in Test C gesehen." },
+    { t: "Natronlauge reagiert langsamer als Hydrotalcit. Bis der Magen neutral ist, würde das Brennen zu lange dauern. Hydrotalcit wirkt dagegen sofort und vollständig.", fb: "Natronlauge reagiert sofort, das habt ihr in Test C gesehen." },
+    { t: "Natronlauge bildet bei der Neutralisation kein Salz, sondern nur Wasser. Ohne Salz fehlt dem Magen der Schutz. Hydrotalcit bildet dagegen Magnesium- und Aluminiumchlorid.", fb: "Auch hier entsteht ein Salz, nämlich Natriumchlorid." },
     { t: "Natronlauge ist gelöst und ätzend. Schon ein kleiner Überschuss macht den Magen stark alkalisch. Hydrotalcit hebt den pH nur bis etwa 5 und schützt so vor Überdosierung.", ok: 1, fb: "Genau! Außerdem braucht die Verdauung etwas Säure: Talcid lindert, ohne den Magen ganz zu neutralisieren." },
-    { t: "Natronlauge bildet bei der Neutralisation kein Salz, sondern nur Wasser.", fb: "Auch hier entsteht ein Salz, nämlich Natriumchlorid." },
-    { t: "Natronlauge ist sauer und würde das Sodbrennen sogar verstärken.", fb: "Natronlauge ist stark alkalisch, das zeigte die blaue Farbe." }
+    { t: "Natronlauge ist sauer und würde das Sodbrennen sogar verstärken. Hydrotalcit ist dagegen alkalisch. Es hebt den pH-Wert im Magen bis etwa 12 und neutralisiert ihn so vollständig.", fb: "Natronlauge ist stark alkalisch, das zeigte die blaue Farbe. Und Hydrotalcit hebt den pH nur bis etwa 5." }
   ]);
 
   /* ---- 0.4 Neutralisation */
@@ -1258,16 +1258,16 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   });
   function check04() { var v = R().vals; if (v.eqTOk && v.eqBOk && v.genOk) reveal(4); }
   laurelMC("0-4", [
-    { t: "CO₃²⁻(aq) + 2 H₃O⁺(aq) → CO₂(g) + 3 H₂O(l)", ok: 1, fb: "Richtig! Das Carbonat-Ion nimmt zwei Protonen auf, es entsteht Kohlenstoffdioxid. Daher die Bläschen." },
     { t: "CO₃²⁻(aq) + 2 H₃O⁺(aq) → CO(g) + O₂(g) + 2 H₂O(l)", fb: "Zählt die Atome. Und Kohlenstoffmonoxid entsteht hier nicht." },
+    { t: "CO₃²⁻(aq) + 2 H₃O⁺(aq) → CO₂(g) + 3 H₂O(l)", ok: 1, fb: "Richtig! Das Carbonat-Ion nimmt zwei Protonen auf, es entsteht Kohlenstoffdioxid. Daher die Bläschen." },
     { t: "CO₃²⁻(aq) + H₃O⁺(aq) → H₂(g) + CO₂(g) + OH⁻(aq)", fb: "Wasserstoff entsteht nicht, und die Ladungen gehen nicht auf." },
     { t: "CO₃²⁻(aq) + 2 Cl⁻(aq) → CO₂(g) + Cl₂O(aq)", fb: "Chlorid-Ionen reagieren nicht. Es sind die Oxonium-Ionen." }
   ]);
   laurelMC("0-5", [
+    { t: "14", fb: "Zählt die Hydroxid-Ionen in der Formel noch einmal: Es sind 16, dazu kommt das Carbonat-Ion." },
     { t: "16", fb: "Die Hydroxid-Ionen habt ihr. Das Carbonat-Ion kommt noch dazu." },
     { t: "17", fb: "Ein Carbonat-Ion nimmt zwei Protonen auf, nicht eines." },
-    { t: "18", ok: 1, fb: "Richtig! 16 + 2 = 18. Deshalb bindet schon eine Tablette viel Säure." },
-    { t: "24", fb: "Magnesium- und Aluminium-Ionen nehmen keine Protonen auf." }
+    { t: "18", ok: 1, fb: "Richtig! 16 + 2 = 18. Deshalb bindet schon eine Tablette viel Säure." }
   ]);
 
   /* ---- 0.5 Formeldrehscheibe */
@@ -1312,9 +1312,9 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     save(); setTimeout(renderWheel, 900);
   });
   laurelMC("0-6", [
+    { t: "RbSO₄", fb: "Die Ladungen gehen nicht auf: 1+ und 2−." },
     { t: "Rb(SO₄)₂", fb: "Rubidium bildet Rb⁺, Sulfat ist SO₄²⁻. Wer braucht hier zwei?" },
     { t: "Rb₂SO₄", ok: 1, fb: "Richtig! Zwei Rb⁺ gleichen ein SO₄²⁻ aus." },
-    { t: "RbSO₄", fb: "Die Ladungen gehen nicht auf: 1+ und 2−." },
     { t: "Rb₃SO₄", fb: "Drei Rb⁺ wären 3+, das Sulfat-Ion hat nur 2−." }
   ]);
   laurelMC("0-7", [
@@ -1404,9 +1404,9 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { t: "n(H₃O⁺) = 18 · n(Hydrotalcit) =", unit: "mmol", want: 14.9, tol: 0.3, hint: "Eine Formeleinheit fängt 18 Oxonium-Ionen ab (Vertiefung in Meilenstein 4)." },
       { t: "V(Magensäure) = n / c mit c = 0,1 mol/l = 0,1 mmol/ml:", unit: "ml", want: 149, tol: 4, hint: "14,9 mmol geteilt durch 0,1 mmol/ml." },
       { t: "Die Angabe „mindestens 13 mval“ der Fachinformation [2] ist …", sel: [
-        "plausibel, die Formel liefert knapp 15 mmol, also etwas mehr.",
         "falsch, die Formel liefert nur etwa 1 mmol, also viel weniger.",
         "falsch, die Formel liefert etwa 270 mmol, also viel mehr.",
+        "plausibel, die Formel liefert knapp 15 mmol, also etwas mehr.",
         "nicht prüfbar, weil man mval nie in mmol umrechnen kann."], ok: "plausibel, die Formel liefert knapp 15 mmol, also etwas mehr.", hint: "Vergleicht euer Ergebnis aus Schritt 2 mit 13." }
     ], done: "Stark! Theoretisch bindet eine Tablette knapp 15 mmol Oxonium-Ionen, das sind etwa 150 ml künstliche Magensäure. Die Fachinformation nennt vorsichtig „mindestens 13 mval“, denn im Magen reagiert nicht jede Formeleinheit vollständig." },
     { id: "0-9", steps: [
@@ -1414,8 +1414,8 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { t: "Al(OH)₃ (M = 78 g/mol): abgefangene H₃O⁺ je Gramm =", unit: "mmol", want: 38.5, tol: 0.8, hint: "Jede Formeleinheit Al(OH)₃ hat 3 OH⁻." },
       { t: "NaHCO₃ (Natron, M = 84 g/mol, NaHCO₃ + HCl → NaCl + H₂O + CO₂):", unit: "mmol", want: 11.9, tol: 0.4, hint: "Natron nimmt je Formeleinheit ein Proton auf." },
       { t: "Eure Bewertung:", sel: [
-        "Al(OH)₃ bindet je Gramm am meisten, Natron am wenigsten und es bildet CO₂.",
         "Natron bindet je Gramm am meisten, weil es sich gut löst und schnell reagiert.",
+        "Al(OH)₃ bindet je Gramm am meisten, Natron am wenigsten und es bildet CO₂.",
         "Alle drei binden je Gramm gleich viel, weil jedes Teilchen ein Proton aufnimmt.",
         "Mg(OH)₂ bindet je Gramm am meisten, weil Magnesium leichter als Aluminium ist."], ok: "Al(OH)₃ bindet je Gramm am meisten, Natron am wenigsten und es bildet CO₂.", hint: "Vergleicht eure drei Zahlen." }
     ], done: "Richtig: Al(OH)₃ 38,5 · Mg(OH)₂ 34,5 · NaHCO₃ 11,9 mmol je Gramm. Natron bindet wenig Säure und setzt Kohlenstoffdioxid frei (Aufstoßen). Deshalb kombinieren viele Mittel Magnesium- und Aluminium-Ionen mit Hydroxid-Ionen, so wie Hydrotalcit." }

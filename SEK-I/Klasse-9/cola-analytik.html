@@ -1166,10 +1166,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     else out("gap12fb", "bad", bad + " Lücke(n) passen noch nicht (rot).");
   });
   laurelMC("1-2", [
+    { t: "Kohlensäure würde den Sensor beschädigen. Die Farbe stört die Messung dagegen nicht, weil Cola nach dem Entgasen fast farblos ist.", fb: "Cola bleibt deutlich braun. Und der Sensor übersteht Kohlensäure." },
+    { t: "Ohne Entgasen schäumt die Cola über. Entfärben braucht man nicht, weil der Farbstoff mit der Natronlauge reagiert und verschwindet.", fb: "Schäumen ist lästig, aber der chemische Grund ist ein anderer. Und der Farbstoff ist egal." },
     { t: "Kohlensäure ist auch eine Säure und würde Natronlauge verbrauchen. Die Farbe stört die Leitfähigkeitsmessung dagegen nicht.", ok: 1, fb: "Genau! Ein Sensor „sieht“ keine Farbe, er misst nur Ionen. Bläschen am Sensor würden die Messung außerdem stören." },
-    { t: "Kohlensäure würde den Sensor beschädigen. Die Farbe stört nicht, weil Cola fast farblos ist.", fb: "Cola ist deutlich braun. Und der Sensor übersteht Kohlensäure." },
-    { t: "Ohne Entgasen schäumt die Cola über. Entfärben braucht man nicht, weil der Farbstoff mit der Natronlauge reagiert.", fb: "Schäumen ist lästig, aber der chemische Grund ist ein anderer. Und der Farbstoff ist egal." },
-    { t: "Kohlensäure erhöht die Konzentration der Phosphorsäure. Die Farbe stört nicht, weil Natronlauge sie aufhellt.", fb: "Kohlensäure ist eine eigene Säure, sie ändert die Phosphorsäure nicht." }
+    { t: "Kohlensäure erhöht die Konzentration der Phosphorsäure. Die Farbe stört die Leitfähigkeitsmessung nicht, weil Natronlauge sie aufhellt.", fb: "Kohlensäure ist eine eigene Säure, sie ändert die Phosphorsäure nicht." }
   ]);
 
   /* ---- 1.3 Messreihe, Diagramm, Simulation */
@@ -1284,10 +1284,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     reveal(3);
   });
   laurelMC("1-3", [
-    { t: "Zu niedrig, weil die Kohlensäure einen Teil der Phosphorsäure bindet.", fb: "Säuren binden einander nicht. Was macht die Kohlensäure mit der Natronlauge?" },
-    { t: "Zu hoch, weil auch die Kohlensäure Natronlauge verbraucht und das Volumen größer wird.", ok: 1, fb: "Richtig! Das Volumen am Äquivalenzpunkt wird größer, das Ergebnis für die Phosphorsäure zu hoch." },
-    { t: "Gleich, weil Kohlensäure keine Säure ist, sondern nur gelöstes Gas.", fb: "Gelöstes CO₂ bildet mit Wasser Kohlensäure, und die reagiert mit Natronlauge." },
-    { t: "Gleich, weil Kohlensäure erst nach dem Äquivalenzpunkt reagiert.", fb: "Sie reagiert mit, sobald Natronlauge da ist." }
+    { t: "Zu niedrig, weil die Kohlensäure einen Teil der Phosphorsäure in der Cola bindet.", fb: "Säuren binden einander nicht. Was macht die Kohlensäure mit der Natronlauge?" },
+    { t: "Gleich, weil Kohlensäure keine Säure ist, sondern nur in der Cola gelöstes Gas.", fb: "Gelöstes CO₂ bildet mit Wasser Kohlensäure, und die reagiert mit Natronlauge." },
+    { t: "Gleich, weil Kohlensäure erst nach dem Äquivalenzpunkt mit Natronlauge reagiert.", fb: "Sie reagiert mit, sobald Natronlauge da ist." },
+    { t: "Zu hoch, weil auch die Kohlensäure Natronlauge verbraucht und das Volumen größer wird.", ok: 1, fb: "Richtig! Das Volumen am Äquivalenzpunkt wird größer, das Ergebnis für die Phosphorsäure zu hoch." }
   ]);
 
   /* ---- 1.4 Rechenwege */
@@ -1297,7 +1297,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   var CALC = {
     A: [
       { id: "nB", t: "n(NaOH) = c(NaOH) · V(NaOH)", u: "n", want: function (V) { return 0.1 * V; }, h: "Stoffmenge der verbrauchten Natronlauge" },
-      { id: "rat", t: "Verhältnis laut Gleichung: n(H₃PO₄) : n(NaOH) =", sel: ["1 : 1", "1 : 2", "1 : 3", "3 : 1"], ok: "1 : 1" },
+      { id: "rat", t: "Verhältnis laut Gleichung: n(H₃PO₄) : n(NaOH) =", sel: ["3 : 1", "1 : 2", "1 : 1", "1 : 3"], ok: "1 : 1" },
       { id: "nS", t: "n(H₃PO₄) =", u: "n", want: function (V) { return 0.1 * V; }, h: "Stoffmenge der Phosphorsäure in 100 ml Cola" },
       { id: "M", t: "M(H₃PO₄) = 3 · M(H) + M(P) + 4 · M(O) =", u: "M", want: function () { return 98; } },
       { id: "m", t: "m(H₃PO₄) = n · M =", u: "m", want: function (V) { return 9.8 * V; }, h: "Masse in 100 ml" },
@@ -1305,8 +1305,8 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { id: "c", t: "c(H₃PO₄) = n / V(Cola) =", u: "c", want: function (V) { return V; } }
     ],
     B: [
-      { id: "f1", t: "Am Äquivalenzpunkt gilt:", sel: ["c(H₃PO₄) · V(Cola) = c(NaOH) · V(NaOH)", "c(H₃PO₄) · V(NaOH) = c(NaOH) · V(Cola)", "c(H₃PO₄) / V(Cola) = c(NaOH) / V(NaOH)", "c(H₃PO₄) · c(NaOH) = V(Cola) · V(NaOH)"], ok: "c(H₃PO₄) · V(Cola) = c(NaOH) · V(NaOH)" },
-      { id: "f2", t: "Umgestellt nach der gesuchten Größe:", sel: ["c(H₃PO₄) = c(NaOH) · V(NaOH) / V(Cola)", "c(H₃PO₄) = c(NaOH) · V(Cola) / V(NaOH)", "c(H₃PO₄) = V(NaOH) / (c(NaOH) · V(Cola))", "c(H₃PO₄) = c(NaOH) / (V(NaOH) · V(Cola))"], ok: "c(H₃PO₄) = c(NaOH) · V(NaOH) / V(Cola)" },
+      { id: "f1", t: "Am Äquivalenzpunkt gilt:", sel: ["c(H₃PO₄) · V(NaOH) = c(NaOH) · V(Cola)", "c(H₃PO₄) · V(Cola) = c(NaOH) · V(NaOH)", "c(H₃PO₄) / V(Cola) = c(NaOH) / V(NaOH)", "c(H₃PO₄) · c(NaOH) = V(Cola) · V(NaOH)"], ok: "c(H₃PO₄) · V(Cola) = c(NaOH) · V(NaOH)" },
+      { id: "f2", t: "Umgestellt nach der gesuchten Größe:", sel: ["c(H₃PO₄) = c(NaOH) · V(Cola) / V(NaOH)", "c(H₃PO₄) = V(NaOH) / (c(NaOH) · V(Cola))", "c(H₃PO₄) = c(NaOH) / (V(NaOH) · V(Cola))", "c(H₃PO₄) = c(NaOH) · V(NaOH) / V(Cola)"], ok: "c(H₃PO₄) = c(NaOH) · V(NaOH) / V(Cola)" },
       { id: "c", t: "c(H₃PO₄) = 0,1 mol/l · V(NaOH) / 100 ml =", u: "c", want: function (V) { return V; } },
       { id: "M", t: "M(H₃PO₄) = 3 · M(H) + M(P) + 4 · M(O) =", u: "M", want: function () { return 98; } },
       { id: "b", t: "β(H₃PO₄) = M · c =", u: "b", want: function (V) { return 98 * V; } }
@@ -1390,10 +1390,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     });
   }
   laurelMC("1-5", [
-    { t: "etwa 22 mg", fb: "Das wäre die Menge in 33 ml. Rechnet mit 0,33 l." },
     { t: "etwa 217 mg", ok: 1, fb: "Richtig! m = β · V = 657 mg/l · 0,33 l ≈ 217 mg." },
     { t: "etwa 657 mg", fb: "Das ist die Menge in einem ganzen Liter." },
-    { t: "etwa 1990 mg", fb: "Hier wurde durch 0,33 geteilt statt malgenommen." }
+    { t: "etwa 1990 mg", fb: "Hier wurde durch 0,33 geteilt statt malgenommen." },
+    { t: "etwa 2170 mg", fb: "Das Komma ist verrutscht: 657 · 0,33 muss kleiner als 657 sein." }
   ]);
 
   /* ---- 1.5 Rezepturtresor (Konzentration digital eintippen) */
@@ -1432,16 +1432,16 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     reveal(5);
   });
   laurelMC("1-6", [
-    { t: "etwa 74 mg, also ein kleiner Teil einer Tablette", ok: 1, fb: "Richtig! 2,2 mmol / 18 ≈ 0,12 mmol Hydrotalcit, mal 604 g/mol ≈ 74 mg. Eine Tablette mit 500 mg hätte also reichlich Reserve." },
     { t: "etwa 1,3 g, also mehr als zwei Tabletten", fb: "Hier fehlt das Teilen durch 18: Eine Formeleinheit fängt 18 Oxonium-Ionen ab." },
+    { t: "etwa 74 mg, also ein kleiner Teil einer Tablette", ok: 1, fb: "Richtig! 2,2 mmol / 18 ≈ 0,12 mmol Hydrotalcit, mal 604 g/mol ≈ 74 mg. Eine Tablette mit 500 mg hätte also reichlich Reserve." },
     { t: "etwa 13 mg, also ein Krümel einer Tablette", fb: "Prüft die Rechnung: n(Hydrotalcit) = 2,2 mmol / 18, dann mal M." },
-    { t: "etwa 740 mg, also anderthalb Tabletten", fb: "Um eine Zehnerpotenz verrechnet. Rechnet mit mmol und mg." }
+    { t: "etwa 740 mg, also knapp anderthalb Tabletten", fb: "Um eine Zehnerpotenz verrechnet. Rechnet mit mmol und mg." }
   ]);
   laurelMC("1-7", [
     { t: "bei etwa 3,4 ml", fb: "Der zweite Knick kommt nach dem ersten, nicht davor." },
-    { t: "bei etwa 7,7 ml", fb: "Für das zweite Proton braucht man noch einmal genauso viel Natronlauge wie für das erste." },
-    { t: "bei etwa 13,4 ml", ok: 1, fb: "Richtig! Jede Stufe braucht dieselbe Stoffmenge NaOH: 2 · 6,7 ml = 13,4 ml. Deshalb titriert ihr nur bis 12 ml." },
-    { t: "bei etwa 20,1 ml", fb: "Das wäre der dritte Knick (3 · 6,7 ml), der in der Praxis kaum zu sehen ist." }
+    { t: "bei etwa 6,7 ml", fb: "Das ist der erste Knick. Der zweite kommt danach." },
+    { t: "bei etwa 10,1 ml", fb: "Für das zweite Proton braucht man noch einmal genauso viel Natronlauge wie für das erste, nicht nur die Hälfte." },
+    { t: "bei etwa 13,4 ml", ok: 1, fb: "Richtig! Jede Stufe braucht dieselbe Stoffmenge NaOH: 2 · 6,7 ml = 13,4 ml. Deshalb titriert ihr nur bis 12 ml." }
   ]);
 
 
@@ -1459,10 +1459,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { t: "c(H₃PO₄) = 2 · c(P₂O₅) =", unit: "mmol/l", want: 9.86, tol: 0.12, hint: "Ein P₂O₅ enthält zwei P-Atome, also gehören zwei H₃PO₄ dazu." },
       { t: "β(H₃PO₄) = M · c = 98 g/mol · c(H₃PO₄) =", unit: "mg/l", want: 966, tol: 12, hint: "98 g/mol mal eure Konzentration aus Schritt 3." },
       { t: "Eine Cola mit 706 mg/l H₃PO₄ …", sel: [
-        "hält die Höchstmenge ein, denn 706 mg/l liegen unter 966 mg/l.",
         "überschreitet die Höchstmenge, denn 706 mg/l liegen über 700 mg/l.",
         "lässt sich nicht beurteilen, weil Cola gar kein P₂O₅ enthält.",
-        "hält die Höchstmenge nur ein, wenn man sie vorher verdünnt."], ok: "hält die Höchstmenge ein, denn 706 mg/l liegen unter 966 mg/l.", hint: "Vergleicht nur Werte mit derselben Bezugsgröße." }
+        "hält die Höchstmenge nur ein, wenn man sie vorher stark verdünnt.",
+        "hält die Höchstmenge ein, denn 706 mg/l liegen unter 966 mg/l."], ok: "hält die Höchstmenge ein, denn 706 mg/l liegen unter 966 mg/l.", hint: "Vergleicht nur Werte mit derselben Bezugsgröße." }
     ], done: "Genau: 700 mg/l P₂O₅ ≙ 4,93 mmol/l P₂O₅ ≙ 9,86 mmol/l H₃PO₄ ≙ 966 mg/l. Die Lebensmittelchemie rechnet alle Phosphate einheitlich als P₂O₅, damit Phosphorsäure und verschiedene Phosphat-Salze vergleichbar sind [1]." },
     { id: "1-9", steps: [
       { t: "n(NaOH) = c · V = 0,1 mmol/ml · 7,5 ml =", unit: "mmol", want: 0.75, tol: 0.01 },
@@ -1470,9 +1470,9 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { t: "c(Zitronensäure) = n / V(Limonade) =", unit: "mmol/l", want: 5.0, tol: 0.1, hint: "V(Limonade) = 50 ml = 0,05 l." },
       { t: "β(Zitronensäure) = M · c = 192 g/mol · c =", unit: "mg/l", want: 960, tol: 15 },
       { t: "Warum gilt c(Säure) · V(Säure) = c(Base) · V(Base) hier nicht?", sel: [
+        "Zitronensäure ist keine echte Säure, sondern ein Salz aus der Zitrone.",
+        "Die Formel gilt nur für Cola und nicht für andere saure Getränke.",
         "Ein Säuremolekül braucht drei Hydroxid-Ionen, das Verhältnis ist 1 : 3.",
-        "Zitronensäure ist keine Säure, sondern ein Salz aus der Zitrone.",
-        "Die Formel gilt nur für Cola und nicht für andere Getränke.",
         "Bei 50 ml Probe darf man das Volumen nicht in Litern einsetzen."], ok: "Ein Säuremolekül braucht drei Hydroxid-Ionen, das Verhältnis ist 1 : 3.", hint: "Schaut auf die Koeffizienten der Gleichung." }
     ], done: "Richtig: 0,75 mmol NaOH → 0,25 mmol Zitronensäure → 5,0 mmol/l → 960 mg/l. Die Titrationsformel gilt nur bei 1 : 1. Allgemein gilt n(Säure) = n(NaOH) / Zahl der abgegebenen Protonen." }
   ];
