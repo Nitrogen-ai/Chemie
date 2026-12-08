@@ -402,6 +402,20 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
 .calc .row select { max-width: 100%; font-size: 0.9rem; }
 @media (max-width: 560px) { .calc .f { font-size: 0.85rem; } .calc { grid-template-columns: 1.8rem 1fr; } .calc .no { width: 1.7rem; height: 1.7rem; } }
 
+/* Säure-Base-Domino */
+.dchain, .dpool { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+.dchain { padding: 0.6rem; border: 2px dashed var(--line); border-radius: 16px; min-height: 3.6rem; }
+.dtile { position: relative; display: inline-flex; align-items: stretch; border: 2px solid #2a1f1d; border-radius: 10px; background: #fff; font-size: 0.9rem; line-height: 1.2; }
+.dtile > span { display: grid; place-items: center; padding: 0.55rem 0.6rem; min-width: 4.8rem; text-align: center; }
+.dtile i { width: 2px; background: #2a1f1d; }
+.dtile em { position: absolute; top: -0.65rem; left: -0.45rem; font-style: normal; font-weight: 800; font-size: 0.75rem; background: var(--acc); color: #fff; border-radius: 8px; padding: 0.05rem 0.35rem; }
+.dchain .dtile { background: var(--acc-soft); }
+.dchain .dtile.ring { border-color: var(--pine); }
+.dpool .dtile { cursor: pointer; }
+.dpool .dtile:active { transform: scale(0.97); }
+.dtile.shake { animation: dshake 0.35s; border-color: #b33; }
+@keyframes dshake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
 /* =============== Lernpfad 06/07: komplexe Quizaufgaben, Profilabor, Quellen, Zertifikat =============== */
 .sessions.one { grid-template-columns: 1fr; }
 .mcq p { margin-bottom: 0.3rem; }
@@ -771,11 +785,19 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   <div class="card task">
     <h3>🧩 Auftrag</h3>
     <ol>
-      <li><b>Domino</b> 🧪: Holt euch einen Umschlag mit dem Säure-Base-Domino. Legt die Steine so aneinander, dass ein geschlossenes Rechteck entsteht. Die Silben in den Ecken ergeben der Reihe nach das Lösungswort.</li>
+      <li><b>Domino</b>: Legt die Steine aneinander, bis die Kette geschlossen ist. Rechts auf einem Stein steht eine Formel oder ein Name, links auf dem nächsten Stein muss das Gegenstück stehen. Die Silben auf den gelegten Steinen ergeben der Reihe nach das Lösungswort.</li>
       <li><b>Formeldrehscheibe</b>: Stellt für sechs Salze die richtige Formel ein. Dreht an den Scheiben und setzt die Anzahl der Ionen.</li>
       <li>Tippt das Domino-Wort ins Schloss.</li>
     </ol>
     <div class="journal">📝 <span><b>Entwicklungsjournal, Aufgabe 5:</b> Notiert die Benennungsregel mit einem Beispiel und tragt die sechs Formeln in die Tabelle ein.</span></div>
+  </div>
+  <div class="card">
+    <h3 class="fred">Säure-Base-Domino</h3>
+    <p class="small">Tippt unten den Stein an, der an die Kette passt. Der erste Stein liegt schon.</p>
+    <div class="dchain" id="domChain"></div>
+    <div class="check" id="domFb"></div>
+    <p class="small" id="domPoolT" style="margin-top:0.6rem"><b>Übrige Steine</b></p>
+    <div class="dpool" id="domPool"></div>
   </div>
   <div class="card">
     <h3 class="fred">Formeldrehscheibe</h3>
@@ -800,11 +822,11 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   </div>
   <p class="hints-title">💡 Tipps · Entwicklungsjournal Aufgabe 5</p>
   <details class="hint" data-h="r0c5a"><summary>Tipp 1 · Denkanstoß · Domino</summary><div class="hint-body">
-    <p>Jeder Stein hat links eine Formel oder einen Namen und rechts etwas anderes. Ein Stein passt an den nächsten, wenn Formel und Name zusammengehören (zum Beispiel „NO₃⁻“ an „Nitrat“).</p>
+    <p>Schaut auf die rechte Seite des letzten Steins in der Kette. Der nächste Stein hat links das passende Gegenstück: zur Formel den Namen, zum Namen die Formel (zum Beispiel „NO₃⁻“ und „Nitrat-Ion“).</p>
     <details class="hint" data-h="r0c5b"><summary>Tipp 2 · Werkzeug · Ladungen ausgleichen</summary><div class="hint-body">
       <p>Sucht das kleinste gemeinsame Vielfache der beiden Ladungszahlen. Al³⁺ und SO₄²⁻: kgV 6 → 2 Al³⁺ (6+) und 3 SO₄²⁻ (6−) → Al₂(SO₄)₃.</p>
       <details class="hint" data-h="r0c5c"><summary>Tipp 3 · Lösungsweg</summary><div class="hint-body">
-        <p>Das Domino ergibt „Neu-t-r-a-li-s-at-io-n-s-R-e-ak-ti-on“, also <b>NEUTRALISATIONSREAKTION</b>.</p>
+        <p>Die Silben der Kette ergeben „N-eu-t-r-a-li-s-at-io-n-s-R-e-ak-ti-on“, also <b>NEUTRALISATIONSREAKTION</b>.</p>
       </div></details>
     </div></details>
   </div></details>
@@ -1275,6 +1297,32 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     { t: "18", ok: 1, fb: "Richtig! 16 + 2 = 18. Deshalb bindet schon eine Tablette viel Säure." }
   ]);
 
+  /* ---- 0.5 Säure-Base-Domino (eigene Steine): Stein k = [A_k | Q_k+1], Silbe SYL[k]; Stein 0 liegt schon */
+  var DOM = [["Salzsäure", "HCl (aq)"], ["SO₄²⁻", "Sulfat-Ion"], ["Natronlauge", "NaOH (aq)"], ["NO₃⁻", "Nitrat-Ion"],
+    ["Schwefelsäure", "H₂SO₄"], ["OH⁻", "Hydroxid-Ion"], ["Kohlensäure", "H₂CO₃"], ["PO₄³⁻", "Phosphat-Ion"],
+    ["Salpetersäure", "HNO₃"], ["H₃O⁺", "Oxonium-Ion"], ["Kalilauge", "KOH (aq)"], ["CO₃²⁻", "Carbonat-Ion"],
+    ["Phosphorsäure", "H₃PO₄"], ["Cl⁻", "Chlorid-Ion"], ["Kalkwasser", "Ca(OH)₂ (aq)"], ["HPO₄²⁻", "Hydrogenphosphat-Ion"]];
+  var SYL = ["N", "eu", "t", "r", "a", "li", "s", "at", "io", "n", "s", "R", "e", "ak", "ti", "on"];
+  var DPOOL = [9, 3, 14, 6, 1, 12, 7, 15, 4, 10, 2, 13, 8, 5, 11]; // feste, gemischte Reihenfolge der übrigen Steine
+  function DN() { var v = R().vals; if (!v.dom) v.dom = 1; return v.dom; }
+  function tileHTML(k, placed, extra) {
+    return '<span class="dtile' + (extra || "") + '"' + (placed ? "" : ' data-dom="' + k + '"') + ' role="button"><span>' + DOM[k][1] + "</span><i></i><span>" + DOM[(k + 1) % DOM.length][0] + "</span>" + (placed ? "<em>" + SYL[k] + "</em>" : "") + "</span>";
+  }
+  function renderDomino() {
+    var n = DN(), done = n >= DOM.length, h = "";
+    for (var k = 0; k < n; k++) h += tileHTML(k, true, done ? " ring" : "");
+    $("domChain").innerHTML = h;
+    $("domPool").innerHTML = DPOOL.filter(function (k) { return k >= n; }).map(function (k) { return tileHTML(k, false); }).join("");
+    $("domPoolT").classList.toggle("hidden", done);
+    if (done) out("domFb", "ok", "Die Kette ist geschlossen: „" + DOM[0][0] + "“ passt wieder an „" + DOM[0][1] + "“. Lest die Silben der Reihe nach.");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dom]"); if (!b) return;
+    var k = +b.getAttribute("data-dom"), n = DN(), want = DOM[n % DOM.length][0];
+    if (k !== n) { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); out("domFb", "bad", "„" + DOM[k][1] + "“ gehört nicht zu „" + want + "“. Sucht das Gegenstück."); return; }
+    R().vals.dom = n + 1; save(); $("domFb").className = "check"; renderDomino();
+  });
+
   /* ---- 0.5 Formeldrehscheibe */
   var KAT = [["Na", 1, "Natrium"], ["K", 1, "Kalium"], ["Mg", 2, "Magnesium"], ["Ca", 2, "Calcium"], ["Ba", 2, "Barium"], ["Al", 3, "Aluminium"]];
   var ANI = [["Cl", 1, "chlorid"], ["NO₃", 1, "nitrat"], ["SO₄", 2, "sulfat"], ["CO₃", 2, "carbonat"], ["PO₄", 3, "phosphat"]];
@@ -1399,7 +1447,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   var LOCKS = {
     "0-1": { code: "code01", ok: ["MAGEN"], msg: "msg01" },
     "0-2": { code: "code02", ok: ["PUFFER"], msg: "msg02", gate: function () { var v = R().vals; if (!v.gapOk || !v.planOk) { lockMsg("msg02", false, "Prüft zuerst oben Hypothese und Prüfplan."); return false; } return true; } },
-    "0-5": { code: "code05", ok: ["NEUTRALISATIONSREAKTION", "NEUTRALISATIONSREAKTIONEN"], msg: "msg05", gate: function () { if (W().done.length < WTASK.length) { lockMsg("msg05", false, "Stellt zuerst alle sechs Formeln an der Formeldrehscheibe richtig ein (" + W().done.length + " von 6)."); return false; } return true; } }
+    "0-5": { code: "code05", ok: ["NEUTRALISATIONSREAKTION", "NEUTRALISATIONSREAKTIONEN"], msg: "msg05", gate: function () { if (DN() < DOM.length) { lockMsg("msg05", false, "Schließt zuerst die Domino-Kette (" + DN() + " von " + DOM.length + " Steinen)."); return false; } if (W().done.length < WTASK.length) { lockMsg("msg05", false, "Stellt zuerst alle sechs Formeln an der Formeldrehscheibe richtig ein (" + W().done.length + " von 6)."); return false; } return true; } }
   };
 
   /* ---------------------------------------------------- 🏆 Profilabor (baut auf Meilenstein 3 bis 5 auf, zählt als Vertiefung) */
@@ -1445,7 +1493,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       chkGap02 = gapText("gap02", GAP02, "gap"); renderPlan(); renderEqT();
       chkMg = coefEq("coMg", EQMG, "coMg"); chkAl = coefEq("coAl", EQAL, "coAl");
       plainSelect("nameMg", SALTN.slice(0, 3), R().vals.nameMg, "Name des Salzes MgCl₂"); plainSelect("nameAl", SALTN.slice(3), R().vals.nameAl, "Name des Salzes AlCl₃");
-      chkGen04 = gapText("gen04", GEN04, "gen"); renderWheel();
+      chkGen04 = gapText("gen04", GEN04, "gen"); renderDomino(); renderWheel();
       var w = R().vals; [["phA", "phA"], ["phB0", "phB0"], ["phB6", "phB6"], ["nC", "nC"]].forEach(function (p) { if (w[p[1]] != null) $(p[0]).value = deAuto(w[p[1]]); });
       if (w.src) $("src03").value = w.src; if (w.obsG) $("obsG").value = w.obsG;
       labCtrl();
@@ -1453,7 +1501,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     slSkip: function (v, cur) {
       v.gapOk = v.planOk = v.eqTOk = v.eqBOk = v.genOk = 1;
       if (cur === 3 && v.phB6 == null) { v.phA = 8.5; v.phB0 = 1; v.phB6 = 5.5; v.nC = 4; v.src = "sim"; }
-      if (cur === 5) { W().done = [0, 1, 2, 3, 4, 5]; }
+      if (cur === 5) { W().done = [0, 1, 2, 3, 4, 5]; v.dom = DOM.length; }
     }
   };
 
