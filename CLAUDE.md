@@ -25,6 +25,12 @@ Git-Historie bis zum Umzug bleibt hier in diesem Repo.
   Stundenverlauf je Einheit (`.verlauf`) und OHNE Links auf Lernpfade (Lernpfade bleiben als Dateien
   bestehen). Selbsteinschätzung: Schlüssel = Index + Textanfang der Kompetenz → Kompetenztexte und
   Reihenfolge nicht ändern; neue Kompetenzen mit `data-sa-key` (zählen nicht im Index).
+  Seit 2026-12-09 ganz oben Abschnitt „Der Kurs auf einen Blick“: Feld A 16:9-Verlaufsbühne (1600×900, skaliert,
+  Vollbild) + Kompetenzliste, Feld B LK/GK-Färbung (auch auf allen .competency), Feld C Experimente mit echten Stoffen.
+  Daten im JSON `<script id="kursverlauf-daten">` (Sitzungen 00–27 mit Status done/next/plan, Ziel „Ich …“, Experimente,
+  LK-Vertiefung; `spaeter.lk_qa` = data-qa-Präfixe der nur-LK-Kompetenzen nach Vergleich SchiC LK/GK). Keine Datumsangaben
+  in Feld A. Neuer Sitzungsstand: nur `"s"` im JSON umstellen. Q2–Q4 werden aus den Semesterabschnitten gelesen.
+  Direktlinks: #verlauf, #kompetenzen, #experimente, ?lk. Das JSON ist auch Quelle für die Q1-Rückmeldung der Notenzentrale.
 - SEK-II/Leistungskurs/Q1/ — Lernpfade lernpfad-q1-01, 02, 04…09 (nicht mehr verlinkt).
   Lernpfad 03 Organik samt organik-build am 2026-10-03 entfernt (nicht mehr benötigt, in der Git-Historie).
 - SEK-II/Leistungskurs/Q1/q1-NN-vertiefung-*.html + q1-vertiefung-und-hilfen.html (Übersicht) — Web-Fassungen

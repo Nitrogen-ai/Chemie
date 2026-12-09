@@ -948,9 +948,165 @@
   }
 
   .qa-a::before { content: 'A · '; color: var(--teal); font-weight: 600; }
+
+  /* ===== KURSÜBERSICHT AUF EINEN BLICK (Felder A, B, C) ===== */
+  .ueberblick { padding: 3.2rem 6vw 2.6rem; background: var(--paper-warm); border-bottom: 1px solid rgba(10,22,18,0.12); position: relative; z-index: 3; }
+  .ub-kopf { max-width: 1400px; margin: 0 auto 1.6rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .ub-kopf h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.1; }
+  .ub-kopf h2 em { font-style: italic; color: var(--accent); }
+  .ub-kopf p { font-size: 0.95rem; max-width: 62ch; opacity: 0.8; }
+  .ub-felder { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 880px) { .ub-felder { grid-template-columns: 1fr; } }
+  .ub-feld { cursor: pointer; text-align: left; font-family: inherit; color: var(--ink); background: var(--paper); border: 1px solid rgba(10,22,18,0.15); padding: 1.2rem 1.3rem 1.1rem; display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.9rem; transition: all 0.3s ease; position: relative; }
+  .ub-feld:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px var(--shadow); }
+  .ub-feld[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .ub-feld .uf-buchst { grid-row: span 2; font-family: 'Fraunces', serif; font-style: italic; font-size: 2.4rem; line-height: 1; color: var(--accent); }
+  .ub-feld .uf-titel { font-family: 'Fraunces', serif; font-size: 1.2rem; line-height: 1.2; }
+  .ub-feld .uf-text { font-size: 0.82rem; opacity: 0.75; line-height: 1.4; }
+  .ub-feld .uf-schalter { position: absolute; top: 0.9rem; right: 1rem; width: 34px; height: 18px; border-radius: 9px; background: rgba(10,22,18,0.18); }
+  .ub-feld .uf-schalter::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); transition: left 0.2s ease; }
+  .ub-feld[aria-pressed="true"] .uf-schalter { background: var(--accent); }
+  .ub-feld[aria-pressed="true"] .uf-schalter::after { left: 18px; }
+
+  .ub-panel { max-width: 1400px; margin: 1.4rem auto 0; display: none; }
+  .ub-panel.offen { display: block; animation: slideIn 0.5s cubic-bezier(0.2,0.8,0.2,1); }
+  .ub-leiste { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.8rem; }
+  .ub-tab { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.45rem 0.9rem; border: 1px solid rgba(10,22,18,0.25); background: var(--paper); cursor: pointer; color: var(--ink); }
+  .ub-tab[aria-pressed="true"] { background: var(--teal-deep); color: var(--paper); border-color: var(--teal-deep); }
+  .ub-tab.rechts { margin-left: auto; }
+
+  /* 16:9-Bühne: feste Zeichenfläche 1600 × 900, per transform skaliert */
+  .buehne { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--paper); border: 1px solid rgba(10,22,18,0.18); box-shadow: 0 10px 30px var(--shadow); overflow: hidden; }
+  .buehne:fullscreen { background: var(--paper); border: none; }
+  .flaeche { position: absolute; top: 0; left: 0; width: 1600px; height: 900px; transform-origin: 0 0; padding: 22px 26px 18px; display: flex; flex-direction: column; font-family: 'Inter Tight', sans-serif; }
+  .fl-kopf { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 10px; }
+  .fl-kopf .fl-titel { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+  .fl-kopf .fl-titel em { color: var(--accent); font-style: italic; }
+  .fl-legende { display: flex; gap: 14px; font-size: 12.5px; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: 1000px; }
+  .fl-legende span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .lg-punkt { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 2px solid var(--gold); }
+  .lg-punkt.done { background: var(--gold); }
+  .lg-punkt.next { background: var(--accent); border-color: var(--accent); }
+  .lg-farbe { width: 14px; height: 11px; display: inline-block; }
+  .fl-legende .nur-niveau { display: none; }
+  .niveau-an .fl-legende .nur-niveau { display: inline-flex; }
+
+  .fl-koerper { flex: 1; display: grid; grid-template-columns: 935px 1fr; gap: 18px; min-height: 0; }
+  .fl-q { display: flex; flex-direction: column; min-height: 0; }
+  .fl-q-kopf { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .fl-q1-spalten { flex: 1; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 5px 10px; min-height: 0; }
+  .fl-rest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; min-height: 0; }
+  .fl-rest .fl-q-inhalt { display: flex; flex-direction: column; gap: 5px; }
+
+  .kachel { width: 305px; height: 46px; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 0 8px; padding: 0 8px 0 0; background: #fffdf8; border: 1px solid rgba(10,22,18,0.14); border-left: 4px solid var(--gold); position: relative; transition: background 0.3s, border-color 0.3s, opacity 0.3s; }
+  .kachel .k-nr { font-family: 'Fraunces', serif; font-size: 21px; text-align: center; color: var(--teal-deep); }
+  .kachel .k-text { min-width: 0; line-height: 1.18; }
+  .kachel .k-titel { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kachel .k-unter { font-size: 11.2px; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kachel .k-icons { font-size: 16px; letter-spacing: 1px; white-space: nowrap; }
+  .kachel.plan { background: transparent; border-style: dashed; border-left-style: solid; border-left-color: rgba(10,22,18,0.25); }
+  .kachel.plan .k-nr { opacity: 0.55; }
+  .kachel.next { border: 2px solid var(--accent); border-left-width: 5px; box-shadow: 0 0 0 3px rgba(217,79,30,0.15); }
+  .kachel.next::after { content: 'nächste Sitzung'; position: absolute; top: -8px; right: 8px; background: var(--accent); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; padding: 1px 6px; text-transform: uppercase; }
+  .kachel.zwischen { height: 26px; grid-template-columns: 34px 1fr; background: rgba(10,22,18,0.05); border: none; border-left: 4px solid var(--accent-deep); }
+  .kachel.zwischen .k-nr { font-size: 13px; color: var(--accent-deep); }
+  .kachel.zwischen .k-titel { font-size: 12px; font-weight: 600; color: var(--accent-deep); }
+  .einheit-kopf { width: 305px; height: 30px; display: flex; align-items: center; gap: 8px; background: var(--ink); color: var(--paper); padding: 0 10px; font-size: 13px; }
+  .einheit-kopf b { font-family: 'Fraunces', serif; font-style: italic; color: var(--gold); font-size: 17px; font-weight: 400; }
+  .einheit-kopf span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .plan-gruppe { background: transparent; border: 1px dashed rgba(10,22,18,0.25); border-left: 4px solid rgba(10,22,18,0.25); padding: 4px 7px; font-size: 11.6px; line-height: 1.22; display: flex; justify-content: space-between; gap: 6px; transition: background 0.3s, border-color 0.3s, opacity 0.3s; }
+  .plan-gruppe .k-icons { font-size: 13px; }
+  .plan-einheit { background: rgba(10,22,18,0.82); color: var(--paper); font-size: 12px; padding: 4px 8px; line-height: 1.2; }
+  .plan-einheit b { color: var(--gold); font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; }
+  .fl-fuss { margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.55; display: flex; justify-content: space-between; }
+
+  /* Feld B: LK-Vertiefung und gemeinsame GK-Inhalte farbig */
+  .niveau-an .kachel[data-n="gk"], .niveau-an .plan-gruppe[data-n="gk"] { background: #e3efe9; border-left-color: #1e5d52; }
+  .niveau-an .kachel[data-n="lk"], .niveau-an .plan-gruppe[data-n="lk"] { background: #fbe1d3; border-left-color: #d94f1e; }
+  .niveau-an .plan-gruppe[data-n="mix"] { background: linear-gradient(90deg, #e3efe9 0 50%, #fbe1d3 50% 100%); border-left-color: #a83610; }
+  .niveau-an .kachel[data-lk]:not([data-n="lk"]) { background: linear-gradient(90deg, #e3efe9 0 62%, #fbe1d3 62% 100%); }
+  .niveau-an .competency[data-n="lk"] { box-shadow: inset 4px 0 0 #d94f1e; background: rgba(217,79,30,0.06); padding-left: 0.8rem; }
+  .niveau-an .competency[data-n="gk"] { box-shadow: inset 4px 0 0 #1e5d52; background: rgba(30,93,82,0.05); padding-left: 0.8rem; }
+  .niveau-marke { display: none; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; padding: 0.1rem 0.4rem; margin-right: 0.4rem; vertical-align: 0.15em; color: #fff; text-transform: uppercase; }
+  .niveau-an .niveau-marke { display: inline-block; }
+  .niveau-marke.lk { background: #d94f1e; }
+  .niveau-marke.gk { background: #1e5d52; }
+
+  /* Feld C: Experimente hervorheben */
+  .exp-an .kachel:not([data-real]), .exp-an .plan-gruppe:not([data-real]) { opacity: 0.32; }
+  .exp-an .kachel[data-real] { box-shadow: 0 0 0 2px #2a4a7f; }
+
+  /* Kompetenzliste */
+  .kompetenzliste { background: var(--paper); border: 1px solid rgba(10,22,18,0.18); padding: 1.6rem 1.8rem; columns: 2 460px; column-gap: 2.4rem; }
+  .kompetenzliste h3 { font-family: 'Fraunces', serif; font-weight: 400; font-style: italic; color: var(--accent-deep); font-size: 1.15rem; margin: 0.4rem 0 0.5rem; break-after: avoid; }
+  .kompetenzliste h3:first-child { margin-top: 0; }
+  .kl-eintrag { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.5rem; padding: 0.42rem 0.4rem; border-bottom: 1px dotted rgba(10,22,18,0.18); break-inside: avoid; font-size: 0.92rem; line-height: 1.45; }
+  .kl-eintrag .kl-nr { font-family: 'Fraunces', serif; color: var(--teal-deep); font-size: 1.05rem; }
+  .kl-eintrag.plan { opacity: 0.72; }
+  .kl-eintrag .kl-icons { white-space: nowrap; }
+  .niveau-an .kl-eintrag[data-n="lk"] { background: rgba(217,79,30,0.08); box-shadow: inset 3px 0 0 #d94f1e; }
+  .niveau-an .kl-eintrag[data-n="gk"] { background: rgba(30,93,82,0.06); box-shadow: inset 3px 0 0 #1e5d52; }
+  .kl-lk { display: none; font-size: 0.8rem; color: #a83610; font-style: italic; }
+  .niveau-an .kl-lk { display: block; }
+
+  /* Experimenttabelle */
+  .exp-tabelle { background: var(--paper); border: 1px solid rgba(10,22,18,0.18); padding: 1.4rem 1.6rem; }
+  .exp-tabelle table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .exp-tabelle th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; padding: 0.3rem 0.5rem; border-bottom: 2px solid var(--ink); }
+  .exp-tabelle td { padding: 0.45rem 0.5rem; border-bottom: 1px dotted rgba(10,22,18,0.2); vertical-align: top; }
+  .exp-tabelle td.et-nr { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--teal-deep); white-space: nowrap; }
+  .exp-tabelle tr.plan td { opacity: 0.7; }
+  .exp-tabelle .et-zaehler { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 1rem; font-size: 0.9rem; }
+  .exp-tabelle .et-zaehler b { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 400; color: var(--accent); margin-right: 0.3rem; }
+  .ub-hinweis { margin-top: 0.7rem; font-size: 0.8rem; opacity: 0.65; }
 </style>
 </head>
 <body>
+
+<!-- ============= KURSÜBERSICHT AUF EINEN BLICK (Felder A, B, C) =============
+     Daten: <script id="kursverlauf-daten"> unten (JSON). Auch Quelle für die
+     Notenzentrale (Q1-Rückmeldung). Sitzungsstand dort über "s": done | next | plan. -->
+<section class="ueberblick" id="ueberblick">
+  <div class="ub-kopf">
+    <h2>Der Kurs <em>auf einen Blick</em></h2>
+    <p>Was haben wir schon gemacht, was kommt noch, wie anspruchsvoll ist es? Die drei Felder zeigen den Leistungskurs vollständig: jede Sitzung, jedes Lernziel, jedes Experiment mit echten Stoffen.</p>
+  </div>
+  <div class="ub-felder">
+    <button class="ub-feld" type="button" id="feldA" aria-pressed="false" aria-controls="panelA">
+      <span class="uf-buchst">A</span>
+      <span class="uf-titel">Unterrichtsverlauf Q1–Q4</span>
+      <span class="uf-text">Alle durchgeführten und anstehenden Sitzungen auf einer 16:9-Seite, umschaltbar auf die Kompetenzen „Ich …“ in ihrer Reihenfolge.</span>
+    </button>
+    <button class="ub-feld" type="button" id="feldB" aria-pressed="false">
+      <span class="uf-schalter" aria-hidden="true"></span>
+      <span class="uf-buchst">B</span>
+      <span class="uf-titel">Leistungskurs oder Grundkurs?</span>
+      <span class="uf-text"><span style="color:#d94f1e;font-weight:600">Orange</span>: nur im Leistungskurs vertieft. <span style="color:#1e5d52;font-weight:600">Grün</span>: kommt auch im Grundkurs vor. Wirkt auf alle Übersichten dieser Seite.</span>
+    </button>
+    <button class="ub-feld" type="button" id="feldC" aria-pressed="false" aria-controls="panelC">
+      <span class="uf-buchst">C</span>
+      <span class="uf-titel">Experimente mit echten Stoffen</span>
+      <span class="uf-text">Laborversuche, 3D-Drucker-Einstiege und Verkostungen: in welcher Sitzung welche Teilchenphänomene an realen Stoffen sichtbar wurden.</span>
+    </button>
+  </div>
+
+  <div class="ub-panel" id="panelA">
+    <div class="ub-leiste">
+      <button class="ub-tab" type="button" data-ansicht="buehne" aria-pressed="true">Verlauf (16:9)</button>
+      <button class="ub-tab" type="button" data-ansicht="kompetenzen" aria-pressed="false">Kompetenzen „Ich …“</button>
+      <button class="ub-tab rechts" type="button" id="vollbild">Vollbild ⤢</button>
+    </div>
+    <div class="buehne" id="buehne"><div class="flaeche" id="flaeche"></div></div>
+    <div class="kompetenzliste" id="kompetenzliste" hidden></div>
+    <p class="ub-hinweis">Symbole: 🧪 Experiment im Labor · 🖨️ 3D-Druck · 😋 Verkostung oder Geschmacksprobe · 🧩 Modell ohne Stoffe · 💻 Simulation. Gestrichelt = noch geplant. Q2–Q4 sind nach Schulinternem Curriculum geplant und werden Sitzung für Sitzung ergänzt.</p>
+  </div>
+
+  <div class="ub-panel" id="panelC">
+    <div class="exp-tabelle" id="exptabelle"></div>
+  </div>
+</section>
+
 
 <!-- ============= HERO ============= -->
 <section class="hero">
@@ -1271,11 +1427,15 @@
           <li class="done"><span class="v-week">SJW 5 · ab 24.09.</span><span>04 Ordnungsprinzipien der Aminosäuren (Chiralität, FISCHER-Projektion)</span></li>
           <li class="done"><span class="v-week">SJW 6 · 28.09.–02.10.</span><span>Kurztest Aminosäuren · 05 Zwischenmolekulare Wechselwirkungen am Beispiel von Glycin (Löslichkeitsexperiment, Versuchsprotokoll)</span></li>
           <li class="done"><span class="v-week">SJW 6 – 7</span><span>Zwei Klausurvorbereitungssitzungen: Dipole, Salze und Hydratation, 1. Übungsklausur „Kohlenstoff“</span></li>
-          <li class="klausur next"><span class="v-week">SJW 7 · Mi 07.10.2026</span><span>1. Klausur (Atombau und chemische Bindung)</span></li>
-          <li><span class="v-week">SJW 7 – 8 · bis 16.10.</span><span>06 Nachweisreaktion von Aminosäuren: Ninhydrinreaktion · eigene Versuchsplanung (Forensik oder Umami), Protokoll im elektronischen Laborjournal</span></li>
+          <li class="klausur done"><span class="v-week">SJW 7 · Mi 07.10.2026</span><span>1. Klausur (Atombau und chemische Bindung)</span></li>
+          <li class="done"><span class="v-week">SJW 7 – 8 · bis 16.10.</span><span>06 Nachweisreaktion von Aminosäuren: Ninhydrinreaktion · eigene Versuchsplanung (Forensik oder Umami), Protokoll im elektronischen Laborjournal</span></li>
           <li class="ferien"><span class="v-week">SJW 9 – 10</span><span>Herbstferien 19.10.–31.10.2026</span></li>
-          <li><span class="v-week">SJW 11 · 02.–06.11.</span><span>Peptide und EPA-Modell<span class="v-plan">geplant</span></span></li>
-          <li><span class="v-week">SJW 12 – 13 · bis 20.11.</span><span>Strukturebenen der Proteine, Biuret-Reaktion, Denaturierung<span class="v-plan">geplant</span></span></li>
+          <li class="done"><span class="v-week">SJW 8 · 12.–16.10.</span><span>07 Bild und Spiegelbild: Chiralität und FISCHER-Projektion · 08 Die Peptidbindung</span></li>
+          <li class="done"><span class="v-week">SJW 11 · 02.–06.11.</span><span>09 EPA-Modell der Peptidbindung · 10 Haar, Wolle, Seide (Sekundärstruktur)</span></li>
+          <li class="done"><span class="v-week">SJW 12 · 09.–13.11.</span><span>11 Ricotta ohne Kuh (Tertiärstruktur, Verkostung) · 12 Escape Game Akte E 920 (Disulfidbrücken) · 13 Sklero- und Sphäroproteine</span></li>
+          <li class="done"><span class="v-week">SJW 13 · 16.–20.11.</span><span>14 Biuret- und Xanthoproteinreaktion · 15 Denaturierung · 16 Proteinshakes und Garmethoden</span></li>
+          <li class="done"><span class="v-week">SJW 14 · 23.–25.11.</span><span>17 Übungsklausur Proteine · Klausurvorbereitung</span></li>
+          <li class="klausur done"><span class="v-week">SJW 14 · Fr 27.11.2026</span><span>2. Klausur (Proteine)</span></li>
         </ol>
       </div>
 
@@ -1372,9 +1532,20 @@
     <div class="unit-header">
       <div class="unit-num">03</div>
       <div class="unit-title">Kunststoffe — <em>problematische Alleskönner</em></div>
-      <div class="unit-weeks">4 Wochen<br>SJW 14 – 17<br>(verschoben, geplant)</div>
+      <div class="unit-weeks">4 Wochen<br>SJW 15 – 18</div>
     </div>
     <div class="unit-body">
+
+      <div class="verlauf">
+        <div class="comp-group-label">Stundenverlauf</div>
+        <ol>
+          <li class="done"><span class="v-week">SJW 15 · 30.11.–04.12.</span><span>18 Kugeln aus der Düse (3D-Druck, Kunststoffklassen) · 19 Fehldruck in die Biotonne? · 20 Schneeflocken aus Licht (Harzdruck, PMMA)</span></li>
+          <li class="done"><span class="v-week">SJW 16 · 07.–09.12.</span><span>21 Ein leeres Orbital (elektrophile Addition) · 22 Drei Monomere, ein Filament (Copolymere, ABS)</span></li>
+          <li class="next"><span class="v-week">SJW 16 · Fr 11.12.</span><span>23 Der molekulare Klettverschluss (nucleophile Substitution)</span></li>
+          <li><span class="v-week">SJW 17 · 14.–18.12.</span><span>24 Seide aus Kohle, Wasser und Luft (Polykondensation) · 25 Flasche zu Flasche (PET-Recycling) · 26 Eine Kreditkarte pro Woche? (Mikroplastik)<span class="v-plan">geplant</span></span></li>
+          <li><span class="v-week">SJW 18 · Mo 21.12.</span><span>27 PLA gegen PET: Debatte und Abschluss Q1<span class="v-plan">geplant</span></span></li>
+        </ol>
+      </div>
 
       <div class="comp-group">
         <div class="comp-group-label">Bau, Eigenschaften, Einteilung</div>
@@ -1441,8 +1612,8 @@
 
   <div class="holiday-note">
     <strong>Unterrichts­pausen in Q1:</strong> Herbst­ferien 19.10. – 31.10.2026 · Weihnachts­ferien ab 23.12.2026<br>
-    <strong>Leistungs­nachweise:</strong> Kurztests Atombau (SJW 3), Stoffklassen (SJW 5), Aminosäuren (SJW 6) · 1. Klausur am 07.10.2026 · Versuchs­protokolle Glycin (SJW 6) und Ninhydrin (SJW 8)<br>
-    <strong>Stand:</strong> 03.10.2026 · ab SJW 6 gegenüber der Jahresplanung verschoben (Klausur­vorbereitung, Ninhydrin-Projekt); Einheit 03 von 6 auf 4 Wochen verdichtet
+    <strong>Leistungs­nachweise:</strong> Kurztests Atombau (SJW 3), Stoffklassen (SJW 5), Aminosäuren (SJW 6) · 1. Klausur am 07.10.2026 · 2. Klausur am 27.11.2026 · Versuchs­protokolle Glycin (SJW 6) und Ninhydrin (SJW 8)<br>
+    <strong>Stand:</strong> 09.12.2026 · ab SJW 6 gegenüber der Jahresplanung verschoben (Klausur­vorbereitung, Ninhydrin-Projekt); Einheit 03 von 6 auf 4 Wochen verdichtet
   </div>
 </section>
 
@@ -1979,6 +2150,588 @@
   </div>
 </footer>
 
+<script type="application/json" id="kursverlauf-daten">
+{
+ "stand": "Sitzung 23 ist die nächste Sitzung",
+ "legende": {
+  "labor": "Experiment im Labor (Schüler- oder Lehrkraftversuch)",
+  "druck3d": "3D-Druck als Einstieg oder Produkt",
+  "kost": "Verkostung oder Geschmacksprobe",
+  "modell": "Real- oder Papiermodell (ohne Stoffe)",
+  "sim": "Simulation statt Versuch"
+ },
+ "einheiten": [
+  {
+   "id": "q1u1",
+   "q": "Q1",
+   "nr": "01",
+   "titel": "Grundlegende Wiederholung",
+   "unter": "Atombau, Bindung, organische Chemie"
+  },
+  {
+   "id": "q1u2",
+   "q": "Q1",
+   "nr": "02",
+   "titel": "Proteine",
+   "unter": "Bausteine des Lebens"
+  },
+  {
+   "id": "q1u3",
+   "q": "Q1",
+   "nr": "03",
+   "titel": "Kunststoffe",
+   "unter": "problematische Alleskönner"
+  }
+ ],
+ "sitzungen": [
+  {
+   "nr": "00",
+   "e": "q1u1",
+   "s": "done",
+   "n": "lk",
+   "titel": "Bubble Tea",
+   "thema": "Olympiadenexperiment: Alginat geliert mit Calcium (Zusatz, kein SchiC-Inhalt)",
+   "ziel": "Ich erkläre die Gelierung von Alginat mit Calcium-Ionen und wiederhole dabei Summen- und Skelettformeln.",
+   "exp": [
+    [
+     "labor",
+     "Alginatperlen in Calciumlösung (Olympiadenexperiment)"
+    ]
+   ]
+  },
+  {
+   "nr": "01",
+   "e": "q1u1",
+   "s": "done",
+   "n": "lk",
+   "titel": "Atombau",
+   "thema": "Photonen, Spektren, Orbitalmodell und Quantenzahlen",
+   "ziel": "Ich grenze Atommodelle (Rutherford, Bohr, Sommerfeld, Orbitalmodell) gegeneinander ab, leite Quantenzahlen und Elektronenkonfigurationen her und deute damit Spektren.",
+   "exp": [
+    [
+     "labor",
+     "Photonenemission verschiedener Lichtquellen, Spektrometrie extrahierter Farbstoffe"
+    ]
+   ]
+  },
+  {
+   "typ": "test",
+   "e": "q1u1",
+   "s": "done",
+   "titel": "Kurztest Atombau"
+  },
+  {
+   "nr": "02",
+   "e": "q1u1",
+   "s": "done",
+   "n": "gk",
+   "lk": "MO-Theorie, Hybridisierung, Mesomerie, Teilchen im Kasten",
+   "titel": "Chemische Bindung",
+   "thema": "Hybridisierung, Mesomerie der Polyene, Farbigkeit der Carotinoide",
+   "ziel": "Ich nutze differenzierte Bindungsmodelle (Lewis, EPA, Hybridisierung, mesomere Grenzformeln, Metall- und Ionenbindung), um Stoffeigenschaften zu deuten und vorauszusagen.",
+   "exp": [
+    [
+     "modell",
+     "Gruppenpuzzle Chromophor mit Molekülmodellen"
+    ]
+   ]
+  },
+  {
+   "typ": "test",
+   "e": "q1u1",
+   "s": "done",
+   "titel": "Kurztest Chemische Bindung"
+  },
+  {
+   "nr": "03",
+   "e": "q1u1",
+   "s": "done",
+   "n": "gk",
+   "titel": "Stoffklassen",
+   "thema": "Struktur und Eigenschaften der organischen Stoffklassen",
+   "ziel": "Ich erstelle eine Übersicht der Stoffklassen der organischen Chemie mit Strukturmerkmalen, funktionellen Gruppen und zwischenmolekularen Kräften und erkläre den Zusammenhang zu Eigenschaften.",
+   "exp": [
+    [
+     "labor",
+     "Stoffklassenexperimente zu Struktur und Eigenschaften"
+    ]
+   ]
+  },
+  {
+   "typ": "test",
+   "e": "q1u1",
+   "s": "done",
+   "titel": "Kurztest Stoffklassen"
+  },
+  {
+   "nr": "04",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Ordnung bei Aminosäuren",
+   "thema": "Bau und Ordnungsprinzipien der Aminosäuren",
+   "ziel": "Ich beschreibe und begründe Ordnungsprinzipien für Aminosäuren und wende sie an.",
+   "exp": []
+  },
+  {
+   "nr": "05",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Glycin löst sich",
+   "thema": "Zwitterionen und Löslichkeit, erstes Versuchsprotokoll",
+   "ziel": "Ich leite Voraussagen über die Eigenschaften von Aminosäuren auf Basis ihrer zwitterionischen Struktur begründet ab.",
+   "exp": [
+    [
+     "labor",
+     "Löslichkeitsexperiment mit Glycin, erstes Versuchsprotokoll"
+    ]
+   ]
+  },
+  {
+   "typ": "pruefung",
+   "e": "q1u2",
+   "s": "done",
+   "titel": "1. Klausur",
+   "thema": "Atombau und chemische Bindung, davor zwei Vorbereitungssitzungen"
+  },
+  {
+   "nr": "06",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "lk": "Farbprodukt als Imin mit vergrößertem π-System",
+   "titel": "Ninhydrin",
+   "thema": "Nachweisreaktion mit eigener Versuchsplanung (Forensik oder Umami)",
+   "ziel": "Ich plane ein Experiment hypothesengeleitet mit Blindprobe und Positivkontrolle, führe die Ninhydrinreaktion sicher durch und erkläre die Farbe von Ruhemanns Purpur.",
+   "exp": [
+    [
+     "labor",
+     "Ninhydrinreaktion nach eigener Versuchsplanung (Fingerabdrücke, Glutamat)"
+    ]
+   ]
+  },
+  {
+   "nr": "07",
+   "e": "q1u2",
+   "s": "done",
+   "n": "lk",
+   "titel": "Bild und Spiegelbild",
+   "thema": "Chiralität und FISCHER-Projektion",
+   "ziel": "Ich erkenne asymmetrisch substituierte Kohlenstoff-Atome und formuliere FISCHER-Projektionsformeln für D- und L-Aminosäuren.",
+   "exp": [
+    [
+     "modell",
+     "Stationen mit Spiegel und Molekülbaukasten"
+    ]
+   ]
+  },
+  {
+   "nr": "08",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Wasser raus, Wasser rein",
+   "thema": "Die Peptidbindung: Kondensation und Hydrolyse",
+   "ziel": "Ich bestimme den Reaktionstyp bei Bildung und Spaltung von Peptiden (Kondensation und Hydrolyse).",
+   "exp": []
+  },
+  {
+   "nr": "09",
+   "e": "q1u2",
+   "s": "done",
+   "n": "lk",
+   "titel": "Steife Plättchen, bewegliche Gelenke",
+   "thema": "EPA-Modell: planare Peptidbindung, tetraedrisches α-C-Atom",
+   "ziel": "Ich wende das EPA-Modell an, um die planare Peptidbindung und die tetraedrische Struktur am α-Kohlenstoff-Atom zu erklären.",
+   "exp": [
+    [
+     "modell",
+     "Papiermodell der Peptidkette"
+    ]
+   ]
+  },
+  {
+   "nr": "10",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Dehnbar oder reißfest?",
+   "thema": "α-Helix und β-Faltblatt in Haar, Wolle, Seide",
+   "ziel": "Ich erkläre α-Helix und β-Faltblatt als Folge von Wasserstoffbrücken zwischen Peptidgruppen und leite daraus Eigenschaften von Haar, Wolle, Seide und Spinnenfaden ab.",
+   "exp": []
+  },
+  {
+   "nr": "11",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Ricotta ohne Kuh",
+   "thema": "Tertiär- und Quartärstruktur, Denaturierung durch Hitze und Säure",
+   "ziel": "Ich erkläre Tertiär- und Quartärstruktur als Folge von Wechselwirkungen zwischen Seitenketten, einschließlich Ionen-Dipol-Wechselwirkungen, und unterscheide Denaturierung und Koagulation am Beispiel von Hitze und Säure.",
+   "exp": [
+    [
+     "labor",
+     "Sojadrink mit Hitze und Säure zum Gerinnen bringen"
+    ],
+    [
+     "kost",
+     "Verkostung pflanzlicher Ricotta"
+    ]
+   ]
+  },
+  {
+   "nr": "12",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Escape Game Akte E 920",
+   "thema": "Disulfidbrücken und Mehlbehandlungsmittel",
+   "ziel": "Ich erkläre mit Realmodellen, wie Disulfidbrücken die Struktur von Proteinen stabilisieren, und beurteile den Einsatz von Mehlbehandlungsmitteln.",
+   "exp": [
+    [
+     "modell",
+     "Realmodelle aus Papierstreifen und Gummibändern, digitales Laborterminal"
+    ]
+   ]
+  },
+  {
+   "nr": "13",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Faser oder Knäuel?",
+   "thema": "Sklero- und Sphäroproteine, glutenfreies Brot",
+   "ziel": "Ich unterscheide Sklero- und Sphäroproteine nach Form, Löslichkeit und Funktion und erkläre mit Grafiken, wie die Aminosäuresequenz über Wechselwirkungen die Funktion eines Proteins bestimmt.",
+   "exp": [
+    [
+     "labor",
+     "Gelatine und gestocktes Eiklar im 60-°C-Bad"
+    ]
+   ]
+  },
+  {
+   "nr": "14",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Violett heißt Peptid?",
+   "thema": "Proteinnachweis: Biuret- und Xanthoproteinreaktion",
+   "ziel": "Ich führe die Biuret-Reaktion mit Blind- und Positivprobe durch, weise damit Proteine in Lebensmitteln nach und beurteile ein Proteinpulver.",
+   "exp": [
+    [
+     "labor",
+     "Biuret-Reaktion an Milch, Eiklar, Proteinpulvern, glutenfreiem Brot; Xanthoproteinreaktion"
+    ]
+   ]
+  },
+  {
+   "nr": "15",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Weiße Flocken",
+   "thema": "Denaturierung durch Hitze, Schwermetalle, Säure, Base, Ethanol",
+   "ziel": "Ich entwickle aus Alltagssituationen überprüfbare Fragestellungen zur Denaturierung, untersuche sie mit Kontrollansätzen und erkläre, welche Wechselwirkungen ein Auslöser aufhebt.",
+   "exp": [
+    [
+     "labor",
+     "Denaturierungsstationen mit Eiklar; Eischnee ohne Ei aus Bohnenwasser"
+    ]
+   ]
+  },
+  {
+   "nr": "16",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Shake oder Steak?",
+   "thema": "Quellen zu Proteinshakes prüfen, Garmethoden begründen",
+   "ziel": "Ich beurteile Werbe- und Fachquellen zu Proteinshakes nach fachlicher Richtigkeit und entscheide mit Denaturierungstemperaturen begründet über Garmethoden.",
+   "exp": []
+  },
+  {
+   "nr": "17",
+   "e": "q1u2",
+   "s": "done",
+   "n": "gk",
+   "titel": "Übungsklausur Proteine",
+   "thema": "Klausurvorbereitung mit Selbstkorrektur",
+   "ziel": "Ich wende die Kompetenzen der Einheit Proteine in einer Übungsklausur an und schätze meinen Stand mit dem Kompetenzraster ein.",
+   "exp": []
+  },
+  {
+   "typ": "pruefung",
+   "e": "q1u2",
+   "s": "done",
+   "titel": "2. Klausur",
+   "thema": "Proteine"
+  },
+  {
+   "nr": "18",
+   "e": "q1u3",
+   "s": "done",
+   "n": "gk",
+   "titel": "Kugeln aus der Düse",
+   "thema": "Thermoplaste, Duroplaste, Elastomere",
+   "ziel": "Ich ordne Kunststoffe den Kunststoffklassen zu und erkläre ihr Verhalten beim Erwärmen und unter Belastung mit Teilchenskizzen über den Vernetzungsgrad.",
+   "exp": [
+    [
+     "druck3d",
+     "Christbaumkugeln aus PLA im Filamentdrucker"
+    ],
+    [
+     "labor",
+     "TPU, PU-Schwamm und Leiterplatte erwärmen und dehnen"
+    ]
+   ]
+  },
+  {
+   "nr": "19",
+   "e": "q1u3",
+   "s": "done",
+   "n": "lk",
+   "titel": "Fehldruck in die Biotonne?",
+   "thema": "Einteilung nach Rohstoffquelle und Abbaubarkeit",
+   "ziel": "Ich teile Kunststoffe nach Rohstoffquelle und biologischer Abbaubarkeit ein, erkläre die Abbaubarkeit mit der Struktur der Ketten und beurteile, ob PLA-Abfall in die Biotonne gehört.",
+   "exp": [
+    [
+     "labor",
+     "Tütenprobe: Dichte, Löslichkeit, Iod-Stärke-Test, Brennprobe"
+    ],
+    [
+     "druck3d",
+     "Neudruck der Kugeln mit Brim"
+    ]
+   ]
+  },
+  {
+   "nr": "20",
+   "e": "q1u3",
+   "s": "done",
+   "n": "lk",
+   "titel": "Schneeflocken aus Licht",
+   "thema": "Radikalische Polymerisation, PMMA",
+   "ziel": "Ich erkläre, wie ein Harzdrucker mit Licht druckt, formuliere Repetiereinheiten und stelle den Mechanismus der radikalischen Polymerisation mit Lewis-Formeln dar.",
+   "exp": [
+    [
+     "druck3d",
+     "Schneeflockenkugeln aus dem Harzdrucker"
+    ],
+    [
+     "labor",
+     "PMMA (Plexiglas) aus dem Monomer herstellen"
+    ]
+   ]
+  },
+  {
+   "nr": "21",
+   "e": "q1u3",
+   "s": "done",
+   "n": "gk",
+   "lk": "Carbokationen im Orbitalmodell, Hyperkonjugation",
+   "titel": "Ein leeres Orbital",
+   "thema": "Vinylchlorid aus Ethin: elektrophile Addition",
+   "ziel": "Ich stelle den Mechanismus der elektrophilen Addition von Chlorwasserstoff an Ethin mit Lewis-Formeln und Elektronenpaar-Pfeilen dar und unterscheide Addition und Substitution.",
+   "exp": [
+    [
+     "labor",
+     "Ethin aus Calciumcarbid entfärbt Bromwasser"
+    ]
+   ]
+  },
+  {
+   "nr": "22",
+   "e": "q1u3",
+   "s": "done",
+   "n": "lk",
+   "titel": "Drei Monomere, ein Filament",
+   "thema": "Copolymere und Vernetzung am Beispiel ABS",
+   "ziel": "Ich erkläre, wie verschiedene Monomere in Copolymeren und Vernetzung die Eigenschaften von Kunststoffen bestimmen, und stelle Gesamtgleichungen mit stöchiometrischen Verhältnissen auf.",
+   "exp": [
+    [
+     "labor",
+     "ABS und PLA im Vergleich: Biegen, heißes Wasser, Aceton"
+    ],
+    [
+     "druck3d",
+     "Klemmbausteine aus ABS"
+    ]
+   ]
+  },
+  {
+   "nr": "23",
+   "e": "q1u3",
+   "s": "next",
+   "n": "lk",
+   "titel": "Der molekulare Klettverschluss",
+   "thema": "Nucleophile Substitution: Alkohole aus Halogenalkanen",
+   "ziel": "Ich stelle den Mechanismus der nucleophilen Substitution (SN1, SN2) mit Strukturformeln dar und überführe Formeldarstellungen und Mechanismus-Texte ineinander.",
+   "exp": [
+    [
+     "sim",
+     "Versuchssimulation: Halogenalkane mit Lauge und Silbernitrat"
+    ]
+   ]
+  },
+  {
+   "nr": "24",
+   "e": "q1u3",
+   "s": "plan",
+   "n": "gk",
+   "lk": "Polyamide (Nylon) zusätzlich zu Polyestern",
+   "titel": "Seide aus Kohle, Wasser und Luft",
+   "thema": "Polyester und Polyamide durch Polykondensation",
+   "ziel": "Ich formuliere Gesamtgleichungen und Repetiereinheiten von Polyamiden und Polyestern und erkläre, warum Nylon die Seide ersetzen konnte.",
+   "exp": [
+    [
+     "labor",
+     "Nylonseiltrick; Polyester aus Citronensäure und Ethandiol"
+    ]
+   ]
+  },
+  {
+   "nr": "25",
+   "e": "q1u3",
+   "s": "plan",
+   "n": "gk",
+   "lk": "Stoffkreislauf eines rohstofflich recycelbaren Kunststoffs",
+   "titel": "Flasche zu Flasche",
+   "thema": "Verarbeitung und Recycling von PET",
+   "ziel": "Ich beschreibe die Verarbeitung von Thermoplasten, vergleiche Recyclingwege und stelle den Stoffkreislauf von PET von der Herstellung bis zur Wiederverwertung dar.",
+   "exp": [
+    [
+     "labor",
+     "PET-Streifen schrumpfen im heißen Wasser; PET wird alkalisch gespalten"
+    ]
+   ]
+  },
+  {
+   "nr": "26",
+   "e": "q1u3",
+   "s": "plan",
+   "n": "gk",
+   "titel": "Eine Kreditkarte pro Woche?",
+   "thema": "Mikroplastik und Plastikmüll recherchieren",
+   "ziel": "Ich recherchiere zur Umweltproblematik durch Kunststoffe zielgerichtet, prüfe Quellen mit Kriterien und erkläre, warum Kunststoffe zerfallen, aber kaum verschwinden.",
+   "exp": []
+  },
+  {
+   "nr": "27",
+   "e": "q1u3",
+   "s": "plan",
+   "n": "gk",
+   "titel": "PLA gegen PET",
+   "thema": "Debatte: Ist biobasiert besser als erdölbasiert?",
+   "ziel": "Ich bewerte, ob PLA nachhaltiger ist als PET, aus ökologischer, ökonomischer und sozialer Perspektive und vertrete, reflektiere und korrigiere meinen Standpunkt in einer Debatte.",
+   "exp": []
+  }
+ ],
+ "spaeter": {
+  "lk_qa": [
+   "q1__u01__sjw1-3__1",
+   "q1__u01__sjw1-3__2",
+   "q1__u01__sjw4__1",
+   "q1__u02__sjw6__3",
+   "q1__u02__sjw6__4",
+   "q1__u02__sjw7__2",
+   "q1__u03__sjw12__2",
+   "q1__u03__sjw13-16__3",
+   "q1__u03__sjw13-16__4",
+   "q1__u03__sjw13-16__6",
+   "q1__u03__sjw17__3",
+   "q2__u01__sjw22-23__3",
+   "q2__u01__sjw24-25__1",
+   "q2__u01__sjw24-25__2",
+   "q2__u02__sjw29-30__2",
+   "q2__u03__sjw35__1",
+   "q3__u01__sjw37__1",
+   "q3__u01__sjw37__2",
+   "q3__u02__",
+   "q3__u03__sjw46-48__5",
+   "q3__u03__sjw49-50__3",
+   "q4__u01__sjw6-7__",
+   "q4__u01__sjw8-9__",
+   "q4__u01__sjw11__2"
+  ],
+  "exp_gruppe": {
+   "Energie & Reaktionswärme": [
+    [
+     "labor",
+     "Kalorimetrie: Lösungs- und Verbrennungsenthalpien messen"
+    ]
+   ],
+   "Reaktions­geschwindigkeit": [
+    [
+     "labor",
+     "Zeitlichen Verlauf einer Reaktion messen"
+    ]
+   ],
+   "Katalyse": [
+    [
+     "labor",
+     "Katalysatoren im Versuch vergleichen"
+    ]
+   ],
+   "Löslichkeits­gleichgewicht": [
+    [
+     "labor",
+     "Leitfähigkeit messen (Konduktometrie)"
+    ]
+   ],
+   "Puffer, Indikatoren & Titrationen": [
+    [
+     "labor",
+     "Säure-Base-Titrationen, Indikatoren aus Pflanzenfarbstoffen"
+    ]
+   ],
+   "Licht, Farbe & Indikatoren": [
+    [
+     "labor",
+     "Farbstoffe und Indikatoren untersuchen"
+    ]
+   ],
+   "Elektronen­übertragungen": [
+    [
+     "labor",
+     "Redoxreaktionen im Reagenzglas"
+    ]
+   ],
+   "Angewandte Redoxreaktionen": [
+    [
+     "labor",
+     "Redoxtitration"
+    ]
+   ],
+   "Das Daniell-Element & galvanische Zellen": [
+    [
+     "labor",
+     "Galvanische Zellen bauen und Spannung messen"
+    ]
+   ],
+   "Konzentrations­zellen & Nernst": [
+    [
+     "labor",
+     "Konzentrationszellen messen"
+    ]
+   ],
+   "Elektrolyse": [
+    [
+     "labor",
+     "Elektrolyse quantitativ auswerten"
+    ]
+   ],
+   "Korrosion & Korrosions­schutz": [
+    [
+     "labor",
+     "Korrosion und superhydrophobe Oberflächen"
+    ]
+   ]
+  }
+ }
+}
+</script>
+
 <script>
   // === Zeitgesteuerte Freischaltung ===
   // Lehrkraft-Wrapper (chemie-lk-kursplanl.html) setzt window.LEHRERMODUS=true
@@ -2119,6 +2872,170 @@
     comp.appendChild(toggle);
     comp.appendChild(panel);
   });
+
+
+  // === Kursübersicht auf einen Blick (Felder A, B, C) ===
+  (function () {
+    const D = JSON.parse(document.getElementById('kursverlauf-daten').textContent);
+    const ICON = { labor: '🧪', druck3d: '🖨️', kost: '😋', modell: '🧩', sim: '💻' };
+    const REAL = ['labor', 'druck3d', 'kost'];
+    const norm = s => s.replace(/­/g, '').replace(/\s+/g, ' ').trim();
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const icons = exp => (exp || []).map(e => `<span title="${esc(D.legende[e[0]] + ': ' + e[1])}">${ICON[e[0]]}</span>`).join('');
+    const istReal = exp => (exp || []).some(e => REAL.includes(e[0]));
+    const einheit = id => D.einheiten.find(e => e.id === id);
+
+    // LK/GK-Zuordnung der Kompetenzen in Q1–Q4 (Vergleich SchiC LK mit SchiC GK)
+    const lkPrefixe = D.spaeter.lk_qa;
+    document.querySelectorAll('.competency[data-qa]').forEach(c => {
+      const n = lkPrefixe.some(p => c.dataset.qa.startsWith(p)) ? 'lk' : 'gk';
+      c.dataset.n = n;
+      const t = c.querySelector('.comp-text');
+      const m = document.createElement('span');
+      m.className = 'niveau-marke ' + n;
+      m.textContent = n === 'lk' ? 'nur LK' : 'GK + LK';
+      t.insertBefore(m, t.firstChild);
+    });
+
+    // Q2–Q4 aus den Semesterabschnitten dieser Seite lesen
+    const expGruppe = {};
+    Object.keys(D.spaeter.exp_gruppe).forEach(k => { expGruppe[norm(k)] = D.spaeter.exp_gruppe[k]; });
+    const spaeter = ['q2', 'q3', 'q4'].map(q => {
+      const sec = document.getElementById(q + '-content');
+      return {
+        q: q.toUpperCase(),
+        titel: norm(sec.querySelector('.sem-header-text h2').textContent),
+        einheiten: [...sec.querySelectorAll('article.unit')].map(u => ({
+          nr: norm(u.querySelector('.unit-num').textContent),
+          titel: norm(u.querySelector('.unit-title').textContent),
+          gruppen: [...u.querySelectorAll('.comp-group')].map(g => {
+            const label = norm(g.querySelector('.comp-group-label').textContent);
+            const comps = [...g.querySelectorAll('.competency')];
+            const ns = new Set(comps.map(c => c.dataset.n));
+            return {
+              label,
+              n: ns.size > 1 ? 'mix' : [...ns][0] || 'gk',
+              exp: expGruppe[label] || [],
+              comps: comps.map(c => ({ n: c.dataset.n, text: norm(c.querySelector('.comp-text').textContent.replace(/^(nur LK|GK \+ LK)/, '')) }))
+            };
+          })
+        }))
+      };
+    });
+
+    // ---- 16:9-Bühne ----
+    const fl = document.getElementById('flaeche');
+    let q1 = '', letzteE = '';
+    D.sitzungen.forEach(s => {
+      if (s.e !== letzteE) {
+        const e = einheit(s.e);
+        q1 += `<div class="einheit-kopf"><b>${e.nr}</b><span>${esc(e.titel)} · ${esc(e.unter)}</span></div>`;
+        letzteE = s.e;
+      }
+      if (s.typ) {
+        q1 += `<div class="kachel zwischen ${s.s}" title="${esc(s.titel + (s.thema ? ': ' + s.thema : ''))}"><span class="k-nr">${s.typ === 'pruefung' ? '✎' : '✓'}</span><span class="k-text"><div class="k-titel">${esc(s.titel)}${s.thema ? ' · ' + esc(s.thema) : ''}</div></span></div>`;
+        return;
+      }
+      const tip = `${s.nr} ${s.titel}: ${s.thema}` + (s.lk ? `\nLK-Vertiefung: ${s.lk}` : '') + (s.exp.length ? '\n' + s.exp.map(e => ICON[e[0]] + ' ' + e[1]).join('\n') : '');
+      q1 += `<div class="kachel ${s.s}" data-n="${s.n}"${s.lk ? ' data-lk' : ''}${istReal(s.exp) ? ' data-real' : ''} title="${esc(tip)}">
+        <span class="k-nr">${s.nr}</span>
+        <span class="k-text"><div class="k-titel">${esc(s.titel)}</div><div class="k-unter">${esc(s.thema)}</div></span>
+        <span class="k-icons">${icons(s.exp)}</span></div>`;
+    });
+    const rest = spaeter.map(q => `<div class="fl-q"><div class="fl-q-kopf"><span>${q.q}</span><span>geplant</span></div><div class="fl-q-inhalt">${
+      q.einheiten.map(e => `<div class="plan-einheit"><b>${esc(e.nr)}</b> ${esc(e.titel)}</div>` + e.gruppen.map(g =>
+        `<div class="plan-gruppe" data-n="${g.n}"${istReal(g.exp) ? ' data-real' : ''} title="${esc(g.comps.map(c => '• ' + c.text).join('\n'))}"><span>${esc(g.label)}</span><span class="k-icons">${icons(g.exp)}</span></div>`).join('')).join('')
+    }</div></div>`).join('');
+    fl.innerHTML = `
+      <div class="fl-kopf">
+        <div class="fl-titel">Chemie-Leistungskurs · <em>Unterrichtsverlauf Q1–Q4</em></div>
+        <div class="fl-legende">
+          <span><i class="lg-punkt done"></i>durchgeführt</span>
+          <span><i class="lg-punkt next"></i>nächste Sitzung</span>
+          <span><i class="lg-punkt"></i>geplant</span>
+          <span>🧪 Labor</span><span>🖨️ 3D-Druck</span><span>😋 Verkostung</span><span>🧩 Modell</span><span>💻 Simulation</span>
+          <span class="nur-niveau"><i class="lg-farbe" style="background:#d94f1e"></i>nur LK</span>
+          <span class="nur-niveau"><i class="lg-farbe" style="background:#1e5d52"></i>auch GK</span>
+        </div>
+      </div>
+      <div class="fl-koerper">
+        <div class="fl-q"><div class="fl-q-kopf"><span>Q1 · Natürliche und synthetische Makromoleküle</span><span>Sitzungen 00–27</span></div><div class="fl-q1-spalten">${q1}</div></div>
+        <div class="fl-rest">${rest}</div>
+      </div>
+      <div class="fl-fuss"><span>Grundlage: Rahmenlehrplan Chemie 2021, Schulinternes Curriculum, Fachbrief (Puffergleichung prüfungsrelevant)</span><span>Rosa-Luxemburg-Gymnasium · Chemie LK</span></div>`;
+
+    const buehne = document.getElementById('buehne');
+    const skaliere = () => {
+      const w = buehne.clientWidth, h = buehne.clientHeight;
+      const s = Math.min(w / 1600, h / 900);
+      fl.style.transform = `translate(${(w - 1600 * s) / 2}px, ${(h - 900 * s) / 2}px) scale(${s})`;
+    };
+    new ResizeObserver(skaliere).observe(buehne);
+    document.getElementById('vollbild').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (buehne.requestFullscreen) buehne.requestFullscreen();
+    });
+
+    // ---- Kompetenzliste ----
+    let kl = '', le = '';
+    D.sitzungen.forEach(s => {
+      if (s.typ) return;
+      if (s.e !== le) { const e = einheit(s.e); kl += `<h3>Q1 · ${e.nr} ${esc(e.titel)}</h3>`; le = s.e; }
+      kl += `<div class="kl-eintrag ${s.s}" data-n="${s.n}"><span class="kl-nr">${s.nr}</span><span>${esc(s.ziel)} <span class="kl-icons">${icons(s.exp)}</span>${s.lk ? `<span class="kl-lk">LK-Vertiefung: ${esc(s.lk)}</span>` : ''}</span></div>`;
+    });
+    spaeter.forEach(q => q.einheiten.forEach(e => {
+      kl += `<h3>${q.q} · ${esc(e.nr)} ${esc(e.titel)}</h3>`;
+      e.gruppen.forEach(g => g.comps.forEach(c => {
+        kl += `<div class="kl-eintrag plan" data-n="${c.n}"><span class="kl-nr">·</span><span>${esc(c.text)}</span></div>`;
+      }));
+    }));
+    document.getElementById('kompetenzliste').innerHTML = kl;
+
+    // ---- Experimenttabelle (Feld C) ----
+    const mitExp = D.sitzungen.filter(s => !s.typ && s.exp.length);
+    const zaehle = typ => D.sitzungen.filter(s => (s.exp || []).some(e => e[0] === typ)).length;
+    const real = D.sitzungen.filter(s => !s.typ && istReal(s.exp));
+    document.getElementById('exptabelle').innerHTML = `
+      <div class="et-zaehler">
+        <span><b>${real.filter(s => s.s === 'done').length}</b>von ${D.sitzungen.filter(s => !s.typ && s.s === 'done').length} durchgeführten Sitzungen mit echten Stoffen</span>
+        <span><b>${zaehle('labor')}</b>Sitzungen mit Laborversuch</span>
+        <span><b>${zaehle('druck3d')}</b>3D-Druck-Einstiege</span>
+        <span><b>${zaehle('kost')}</b>Verkostung</span>
+      </div>
+      <table><thead><tr><th>Sitzung</th><th>Thema</th><th>Was mit echten Stoffen passiert</th></tr></thead><tbody>${
+        mitExp.map(s => `<tr class="${s.s}" data-n="${s.n}"><td class="et-nr">${s.nr}</td><td><b>${esc(s.titel)}</b><br><small>${esc(s.thema)}</small></td><td>${s.exp.map(e => ICON[e[0]] + ' ' + esc(e[1])).join('<br>')}${s.s === 'plan' ? ' <small>(geplant)</small>' : ''}</td></tr>`).join('')
+      }<tr><td class="et-nr">Q2–Q4</td><td colspan="2">${spaeter.flatMap(q => q.einheiten.flatMap(e => e.gruppen.filter(g => g.exp.length).map(g => g.exp.map(x => ICON[x[0]] + ' ' + esc(x[1])).join(', ')))).join(' · ')} <small>(geplant laut Curriculum)</small></td></tr></tbody></table>`;
+
+    // ---- Schalter ----
+    const feldA = document.getElementById('feldA'), feldB = document.getElementById('feldB'), feldC = document.getElementById('feldC');
+    const panelA = document.getElementById('panelA'), panelC = document.getElementById('panelC');
+    const setze = (btn, an) => btn.setAttribute('aria-pressed', an ? 'true' : 'false');
+    feldA.addEventListener('click', () => {
+      const an = feldA.getAttribute('aria-pressed') !== 'true';
+      setze(feldA, an); panelA.classList.toggle('offen', an);
+      if (an) { skaliere(); panelA.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+    feldB.addEventListener('click', () => {
+      const an = feldB.getAttribute('aria-pressed') !== 'true';
+      setze(feldB, an); document.body.classList.toggle('niveau-an', an);
+    });
+    feldC.addEventListener('click', () => {
+      const an = feldC.getAttribute('aria-pressed') !== 'true';
+      setze(feldC, an); panelC.classList.toggle('offen', an); document.body.classList.toggle('exp-an', an);
+    });
+    document.querySelectorAll('.ub-tab[data-ansicht]').forEach(t => t.addEventListener('click', () => {
+      document.querySelectorAll('.ub-tab[data-ansicht]').forEach(x => setze(x, x === t));
+      const komp = t.dataset.ansicht === 'kompetenzen';
+      buehne.hidden = komp; document.getElementById('vollbild').hidden = komp;
+      document.getElementById('kompetenzliste').hidden = !komp;
+      if (!komp) skaliere();
+    }));
+    // Direktlinks: #verlauf, #kompetenzen, #experimente, ?lk
+    const h = location.hash.slice(1);
+    if (h === 'verlauf' || h === 'kompetenzen') { feldA.click(); if (h === 'kompetenzen') document.querySelector('.ub-tab[data-ansicht="kompetenzen"]').click(); }
+    if (h === 'experimente') feldC.click();
+    if (/[?&]lk\b/.test(location.search)) feldB.click();
+  })();
 
   // === Open Q1 by default after a moment ===
   // Don't auto-open: the selector flow is the intended UX.
