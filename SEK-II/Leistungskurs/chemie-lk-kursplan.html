@@ -1060,6 +1060,12 @@
   .exp-tabelle .et-zaehler { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 1rem; font-size: 0.9rem; }
   .exp-tabelle .et-zaehler b { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 400; color: var(--accent); margin-right: 0.3rem; }
   .ub-hinweis { margin-top: 0.7rem; font-size: 0.8rem; opacity: 0.65; }
+  .ub-tip { position: fixed; z-index: 2147483647; max-width: 420px; background: var(--ink); color: var(--paper); padding: 0.7rem 0.85rem; font-size: 0.82rem; line-height: 1.42; box-shadow: 0 10px 28px rgba(0,0,0,0.3); pointer-events: none; display: none; }
+  .ub-tip b.t { display: block; font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.02rem; margin-bottom: 0.15rem; }
+  .ub-tip .z { opacity: 0.75; margin-bottom: 0.45rem; }
+  .ub-tip .r { margin-top: 0.35rem; padding-left: 0.55rem; border-left: 3px solid; }
+  .ub-tip .r i { display: block; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+  .ub-tip .r.gk { border-color: #5fb39c; } .ub-tip .r.lk { border-color: #f07a45; } .ub-tip .r.kurs { border-color: #c9a961; } .ub-tip .r.ex { border-color: #8fb0e6; }
 </style>
 </head>
 <body>
@@ -1099,7 +1105,7 @@
     </div>
     <div class="buehne" id="buehne"><div class="flaeche" id="flaeche"></div></div>
     <div class="kompetenzliste" id="kompetenzliste" hidden></div>
-    <p class="ub-hinweis">Symbole: 🧪 Experiment im Labor · 🖨️ 3D-Druck · 😋 Verkostung oder Geschmacksprobe · 🧩 Modell ohne Stoffe · 💻 Simulation. Gestrichelt = noch geplant. Q2–Q4 sind nach Schulinternem Curriculum geplant und werden Sitzung für Sitzung ergänzt.</p>
+    <p class="ub-hinweis">Symbole: 🧪 Experiment im Labor · 🖨️ 3D-Druck · 😋 Verkostung oder Geschmacksprobe · 🧩 Modell ohne Stoffe · 💻 Simulation. Gestrichelt = noch geplant. Mit dem Mauszeiger über einer Sitzung steht, was davon laut Curriculum Grund- und Leistungskurs gemeinsam haben und was nur der Leistungskurs vertieft. Q2–Q4 sind nach Schulinternem Curriculum geplant und werden Sitzung für Sitzung ergänzt.</p>
   </div>
 
   <div class="ub-panel" id="panelC">
@@ -2191,13 +2197,14 @@
    "n": "lk",
    "titel": "Bubble Tea",
    "thema": "Olympiadenexperiment: Alginat geliert mit Calcium (Zusatz, kein SchiC-Inhalt)",
-   "ziel": "Ich erkläre die Gelierung von Alginat mit Calcium-Ionen und wiederhole dabei Summen- und Skelettformeln.",
+   "ziel": "Ich *erkläre* mit Strukturformeln, wie Calcium-Ionen Alginatketten zu Gelperlen vernetzen, und *wiederhole* dabei Summen- und Skelettformeln.",
    "exp": [
     [
      "labor",
      "Alginatperlen in Calciumlösung (Olympiadenexperiment)"
     ]
-   ]
+   ],
+   "kurs": "Olympiadenaufgabe, kein Inhalt des Schulinternen Curriculums"
   },
   {
    "nr": "01",
@@ -2206,13 +2213,14 @@
    "n": "lk",
    "titel": "Atombau",
    "thema": "Photonen, Spektren, Orbitalmodell und Quantenzahlen",
-   "ziel": "Ich grenze Atommodelle (Rutherford, Bohr, Sommerfeld, Orbitalmodell) gegeneinander ab, leite Quantenzahlen und Elektronenkonfigurationen her und deute damit Spektren.",
+   "ziel": "Ich *grenze* die Atommodelle von Rutherford, Bohr und Sommerfeld vom Orbitalmodell *ab*, *deute* Linienspektren über Elektronenübergänge und *leite* Quantenzahlen und Elektronenkonfigurationen *her*.",
    "exp": [
     [
      "labor",
      "Photonenemission verschiedener Lichtquellen, Spektrometrie extrahierter Farbstoffe"
     ]
-   ]
+   ],
+   "nurlk": "Atombau: Atommodelle (Rutherford, Bohr, Sommerfeld), spektroskopische Untersuchung, Orbitalmodell, Quantenzahlen, Elektronenkonfiguration"
   },
   {
    "typ": "test",
@@ -2225,16 +2233,18 @@
    "e": "q1u1",
    "s": "done",
    "n": "gk",
-   "lk": "MO-Theorie, Hybridisierung, Mesomerie, Teilchen im Kasten",
    "titel": "Chemische Bindung",
    "thema": "Hybridisierung, Mesomerie der Polyene, Farbigkeit der Carotinoide",
-   "ziel": "Ich nutze differenzierte Bindungsmodelle (Lewis, EPA, Hybridisierung, mesomere Grenzformeln, Metall- und Ionenbindung), um Stoffeigenschaften zu deuten und vorauszusagen.",
+   "ziel": "Ich *beschreibe* Bindungen mit Lewis-Formeln, EPA-Modell, Hybridisierung und Molekülorbitalen und *erkläre* mit mesomeren Grenzformeln, warum Carotinoide farbig sind.",
    "exp": [
     [
      "modell",
      "Gruppenpuzzle Chromophor mit Molekülmodellen"
     ]
-   ]
+   ],
+   "gk": "Bindungsmodelle: Atombindung, Oktettregel, Lewisformel, Formalladung, EPA, Metall- und Ionenbindung",
+   "nurlk": "mesomere Grenzformeln, Hybridisierung",
+   "kurs": "MO-Theorie, Teilchen im Kasten"
   },
   {
    "typ": "test",
@@ -2249,13 +2259,14 @@
    "n": "gk",
    "titel": "Stoffklassen",
    "thema": "Struktur und Eigenschaften der organischen Stoffklassen",
-   "ziel": "Ich erstelle eine Übersicht der Stoffklassen der organischen Chemie mit Strukturmerkmalen, funktionellen Gruppen und zwischenmolekularen Kräften und erkläre den Zusammenhang zu Eigenschaften.",
+   "ziel": "Ich *erstelle* eine Übersicht der organischen Stoffklassen mit funktionellen Gruppen und zwischenmolekularen Kräften und *erkläre* damit ihre Stoffeigenschaften.",
    "exp": [
     [
      "labor",
      "Stoffklassenexperimente zu Struktur und Eigenschaften"
     ]
-   ]
+   ],
+   "gk": "Übersicht der Stoffklassen der organischen Chemie mit Strukturmerkmalen und Eigenschaften"
   },
   {
    "typ": "test",
@@ -2270,8 +2281,9 @@
    "n": "gk",
    "titel": "Ordnung bei Aminosäuren",
    "thema": "Bau und Ordnungsprinzipien der Aminosäuren",
-   "ziel": "Ich beschreibe und begründe Ordnungsprinzipien für Aminosäuren und wende sie an.",
-   "exp": []
+   "ziel": "Ich *beschreibe* den Bau der α-Aminosäuren und *ordne* sie nach ihren Seitenketten begründet *ein*.",
+   "exp": [],
+   "gk": "beschreiben und begründen Ordnungsprinzipien für Aminosäuren und wenden diese an (S 1)"
   },
   {
    "nr": "05",
@@ -2280,13 +2292,14 @@
    "n": "gk",
    "titel": "Glycin löst sich",
    "thema": "Zwitterionen und Löslichkeit, erstes Versuchsprotokoll",
-   "ziel": "Ich leite Voraussagen über die Eigenschaften von Aminosäuren auf Basis ihrer zwitterionischen Struktur begründet ab.",
+   "ziel": "Ich *leite* aus der zwitterionischen Struktur von Glycin Voraussagen über seine Löslichkeit *ab*, *prüfe* sie im Versuch und *protokolliere* ihn.",
    "exp": [
     [
      "labor",
      "Löslichkeitsexperiment mit Glycin, erstes Versuchsprotokoll"
     ]
-   ]
+   ],
+   "gk": "leiten Voraussagen über die Eigenschaften von Aminosäuren auf Basis ihrer zwitterionischen Struktur ab (S 2); Löslichkeitsverhalten"
   },
   {
    "typ": "pruefung",
@@ -2300,16 +2313,17 @@
    "e": "q1u2",
    "s": "done",
    "n": "gk",
-   "lk": "Farbprodukt als Imin mit vergrößertem π-System",
    "titel": "Ninhydrin",
    "thema": "Nachweisreaktion mit eigener Versuchsplanung (Forensik oder Umami)",
-   "ziel": "Ich plane ein Experiment hypothesengeleitet mit Blindprobe und Positivkontrolle, führe die Ninhydrinreaktion sicher durch und erkläre die Farbe von Ruhemanns Purpur.",
+   "ziel": "Ich *plane* einen Nachweis mit Ninhydrin mit Blindprobe und Positivkontrolle, *führe* ihn sicher *durch* und *erkläre* die Farbe von Ruhemanns Purpur mit dem delokalisierten π-Elektronensystem.",
    "exp": [
     [
      "labor",
      "Ninhydrinreaktion nach eigener Versuchsplanung (Fingerabdrücke, Glutamat)"
     ]
-   ]
+   ],
+   "gk": "Ninhydrin-Reaktion als Nachweis von Aminosäuren",
+   "kurs": "Farbprodukt als Imin mit vergrößertem π-Elektronensystem, eigene Versuchsplanung"
   },
   {
    "nr": "07",
@@ -2318,13 +2332,15 @@
    "n": "lk",
    "titel": "Bild und Spiegelbild",
    "thema": "Chiralität und FISCHER-Projektion",
-   "ziel": "Ich erkenne asymmetrisch substituierte Kohlenstoff-Atome und formuliere FISCHER-Projektionsformeln für D- und L-Aminosäuren.",
+   "ziel": "Ich *erkenne* asymmetrisch substituierte Kohlenstoff-Atome, *formuliere* FISCHER-Projektionen für D- und L-Aminosäuren und *unterscheide* Enantiomere.",
    "exp": [
     [
      "modell",
      "Stationen mit Spiegel und Molekülbaukasten"
     ]
-   ]
+   ],
+   "gk": "nur die Struktur von α-L- und α-D-Aminosäuren",
+   "nurlk": "Chiralität (asymmetrisch substituiertes C-Atom), Spiegelbildisomerie, Enantiomere, FISCHER-Projektionsformeln für D- und L-Moleküle (S 2, S 11)"
   },
   {
    "nr": "08",
@@ -2333,8 +2349,9 @@
    "n": "gk",
    "titel": "Wasser raus, Wasser rein",
    "thema": "Die Peptidbindung: Kondensation und Hydrolyse",
-   "ziel": "Ich bestimme den Reaktionstyp bei Bildung und Spaltung von Peptiden (Kondensation und Hydrolyse).",
-   "exp": []
+   "ziel": "Ich *bestimme* den Reaktionstyp bei Bildung und Spaltung von Peptiden (Kondensation und Hydrolyse).",
+   "exp": [],
+   "gk": "bestimmen den Reaktionstyp der Bildung und der Spaltung von Peptiden (S 4)"
   },
   {
    "nr": "09",
@@ -2343,13 +2360,15 @@
    "n": "lk",
    "titel": "Steife Plättchen, bewegliche Gelenke",
    "thema": "EPA-Modell: planare Peptidbindung, tetraedrisches α-C-Atom",
-   "ziel": "Ich wende das EPA-Modell an, um die planare Peptidbindung und die tetraedrische Struktur am α-Kohlenstoff-Atom zu erklären.",
+   "ziel": "Ich *wende* das EPA-Modell *an*, um die planare Peptidbindung und die tetraedrische Struktur am α-Kohlenstoff-Atom zu erklären.",
    "exp": [
     [
      "modell",
      "Papiermodell der Peptidkette"
     ]
-   ]
+   ],
+   "nurlk": "EPA-Modell anwenden: planare Peptidbindung und tetraedrische Struktur am α-Kohlenstoff-Atom",
+   "kurs": "Peptidbindung im Orbitalmodell"
   },
   {
    "nr": "10",
@@ -2358,8 +2377,9 @@
    "n": "gk",
    "titel": "Dehnbar oder reißfest?",
    "thema": "α-Helix und β-Faltblatt in Haar, Wolle, Seide",
-   "ziel": "Ich erkläre α-Helix und β-Faltblatt als Folge von Wasserstoffbrücken zwischen Peptidgruppen und leite daraus Eigenschaften von Haar, Wolle, Seide und Spinnenfaden ab.",
-   "exp": []
+   "ziel": "Ich *erkläre* die Sekundärstrukturen α-Helix und β-Faltblatt als Folge von Wasserstoffbrücken zwischen Peptidgruppen und *leite* daraus Eigenschaften von Haar, Wolle, Seide und Spinnenfaden *ab*.",
+   "exp": [],
+   "gk": "erklären Sekundär- und Tertiärstrukturen als Folge zwischenmolekularer Wechselwirkungen (S 13); Kontext Haare, Seide, Wolle"
   },
   {
    "nr": "11",
@@ -2368,7 +2388,7 @@
    "n": "gk",
    "titel": "Ricotta ohne Kuh",
    "thema": "Tertiär- und Quartärstruktur, Denaturierung durch Hitze und Säure",
-   "ziel": "Ich erkläre Tertiär- und Quartärstruktur als Folge von Wechselwirkungen zwischen Seitenketten, einschließlich Ionen-Dipol-Wechselwirkungen, und unterscheide Denaturierung und Koagulation am Beispiel von Hitze und Säure.",
+   "ziel": "Ich *erkläre* Tertiär- und Quartärstruktur als Folge von Wechselwirkungen zwischen Seitenketten, einschließlich Ionen-Dipol-Wechselwirkungen, und *unterscheide* Denaturierung und Koagulation am Beispiel von Hitze und Säure.",
    "exp": [
     [
      "labor",
@@ -2378,7 +2398,8 @@
      "kost",
      "Verkostung pflanzlicher Ricotta"
     ]
-   ]
+   ],
+   "gk": "Strukturebenen mit Wechselwirkungen einschließlich Ionen-Dipol (S 13); Denaturierung (E 1, K 10)"
   },
   {
    "nr": "12",
@@ -2387,13 +2408,14 @@
    "n": "gk",
    "titel": "Escape Game Akte E 920",
    "thema": "Disulfidbrücken und Mehlbehandlungsmittel",
-   "ziel": "Ich erkläre mit Realmodellen, wie Disulfidbrücken die Struktur von Proteinen stabilisieren, und beurteile den Einsatz von Mehlbehandlungsmitteln.",
+   "ziel": "Ich *erkläre* mit Realmodellen, wie Disulfidbrücken die Struktur des Klebereiweißes stabilisieren, und *beurteile* den Einsatz von Cystein (E 920) als Mehlbehandlungsmittel.",
    "exp": [
     [
      "modell",
      "Realmodelle aus Papierstreifen und Gummibändern, digitales Laborterminal"
     ]
-   ]
+   ],
+   "gk": "Strukturebenen (S 13); wählen geeignete Realmodelle aus, um Strukturebenen darzustellen (E 7)"
   },
   {
    "nr": "13",
@@ -2402,13 +2424,14 @@
    "n": "gk",
    "titel": "Faser oder Knäuel?",
    "thema": "Sklero- und Sphäroproteine, glutenfreies Brot",
-   "ziel": "Ich unterscheide Sklero- und Sphäroproteine nach Form, Löslichkeit und Funktion und erkläre mit Grafiken, wie die Aminosäuresequenz über Wechselwirkungen die Funktion eines Proteins bestimmt.",
+   "ziel": "Ich *unterscheide* Sklero- und Sphäroproteine nach Form, Löslichkeit und Funktion und *erkläre* mit Grafiken, wie die Aminosäuresequenz über Wechselwirkungen die Funktion eines Proteins bestimmt.",
    "exp": [
     [
      "labor",
      "Gelatine und gestocktes Eiklar im 60-°C-Bad"
     ]
-   ]
+   ],
+   "gk": "Bedeutung und Funktion der Proteine (Sklero- und Sphäroproteine); Kontext glutenfreie Ernährung"
   },
   {
    "nr": "14",
@@ -2417,13 +2440,14 @@
    "n": "gk",
    "titel": "Violett heißt Peptid?",
    "thema": "Proteinnachweis: Biuret- und Xanthoproteinreaktion",
-   "ziel": "Ich führe die Biuret-Reaktion mit Blind- und Positivprobe durch, weise damit Proteine in Lebensmitteln nach und beurteile ein Proteinpulver.",
+   "ziel": "Ich *führe* die Biuret-Reaktion mit Blind- und Positivprobe *durch*, *weise* damit Proteine in Lebensmitteln *nach* und *erkläre*, welche Molekülteile Biuret-, Xanthoprotein- und Ninhydrinreaktion erfassen.",
    "exp": [
     [
      "labor",
      "Biuret-Reaktion an Milch, Eiklar, Proteinpulvern, glutenfreiem Brot; Xanthoproteinreaktion"
     ]
-   ]
+   ],
+   "gk": "führen Nachweisreaktionen für Proteine durch und weisen Proteine in Lebensmitteln nach (E 5): Biuret (SV), Xanthoprotein (LV)"
   },
   {
    "nr": "15",
@@ -2432,13 +2456,14 @@
    "n": "gk",
    "titel": "Weiße Flocken",
    "thema": "Denaturierung durch Hitze, Schwermetalle, Säure, Base, Ethanol",
-   "ziel": "Ich entwickle aus Alltagssituationen überprüfbare Fragestellungen zur Denaturierung, untersuche sie mit Kontrollansätzen und erkläre, welche Wechselwirkungen ein Auslöser aufhebt.",
+   "ziel": "Ich *entwickle* aus Alltagssituationen überprüfbare Fragestellungen zur Denaturierung, *untersuche* sie mit Kontrollansätzen und *erkläre*, welche Wechselwirkungen ein Auslöser aufhebt und welche Bindungen erhalten bleiben.",
    "exp": [
     [
      "labor",
      "Denaturierungsstationen mit Eiklar; Eischnee ohne Ei aus Bohnenwasser"
     ]
-   ]
+   ],
+   "gk": "leiten Denaturierung aus Alltagssituationen ab (E 1), entwickeln Fragestellungen (E 2), argumentieren fachlich schlüssig (K 10)"
   },
   {
    "nr": "16",
@@ -2447,8 +2472,9 @@
    "n": "gk",
    "titel": "Shake oder Steak?",
    "thema": "Quellen zu Proteinshakes prüfen, Garmethoden begründen",
-   "ziel": "Ich beurteile Werbe- und Fachquellen zu Proteinshakes nach fachlicher Richtigkeit und entscheide mit Denaturierungstemperaturen begründet über Garmethoden.",
-   "exp": []
+   "ziel": "Ich *beurteile* Werbe- und Fachquellen zu Proteinshakes nach fachlicher Richtigkeit und *entscheide* mit den Denaturierungstemperaturen der Muskelproteine begründet über Garmethoden.",
+   "exp": [],
+   "gk": "wählen Informationen adressatengerecht aus (K 5), beurteilen Quellen (B 2), entscheiden über Garmethoden (B 10)"
   },
   {
    "nr": "17",
@@ -2457,8 +2483,9 @@
    "n": "gk",
    "titel": "Übungsklausur Proteine",
    "thema": "Klausurvorbereitung mit Selbstkorrektur",
-   "ziel": "Ich wende die Kompetenzen der Einheit Proteine in einer Übungsklausur an und schätze meinen Stand mit dem Kompetenzraster ein.",
-   "exp": []
+   "ziel": "Ich *wende* die Kompetenzen der Einheit Proteine in einer Übungsklausur *an*, *korrigiere* sie mit dem Erwartungshorizont und *plane* mit dem Kompetenzraster meine Wiederholung.",
+   "exp": [],
+   "gk": "alle Kompetenzen der Einheit Proteine"
   },
   {
    "typ": "pruefung",
@@ -2474,7 +2501,7 @@
    "n": "gk",
    "titel": "Kugeln aus der Düse",
    "thema": "Thermoplaste, Duroplaste, Elastomere",
-   "ziel": "Ich ordne Kunststoffe den Kunststoffklassen zu und erkläre ihr Verhalten beim Erwärmen und unter Belastung mit Teilchenskizzen über den Vernetzungsgrad.",
+   "ziel": "Ich *ordne* PLA, TPU, einen Polyurethan-Schwamm und eine Leiterplatte den Kunststoffklassen *zu* und *erkläre* ihr Verhalten beim Erwärmen und unter Belastung über den Vernetzungsgrad.",
    "exp": [
     [
      "druck3d",
@@ -2484,7 +2511,8 @@
      "labor",
      "TPU, PU-Schwamm und Leiterplatte erwärmen und dehnen"
     ]
-   ]
+   ],
+   "gk": "beschreiben das Ordnungsprinzip der Kunststoffklassen Thermoplaste, Duroplaste, Elastomere und wenden Modelle an (S 1)"
   },
   {
    "nr": "19",
@@ -2493,7 +2521,7 @@
    "n": "lk",
    "titel": "Fehldruck in die Biotonne?",
    "thema": "Einteilung nach Rohstoffquelle und Abbaubarkeit",
-   "ziel": "Ich teile Kunststoffe nach Rohstoffquelle und biologischer Abbaubarkeit ein, erkläre die Abbaubarkeit mit der Struktur der Ketten und beurteile, ob PLA-Abfall in die Biotonne gehört.",
+   "ziel": "Ich *teile* Kunststoffe nach Rohstoffquelle und biologischer Abbaubarkeit *ein*, *erkläre* die Abbaubarkeit mit der Struktur der Ketten und *beurteile*, ob PLA-Abfall in die Biotonne gehört.",
    "exp": [
     [
      "labor",
@@ -2503,7 +2531,9 @@
      "druck3d",
      "Neudruck der Kugeln mit Brim"
     ]
-   ]
+   ],
+   "gk": "Eigenschaftsuntersuchungen: Dichte, Löslichkeit, Brennbarkeit",
+   "nurlk": "Kunststoffe nach Rohstoffquelle und Abbaubarkeit einteilen"
   },
   {
    "nr": "20",
@@ -2512,7 +2542,7 @@
    "n": "lk",
    "titel": "Schneeflocken aus Licht",
    "thema": "Radikalische Polymerisation, PMMA",
-   "ziel": "Ich erkläre, wie ein Harzdrucker mit Licht druckt, formuliere Repetiereinheiten und stelle den Mechanismus der radikalischen Polymerisation mit Lewis-Formeln dar.",
+   "ziel": "Ich *erkläre*, wie ein Harzdrucker mit Licht druckt, *formuliere* Repetiereinheiten von PE, PVC, PS und PMMA und *stelle* den Mechanismus der radikalischen Polymerisation *dar*.",
    "exp": [
     [
      "druck3d",
@@ -2522,23 +2552,21 @@
      "labor",
      "PMMA (Plexiglas) aus dem Monomer herstellen"
     ]
-   ]
+   ],
+   "gk": "Herstellung von PMMA; der Mechanismus ist im GK nur Ausblick",
+   "nurlk": "stellen den Mechanismus der radikalischen Polymerisation dar und verwenden die Fachsprache (S 14); zusätzlich Synthese von Polystyrol"
   },
   {
    "nr": "21",
    "e": "q1u3",
    "s": "done",
    "n": "gk",
-   "lk": "Carbokationen im Orbitalmodell, Hyperkonjugation",
    "titel": "Ein leeres Orbital",
    "thema": "Vinylchlorid aus Ethin: elektrophile Addition",
-   "ziel": "Ich stelle den Mechanismus der elektrophilen Addition von Chlorwasserstoff an Ethin mit Lewis-Formeln und Elektronenpaar-Pfeilen dar und unterscheide Addition und Substitution.",
-   "exp": [
-    [
-     "labor",
-     "Ethin aus Calciumcarbid entfärbt Bromwasser"
-    ]
-   ]
+   "ziel": "Ich *erkläre* mit Orbitalbildern die Stabilisierung von Carbokationen, *stelle* den Mechanismus der elektrophilen Addition von Chlorwasserstoff an Ethin *dar* und *unterscheide* Addition und Substitution.",
+   "exp": [],
+   "gk": "Vinylchlorid aus Ethin und Chlorwasserstoff: Mechanismus der elektrophilen Addition (S 14); Addition und Substitution bestimmen (S 4)",
+   "kurs": "Carbokationen im Orbitalmodell, Hyperkonjugation"
   },
   {
    "nr": "22",
@@ -2547,7 +2575,7 @@
    "n": "lk",
    "titel": "Drei Monomere, ein Filament",
    "thema": "Copolymere und Vernetzung am Beispiel ABS",
-   "ziel": "Ich erkläre, wie verschiedene Monomere in Copolymeren und Vernetzung die Eigenschaften von Kunststoffen bestimmen, und stelle Gesamtgleichungen mit stöchiometrischen Verhältnissen auf.",
+   "ziel": "Ich *erkläre*, wie Copolymere und Vernetzung die Eigenschaften von Kunststoffen bestimmen, *stelle* Gesamtgleichungen mit stöchiometrischen Verhältnissen *auf* und *erkläre* damit ABS.",
    "exp": [
     [
      "labor",
@@ -2557,7 +2585,9 @@
      "druck3d",
      "Klemmbausteine aus ABS"
     ]
-   ]
+   ],
+   "gk": "Polymerketten durch unterschiedliche Monomere vernetzen",
+   "nurlk": "Beispiel für eine Copolymerisation; Vielfalt der Kunststoffe aus Kombination und Anordnung der Monomere (S 11); Gesamtgleichungen mit stöchiometrischen Verhältnissen"
   },
   {
    "nr": "23",
@@ -2566,45 +2596,49 @@
    "n": "lk",
    "titel": "Der molekulare Klettverschluss",
    "thema": "Nucleophile Substitution: Alkohole aus Halogenalkanen",
-   "ziel": "Ich stelle den Mechanismus der nucleophilen Substitution (SN1, SN2) mit Strukturformeln dar und überführe Formeldarstellungen und Mechanismus-Texte ineinander.",
+   "ziel": "Ich *stelle* den Mechanismus der nucleophilen Substitution (SN1, SN2) mit Strukturformeln *dar* und *überführe* Formeldarstellungen und Mechanismus-Texte ineinander.",
    "exp": [
     [
      "sim",
-     "Versuchssimulation: Halogenalkane mit Lauge und Silbernitrat"
+     "Versuchssimulation Halogenalkane mit Lauge und Silbernitrat (Halogenalkane in der Schule nicht vorhanden)"
     ]
-   ]
+   ],
+   "gk": "Substitution als Reaktionstyp; Darstellungsformen für Mechanismen ineinander überführen (K 7)",
+   "nurlk": "Synthese von Alkoholen aus Halogenalkanen: Mechanismus der nucleophilen Substitution mit Strukturformeln (S 14)"
   },
   {
    "nr": "24",
    "e": "q1u3",
    "s": "plan",
    "n": "gk",
-   "lk": "Polyamide (Nylon) zusätzlich zu Polyestern",
    "titel": "Seide aus Kohle, Wasser und Luft",
    "thema": "Polyester und Polyamide durch Polykondensation",
-   "ziel": "Ich formuliere Gesamtgleichungen und Repetiereinheiten von Polyamiden und Polyestern und erkläre, warum Nylon die Seide ersetzen konnte.",
+   "ziel": "Ich *formuliere* Gesamtgleichungen und Repetiereinheiten von Polyamiden und Polyestern und *erkläre* mit Amidgruppe und Wasserstoffbrücken, warum Nylon die Seide ersetzen konnte.",
    "exp": [
     [
      "labor",
      "Nylonseiltrick; Polyester aus Citronensäure und Ethandiol"
     ]
-   ]
+   ],
+   "gk": "Polyester durch Polykondensation herstellen (Citronensäure und Ethandiol); Repetiereinheiten formulieren",
+   "nurlk": "Polyamide durch Polykondensation (Nylonfaden)"
   },
   {
    "nr": "25",
    "e": "q1u3",
    "s": "plan",
    "n": "gk",
-   "lk": "Stoffkreislauf eines rohstofflich recycelbaren Kunststoffs",
    "titel": "Flasche zu Flasche",
    "thema": "Verarbeitung und Recycling von PET",
-   "ziel": "Ich beschreibe die Verarbeitung von Thermoplasten, vergleiche Recyclingwege und stelle den Stoffkreislauf von PET von der Herstellung bis zur Wiederverwertung dar.",
+   "ziel": "Ich *beschreibe* die Verarbeitung von Thermoplasten, *vergleiche* Recyclingwege und *stelle* den Stoffkreislauf von PET von der Herstellung bis zur Wiederverwertung *dar*.",
    "exp": [
     [
      "labor",
      "PET-Streifen schrumpfen im heißen Wasser; PET wird alkalisch gespalten"
     ]
-   ]
+   ],
+   "gk": "zwei Verfahren, Thermoplaste zu verarbeiten; Recycling werkstofflich, rohstofflich, thermisch; Austausch über Recycling (K 13)",
+   "nurlk": "ein Wertstoffkreislauf (z. B. PET) von der Herstellung bis zur Wiederverwertung (S 5)"
   },
   {
    "nr": "26",
@@ -2613,8 +2647,9 @@
    "n": "gk",
    "titel": "Eine Kreditkarte pro Woche?",
    "thema": "Mikroplastik und Plastikmüll recherchieren",
-   "ziel": "Ich recherchiere zur Umweltproblematik durch Kunststoffe zielgerichtet, prüfe Quellen mit Kriterien und erkläre, warum Kunststoffe zerfallen, aber kaum verschwinden.",
-   "exp": []
+   "ziel": "Ich *recherchiere* zielgerichtet zur Umweltproblematik durch Kunststoffe, *prüfe* Quellen mit Kriterien und *erkläre*, warum Kunststoffe in der Umwelt zerfallen, aber kaum verschwinden.",
+   "exp": [],
+   "gk": "recherchieren zur Umweltproblematik durch Kunststoffe und zu modernen Werkstoffen (K 1)"
   },
   {
    "nr": "27",
@@ -2623,8 +2658,9 @@
    "n": "gk",
    "titel": "PLA gegen PET",
    "thema": "Debatte: Ist biobasiert besser als erdölbasiert?",
-   "ziel": "Ich bewerte, ob PLA nachhaltiger ist als PET, aus ökologischer, ökonomischer und sozialer Perspektive und vertrete, reflektiere und korrigiere meinen Standpunkt in einer Debatte.",
-   "exp": []
+   "ziel": "Ich *beurteile* PLA und PET aus ökologischer, ökonomischer und sozialer Perspektive, *vertrete* in einer Debatte meinen Standpunkt und *reflektiere* ihn mit den Argumenten anderer.",
+   "exp": [],
+   "gk": "bewerten eine nachhaltige Alternative zu klassischen Kunststoffen (B 12), vertreten und reflektieren ihren Standpunkt (K 13)"
   }
  ],
  "spaeter": {
@@ -2884,6 +2920,15 @@
     const icons = exp => (exp || []).map(e => `<span title="${esc(D.legende[e[0]] + ': ' + e[1])}">${ICON[e[0]]}</span>`).join('');
     const istReal = exp => (exp || []).some(e => REAL.includes(e[0]));
     const einheit = id => D.einheiten.find(e => e.id === id);
+    const fett = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+    const halb = s => s.n === 'gk' && !!(s.nurlk || s.kurs);
+    const tipps = [];
+    const zeile = (kl, kopf, text) => `<div class="r ${kl}"><i>${kopf}</i>${esc(text)}</div>`;
+    const tipSitzung = s => `<b class="t">${s.nr} ${esc(s.titel)}</b><div class="z">${esc(s.thema)}</div>`
+      + (s.gk ? zeile('gk', s.n === 'lk' ? 'Im Grundkurs nur' : 'Grundkurs und Leistungskurs (SchiC)', s.gk) : '')
+      + (s.nurlk ? zeile('lk', 'Nur Leistungskurs (SchiC)', s.nurlk) : '')
+      + (s.kurs ? zeile('kurs', 'Vertiefung im LK-Unterricht', s.kurs) : '')
+      + (s.exp.length ? zeile('ex', 'Experimente und Modelle', s.exp.map(e => ICON[e[0]] + ' ' + e[1]).join(' · ')) : '');
 
     // LK/GK-Zuordnung der Kompetenzen in Q1–Q4 (Vergleich SchiC LK mit SchiC GK)
     const lkPrefixe = D.spaeter.lk_qa;
@@ -2936,15 +2981,14 @@
         q1 += `<div class="kachel zwischen ${s.s}" title="${esc(s.titel + (s.thema ? ': ' + s.thema : ''))}"><span class="k-nr">${s.typ === 'pruefung' ? '✎' : '✓'}</span><span class="k-text"><div class="k-titel">${esc(s.titel)}${s.thema ? ' · ' + esc(s.thema) : ''}</div></span></div>`;
         return;
       }
-      const tip = `${s.nr} ${s.titel}: ${s.thema}` + (s.lk ? `\nLK-Vertiefung: ${s.lk}` : '') + (s.exp.length ? '\n' + s.exp.map(e => ICON[e[0]] + ' ' + e[1]).join('\n') : '');
-      q1 += `<div class="kachel ${s.s}" data-n="${s.n}"${s.lk ? ' data-lk' : ''}${istReal(s.exp) ? ' data-real' : ''} title="${esc(tip)}">
+      q1 += `<div class="kachel ${s.s}" data-n="${s.n}"${halb(s) ? ' data-lk' : ''}${istReal(s.exp) ? ' data-real' : ''} data-tip="${tipps.push(tipSitzung(s)) - 1}">
         <span class="k-nr">${s.nr}</span>
         <span class="k-text"><div class="k-titel">${esc(s.titel)}</div><div class="k-unter">${esc(s.thema)}</div></span>
         <span class="k-icons">${icons(s.exp)}</span></div>`;
     });
     const rest = spaeter.map(q => `<div class="fl-q"><div class="fl-q-kopf"><span>${q.q}</span><span>geplant</span></div><div class="fl-q-inhalt">${
       q.einheiten.map(e => `<div class="plan-einheit"><b>${esc(e.nr)}</b> ${esc(e.titel)}</div>` + e.gruppen.map(g =>
-        `<div class="plan-gruppe" data-n="${g.n}"${istReal(g.exp) ? ' data-real' : ''} title="${esc(g.comps.map(c => '• ' + c.text).join('\n'))}"><span>${esc(g.label)}</span><span class="k-icons">${icons(g.exp)}</span></div>`).join('')).join('')
+        `<div class="plan-gruppe" data-n="${g.n}"${istReal(g.exp) ? ' data-real' : ''} data-tip="${tipps.push(`<b class="t">${esc(q.q)} · ${esc(g.label)}</b><div class="z">geplant</div>` + g.comps.map(c => zeile(c.n, c.n === 'lk' ? 'Nur Leistungskurs' : 'Grundkurs und Leistungskurs', c.text)).join('') + (g.exp.length ? zeile('ex', 'Experimente (geplant)', g.exp.map(e => ICON[e[0]] + ' ' + e[1]).join(' · ')) : '')) - 1}"><span>${esc(g.label)}</span><span class="k-icons">${icons(g.exp)}</span></div>`).join('')).join('')
     }</div></div>`).join('');
     fl.innerHTML = `
       <div class="fl-kopf">
@@ -2981,7 +3025,7 @@
     D.sitzungen.forEach(s => {
       if (s.typ) return;
       if (s.e !== le) { const e = einheit(s.e); kl += `<h3>Q1 · ${e.nr} ${esc(e.titel)}</h3>`; le = s.e; }
-      kl += `<div class="kl-eintrag ${s.s}" data-n="${s.n}"><span class="kl-nr">${s.nr}</span><span>${esc(s.ziel)} <span class="kl-icons">${icons(s.exp)}</span>${s.lk ? `<span class="kl-lk">LK-Vertiefung: ${esc(s.lk)}</span>` : ''}</span></div>`;
+      kl += `<div class="kl-eintrag ${s.s}" data-n="${s.n}" data-tip="${tipps.push(tipSitzung(s)) - 1}"><span class="kl-nr">${s.nr}</span><span>${fett(s.ziel)} <span class="kl-icons">${icons(s.exp)}</span>${s.nurlk ? `<span class="kl-lk">Nur LK: ${esc(s.nurlk)}</span>` : ''}${s.kurs ? `<span class="kl-lk">Vertiefung im LK-Unterricht: ${esc(s.kurs)}</span>` : ''}</span></div>`;
     });
     spaeter.forEach(q => q.einheiten.forEach(e => {
       kl += `<h3>${q.q} · ${esc(e.nr)} ${esc(e.titel)}</h3>`;
@@ -3005,6 +3049,24 @@
       <table><thead><tr><th>Sitzung</th><th>Thema</th><th>Was mit echten Stoffen passiert</th></tr></thead><tbody>${
         mitExp.map(s => `<tr class="${s.s}" data-n="${s.n}"><td class="et-nr">${s.nr}</td><td><b>${esc(s.titel)}</b><br><small>${esc(s.thema)}</small></td><td>${s.exp.map(e => ICON[e[0]] + ' ' + esc(e[1])).join('<br>')}${s.s === 'plan' ? ' <small>(geplant)</small>' : ''}</td></tr>`).join('')
       }<tr><td class="et-nr">Q2–Q4</td><td colspan="2">${spaeter.flatMap(q => q.einheiten.flatMap(e => e.gruppen.filter(g => g.exp.length).map(g => g.exp.map(x => ICON[x[0]] + ' ' + esc(x[1])).join(', ')))).join(' · ')} <small>(geplant laut Curriculum)</small></td></tr></tbody></table>`;
+
+    // ---- Tooltip: GK/LK-Inhalt laut SchiC beim Darüberfahren ----
+    const tip = document.createElement('div');
+    tip.className = 'ub-tip'; document.body.appendChild(tip);
+    const ueb = document.getElementById('ueberblick');
+    ueb.addEventListener('mousemove', ev => {
+      const el = ev.target.closest('[data-tip]');
+      if (!el) { tip.style.display = 'none'; return; }
+      if (tip.dataset.i !== el.dataset.tip) { tip.innerHTML = tipps[+el.dataset.tip]; tip.dataset.i = el.dataset.tip; }
+      tip.style.display = 'block';
+      const w = tip.offsetWidth, hh = tip.offsetHeight;
+      let x = ev.clientX + 16, y = ev.clientY + 16;
+      if (x + w > innerWidth - 8) x = ev.clientX - w - 16;
+      if (y + hh > innerHeight - 8) y = Math.max(8, ev.clientY - hh - 16);
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    });
+    ueb.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+    document.addEventListener('fullscreenchange', () => { (document.fullscreenElement || document.body).appendChild(tip); });
 
     // ---- Schalter ----
     const feldA = document.getElementById('feldA'), feldB = document.getElementById('feldB'), feldC = document.getElementById('feldC');
