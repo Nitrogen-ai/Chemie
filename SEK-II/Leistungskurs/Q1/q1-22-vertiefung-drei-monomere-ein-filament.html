@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drei Monomere, ein Filament – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q1 · Sitzung 22 · erzeugt von Q1/_Werkzeuge/hilfenseiten/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="q1-vertiefung-und-hilfen.html">← alle Sitzungen</a>
+    <div class="kurs">Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · Sitzung 22</div>
+    <h1>Vertiefung und Hilfen: Drei Monomere, ein Filament – Copolymere und Vernetzung</h1>
+    <p>Zum Einstieg ein Copolymer-Baukasten: Massenanteile von Acrylnitril, Butadien und Styrol einstellen, Stoffmengenverhältnis ablesen, Kettenausschnitt und Eigenschaften vergleichen. Hilfen nur bei Bedarf und stufenweise aufdecken.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 SAN</a><a class="v" href="#v2">V2 SBR</a><a class="v" href="#v3">V3 Ionenaustauscher</a><a class="v" href="#v4">V4 SBS</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.k22{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:0 0 18px}
+.k22 h3{margin:.2em 0 .4em;font-size:1.05em}
+.k22-z{display:grid;grid-template-columns:9em 1fr 4.5em;gap:8px;align-items:center;margin:4px 0;font-size:.92em}
+.k22 input[type=range]{width:100%}
+.k22 canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fff;border:1px solid #e1e6ec;margin-top:8px}
+.k22-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:8px}
+.k22-bars div{font-size:.85em}.k22-bars i{display:block;height:10px;border-radius:5px;background:#2a7ab8;margin-top:3px;transition:width .3s}
+.k22 button{font:inherit;font-size:.85em;padding:4px 10px;border:1px solid #b9c4cf;border-radius:14px;background:#fff;cursor:pointer;margin-top:8px}
+.k22-s{font-size:.9em;margin-top:8px;line-height:1.45}
+</style>
+<div class="k22" id="k22">
+  <h3>Copolymer-Baukasten: Wie viel A, B und S?</h3>
+  <p style="margin-top:0">Stellen Sie die <b>Massenanteile</b> ein. Der Baukasten rechnet in Stoffmengen um, zeigt einen Kettenausschnitt und schätzt die Eigenschaften (nur Tendenzen).</p>
+  <div class="k22-z"><label>Acrylnitril (A)</label><input type="range" id="k22-a" min="0" max="100" value="25"><span id="k22-av"></span></div>
+  <div class="k22-z"><label>Butadien (B)</label><input type="range" id="k22-b" min="0" max="100" value="15"><span id="k22-bv"></span></div>
+  <div class="k22-z"><label>Styrol (S)</label><input type="range" id="k22-s" min="0" max="100" value="60"><span id="k22-sv"></span></div>
+  <div class="k22-s" id="k22-n"></div>
+  <canvas id="k22-c" width="760" height="170"></canvas>
+  <button id="k22-v">Vulkanisieren (Schwefel)</button> <button id="k22-r">neu würfeln</button>
+  <div class="k22-bars">
+    <div>Härte, Glanz<i id="k22-h"></i></div><div>Beständigkeit (Öle, Lösemittel)<i id="k22-k"></i></div>
+    <div>Schlagzähigkeit<i id="k22-z"></i></div><div>Gummielastizität<i id="k22-e"></i></div>
+  </div>
+  <div class="k22-s" id="k22-t"></div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1a</h3><div class="zu">Heißes Wasser und Aceton</div>
+    <div class="stufe">Wo liegt die Glasübergangstemperatur von PLA (Sitzung 18/19)? Was geschieht mit den ungeordneten Bereichen darüber?</div><div class="stufe">Aceton kann nur Ketten voneinander trennen, die nicht über Elektronenpaarbindungen verknüpft sind. Welche Kunststoffklasse ist ABS also?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2b</h3><div class="zu">Warum ABS so vielseitig ist</div>
+    <div class="stufe">Ordnen Sie jedem Buchstaben eine Eigenschaft aus M1 zu: A …, B …, S ….</div><div class="stufe">Abb. 2: Was passiert, wenn ein Riss durch die harte Matrix auf ein weiches Kautschukteilchen trifft? Denken Sie an den Weißbruch aus V1.</div><div class="stufe">Wozu sind die roten SAN-Ketten auf die Teilchen gepfropft? Was würde ohne sie an der Grenze zwischen Teilchen und Matrix passieren?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3</h3><div class="zu">Butadien und Stoffmengen</div>
+    <div class="stufe">Nummerieren Sie die C-Atome des Butadiens von 1 bis 4. Bei der 1,4-Addition binden C-1 und C-4 an die Nachbareinheiten.</div><div class="stufe">Zählen Sie die Elektronen: Aus zwei Doppelbindungen werden zwei neue Bindungen nach außen und eine neue Doppelbindung zwischen C-2 und C-3.</div><div class="stufe">Stoffmengen: n = m/M für 100 g ABS, dann alle durch die kleinste Stoffmenge teilen. Probieren Sie es oben im Baukasten.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 4</h3><div class="zu">Vernetzungen vergleichen</div>
+    <div class="stufe">Was bildet jeweils die Brücken: Schwefel, ein Comonomer mit zwei Vinylgruppen, Monomere mit zwei Acrylatgruppen?</div><div class="stufe">Zählen Sie die Brücken je Kettenabschnitt in Abb. 3. Wenige Brücken: welche Kunststoffklasse? Viele: welche?</div><div class="stufe">4b: Was zeigte V3 über ABS? Was haben Sie in Sitzung 20 über das Harz gelernt?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>SAN im Lebensmittelbereich (Lehrbuch A4a)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>SAN (Styrol-Acrylnitril) ist für Lebensmittel zugelassen und z. B. in Rührschüsseln und Mixbechern verbaut.</p></div><div class="aufgabe"><span class="b"></span><span><b>Recherchieren</b> Sie Eigenschaften und Verwendung von SAN und <b>begründen</b> Sie, warum SAN durchsichtig ist, ABS nicht.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★★</div><h3>Reifengummi aus Butadien und Styrol</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Autoreifen bestehen zu einem großen Teil aus SBR, einem statistischen Copolymer aus Butadien und Styrol (Stoffmengenverhältnis etwa 3 : 1), das mit Schwefel vulkanisiert wird.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie einen Kettenausschnitt und <b>erklären</b> Sie, warum SBR anders als ABS ein Elastomer ist.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★</div><h3>Ionenaustauscher</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Die Kügelchen in Wasserfiltern sind mit Divinylbenzol vernetztes Polystyrol; an den Benzolringen sitzen –SO<sub>3</sub><sup>−</sup>-Gruppen.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum die Kügelchen im Wasser quellen, sich aber nicht lösen.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★★</div><h3>Thermoplastische Elastomere</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>SBS besteht aus einem Polystyrol-Block, einem Polybutadien-Block und wieder einem Polystyrol-Block. Schuhsohlen und Kleber.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum SBS bei Raumtemperatur gummielastisch ist, sich aber schmelzen lässt. Vergleichen Sie mit TPU aus Sitzung 18.</span><span class="ab">AB III</span></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Warum druckt die Schule mit PLA und nicht mit ABS?</summary><div class="antwort"><p>ABS braucht eine heißere Düse und ein ≈ 100 °C heißes Bett, sonst verzieht es sich. Beim Drucken entstehen Styrol-Dämpfe und sehr feine Partikel; dafür braucht man einen geschlossenen, abgesaugten Drucker. PLA druckt bei niedrigeren Temperaturen mit weniger Emissionen.</p></div></details>
+<details><summary>Was bedeutet das „+“ in ABS+?</summary><div class="antwort"><p>Hersteller nennen so ein ABS mit Zusätzen, die es zäher und leichter druckbar machen. Die genaue Rezeptur ist nicht veröffentlicht; die Grundbausteine A, B und S bleiben.</p></div></details>
+<details><summary>Ist ABS jetzt vernetzt oder nicht?</summary><div class="antwort"><p>Die SAN-Matrix ist nicht vernetzt: ABS ist ein Thermoplast, schmilzt und löst sich in Aceton (genauer: Die Matrix löst sich, die Kautschukteilchen quellen nur). Die Kautschukteilchen selbst sind innen absichtlich teilweise vernetzt. So behalten sie beim Spritzgießen und Drucken ihre Form und lösen sich nicht in der Schmelze auf. Weil die Vernetzung im Inneren jedes Teilchens bleibt und nicht von Teilchen zu Teilchen durch die Matrix reicht, bleibt das Material als Ganzes schmelzbar.</p></div></details>
+<details><summary>Wie funktioniert das Pfropfen an der Kautschukkette genau? (zu Aufgabe 3.1 und 3.2)</summary><div class="antwort"><p>Nach der 1,4-Addition steckt in jeder Butadien-Einheit noch eine C=C-Doppelbindung (Aufgabe 3.2). Daneben sitzen CH<sub>2</sub>-Gruppen, deren C–H-Bindungen besonders leicht zu spalten sind: Das entstehende Radikal ist ein <b>Allylradikal</b>, sein ungepaartes Elektron verteilt sich mesomer über drei C-Atome (wie das Allylradikal in den Fragen zu Sitzung 20).</p><div style='display:flex;justify-content:center;margin:10px 0'><svg style="width:620px;max-width:100%;height:auto;background:#fff;border-radius:6px" xmlns="http://www.w3.org/2000/svg" width="507.5" height="194.9" viewBox="-42.3 -53.9 507.5 194.9"><line x1="1.5" y1="13.6" x2="14.7" y2="13.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="28.4" y1="5.6" x2="36.2" y2="-8.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="49.9" y1="-18.6" x2="65.7" y2="-18.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="49.9" y1="-13.4" x2="65.7" y2="-13.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="79.4" y1="-8.0" x2="87.2" y2="5.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="100.9" y1="13.6" x2="114.1" y2="13.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="19.2" y1="21.6" x2="15.2" y2="28.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="28.4" y1="21.6" x2="32.4" y2="28.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="36.2" y1="-24.0" x2="32.2" y2="-30.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="79.4" y1="-24.0" x2="83.4" y2="-30.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="96.4" y1="21.6" x2="100.4" y2="28.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="87.2" y1="21.6" x2="83.2" y2="28.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="253.1" y1="13.6" x2="266.3" y2="13.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="280.0" y1="5.6" x2="287.8" y2="-8.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="301.5" y1="-18.6" x2="317.3" y2="-18.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="301.5" y1="-13.4" x2="317.3" y2="-13.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="331.0" y1="-8.0" x2="338.8" y2="5.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="352.5" y1="13.6" x2="365.7" y2="13.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="280.0" y1="21.6" x2="284.0" y2="28.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="287.8" y1="-24.0" x2="283.8" y2="-30.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="331.0" y1="-24.0" x2="335.0" y2="-30.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="348.0" y1="21.6" x2="352.0" y2="28.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="338.8" y1="21.6" x2="334.8" y2="28.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="418.8" y1="13.6" x2="427.8" y2="13.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><text x="23.8" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="40.8" y="-10.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="74.8" y="-10.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="91.8" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="10.5" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="37.1" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="27.5" y="-33.5" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="88.1" y="-33.5" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="105.1" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="78.5" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="156.4" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">R</text><text x="275.4" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="292.4" y="-10.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="326.4" y="-10.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="343.4" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="288.7" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="279.1" y="-33.5" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="339.7" y="-33.5" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="356.7" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="330.1" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="409.7" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">R</text><text x="436.9" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><path d="M0.0,4.6 q4,3 0,6 q-4,3 0,6 q4,3 0,6" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><path d="M115.6,4.6 q4,3 0,6 q-4,3 0,6 q4,3 0,6" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><text x="134.3" y="19.7" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">+</text><line x1="183.6" y1="13.6" x2="236.0" y2="13.6" stroke="#1a1a1a" stroke-width="1.4"/><path d="M238.0,13.6 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><text x="210.8" y="4.8" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">H-Abstraktion</text><path d="M251.6,4.6 q4,3 0,6 q-4,3 0,6 q4,3 0,6" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><path d="M367.2,4.6 q4,3 0,6 q-4,3 0,6 q4,3 0,6" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><text x="385.9" y="19.7" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">+</text><text x="57.8" y="76.9" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Polybutadien-Kette (C=C erhalten)</text><text x="309.4" y="76.9" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="normal" font-style="normal">Allylradikal an der Kette (mesomeriestabilisiert)</text><line x1="102.0" y1="115.6" x2="215.6" y2="115.6" stroke="#1a1a1a" stroke-width="1.4"/><path d="M217.6,115.6 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><text x="159.8" y="106.8" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">+ Styrol, Acrylnitril</text><text x="159.8" y="133.3" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">Kettenwachstum am Radikal</text><text x="231.2" y="119.7" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Polybutadien-Kette mit SAN-Pfropfast</text><circle cx="167.5" cy="13.6" r="2.4" fill="#c0392b"/><circle cx="269.8" cy="23.3" r="2.4" fill="#c0392b"/></svg></div><p>Ablauf in drei Schritten: <b>(1)</b> Ein Starterradikal oder das Ende einer wachsenden SAN-Kette entreißt der Polybutadienkette ein allylständiges H-Atom (H-Abstraktion). Daneben kann ein Radikal auch direkt an eine Doppelbindung addieren, besonders an die Vinyl-Seitengruppen aus 1,2-Einheiten. <b>(2)</b> Am Radikal auf der Kautschukkette lagern sich nun Styrol und Acrylnitril an, genau wie beim Kettenwachstum in Sitzung 20 (Aufgabe 3.1): Es wächst ein SAN-Ast, der über eine Elektronenpaarbindung an der Kautschukkette hängt. <b>(3)</b> Der Ast endet durch Abbruch (Kombination oder Disproportionierung) oder Kettenübertragung.</p><p>Gleichzeitig wachsen überall dort, wo Starterradikale auf Monomere treffen, auch <b>freie</b> SAN-Ketten, die nirgends angeknüpft sind. Pfropfung und freie Polymerisation laufen also nebeneinander, und nur ein Teil des Monomers landet in Pfropfästen.</p></div></details>
+<details><summary>Lassen sich Länge und Dichte der Pfropfäste steuern?</summary><div class="antwort"><p>Ja, aber nur im statistischen Mittel; einzelne Äste sind nie gleich lang.</p><ul><li><b>Astlänge:</b> wie bei jeder radikalischen Polymerisation. Mehr Starter bedeutet mehr gleichzeitig wachsende Ketten und mehr Abbruch: kürzere Äste. Zusätzlich setzt man <b>Regler</b> zu (z. B. Mercaptane, R–SH): Sie übertragen ein H-Atom auf das wachsende Kettenende, beenden den Ast und starten eine neue Kette. Auch die Temperatur wirkt mit.</li><li><b>Pfropfdichte</b> (Äste je Fläche der Teilchenoberfläche): Sie steigt, wenn wenig Monomer im Verhältnis zum Kautschuk zugegeben wird, wenn das Monomer langsam zuläuft (es wird dann eher am Kautschuk verbraucht als frei polymerisiert) und wenn die Radikale dort entstehen, wo der Kautschuk ist (Wahl des Starters). Kleine Teilchen haben bei gleicher Kautschukmasse mehr Oberfläche.</li><li><b>Teilchengröße und Vernetzung im Teilchen</b> werden schon bei der Herstellung des Kautschuks festgelegt, also vor dem Pfropfen.</li></ul></div></details>
+<details><summary>Entstehen Pfropfung, Matrix und Einbettung gleichzeitig?</summary><div class="antwort"><p>Das hängt vom Verfahren ab.</p><ul><li><b>Emulsionsverfahren</b> (häufig): (1) Butadien wird in Wasser zu feinen Kautschukteilchen polymerisiert (Latex), dabei teilweise vernetzt. (2) Styrol und Acrylnitril werden zum Latex gegeben; die Monomere dringen in die Teilchen ein, und dort und an der Oberfläche entstehen Pfropfäste, nebenbei auch freies SAN. Der gepfropfte Kautschuk wird ausgefällt und getrocknet. (3) Die <b>Matrix</b> stellt man meist getrennt her (SAN-Polymerisation in Masse oder Lösung) und knetet beides im Extruder in der Schmelze zusammen. Erst hier werden die Teilchen eingebettet. So lassen sich die drei Größen getrennt einstellen: Teilchen und Vernetzung in Schritt 1, Pfropfäste in Schritt 2, Kettenlänge der Matrix und Kautschukanteil in Schritt 3.</li><li><b>Masseverfahren</b>: Polybutadien wird in Styrol und Acrylnitril gelöst und dann polymerisiert. Pfropfung, Matrixbildung und Teilchenbildung (das wachsende SAN trennt sich vom Kautschuk, Rühren zerteilt die Kautschukphase) laufen gleichzeitig ab und lassen sich nur gemeinsam über Rührgeschwindigkeit, Starter und Regler beeinflussen.</li></ul><p>Warum hält die Einbettung? Die Pfropfäste bestehen aus denselben Bausteinen wie die Matrix. Sie mischen sich mit den Matrixketten, verschlaufen mit ihnen und werden über Van-der-Waals-Kräfte und Dipol-Dipol-Kräfte der Nitrilgruppen gehalten. Damit das klappt, muss der Acrylnitril-Anteil in Ästen und Matrix ähnlich sein. Ohne Äste wäre die Grenze zwischen Kautschuk und SAN eine Schwachstelle, an der Risse entlanglaufen.</p></div></details>
+<details><summary>Ist die Kugel mit gleich langen roten Armen in Abb. 2 realistisch? Wie „trifft“ man überhaupt die Kugel?</summary><div class="antwort"><p>Abb. 2 ist stark idealisiert. Tatsächlich gilt:</p><ul><li>Die Kautschukteilchen sind ungeordnete (amorphe) Knäuel aus vielen Polybutadienketten, innen teilvernetzt. Aus dem Emulsionsverfahren sind sie annähernd kugelig, aus dem Masseverfahren unregelmäßig und enthalten oft eingeschlossene SAN-Bereiche.</li><li>Die Äste sitzen an zufälligen Stellen und sind unterschiedlich lang. Selten werden zwei wachsende Äste durch Kombination verbunden; auch das geschieht zufällig.</li><li>„Zielen“ muss niemand: Die Monomere lösen sich im Kautschuk, die Radikale entstehen in und an den Teilchen. Wo eine Kautschukkette mit ihren Doppelbindungen und Allyl-H-Atomen ist, kann ein Ast anwachsen. Welche Stellen das sind, ist Statistik.</li><li>Warum nicht gleich alles vernetzen? Würden Teilchen und Matrix über durchgehende Brücken verbunden, entstünde ein Netz durch das ganze Material: Es wäre nicht mehr schmelzbar, ABS ließe sich weder spritzgießen noch drucken oder wiederverwerten. Die Vernetzung bleibt deshalb im Teilchen; die Verbindung zur Matrix übernehmen die Äste über Verschlaufung und zwischenmolekulare Kräfte.</li></ul><p>Die Vorstellung „amorphe, teilvernetzte Kautschukgebilde, deren Äste unterschiedlicher Länge sich in die Matrix einlagern“ kommt der Wirklichkeit also näher als die Kugel mit gleich langen Armen. Für die Aufgaben 2b und 3 wird das nicht erwartet.</p></div></details>
+</div>
+
+<footer>
+  Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · 22 Drei Monomere, ein Filament · Vertiefung und Hilfen<br>
+  Elemente Chemie Oberstufe, Klett, Kap. 10.2, Exkurs Copolymere (S. 317); eSUN ABS+ HS, Produktangaben; Elias, Makromoleküle Bd. 4 (ABS, SBR, Ionenaustauscher). Baukasten: Modell, Eigenschaftsbalken nur Tendenzen.
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){
+var M = {A: 53.06, B: 54.09, S: 104.15}, F = {A: '#2a7ab8', B: '#3a3a3a', S: '#e0a92e'};
+var c = document.getElementById('k22-c').getContext('2d'), vulk = false, kette = [], bruecken = 0;
+function w(){ var a = +document.getElementById('k22-a').value, b = +document.getElementById('k22-b').value, s = +document.getElementById('k22-s').value, t = a + b + s || 1; return {A: a / t, B: b / t, S: s / t}; }
+function wuerfeln(){
+  var m = w(), n = {A: m.A / M.A, B: m.B / M.B, S: m.S / M.S}, t = n.A + n.B + n.S || 1;
+  kette = [[], []];
+  for (var k = 0; k < 2; k++) for (var i = 0; i < 24; i++){ var r = Math.random() * t; kette[k].push(r < n.A ? 'A' : r < n.A + n.B ? 'B' : 'S'); }
+}
+function zeichne(){
+  c.clearRect(0, 0, 760, 170);
+  for (var k = 0; k < 2; k++){
+    var y = 45 + k * 80;
+    c.strokeStyle = '#555'; c.lineWidth = 2; c.beginPath(); c.moveTo(20, y); c.lineTo(740, y); c.stroke();
+    kette[k].forEach(function(x, i){ var px = 30 + i * 30;
+      c.fillStyle = F[x]; c.beginPath(); c.arc(px, y, 11, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.font = 'bold 11px system-ui'; c.textAlign = 'center'; c.fillText(x, px, y + 4);
+      if (x === 'B'){ c.strokeStyle = '#c0392b'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px - 5, y - 15); c.lineTo(px + 5, y - 15); c.moveTo(px - 5, y - 18); c.lineTo(px + 5, y - 18); c.stroke(); }
+    });
+  }
+  bruecken = 0;
+  if (vulk){
+    var frei = kette[1].map(function(x){ return x === 'B'; });
+    for (var i = 0; i < 24; i++){ if (kette[0][i] !== 'B') continue;
+      for (var d of [0, -1, 1]){ var j = i + d; if (j >= 0 && j < 24 && frei[j]){ frei[j] = false; bruecken++;
+        var x0 = 30 + i * 30, x1 = 30 + j * 30; c.strokeStyle = '#d4a017'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 56); c.lineTo(x1, 114); c.stroke();
+        c.fillStyle = '#9a6a12'; c.font = 'bold 10px system-ui'; c.fillText('S–S', (x0 + x1) / 2 + 14, 88); break; } } }
+  }
+  c.fillStyle = '#555'; c.font = '11px system-ui'; c.textAlign = 'left';
+  c.fillText('rote Doppelstriche: verbliebene C=C-Doppelbindung in jeder Butadien-Einheit (1,4-Addition)', 20, 165);
+}
+function werte(){
+  var m = w(), n = {A: m.A / M.A, B: m.B / M.B, S: m.S / M.S}, kl = Math.min(n.A || 9, n.B || 9, n.S || 9);
+  ['a', 'b', 's'].forEach(function(k){ document.getElementById('k22-' + k + 'v').textContent = Math.round(100 * m[k.toUpperCase()]) + ' %'; });
+  var f = function(x){ return (x / kl).toFixed(2).replace('.', ','); };
+  document.getElementById('k22-n').innerHTML = 'Stoffmengen in 100 g: n(A) = ' + (100 * n.A).toFixed(2).replace('.', ',') + ' mol, n(B) = ' + (100 * n.B).toFixed(2).replace('.', ',') + ' mol, n(S) = ' + (100 * n.S).toFixed(2).replace('.', ',') + ' mol → <b>' + f(n.A) + ' : ' + f(n.B) + ' : ' + f(n.S) + '</b>';
+  var bar = function(id, v){ document.getElementById(id).style.width = Math.round(100 * Math.max(0, Math.min(1, v))) + '%'; };
+  var gummi = m.B > .6 ? (m.B - .6) / .4 : 0;
+  bar('k22-h', (m.S + .6 * m.A) * (1 - m.B)); bar('k22-k', m.A * 2.2); bar('k22-z', m.B < .05 ? m.B * 4 : Math.min(1, .25 + 1.6 * m.B) * (1 - gummi * .7)); bar('k22-e', vulk ? Math.min(1, gummi + bruecken / 12) : gummi * .5);
+  var t;
+  if (m.B < .05) t = 'Fast kein Butadien: hart, aber spröde wie SAN bzw. PS. Kein Weißbruch, Risse laufen durch.';
+  else if (m.B <= .35) t = 'Typischer ABS-Bereich (5–30 % Butadien): Die Kautschukteilchen fangen Stöße ab, die SAN-Matrix bleibt hart. Thermoplast.';
+  else if (m.B <= .6) t = 'Viel Butadien: zäher und weicher, die Härte sinkt. Bei Kunststoffen wie diesem spricht man von schlagzäh modifiziert.';
+  else t = 'Überwiegend Butadien: ein Kautschuk. Erst die Vulkanisation (S–S-Brücken an den Doppelbindungen) macht daraus ein Elastomer (Gummi, vgl. SBR in V2).';
+  if (vulk) t += bruecken >= 4 ? ' <b>Vulkanisiert:</b> ' + bruecken + ' S–S-Brücken zwischen den Ketten, weitmaschig → Elastomer, nicht mehr schmelzbar.' : ' <b>Vulkanisiert:</b> nur ' + bruecken + ' Brücke(n), weil Butadien-Einheiten selten nebeneinander liegen. ABS wird in der Praxis nicht vulkanisiert, es bleibt ein Thermoplast.';
+  document.getElementById('k22-t').innerHTML = t;
+}
+['a', 'b', 's'].forEach(function(k){ document.getElementById('k22-' + k).addEventListener('input', function(){ wuerfeln(); zeichne(); werte(); }); });
+document.getElementById('k22-v').addEventListener('click', function(){ vulk = !vulk; this.textContent = vulk ? 'Brücken entfernen' : 'Vulkanisieren (Schwefel)'; zeichne(); werte(); });
+document.getElementById('k22-r').addEventListener('click', function(){ wuerfeln(); zeichne(); });
+wuerfeln(); zeichne(); werte();
+})();
+
+</script>
+</body>
+</html>
