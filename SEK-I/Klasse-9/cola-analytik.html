@@ -9,7 +9,7 @@
   07 Lebensmitteltechnologie und Analytik „Der Colarezeptur auf der Spur“ (Chemie 9, Säuren und Laugen, echt ätzend)
   Master: iCloud …/07 Lebensmitteltechnologie und Analytik/Digital/cola-analytik.html (+ cola-img/), gebaut mit build.py aus src/
   Kopie im Repo: Chemie/SEK-I/Klasse-9/cola-analytik.html (+ cola-img/)
-  Inhalt: Leitfähigkeitstitration von Cola, c·V = c·V und Weg über die Masse, Rezepturtresor, Höchstmenge als P₂O₅ · Lösungswort TITRATION
+  Inhalt: Leitfähigkeitstitration von Cola, c·V = c·V und Weg über die Masse, Höchstmenge als P₂O₅, Alternative Zitronensäure (1 : 3) · Lösungswort TITRATION
   Spielleitung: ?spielleitung, PIN TITRATION · Klassenliste: #namen=A,B,C · Vorlesestimmen: vertonen.py
 -->
 <style>
@@ -385,11 +385,6 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
 .way { border: 2px solid var(--line); border-radius: 16px; padding: 0.8rem; background: #fff; cursor: pointer; text-align: left; font: inherit; }
 .way.on { border-color: var(--acc); background: var(--acc-soft); }
 .way h4 { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; margin-bottom: 0.2rem; }
-.safe { background: #1a1210; border-radius: 18px; padding: 1rem; color: #f4e3d6; text-align: center; border: 4px solid #8a6a3a; box-shadow: inset 0 0 0 3px #3a2a20, 0 6px 0 #0c0806; }
-.safe .dial { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; letter-spacing: 0.05em; }
-.safe input { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 700; width: 9ch; text-align: center; padding: 0.4rem; border-radius: 10px; border: 3px solid var(--gold); background: #fffaf0; }
-.safe select { font-weight: 700; padding: 0.45rem; border-radius: 10px; border: 3px solid var(--gold); background: #fffaf0; font-size: 1.05rem; }
-.safe.open { border-color: var(--pine); }
 .choice3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
 @media (max-width: 640px) { .choice3 { grid-template-columns: 1fr 1fr; } }
 .choice3 .tile svg { width: 100%; height: auto; display: block; }
@@ -499,8 +494,8 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
 <section class="chapter" id="r1c1">
   <div class="chap-head"><div class="chap-no">1</div><div><small>07 · MEILENSTEIN 1</small><h2>Was steckt in der Cola?</h2></div></div>
   <div class="card story-card story">
-    <p class="voiced"><span class="vtext"><span class="who n">Der Auftrag:</span> Eine kleine Berliner Limonadenmanufaktur hat eine eigene Cola entwickelt. Bevor sie in großen Mengen abfüllt, will sie wissen: Hält die Produktion die Rezeptur ein, und hält sie die gesetzlichen Höchstmengen ein?</span><button class="say" type="button" data-audio="cola-img/stimme-59e49ba12a.mp3" aria-label="Erzählung anhören" title="Erzählung anhören">🔊</button></p>
-    <p class="voiced"><span class="vtext"><span class="who">Dr. Jonas Feldmann:</span> „Colarezepturen sind streng geheim, auch diese. Eine Zutat steht aber auf jeder Flasche: Säuerungsmittel Phosphorsäure, E 338. Wie viel davon drin ist, verrät das Etikett nicht. Also messen wir es. Heute seid ihr unser Qualitätslabor.“</span><button class="say figur" type="button" data-audio="cola-img/stimme-0c3d8ef62f.mp3" aria-label="Jonas Feldmann anhören" title="Jonas Feldmann anhören">🔊</button></p>
+    <p class="voiced"><span class="vtext"><span class="who n">Der Auftrag:</span> Eine kleine Berliner Limonadenmanufaktur hat eine eigene Cola entwickelt. Bevor sie in großen Mengen abfüllt, will sie wissen: Wie viel Säure steckt in ihrer Cola, und hält sie die gesetzlichen Höchstmengen ein?</span><button class="say" type="button" data-audio="cola-img/stimme-400fc4590f.mp3" aria-label="Erzählung anhören" title="Erzählung anhören">🔊</button></p>
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Jonas Feldmann:</span> „Colarezepturen sind streng geheim, auch diese. Eine Zutat steht aber auf jeder Flasche: Säuerungsmittel Phosphorsäure, E 338. Wie viel davon drin ist, verrät das Etikett nicht. Also messen wir es. Heute seid ihr unser Qualitätslabor.“</span><button class="say figur" type="button" data-audio="cola-img/stimme-3dad78bbe7.mp3" aria-label="Jonas Feldmann anhören" title="Jonas Feldmann anhören">🔊</button></p>
   </div>
   <div class="card info">
     <h3>ℹ️ Phosphorsäure in Cola</h3>
@@ -513,7 +508,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   <div class="card task">
     <h3>🥤 Auftrag</h3>
     <p>Beantwortet die vier Fragen. Die Buchstaben der richtigen Antworten ergeben der Reihe nach den Code.</p>
-    <div class="journal">📝 <span><b>Analysejournal, Aufgabe 1:</b> Notiert die Forschungsfrage und die Neutralisationsgleichung für die erste Stufe.</span></div>
+    <div class="journal">📝 <span><b>Analysejournal, Aufgabe 1:</b> Notiert die Forschungsfrage und die Neutralisationsgleichung für die erste Dissoziationsstufe.</span></div>
   </div>
   <div class="card" id="quiz11"></div>
   <div class="lock" id="lock11">
@@ -545,7 +540,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
 <section class="chapter" id="r1c2">
   <div class="chap-head"><div class="chap-no">2</div><div><small>07 · MEILENSTEIN 2</small><h2>Messen, wenn man nichts sieht</h2></div></div>
   <div class="card story-card story">
-    <p class="voiced"><span class="vtext"><span class="who">Dr. Jonas Feldmann:</span> „Wir bestimmen die Säure durch eine Titration: Wir tropfen Natronlauge mit bekannter Konzentration zur Cola, bis alle Phosphorsäure gerade neutralisiert ist. Nur: Woran sehen wir das? Ein Indikator geht in brauner Cola unter. Wir messen deshalb die elektrische Leitfähigkeit mit unseren Sensoren.“</span><button class="say figur" type="button" data-audio="cola-img/stimme-42477eeff3.mp3" aria-label="Jonas Feldmann anhören" title="Jonas Feldmann anhören">🔊</button></p>
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Jonas Feldmann:</span> „Wir bestimmen die Säure durch eine Titration: Wir tropfen Natronlauge mit bekannter Konzentration zur Cola, bis alle Phosphorsäure gerade neutralisiert ist. Nur: Woran sehen wir das? Ein Indikator geht in brauner Cola unter. Wir messen deshalb die elektrische Leitfähigkeit mit unseren Sensoren.“</span><button class="say figur" type="button" data-audio="cola-img/stimme-d5dcfffd87.mp3" aria-label="Jonas Feldmann anhören" title="Jonas Feldmann anhören">🔊</button></p>
   </div>
   <div class="card">
     <div class="two">
@@ -746,53 +741,60 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   </div>
 </section>
 
-<!-- ------------------------------------------------ 1.5 Rezepturtresor -->
+<!-- ------------------------------------------------ 1.5 Alternative Zitronensäure -->
 <section class="chapter" id="r1c5">
-  <div class="chap-head"><div class="chap-no">5</div><div><small>07 · MEILENSTEIN 5</small><h2>Der Rezepturtresor</h2></div></div>
+  <div class="chap-head"><div class="chap-no">5</div><div><small>07 · MEILENSTEIN 5</small><h2>Die Alternative: Zitronensäure</h2></div></div>
   <div class="card story-card story">
-    <p class="voiced"><span class="vtext"><span class="who n">Mit der Probe</span> hat die Manufaktur einen kleinen Laborsafe geschickt. Darin liegt ihre Rezeptkarte. Auf dem Safe klebt ein Zettel: „Phosphorsäure: 66,15 mg je 100 ml. Code ist die Stoffmengenkonzentration.“</span><button class="say" type="button" data-audio="cola-img/stimme-d9b52b5594.mp3" aria-label="Erzählung anhören" title="Erzählung anhören">🔊</button></p>
-    <p class="voiced"><span class="vtext"><span class="who">Dr. Jonas Feldmann:</span> „Die Manufaktur will prüfen, ob wir rechnen können wie Profis. Der Safe öffnet sich nur mit der richtigen Konzentration laut Rezept, in mol pro Liter oder Millimol pro Liter. Rechnet sie aus und tippt sie ein. Dann vergleichen wir: Ist die Cola, die ihr gemessen habt, rezepturtreu?“</span><button class="say figur" type="button" data-audio="cola-img/stimme-3b13ea5d71.mp3" aria-label="Jonas Feldmann anhören" title="Jonas Feldmann anhören">🔊</button></p>
+    <p class="voiced"><span class="vtext"><span class="who n">Neue Pläne:</span> Die Manufaktur will eine zweite Sorte für Bioläden herausbringen. Dort ist Phosphorsäure nicht erlaubt, Zitronensäure schon [8]. Außerdem liest sich „Säuerungsmittel Zitronensäure“ auf dem Etikett freundlicher als „Phosphorsäure“.</span><button class="say" type="button" data-audio="cola-img/stimme-3c792ea4f7.mp3" aria-label="Erzählung anhören" title="Erzählung anhören">🔊</button></p>
+    <p class="voiced"><span class="vtext"><span class="who">Dr. Jonas Feldmann:</span> „Die Manufaktur fragt: Wie viel Zitronensäure brauchen wir, damit die neue Cola genauso viel Säure enthält wie eure Probe? Gleich viel Säure heißt im Labor: Sie verbraucht bei der Titration gleich viel Natronlauge. Danach prüfen wir, was am Werbeversprechen dran ist. Ist Zitronensäure wirklich bekömmlicher?“</span><button class="say figur" type="button" data-audio="cola-img/stimme-ee7fe35966.mp3" aria-label="Jonas Feldmann anhören" title="Jonas Feldmann anhören">🔊</button></p>
+  </div>
+  <div class="card info">
+    <h3>🍋 Zitronensäure E 330</h3>
+    <p>Zitronensäure C₆H₈O₇ (M = 192 g/mol) steckt in Zitronen und Orangen. Für Lebensmittel wird sie heute meist mit Schimmelpilzen aus Zucker hergestellt. Bis zum Äquivalenzpunkt gibt sie <b>drei Protonen</b> ab:</p>
+    <p class="mono" style="margin:0.4rem 0;font-weight:700">C₆H₈O₇(aq) + 3 NaOH(aq) → Na₃C₆H₅O₇(aq) + 3 H₂O(l)</p>
+    <p class="small">Zitronensäure darf Getränken ohne feste Höchstmenge zugesetzt werden, so viel wie technisch nötig [1]. Bei Phosphaten hat die Europäische Behörde für Lebensmittelsicherheit 2019 eine duldbare Tagesmenge festgelegt und festgestellt, dass Kinder mit hohem Verzehr phosphathaltiger Lebensmittel sie überschreiten können [9].</p>
   </div>
   <div class="card task">
-    <h3>🔐 Auftrag</h3>
+    <h3>🍋 Auftrag</h3>
     <ol>
-      <li>Berechnet aus der Massenangabe auf dem Zettel die Stoffmengenkonzentration c(H₃PO₄) der Rezeptur.</li>
-      <li>Tippt sie in den Tresor ein und wählt die passende Einheit.</li>
-      <li>Vergleicht danach euer Messergebnis mit dem Rezept.</li>
+      <li>Berechnet, wie viel Zitronensäure 100 ml der neuen Cola enthalten müssen, damit sie genauso viel Natronlauge verbrauchen wie eure Probe.</li>
+      <li>Vergleicht die Massenkonzentration mit der Phosphorsäure aus Meilenstein 4.</li>
+      <li>Bewertet die Werbeidee mit dem Lückentext.</li>
     </ol>
-    <div class="journal">📝 <span><b>Analysejournal, Aufgabe 5:</b> Notiert den Rechenweg zum Tresorcode und euren Vergleich.</span></div>
+    <div class="journal">📝 <span><b>Analysejournal, Aufgabe 5:</b> Notiert den Rechenweg für die Zitronensäure und eure Bewertung.</span></div>
   </div>
-  <div class="safe" id="safe15">
-    <p class="dial">🔐 REZEPTURTRESOR</p>
-    <p style="margin:0.4rem 0">c(H₃PO₄) laut Rezept =</p>
-    <div class="lock-row" style="justify-content:center"><input id="code15" inputmode="decimal" autocomplete="off" aria-label="Konzentration laut Rezept"><select id="unit15" aria-label="Einheit"><option value="">Einheit</option><option value="mol">mol/l</option><option value="mmol">mmol/l</option><option value="g">g/l</option><option value="mg">mg/l</option></select><button class="btn" id="open15">Öffnen</button></div>
-    <div class="lock-msg" id="msg15"></div>
+  <div class="card">
+    <h3 class="fred">a) Gleich viel Säure mit Zitronensäure</h3>
+    <p>Euer Volumen am Äquivalenzpunkt: <b class="mono" id="vepShow5">–</b> · Probe: <b class="mono">100 ml Cola</b> · Maßlösung: <b class="mono">c(NaOH) = 0,1 mol/l</b></p>
+    <div id="calcZ"></div>
+    <div class="check" id="fb15"></div>
   </div>
   <div class="card hidden" id="cmp15">
-    <h3 class="fred">📜 Die Rezeptkarte</h3>
+    <h3 class="fred">b) Lohnt sich der Wechsel?</h3>
     <p id="cmpText"></p>
-    <div class="labels" style="margin-top:0.6rem"><div class="lab"><span class="nr">⚖️</span><select id="judge15"><option value="">Euer Urteil: Ist die gemessene Cola rezepturtreu?</option><option value="ja">ja, die Abweichung liegt unter 10 %</option><option value="nein">nein, die Abweichung ist größer als 10 %</option></select></div></div>
-    <div class="lock-row"><button class="btn blue" id="judge15check">🔎 Urteil prüfen</button></div>
-    <div class="check" id="judge15fb"></div>
+    <div id="gap15" class="gaptext" style="margin-top:0.5rem"></div>
+    <div class="lock-row"><button class="btn blue" id="gap15check">🔎 Bewertung prüfen</button></div>
+    <div class="check" id="gap15fb"></div>
   </div>
   <div class="lock hidden" id="lock15">
     <h3>🔓 Meilenstein 5 geschafft</h3>
-    <div class="sealword">TRESOR</div>
+    <p>Notiert das Meilensteinwort und eure Zitronensäure-Menge im Journal.</p>
+    <div class="sealword">ZITRONE</div>
     <div class="lock-row"><button class="btn" data-next="1-5">Zum Abschluss →</button></div>
   </div>
   <p class="hints-title">💡 Tipps · Analysejournal Aufgabe 5</p>
-  <details class="hint" data-h="r1c5a"><summary>Tipp 1 · Denkanstoß · Von Masse zu Stoffmenge</summary><div class="hint-body">
-    <p>Ihr habt eine Masse in 100 ml. Die Stoffmenge bekommt ihr mit n = m / M, die Konzentration mit c = n / V.</p>
-    <details class="hint" data-h="r1c5b"><summary>Tipp 2 · Werkzeug · Abkürzung</summary><div class="hint-body">
-      <p>Erst die Massenkonzentration: 66,15 mg in 0,1 l sind β = 661,5 mg/l. Dann c = β / M.</p>
-      <details class="hint" data-h="r1c5c"><summary>Tipp 3 · Lösungsweg</summary><div class="hint-body">
-        <p>n = 66,15 mg / 98 g/mol = 0,675 mmol · c = 0,675 mmol / 0,1 l = <b>6,75 mmol/l = 0,00675 mol/l</b>.</p>
+  <details class="hint" data-h="r1c5a"><summary>Tipp 1 · Denkanstoß · Was bleibt gleich?</summary><div class="hint-body">
+    <p>Die neue Cola soll genauso viel Natronlauge verbrauchen wie eure Probe. n(NaOH) bleibt also gleich. Was sich ändert, ist das Verhältnis in der Gleichung.</p>
+    <details class="hint" data-h="r1c5b"><summary>Tipp 2 · Werkzeug · Verhältnis 1 : 3</summary><div class="hint-body">
+      <p>Ein Molekül Zitronensäure gibt drei Protonen ab und braucht drei Hydroxid-Ionen. Also gilt n(Zitronensäure) = n(NaOH) / 3. Danach wie in Meilenstein 4: c = n / V und β = M · c.</p>
+      <details class="hint" data-h="r1c5c"><summary>Tipp 3 · Lösungsweg (Beispiel 6,7 ml)</summary><div class="hint-body">
+        <p>n(NaOH) = 0,1 mmol/ml · 6,7 ml = 0,67 mmol · n(Zitronensäure) = 0,67 mmol / 3 = 0,223 mmol · c = 0,223 mmol / 0,1 l = 2,23 mmol/l · β = 192 g/mol · 2,23 mmol/l ≈ 429 mg/l. Mit euren Werten genauso.</p>
       </div></details>
     </div></details>
   </div></details>
   <div class="card laurel" id="lc1-6">
     <h3>🎓 Vertiefung <span class="stars">★★★</span> · Zurück zu Talcid</h3>
-    <p>Eine Dose Cola (0,33 l, 657 mg/l) enthält etwa 2,2 mmol Phosphorsäure. Eine Formeleinheit Hydrotalcit fängt 18 Oxonium-Ionen ab (06 Pharmaentwicklung), M(Hydrotalcit) ≈ 604 g/mol. Wie viel Hydrotalcit neutralisiert die erste Säurestufe der ganzen Dose?</p>
+    <p>Ob Phosphor- oder Zitronensäure: Bei Sodbrennen zählt, wie viel Säure der Magen abbekommt. Eine Dose Cola (0,33 l, 657 mg/l) enthält etwa 2,2 mmol Phosphorsäure. Eine Formeleinheit Hydrotalcit fängt 18 Oxonium-Ionen ab (06 Pharmaentwicklung), M(Hydrotalcit) ≈ 604 g/mol. Wie viel Hydrotalcit neutralisiert die erste Dissoziationsstufe der ganzen Dose?</p>
     <div id="l1-6"></div>
   </div>
   <div class="card laurel" id="lc1-7">
@@ -820,8 +822,8 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     <div class="fb" id="lmsg1-8"></div>
   </div>
   <div class="card laurel solo-hide" id="lc1-9">
-    <h3>🏆 Profiaufgabe 2 <span class="stars">★★★★</span> · Eine Säure mit drei Protonen</h3>
-    <p>Eine Zitronenlimonade enthält Zitronensäure C₆H₈O₇ (M = 192 g/mol). Bis zum Äquivalenzpunkt gibt sie <b>alle drei</b> Protonen ab: C₆H₈O₇ + 3 NaOH → Na₃C₆H₅O₇ + 3 H₂O. 50 ml Limonade verbrauchen 7,5 ml Natronlauge (c = 0,1 mol/l).</p>
+    <h3>🏆 Profiaufgabe 2 <span class="stars">★★★★</span> · Die Bio-Testcharge</h3>
+    <p>Die Manufaktur hat eine Testcharge mit Zitronensäure C₆H₈O₇ (M = 192 g/mol) gebraut und nach Geschmack gesäuert, bis sie so sauer schmeckt wie das Original. 50 ml der Testcharge verbrauchen 7,5 ml Natronlauge (c = 0,1 mol/l). Bis zum Äquivalenzpunkt gibt Zitronensäure alle drei Protonen ab.</p>
     <div id="p1-9"></div>
     <div class="fb" id="lmsg1-9"></div>
   </div>
@@ -839,9 +841,9 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     <tr><td>2</td><td>Kurve + Begründung, Freigabewort <span class="mono">SENSOR</span></td></tr>
     <tr><td>3</td><td>Messreihe + V(EP) → <span class="mono">MINIMUM</span></td></tr>
     <tr><td>4</td><td>Weg A oder B: c und β, Vergleich mit 966 mg/l → <span class="mono">MASSE</span></td></tr>
-    <tr><td>5</td><td>Tresor 6,75 mmol/l, Vergleich → <span class="mono">TRESOR</span></td></tr>
+    <tr><td>5</td><td>Zitronensäure für gleichen NaOH-Verbrauch: n = n(NaOH) / 3, c = V/3 mmol/l, β = 64 · V mg/l (6,7 ml → 429 mg/l), Lückentext Bio/Sodbrennen/Zähne → <span class="mono">ZITRONE</span></td></tr>
     <tr><td>Wort</td><td class="mono">TITRATION</td></tr>
-    <tr><td>Profilabor</td><td>P₂O₅: 142 g/mol → 4,93 → 9,86 mmol/l → 966 mg/l · Zitronensäure: 0,75 → 0,25 mmol → 5,0 mmol/l → 960 mg/l</td></tr>
+    <tr><td>Profilabor</td><td>P₂O₅: 142 g/mol → 4,93 → 9,86 mmol/l → 966 mg/l · Testcharge Zitronensäure: 0,75 → 0,25 mmol → 5,0 mmol/l → 960 mg/l (schwächere Säure)</td></tr>
     <tr><td>Finale</td><td>Prüfbericht → Quiz einzeln (10 komplexe Aufgaben wie Plickers, 12 Min.) → Zertifikat mit Kompetenzen</td></tr>
   </table>
   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem">
@@ -875,12 +877,14 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       "N. Agmon: The Grotthuss mechanism. Chemical Physics Letters 244 (1995), S. 456–462.",
       "F. Kohlrausch, L. Holborn: Das Leitvermögen der Elektrolyte, insbesondere der Lösungen. Teubner, Leipzig 1898.",
       "Determination of phosphoric acid in cola beverages: a colorimetric and pH titration experiment for general chemistry. Journal of Chemical Education 60 (1983), S. 420, doi:10.1021/ed060p420.",
-      "DIN EN 27888 (ISO 7888): Wasserbeschaffenheit, Bestimmung der elektrischen Leitfähigkeit."
+      "DIN EN 27888 (ISO 7888): Wasserbeschaffenheit, Bestimmung der elektrischen Leitfähigkeit.",
+      "Durchführungsverordnung (EU) 2021/1165 zur Öko-Verordnung (EU) 2018/848, Anhang V Teil A: in Bio-Lebensmitteln zugelassene Zusatzstoffe, darunter E 330 Zitronensäure, nicht aber E 338 Phosphorsäure.",
+      "EFSA Panel on Food Additives: Re-evaluation of phosphoric acid–phosphates (E 338–341, E 343, E 450–452) as food additives. EFSA Journal 17 (2019), 5674, doi:10.2903/j.efsa.2019.5674."
     ],
     lt: {
       "1-1": "Alle drei Protonen", "1-2": "Entgasen statt entfärben", "1-3": "Fehler Kohlensäure",
       "1-4": "Gegenprobe zweiter Rechenweg", "1-5": "Phosphorsäure in einer Dose", "1-6": "Zurück zu Talcid", "1-7": "Zweiter Äquivalenzpunkt",
-      "1-8": "Profi: Höchstmenge als P₂O₅", "1-9": "Profi: Zitronensäure 1 : 3"
+      "1-8": "Profi: Höchstmenge als P₂O₅", "1-9": "Profi: Bio-Testcharge mit Zitronensäure"
     }
   };
   var QUIZ = [{"task": "<b>Ordne die Teile der Titration zu.</b>", "stem": "Wähle die richtige Kombination.", "o": ["Natronlauge (1), Cola (2), Leitfähigkeit (3)", "Cola (1), Natronlauge (2), Leitfähigkeit (3)", "Natronlauge (1), Cola (2), pH-Wert (3)", "Cola (1), Natronlauge (2), pH-Wert (3)"], "w": "Die Maßlösung mit bekannter Konzentration (Natronlauge, 0,1 mol/l) kommt in die Bürette, die Probe mit unbekannter Konzentration ins Becherglas. Gemessen wird die elektrische Leitfähigkeit, weil die braune Farbe jeden Indikator überdeckt.", "k": 1, "lines": [["In der Bürette ist", 1], ["Im Becherglas ist", 2], ["Der Sensor misst", 3]], "chips": ["Natronlauge (Maßlösung)", "Cola (Probelösung)", "die Leitfähigkeit", "den pH-Wert"]}, {"task": "<b>Erkläre den Verlauf der Kurve.</b> Welche Aussagen stimmen?", "stem": "Wähle die richtige Kombination.", "o": ["1, 3, 5", "1, 5", "1, 2, 3, 5", "1, 3, 4"], "w": "Richtig sind 1, 3 und 5. Die Zahl der Ionen bleibt etwa gleich, aber flinke Oxonium-Ionen werden durch langsamere Natrium-Ionen ersetzt. Am Äquivalenzpunkt liegt eine Salzlösung (NaH₂PO₄) vor, kein reines Wasser.", "k": 0, "options": ["Bis zum Äquivalenzpunkt ersetzen Na⁺-Ionen die flinken H₃O⁺-Ionen.", "Bis zum Äquivalenzpunkt sinkt die Zahl der Ionen auf fast null.", "Danach bleiben flinke OH⁻-Ionen und Na⁺-Ionen übrig.", "Am Äquivalenzpunkt enthält die Lösung nur noch Wasser.", "Das Minimum der Kurve zeigt den Äquivalenzpunkt."], "poster": "cola-img/kurve-cola.png"}, {"task": "<b>Werte die Kurve aus.</b>", "stem": "Wähle die richtige Kombination.", "o": ["7,2 ml (1), Schnittpunkt (2)", "7,0 ml (1), tiefster Messpunkt (2)", "7,2 ml (1), tiefster Messpunkt (2)", "8,0 ml (1), Schnittpunkt (2)"], "w": "Die beiden Ausgleichsgeraden schneiden sich bei 7,2 ml. Der tiefste Messpunkt (7 ml) liegt nur zufällig in der Nähe, weil nur jeder Milliliter gemessen wurde. Der Schnittpunkt nutzt alle Messwerte und ist genauer.", "k": 1, "lines": [["Äquivalenzpunkt bei", 1], ["Abgelesen über", 2]], "chips": ["7,0 ml", "7,2 ml", "8,0 ml", "den Schnittpunkt der Geraden", "den tiefsten Messpunkt"], "poster": "cola-img/kurve-cola.png"}, {"task": "<b>Weg A:</b> 100 ml Cola verbrauchen 7,2 ml Natronlauge (c = 0,1 mol/l). Erste Stufe: H₃PO₄ + NaOH → NaH₂PO₄ + H₂O.", "stem": "Wähle die richtige Kombination.", "o": ["0,72 mmol (1), 0,72 mmol (2), 7,2 mmol/l (3)", "0,72 mmol (1), 2,16 mmol (2), 7,2 mmol/l (3)", "0,72 mmol (1), 0,72 mmol (2), 72 mmol/l (3)", "0,72 mmol (1), 0,24 mmol (2), 7,2 mmol/l (3)"], "w": "n(NaOH) = 0,1 mmol/ml · 7,2 ml = 0,72 mmol. Verhältnis 1 : 1, also auch 0,72 mmol H₃PO₄. c = 0,72 mmol / 0,1 l = 7,2 mmol/l = 0,0072 mol/l.", "k": 2, "lines": [["n(NaOH) =", 1], ["n(H₃PO₄) =", 2], ["c(H₃PO₄) =", 3]], "chips": ["0,72 mmol", "2,16 mmol", "0,24 mmol", "7,2 mmol/l", "72 mmol/l"]}, {"task": "<b>Weg B:</b> Welcher Ansatz mit der Titrationsformel ist richtig umgestellt und eingesetzt?", "stem": "Wähle die richtige Antwort.", "o": ["1", "2", "3", "4"], "w": "Aus c(Säure) · V(Säure) = c(Base) · V(Base) folgt c(H₃PO₄) = c(NaOH) · V(NaOH) / V(Cola). Beide Volumina in ml, sie kürzen sich: 0,1 mol/l · 7,2 / 100 = 0,0072 mol/l.", "k": 2, "options": ["c(H₃PO₄) = 0,1 mol/l · 7,2 ml / 100 ml = 0,0072 mol/l", "c(H₃PO₄) = 0,1 mol/l · 100 ml / 7,2 ml = 1,39 mol/l", "c(H₃PO₄) = 7,2 ml / (0,1 mol/l · 100 ml) = 0,72 mol/l", "c(H₃PO₄) = 0,1 mol/l · 7,2 ml · 100 ml = 72 mol/l"]}, {"task": "<b>c(H₃PO₄) = 7,2 mmol/l, M(H₃PO₄) = 98 g/mol.</b> Berechne β und die Masse in einer Dose (0,33 l).", "stem": "Wähle die richtige Kombination.", "o": ["706 mg/l (1), 233 mg (2)", "70,6 mg/l (1), 233 mg (2)", "706 mg/l (1), 2140 mg (2)", "70,6 mg/l (1), 2140 mg (2)"], "w": "β = 98 g/mol · 7,2 mmol/l = 705,6 mg/l ≈ 706 mg/l. In einer Dose: m = β · V = 706 mg/l · 0,33 l ≈ 233 mg.", "k": 2, "lines": [["β(H₃PO₄) = M · c =", 1], ["m(H₃PO₄) in einer Dose =", 2]], "chips": ["706 mg/l", "70,6 mg/l", "233 mg", "2140 mg"]}, {"task": "<b>Fehleranalyse:</b> Welche Aussagen über das Ergebnis für c(H₃PO₄) stimmen? Wähle alle richtigen.", "stem": "Wähle die richtige Kombination.", "o": ["1, 3, 4", "1, 4", "1, 2, 3", "1, 3, 4, 5"], "w": "Richtig sind 1, 3 und 4. Kohlensäure verbraucht zusätzlich Natronlauge. Verdünnen ändert die Stoffmenge der Säure nicht, also auch nicht V am Äquivalenzpunkt. Stärkere Lauge braucht nur das halbe Volumen, mit 0,1 mol/l gerechnet kommt die Hälfte heraus. Ohne Werte nach dem Äquivalenzpunkt fehlt die zweite Gerade.", "k": 3, "options": ["Cola nicht entgast: Das Ergebnis wird zu hoch.", "Die braune Farbe verfälscht die Leitfähigkeit nach oben.", "Abgemessene Cola vorher mit Wasser verdünnt: kein Einfluss.", "Lauge war 0,2 mol/l, gerechnet mit 0,1 mol/l: zu niedrig.", "Nur bis 5 ml gemessen: Der Äquivalenzpunkt wird genauer."]}, {"task": "<b>Bewerten:</b> Die EU erlaubt in aromatisierten Getränken höchstens 700 mg/l Phosphorsäure und Phosphate, <b>berechnet als P₂O₅</b>. Das entspricht 966 mg/l H₃PO₄. Welche Aussagen stimmen für eine Cola mit β(H₃PO₄) = 706 mg/l?", "stem": "Wähle die richtige Kombination.", "o": ["1, 3, 4", "1, 4", "2, 3, 4", "1, 3, 4, 5"], "w": "Richtig sind 1, 3 und 4. 700 mg/l P₂O₅ entsprechen 966 mg/l H₃PO₄, und 706 mg/l liegen darunter. Wer 706 mit 700 vergleicht, vergleicht verschiedene Bezugsgrößen. Zusatzstoffe stehen mit Klassenname und E-Nummer oder Namen im Zutatenverzeichnis.", "k": 3, "options": ["Die Cola hält die Höchstmenge ein.", "Die Cola überschreitet sie, weil 706 größer als 700 ist.", "Vergleichen darf man nur Werte mit derselben Bezugsgröße.", "Phosphorsäure steht als E 338 im Zutatenverzeichnis.", "Zusatzstoffe müssen nicht im Zutatenverzeichnis stehen."]}, {"task": "<b>Titriert man weiter, gibt Phosphorsäure nacheinander drei Protonen ab.</b> Welches Salz liegt nach jeder Stufe vor?", "stem": "Wähle die richtige Kombination.", "o": ["NaH₂PO₄ (1), Na₂HPO₄ (2), Na₃PO₄ (3)", "NaH₂PO₄ (1), NaHPO₄ (2), Na₃PO₄ (3)", "Na₃PO₄ (1), Na₂HPO₄ (2), NaH₂PO₄ (3)", "Na₂HPO₄ (1), NaH₂PO₄ (2), Na₃PO₄ (3)"], "w": "Jede Stufe neutralisiert ein weiteres Proton: NaH₂PO₄ (Natriumdihydrogenphosphat), Na₂HPO₄ (Natriumhydrogenphosphat), Na₃PO₄ (Natriumphosphat). NaHPO₄ ist nicht ladungsausgeglichen.", "k": 4, "lines": [["nach der 1. Stufe:", 1], ["nach der 2. Stufe:", 2], ["nach der 3. Stufe:", 3]], "chips": ["NaH₂PO₄", "Na₂HPO₄", "Na₃PO₄", "NaHPO₄"]}, {"task": "<b>Transfer:</b> 50 ml Eistee verbrauchen 6,0 ml Natronlauge (c = 0,1 mol/l). Zitronensäure gibt dabei <b>alle drei</b> Protonen ab, n(Säure) : n(NaOH) = 1 : 3. Wie groß ist c(Zitronensäure)?", "stem": "Wähle die richtige Antwort.", "o": ["1", "2", "3", "4"], "w": "n(NaOH) = 0,1 mmol/ml · 6,0 ml = 0,60 mmol. Verhältnis 1 : 3, also n(Säure) = 0,20 mmol. c = 0,20 mmol / 0,05 l = 4,0 mmol/l. Die Formel c · V = c · V gilt nur bei 1 : 1, sonst kommt der Faktor dazu.", "k": 4, "options": ["4,0 mmol/l", "12 mmol/l", "1,3 mmol/l", "36 mmol/l"]}], KOMP = ["Ich erkläre den Verlauf einer Leitfähigkeitstitration mit der Anzahl und Beweglichkeit der Ionen.", "Ich plane eine Titration und bestimme den Äquivalenzpunkt aus dem Schnittpunkt zweier Ausgleichsgeraden.", "Ich berechne Stoffmenge, Stoffmengenkonzentration und Massenkonzentration auf zwei Wegen.", "Ich beurteile Messfehler und vergleiche Ergebnisse mit Rezeptur und Lebensmittelrecht.", "Ich übertrage die Titration auf andere Säuren und berücksichtige das Stoffmengenverhältnis."], KOMP_KURZ = ["Kurvenverlauf mit Ionen erklären", "Titration planen und auswerten", "Konzentrationen berechnen", "Fehler und Ergebnisse beurteilen", "Auf andere Säuren übertragen"];
@@ -892,7 +896,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     crit: [
       ["Messwert mit Einheit", /\d+([,.]\d+)?\s*(mg\s*\/\s*l|mg pro liter|mg je liter|mmol\s*\/\s*l|mol\s*\/\s*l|milligramm)/i, "euer <b>Ergebnis mit Einheit</b> (mg/l oder mol/l)"],
       ["Methode", /titr|leitfähig/i, "die <b>Methode</b> (Titration, Leitfähigkeit)"],
-      ["Vergleich", /700|966|970|p2o5|p₂o₅|höchstmenge|grenzwert|rezept|erlaubt|zulässig/i, "einen <b>Vergleich</b> mit dem Rezept oder der gesetzlichen Höchstmenge"],
+      ["Vergleich", /700|966|970|p2o5|p₂o₅|höchstmenge|grenzwert|zitronensäure|erlaubt|zulässig/i, "einen <b>Vergleich</b> mit der gesetzlichen Höchstmenge oder der Alternative Zitronensäure"],
       ["Empfehlung", /sodbrennen|empfehl|\brat|sollten|besser|meiden|verzicht|weniger|manufaktur|produktion|charge/i, "eine <b>Empfehlung</b> für die Manufaktur oder für Menschen mit Sodbrennen"]
     ],
     warn: [
@@ -901,12 +905,12 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       [/gesund/i, "Ob Cola „gesund“ ist, habt ihr nicht gemessen. Bleibt bei euren Daten."],
       [/über(schreitet)? (die )?(höchstmenge|grenzwert)|zu viel phosphor/i, "Achtung Bezugsgröße: Die Höchstmenge 700 mg/l gilt als P₂O₅, das sind etwa 966 mg/l Phosphorsäure."]
     ],
-    example: "„Wir haben 100 ml entgaste Cola mit Natronlauge (c = 0,1 mol/l) titriert und die Leitfähigkeit gemessen. Der Äquivalenzpunkt lag bei 6,7 ml. Daraus ergibt sich eine Phosphorsäure-Konzentration von etwa 0,0067 mol/l, das sind etwa 657 mg/l. Das weicht weniger als 1 % vom Rezept ab und liegt unter der gesetzlichen Höchstmenge (700 mg/l als P₂O₅, also etwa 966 mg/l Phosphorsäure). Die Produktion hält die Rezeptur ein. Menschen mit Sodbrennen sollten Cola trotzdem nur selten trinken.“",
+    example: "„Wir haben 100 ml entgaste Cola mit Natronlauge (c = 0,1 mol/l) titriert und die Leitfähigkeit gemessen. Der Äquivalenzpunkt lag bei 6,7 ml. Daraus ergibt sich eine Phosphorsäure-Konzentration von etwa 0,0067 mol/l, das sind etwa 657 mg/l. Das liegt unter der gesetzlichen Höchstmenge (700 mg/l als P₂O₅, also etwa 966 mg/l Phosphorsäure). Für dieselbe Säuremenge bräuchte eine Bio-Sorte etwa 429 mg/l Zitronensäure. Bekömmlicher wird die Cola dadurch nicht: Menschen mit Sodbrennen sollten sie trotzdem nur selten trinken.“",
     placeholder: "Wir haben …",
     boxTitle: "UNSER PRÜFBERICHT",
     dqTitle: "📋 Jonas’ Abschlussprüfung", dqMin: 12,
     certTitle: "Lebensmittelanalytik",
-    certSub: "haben Cola durch eine Leitfähigkeitstitration analysiert, die Phosphorsäure-Konzentration auf zwei Wegen berechnet und das Ergebnis mit Rezeptur und Lebensmittelrecht verglichen.",
+    certSub: "haben Cola durch eine Leitfähigkeitstitration analysiert, die Phosphorsäure-Konzentration auf zwei Wegen berechnet, mit dem Lebensmittelrecht verglichen und Zitronensäure als Alternative bewertet.",
     sich: '<h3 class="fred">🧭 Danach: Übung im Plenum (15 Minuten)</h3><p>Wenn eure Zertifikate verschickt sind: Holt euch das Blatt <b>Übungen · Titration und Konzentration</b>. Bearbeitet Teil A einzeln (10 Minuten). Danach werden die Lösungen im Plenum verglichen, dazu die Ergebnisse aller Teams an der Messwertwand.</p><p class="small" style="margin-top:0.3rem">Schon fertig? Teil B des Übungsblatts (Expertenaufgaben ★★★) oder das 🏆 Profilabor oben.</p>'
   };
 
@@ -1127,11 +1131,11 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { l: "E", t: "Hydroxid-Ionen aus der Phosphorsäure" },
       { l: "K", t: "Natrium-Ionen aus dem Kochsalz" },
       { l: "O", t: "Oxonium-Ionen aus der Phosphorsäure" }] },
-    { q: "Welche Gleichung beschreibt die erste Stufe der Phosphorsäure in Wasser?", o: [
+    { q: "Welche Gleichung beschreibt die erste Dissoziationsstufe der Phosphorsäure in Wasser?", o: [
       { l: "R", t: "H₃PO₄ + H₂O → H₄PO₄⁺ + OH⁻" },
       { l: "L", t: "H₃PO₄ + H₂O → H₂PO₄⁻ + H₃O⁺" },
       { l: "T", t: "H₃PO₄ + H₂O → HPO₄²⁻ + H₃O⁺" }] },
-    { q: "Welche Gleichung beschreibt die Neutralisation der ersten Stufe?", o: [
+    { q: "Welche Gleichung beschreibt die Neutralisation der ersten Dissoziationsstufe?", o: [
       { l: "S", t: "H₃PO₄ + NaOH → Na₃PO₄ + H₂O" },
       { l: "A", t: "H₃PO₄ + NaOH → NaH₂PO₄ + H₂O" },
       { l: "U", t: "H₃PO₄ + NaOH → NaH₂PO₄ + H₂" }] }
@@ -1335,7 +1339,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     return h + '</div><div class="lock-row"><button class="btn blue" data-calccheck="' + w + '">🔎 Rechnung prüfen</button></div>';
   }
   function calcCheck(w) {
-    var V = V13(), st = CV(w), bad = 0, box = w === R().vals.way ? $("calcMain") : $("calcOther");
+    var V = V13(), st = CV(w), bad = 0, box = w === "Z" ? $("calcZ") : w === R().vals.way ? $("calcMain") : $("calcOther");
     CALC[w].forEach(function (s) {
       var cur = st[s.id] || {}, good;
       if (s.sel) good = cur.v === s.ok;
@@ -1361,6 +1365,10 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     if (b) { var v = R().vals; if (v.calcOk) return; v.way = b.getAttribute("data-way"); save(); renderCalc(); return; }
     var c = e.target.closest("[data-calccheck]"); if (!c) return;
     var w = c.getAttribute("data-calccheck"), main = w === R().vals.way, bad = calcCheck(w), V = V13();
+    if (w === "Z") {
+      if (bad) { out("fb15", "bad", bad + " Schritt(e) passen noch nicht (rot). Achtet auf das Verhältnis und die Einheiten."); return; }
+      R().vals.zitOk = 1; save(); renderZit(); return;
+    }
     if (main) {
       if (bad) { out("fb14", "bad", bad + " Schritt(e) passen noch nicht (rot). Achtet auf die Einheiten. Tipp 3 zeigt ein Beispiel."); return; }
       R().vals.calcOk = 1; save();
@@ -1401,39 +1409,38 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     { t: "etwa 2170 mg", fb: "Das Komma ist verrutscht: 657 · 0,33 muss kleiner als 657 sein." }
   ]);
 
-  /* ---- 1.5 Rezepturtresor (Konzentration digital eintippen) */
-  var REZ = 66.15 / 98 * 10; // mmol/l
-  function renderSafe() {
-    var v = R().vals;
-    if (v.safe) { $("safe15").classList.add("open"); $("msg15").className = "lock-msg ok"; $("msg15").textContent = "🔓 Der Tresor ist offen."; $("cmp15").classList.remove("hidden"); fillCmp(); }
+  /* ---- 1.5 Alternative Zitronensäure (gleicher NaOH-Verbrauch, Verhältnis 1 : 3) */
+  CALC.Z = [
+    { id: "nB", t: "n(NaOH) = c(NaOH) · V(NaOH)", u: "n", want: function (V) { return 0.1 * V; }, h: "dieselbe Stoffmenge wie bei eurer Probe" },
+    { id: "rat", t: "Verhältnis laut Gleichung: n(Zitronensäure) : n(NaOH) =", sel: ["1 : 1", "3 : 1", "1 : 3", "1 : 2"], ok: "1 : 3" },
+    { id: "nS", t: "n(Zitronensäure) =", u: "n", want: function (V) { return 0.1 * V / 3; }, h: "in 100 ml der neuen Cola" },
+    { id: "c", t: "c(Zitronensäure) = n / V(Cola) =", u: "c", want: function (V) { return V / 3; } },
+    { id: "b", t: "β(Zitronensäure) = M · c = 192 g/mol · c =", u: "b", want: function (V) { return 64 * V; } }
+  ];
+  var GAP15 = { w: ["erlaubt", "verboten", "kaum", "deutlich", "Oxonium-Ionen", "Hydroxid-Ionen", "genauso", "weniger"],
+    parts: ["Für die Bio-Sorte ist Zitronensäure ", 0, ", Phosphorsäure nicht. Menschen mit Sodbrennen hilft der Wechsel ", 1,
+            ", denn auch Zitronensäure bildet in Wasser ", 2, ", die der Magen zusätzlich verkraften muss. Den Zahnschmelz greift Zitronensäure ", 3,
+            " an wie Phosphorsäure. Der Wechsel ist also vor allem ein Vorteil für Etikett und Bioladen, nicht für die Gesundheit."],
+    ok: [["erlaubt"], ["kaum"], ["Oxonium-Ionen"], ["genauso"]] };
+  var chkGap15;
+  function renderZit() {
+    var v = R().vals, V = V13();
+    $("vepShow5").textContent = V == null ? "– (erst Meilenstein 3)" : de(V, 1) + " ml";
+    $("calcZ").innerHTML = V == null ? "" : calcHTML("Z");
+    if (v.zitOk) { out("fb15", "ok", "Richtig gerechnet: c(Zitronensäure) = " + de(V / 3, 2) + " mmol/l, β = " + de(64 * V, 0) + " mg/l."); calcCheck("Z"); fillCmp(); }
     if (v.judgeOk) $("lock15").classList.remove("hidden");
   }
   function fillCmp() {
-    var V = V13(), own = V == null ? null : V, dev = own == null ? null : (own - REZ) / REZ * 100;
-    $("cmpText").innerHTML = "Rezept: <b>66,15 mg</b> Phosphorsäure je 100 ml, also β = <b>661,5 mg/l</b> und c = <b>" + de(REZ, 2) + " mmol/l</b> (" + de(REZ / 1000, 5) + " mol/l). Bei rezepturtreuer Cola müsste die Titration von 100 ml also <b>" + de(REZ, 2) + " ml</b> Natronlauge (0,1 mol/l) verbrauchen." +
-      (own != null ? "<br>Eure Messung: c = <b>" + de(own, 2) + " mmol/l</b> (" + de(V, 1) + " ml) · Abweichung vom Rezept: <b>" + (dev >= 0 ? "+" : "") + de(dev, 1) + " %</b>" : "");
+    var V = V13(); $("cmp15").classList.remove("hidden");
+    if (!chkGap15) chkGap15 = gapText("gap15", GAP15, "gap15");
+    $("cmpText").innerHTML = "Phosphorsäure (eure Probe): <b>" + de(98 * V, 0) + " mg/l</b> · Zitronensäure für dieselbe Säuremenge: <b>" + de(64 * V, 0) + " mg/l</b>. " +
+      "Rechnerisch braucht die Manufaktur also <b>weniger Masse</b>, weil jedes Zitronensäure-Molekül drei Protonen abgibt. Ob die Cola dann genauso sauer schmeckt, klärt Profiaufgabe 2.";
   }
-  $("open15").addEventListener("click", openSafe);
-  $("code15").addEventListener("keydown", function (e) { if (e.key === "Enter") openSafe(); });
-  function openSafe() {
-    var x = num($("code15").value), u = $("unit15").value, v = R().vals;
-    if (isNaN(x)) { lockMsg("msg15", false, "Tippt zuerst eine Zahl ein."); return; }
-    if (!u) { lockMsg("msg15", false, "Wählt noch die Einheit."); return; }
-    if (u === "g" || u === "mg") { var bb = u === "g" ? x * 1000 : x; lockMsg("msg15", false, Math.abs(bb - 661.5) < 15 ? "Das ist die Massenkonzentration β. Gesucht ist die Stoffmengenkonzentration c." : "Gesucht ist die Stoffmengenkonzentration c in mol/l oder mmol/l."); return; }
-    var mm = u === "mol" ? x * 1000 : x;
-    if (Math.abs(mm - REZ) <= 0.1) { v.safe = 1; save(); lockMsg("msg15", true, "🔓 Klick. Der Tresor öffnet sich."); $("safe15").classList.add("open"); setTimeout(renderSafe, 500); }
-    else if (Math.abs(mm - 66.15 / 98) < 0.02 || Math.abs(mm - 0.675) < 0.02) lockMsg("msg15", false, "Fast: Das ist die Stoffmenge in 100 ml (in mmol). Teilt noch durch das Volumen.");
-    else if (Math.abs(mm * 1000 - REZ) <= 0.1 || Math.abs(mm / 1000 - REZ) <= 0.1) lockMsg("msg15", false, "Die Ziffern stimmen, aber die Einheit passt nicht zur Zahl.");
-    else lockMsg("msg15", false, "Der Tresor bleibt zu. Prüft die Rechnung: n = m / M, dann c = n / V.");
-  }
-  $("judge15check").addEventListener("click", function () {
-    var V = V13(), s = $("judge15").value, v = R().vals;
-    if (!s) { out("judge15fb", "bad", "Wählt euer Urteil."); return; }
-    var dev = V == null ? 0 : Math.abs(V - REZ) / REZ * 100, want = dev < 10 ? "ja" : "nein";
-    v.judge = s; save();
-    if (s !== want) { out("judge15fb", "bad", "Schaut auf eure Abweichung: " + de(dev, 1) + " %."); return; }
-    v.judgeOk = 1; v.dev = Math.round(dev * 10) / 10; save();
-    out("judge15fb", "ok", want === "ja" ? "Richtig. Eure Messung passt im Rahmen der Messgenauigkeit zum Rezept." : "Richtig. Die Abweichung ist größer als 10 %: Messfehler oder eine andere Rezeptur?");
+  $("gap15check").addEventListener("click", function () {
+    var bad = chkGap15();
+    if (bad) { out("gap15fb", "bad", bad + " Lücke(n) passen noch nicht (rot). Schaut in den Infokasten und denkt an Sodbrennen aus 06."); return; }
+    var v = R().vals; v.judgeOk = 1; save();
+    out("gap15fb", "ok", "Gut bewertet. Säure bleibt Säure: Der Wechsel hilft beim Verkauf, nicht dem Magen und nicht den Zähnen.");
     reveal(5);
   });
   laurelMC("1-6", [
@@ -1474,12 +1481,12 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       { t: "n(Zitronensäure) = n(NaOH) / 3 =", unit: "mmol", want: 0.25, tol: 0.006, hint: "Ein Säuremolekül gibt drei Protonen ab und braucht drei Hydroxid-Ionen." },
       { t: "c(Zitronensäure) = n / V(Limonade) =", unit: "mmol/l", want: 5.0, tol: 0.1, hint: "V(Limonade) = 50 ml = 0,05 l." },
       { t: "β(Zitronensäure) = M · c = 192 g/mol · c =", unit: "mg/l", want: 960, tol: 15 },
-      { t: "Warum gilt c(Säure) · V(Säure) = c(Base) · V(Base) hier nicht?", sel: [
-        "Zitronensäure ist keine echte Säure, sondern ein Salz aus der Zitrone.",
-        "Die Formel gilt nur für Cola und nicht für andere saure Getränke.",
-        "Ein Säuremolekül braucht drei Hydroxid-Ionen, das Verhältnis ist 1 : 3.",
-        "Bei 50 ml Probe darf man das Volumen nicht in Litern einsetzen."], ok: "Ein Säuremolekül braucht drei Hydroxid-Ionen, das Verhältnis ist 1 : 3.", hint: "Schaut auf die Koeffizienten der Gleichung." }
-    ], done: "Richtig: 0,75 mmol NaOH → 0,25 mmol Zitronensäure → 5,0 mmol/l → 960 mg/l. Die Titrationsformel gilt nur bei 1 : 1. Allgemein gilt n(Säure) = n(NaOH) / Zahl der abgegebenen Protonen." }
+      { t: "In Meilenstein 5 reichten rechnerisch etwa 430 mg/l. Warum braucht die Testcharge nach Geschmack mehr als doppelt so viel?", sel: [
+        "Zitronensäure gibt nur ein Proton ab, deshalb braucht man dreimal so viele Moleküle davon.",
+        "Zitronensäure ist die schwächere Säure, in Wasser bildet sie weniger Oxonium-Ionen.",
+        "Zitronensäure zerfällt beim Abfüllen teilweise, deshalb gibt man vorab mehr davon zu.",
+        "Für Zitronensäure gilt eine höhere Höchstmenge, deshalb darf man einfach mehr nehmen."], ok: "Zitronensäure ist die schwächere Säure, in Wasser bildet sie weniger Oxonium-Ionen.", hint: "Sauer schmecken die Oxonium-Ionen, die schon vor der Titration in der Cola sind." }
+    ], done: "Richtig: 0,75 mmol NaOH → 0,25 mmol Zitronensäure → 5,0 mmol/l → 960 mg/l. Die Titration erfasst alle abgebbaren Protonen, der Geschmack nur die Oxonium-Ionen, die schon da sind. Zitronensäure gibt ihre Protonen schlechter ab als Phosphorsäure, deshalb säuert die Manufaktur kräftiger." }
   ];
 
   /* ---------------------------------------------------- Belege aus dem Labor fürs Zertifikat (Teamdaten) */
@@ -1488,7 +1495,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     return [
       ["Erkenntnisse gewinnen", V != null ? "Cola titriert (Leitfähigkeit, " + (srcText(v.src13) || "–") + "): Äquivalenzpunkt bei " + de(V, 1) + " ml NaOH" : "–"],
       ["Fachwissen nutzen", V != null ? "c(H₃PO₄) = " + de(V / 1000, 5) + " mol/l · β = " + Math.round(98 * V) + " mg/l · Weg " + (v.way || "–") + (R().laurel["1-4"] ? " und Gegenprobe" : "") : "–"],
-      ["Bewerten", v.judgeOk ? "Rezepturtresor geöffnet · Abweichung vom Rezept " + de(v.dev, 1) + " % · Höchstmenge " + (v.lim === "nein" ? "überschritten" : "eingehalten") : "–"],
+      ["Bewerten", v.judgeOk ? "Höchstmenge " + (v.lim === "nein" ? "überschritten" : "eingehalten") + " · Alternative Zitronensäure: " + Math.round(64 * V) + " mg/l für dieselbe Säuremenge, bewertet" : "–"],
       ["Kommunizieren", m.name ? "Prüfbericht zur Probe „" + m.name + "“ · " + mkCrit(m.text).filter(Boolean).length + " von 4 Kriterien" : "–"]
     ];
   }
@@ -1496,16 +1503,15 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
 
   /* ---------------------------------------------------- Hooks für den Motor */
   var HOOKS = {
-    onShow: function (n) { if (n === 3) drawAll13(); if (n === 4) renderCalc(); if (n === 5) renderSafe(); },
+    onShow: function (n) { if (n === 3) drawAll13(); if (n === 4) renderCalc(); if (n === 5) renderZit(); },
     renderRun: function () {
       chk11l = coefEq("co11l", EQ11L, "co11l"); renderCurves(); chkGap12 = gapText("gap12", GAP12, "gap12");
       renderTable(); var v = R().vals; if (v.src13) $("src13").value = v.src13; if (v.vep != null) $("vep").value = de(v.vep);
     },
     slSkip: function (v, cur) {
-      v.curveOk = v.gap12Ok = v.calcOk = v.judgeOk = v.safe = 1;
+      v.curveOk = v.gap12Ok = v.calcOk = v.judgeOk = v.zitOk = 1;
       if (cur === 3 && v.vep == null) { v.vep = 6.7; v.src13 = "sim"; }
       if (cur === 4 && !v.way) v.way = "A";
-      if (cur === 5 && v.dev == null) v.dev = 0.7;
     }
   };
 
