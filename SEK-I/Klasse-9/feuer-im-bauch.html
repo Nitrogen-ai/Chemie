@@ -881,7 +881,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     <tr><td>5</td><td>Formeldrehscheibe + Domino <span class="mono">NEUTRALISATIONSREAKTION</span></td></tr>
     <tr><td>Wort</td><td class="mono">SALZ</td></tr>
     <tr><td>Profilabor</td><td>Säurebindung 0,828 mmol → 14,9 mmol → 149 ml · je Gramm: Mg(OH)₂ 34,5 · Al(OH)₃ 38,5 · NaHCO₃ 11,9 mmol</td></tr>
-    <tr><td>Finale</td><td>Beipackzettel → Quiz einzeln (10 komplexe Aufgaben wie Plickers, 12 Min.) → Zertifikat mit Kompetenzen</td></tr>
+    <tr><td>Finale</td><td>Beipackzettel → Quiz einzeln (10 komplexe Aufgaben wie Plickers, ohne Zeitlimit) → Zertifikat mit Kompetenzen</td></tr>
   </table>
   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem">
     <button class="btn ghost" id="slSkip">⏭ Aktuellen Meilenstein abschließen</button>
@@ -944,7 +944,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     example: "„NeutraCalm enthält den Wirkstoff Hydrotalcit. Seine Hydroxid-Ionen fangen die Oxonium-Ionen der überschüssigen Magensäure ab, es kommt zur Neutralisation. Dabei entstehen ein Salz und Wasser, die Säure brennt nicht mehr. Hydrotalcit hebt den pH-Wert nur so weit an, dass der Magen weiter verdauen kann. Wenn die Beschwerden länger als 14 Tage anhalten, fragen Sie Ihre Ärztin oder Ihren Arzt.“",
     placeholder: "NeutraCalm enthält …",
     boxTitle: "UNSER GENERIKUM",
-    dqTitle: "📋 Miras Abschlussprüfung", dqMin: 12,
+    dqTitle: "📋 Miras Abschlussprüfung",
     certTitle: "Pharmaentwicklung",
     certSub: "haben das Wirkprinzip eines Mittels gegen Sodbrennen untersucht, die Neutralisation auf Teilchenebene erklärt und Salze fachgerecht benannt.",
     sich: '<h3 class="fred">🧭 Danach: Übung im Plenum (15 Minuten)</h3><p>Wenn eure Zertifikate verschickt sind: Holt euch das Blatt <b>Übungen · Neutralisation und Salze</b>. Bearbeitet Teil A einzeln (10 Minuten). Danach vergleicht eure Lehrperson die Lösungen mit der ganzen Klasse.</p><p class="small" style="margin-top:0.3rem">Schon fertig? Teil B des Übungsblatts (Expertenaufgaben ★★★) oder das 🏆 Profilabor oben.</p>'
@@ -1557,13 +1557,13 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       '<textarea class="txt" id="mkText' + k + '" rows="5" placeholder="' + f.placeholder + '"></textarea><div class="mk-crit" id="mkCrit' + k + '"></div>' +
       '<div class="lock-row"><button class="btn blue" data-mkcheck="1">✅ Text freigeben</button></div><div class="check" id="mkFb' + k + '"></div>' +
       '<details class="hint"><summary>Beispiel ansehen (erst nach dem eigenen Versuch!)</summary><div class="hint-body"><p>' + f.example + "</p></div></details></div>" +
-      '<div class="card dq hidden" id="dq' + k + '"><h3 class="fred">' + f.dqTitle + "</h3><p>Bevor die Zertifikate ausgestellt werden, prüft " + CFG.lead.split(" ")[0] + " <b>jede und jeden einzeln</b>: <b>" + n + " komplexe Aufgaben</b> wie im Plickers-Quiz, <b>" + f.dqMin + " Minuten</b>. Löst bei jeder Aufgabe zuerst alle nummerierten Teile im Kopf oder auf Schmierpapier, dann wählt ihr die passende Kombination. Das <b>persönliche Zertifikat</b> zeigt danach, welche Kompetenzen ihr belegt habt.</p>" +
+      '<div class="card dq hidden" id="dq' + k + '"><h3 class="fred">' + f.dqTitle + "</h3><p>Bevor die Zertifikate ausgestellt werden, prüft " + CFG.lead.split(" ")[0] + " <b>jede und jeden einzeln</b>: <b>" + n + " komplexe Aufgaben</b> wie im Plickers-Quiz, <b>ohne Zeitlimit</b>. Löst bei jeder Aufgabe zuerst alle nummerierten Teile im Kopf oder auf Schmierpapier, dann wählt ihr die passende Kombination. Das <b>persönliche Zertifikat</b> zeigt danach, welche Kompetenzen ihr belegt habt.</p>" +
       '<div id="dqSetup' + k + '"><p class="dq-part" style="border-top:0;margin-top:0.6rem">👥 Wer gehört zum Team?</p><div class="dq-grid">' +
       [0, 1, 2, 3].map(function (i) { return "<label>Teammitglied " + (i + 1) + (i === 3 ? " (bei Viererteams)" : "") + '<select id="dqN' + i + "_" + k + '"></select></label>'; }).join("") + "</div>" +
       '<div class="lock-row"><button class="btn acc" data-dqstart="1">👥 Team speichern</button></div><div class="check" id="dqSetupFb' + k + '"></div></div>' +
       '<div id="dqPeople' + k + '" class="hidden"><div class="check" id="dqMsg' + k + '"></div><p class="dq-part" style="border-top:0;margin-top:0.6rem">✍️ Einzeln nacheinander an diesem iPad</p><p class="small">Wer dran ist, tippt auf den eigenen Namen. Die anderen schauen nicht mit.</p><div id="dqList' + k + '"></div><p class="small" id="dqRevealNote' + k + '"></p>' +
       '<div id="dqShareWrap' + k + '"><p class="dq-part">📲 Oder gleichzeitig auf eigenen Geräten</p><p class="small">Schickt den Quiz-Link per AirDrop an eure eigenen iPads. Dort wählt jede Person ihren Namen, schreibt das Quiz und sendet ihr Zertifikat selbst.</p><div class="lock-row"><button class="btn ghost" data-dqshare="1">📲 Quiz-Link senden</button></div><p class="small" id="dqShareMsg' + k + '" style="font-weight:700;word-break:break-all"></p></div></div>' +
-      '<div id="dqRun' + k + '" class="hidden"><div class="dq-timer" id="dqTimerBox' + k + '"><span id="dqTeam' + k + '"></span><b id="dqTimer' + k + '"></b></div><p class="small">Tippe bei jeder Aufgabe <b>eine</b> Kombination an. Du kannst sie bis zum Abgeben ändern. Wenn die Zeit um ist, wird automatisch abgegeben.</p><div id="dqQs' + k + '"></div>' +
+      '<div id="dqRun' + k + '" class="hidden"><div class="dq-timer" id="dqTimerBox' + k + '"><span id="dqTeam' + k + '"></span><b id="dqTimer' + k + '"></b></div><p class="small">Tippe bei jeder Aufgabe <b>eine</b> Kombination an. Du kannst sie bis zum Abgeben ändern. Es gibt kein Zeitlimit, die Zeit wird auch nicht gemessen.</p><div id="dqQs' + k + '"></div>' +
       '<div class="lock-row"><button class="btn green" id="dqSubmit' + k + '" data-dqsubmit="1">✅ Antworten abgeben</button><button class="btn ghost hidden" id="dqClose' + k + '" data-dqclose="1">← zurück zur Übersicht</button><span class="small" id="dqCount' + k + '"></span></div><div class="check" id="dqFb' + k + '"></div></div></div>' +
       '<div class="card cert hidden" id="cert' + k + '"><p class="small mono">ZERTIFIKAT · ' + CFG.brand + '</p><h2>' + f.certTitle + '</h2><p class="names" id="certNames' + k + '">…</p><p>' + f.certSub + '</p><div class="cap" aria-hidden="true">🎓</div><div id="certTab' + k + '"></div>' +
       '<div class="ad-box"><p class="small mono">' + f.boxTitle + '</p><p class="ad-name" id="certProd' + k + '"></p><p class="ad-slogan" id="certSlogan' + k + '"></p><p id="certAd' + k + '"></p></div>' +
@@ -1621,7 +1621,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     if (q.chips) h += '<div class="cq-chips">' + q.chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>";
     return h + '<p class="small cq-stem">' + esc(q.stem) + "</p>";
   }
-  var dqTimer = null, DQN = 4, dqShown = null;
+  var DQN = 4, dqShown = null;
   function DQS() { var v = R().vals; if (!v.dq || !v.dq.p) v.dq = { team: [], p: {} }; if (SOLO && !v.dq.team.length) v.dq.team = SOLO.team.slice(); return v.dq; }
   function P(n) { var d = DQS(); if (!d.p[n]) d.p[n] = { ans: {} }; return d.p[n]; }
   function teamSet() { return DQS().team.length > 0; }
@@ -1629,7 +1629,6 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
   function anyStarted() { var d = DQS(); return Object.keys(d.p).some(function (n) { return d.p[n].t0; }); }
   function doneNames() { var d = DQS(); return d.team.filter(function (n) { return d.p[n] && d.p[n].done; }); }
   function allDone() { var d = DQS(); return SOLO ? doneNames().length > 0 : d.team.length > 0 && doneNames().length === d.team.length; }
-  function dqLeft(p) { return p.t0 ? FIN.dqMin * 60000 - (Date.now() - p.t0) : FIN.dqMin * 60000; }
   function renderSetup() {
     for (var i = 0; i < DQN; i++) {
       var sel = $("dqN" + i + "_" + RUN);
@@ -1656,7 +1655,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       var p = d.p[n] || {}, st, btn;
       if (p.done) { st = "✓ " + p.score + " von " + n0 + " Punkten"; btn = '<button class="btn acc" data-dqpdf="' + esc(n) + '">📄 Zertifikat senden</button>' + (allDone() ? ' <button class="btn ghost" data-dqrev="' + esc(n) + '">🔎 Lösungen</button>' : ""); }
       else if (run) { st = n === run ? "schreibt gerade" : "wartet"; btn = ""; }
-      else if (d.arm === n) { st = "Nur " + esc(n) + " selbst startet."; btn = '<button class="btn green" data-dqgo="' + esc(n) + '">▶ Ja, ich bin ' + esc(n) + ": los (" + FIN.dqMin + " Min.)</button>"; }
+      else if (d.arm === n) { st = "Nur " + esc(n) + " selbst startet."; btn = '<button class="btn green" data-dqgo="' + esc(n) + '">▶ Ja, ich bin ' + esc(n) + ": los</button>"; }
       else { st = "noch offen"; btn = '<button class="btn blue" data-dqarm="' + esc(n) + '">▶ Quiz starten</button>'; }
       h += '<div class="dq-row"><b>' + esc(n) + '</b><span class="small">' + st + "</span><span>" + btn + "</span></div>";
     });
@@ -1700,9 +1699,8 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       X("dqTeam").textContent = "✍️ " + run + " · allein";
       X("dqSubmit").classList.remove("hidden"); X("dqClose").classList.add("hidden");
       dqCount();
-      if (!dqTimer) { dqTimer = setInterval(dqTick, 1000); dqTick(); }
+      X("dqTimer").textContent = ""; X("dqTimerBox").classList.remove("low");
     } else {
-      if (dqTimer) { clearInterval(dqTimer); dqTimer = null; }
       if (rev) {
         renderQs(rev, true);
         X("dqTeam").textContent = "🔎 Lösungen von " + rev; X("dqTimer").textContent = P(rev).score + "/" + QUIZ.length; X("dqTimerBox").classList.remove("low");
@@ -1713,13 +1711,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     return d;
   }
   function dqCount() { var r = running(); X("dqCount").textContent = r ? Object.keys(P(r).ans).length + " von " + QUIZ.length + " beantwortet" : ""; }
-  function dqTick() {
-    var r = running(); if (!r) return;
-    var left = dqLeft(P(r));
-    X("dqTimer").textContent = "⏱ " + fmt(Math.max(0, left));
-    X("dqTimerBox").classList.toggle("low", left < 60000);
-    if (left <= 0) dqSubmit(true);
-  }
+  /* kein Zeitlimit und keine Zeitmessung im Abschlussquiz (seit 10.12.2026) */
   function dqSubmit(auto) {
     var n = running(); if (!n) return;
     var p = P(n), kk = Object.keys(p.ans).length;
@@ -1728,7 +1720,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
       c.textContent = "Du hast erst " + kk + " von " + QUIZ.length + " Aufgaben beantwortet. Fehlende zählen als falsch. Tippe noch einmal auf Abgeben, wenn du wirklich fertig bist.";
       return;
     }
-    p.done = true; p.t1 = Date.now();
+    p.done = true;
     p.score = QUIZ.reduce(function (s, q, i) { return s + (p.ans[i] === 0 ? 1 : 0); }, 0);
     DQS().cur = null; save();
     X("dqFb").className = "check";
@@ -1798,7 +1790,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     base.person = person || null;
     base.punkte = person && d.p[person] && d.p[person].done ? d.p[person].score : null;
     base.komp = kompOf(person);
-    base.fragen = QUIZ.length; base.min = FIN.dqMin;
+    base.fragen = QUIZ.length;
     return base;
   }
   function kompMark(k) { return k.ok === k.n ? "●" : k.ok > 0 ? "◐" : "○"; }
@@ -2095,7 +2087,7 @@ body.solo #topbar, body.solo .solo-hide { display: none !important; }
     if (lt.list.length) { wrap("Gelöst: " + lt.list.join(" · "), WV, 2.8, SANS).slice(0, 2).forEach(function (ln) { T(pdfSafe(ln), XV, y, 2.8, TW, SANS, "left"); y += 3.4; }); }
     y += 0.6; rule(); y += 1.2;
     T("Abschlussquiz", X0, y, 2.9, TW, SANS, "left", "bold");
-    T(cd.punkte != null ? cd.punkte + " von " + cd.fragen + " Punkten (komplexe Aufgaben, einzeln, " + cd.min + " Minuten)" : "–", XV, y, 3.05, TINTE, SANS, "left");
+    T(cd.punkte != null ? cd.punkte + " von " + cd.fragen + " Punkten (komplexe Aufgaben, einzeln, ohne Zeitlimit)" : "–", XV, y, 3.05, TINTE, SANS, "left");
 
     var BX = 180, BY = 80, BW = 97, BH = 84;
     rr(BX, BY, BW, BH, 3); c.setLineDash([1.4, 1]); c.strokeStyle = ACC; c.lineWidth = 0.3; c.stroke(); c.setLineDash([]);
