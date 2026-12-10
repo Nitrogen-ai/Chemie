@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Chlor-Atom wird getauscht – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q1 · Sitzung 23 · erzeugt von Q1/_Werkzeuge/hilfenseiten/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="q1-vertiefung-und-hilfen.html">← alle Sitzungen</a>
+    <div class="kurs">Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · Sitzung 23</div>
+    <h1>Vertiefung und Hilfen: Ein Chlor-Atom wird getauscht – nucleophile Substitution im Enzym</h1>
+    <p>Oben der Versuch aus Aufgabe 1 als Simulation (die Halogenalkane fehlen). Hilfen zu Sitzung 23 nur bei Bedarf und stufenweise aufdecken. Unten Vertiefungen für Schnelle, darunter die leuchtenden Proteine (HaloTag, V4), und Antworten auf Fragen zu Indikator, Silbernitrat, Enzym und HaloTag.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 Lösungsmittel</a><a class="v" href="#v2">V2 Eliminierung</a><a class="v" href="#v3">V3 GJ10</a><a class="v" href="#v4">V4 HaloTag</a><a class="v" href="#v5">V5 Markierung</a><a class="v" href="#v6">V6 Phenolrot</a><a class="v" href="#v7">V7 Grundwasser</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.s23{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:0 0 18px}
+.s23 h3{margin:.2em 0 .4em;font-size:1.05em}
+.s23-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.s23 button{font:inherit;font-size:.86em;padding:5px 11px;border:1px solid #b9c4cf;border-radius:14px;background:#fff;cursor:pointer}
+.s23 button.an{background:#2a7ab8;color:#fff;border-color:#2a7ab8}
+.s23 button:disabled{opacity:.45;cursor:default}
+.s23-svg{width:100%;height:auto;background:#fff;border:1px solid #e1e6ec;border-radius:8px;display:block}
+.s23-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.s23-ctrl .sep{width:1px;height:22px;background:#d5dde6;margin:0 4px}
+.s23-ctrl .lab{font-size:.82em;color:#5b6a78}
+.s23-opt{font-size:.86em;margin:6px 0}
+.s23-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-top:8px}
+.s23-log{background:#fff;border:1px solid #e1e6ec;border-radius:6px;padding:6px 9px;font-size:.84em;max-height:13em;overflow:auto;line-height:1.5}
+.s23-log b{font-family:Menlo,Consolas,monospace;font-weight:normal;color:#5b6a78;margin-right:6px}
+.s23-hint{font-size:.86em;line-height:1.45;color:#44515c}
+@media (max-width:640px){.s23-grid{grid-template-columns:1fr}}
+</style>
+<div class="s23" id="s23">
+  <h3>Versuch als Simulation</h3>
+  <p style="margin-top:0">Die Halogenalkane sind diesmal nicht da. Führen Sie Aufgabe 1 hier durch und tragen Sie Ihre Beobachtungen wie im Labor in die Tabelle auf dem Blatt ein. Stoppen Sie die Zeit mit der eingebauten Uhr; mit dem Zeitraffer kommen Sie schneller durch lange Wartezeiten. Der zweite Reiter zeigt den Phenolrot-Test aus Vertiefung V6.</p>
+  <div class="s23-tabs" id="s23-tabs"></div>
+  <svg class="s23-svg" id="s23-svg" viewBox="0 0 760 400" role="img" aria-label="Simulation: Reagenzgläser mit Indikator, Stoppuhr und Wasserbad"></svg>
+  <div class="s23-ctrl" id="s23-ctrl"></div>
+  <div class="s23-ctrl" id="s23-zeit"></div>
+  <div class="s23-opt"><label><input type="checkbox" id="s23-bil"> Teilchenbilanz einblenden (erst nach dem Deuten)</label></div>
+  <div class="s23-grid">
+    <div><div class="lab" style="font-size:.82em;color:#5b6a78;margin-bottom:3px">Protokoll (Zeit der Stoppuhr)</div><div class="s23-log" id="s23-log"></div></div>
+    <div class="s23-hint" id="s23-hint"></div>
+  </div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1a</h3><div class="zu">Wer verbraucht die Lauge?</div>
+    <div class="stufe">Blau bedeutet: viele Hydroxid-Ionen. Was heißt es, wenn die Farbe verschwindet?</div><div class="stufe">Woher kommen die Bromid-Ionen, die mit Silber-Ionen den Niederschlag bilden? Formulieren Sie R–Br + OH<sup>−</sup> → …</div><div class="stufe">Was zeigt Glas C ohne Halogenalkan? Und was macht Ag<sup>+</sup>, wenn noch Lauge da ist (Farbe)?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2b/2c</h3><div class="zu">Pfeile im Mechanismus</div>
+    <div class="stufe">Ein Elektronenpaar-Pfeil beginnt immer an einem Elektronenpaar (freies Paar oder Bindungsstrich) und endet dort, wo das Paar hinwandert.</div><div class="stufe">S<sub>N</sub>2: zwei Pfeile gleichzeitig, einer vom freien Elektronenpaar des O-Atoms zum C-1, einer von der C–Br-Bindung zum Br-Atom. Übergangszustand in eckigen Klammern mit ‡.</div><div class="stufe">S<sub>N</sub>1: erst nur der Pfeil von der C–Br-Bindung zum Br (langsam, Carbo-Kation entsteht), dann der Pfeil vom O-Atom zum C<sup>+</sup> (schnell).</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3a</h3><div class="zu">Das Enzym als Nucleophil</div>
+    <div class="stufe">Ersetzen Sie in Formelfeld 1 das OH<sup>−</sup> durch Asp–COO<sup>−</sup> und das Brom durch Chlor. Welches Atom der Carboxylatgruppe trägt die freien Elektronenpaare?</div><div class="stufe">Ist das angegriffene C-Atom primär oder tertiär? Was folgt daraus für den Mechanismus?</div><div class="stufe">Was machen Trp125 und Trp175 mit dem austretenden Chlorid-Ion?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3b</h3><div class="zu">Umkehr oder Racemat?</div>
+    <div class="stufe">Zeichnen Sie (R)-2-Brompentan mit Keil und Strich wie in Formelfeld 1. Das Asp–COO<sup>−</sup> kommt von der Seite gegenüber dem Br-Atom. Was passiert mit den drei anderen Substituenten (Regenschirm im Wind)?</div><div class="stufe">In Schritt 2 greift Wasser das C-Atom der C=O-Gruppe von Asp an. Welche Bindung wird dabei gespalten, und bleibt die C–O-Bindung am chiralen C-Atom erhalten?</div><div class="stufe">Bei 3-Brom-3-methylhexan geht erst das Bromid-Ion weg. Das Carbo-Kation ist planar: Von welchen Seiten kann das Hydroxid-Ion angreifen, und wie viele Produkte entstehen in welchem Verhältnis?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu V4/V6</h3><div class="zu">HaloTag und Phenolrot</div>
+    <div class="stufe">V6: Schreiben Sie Schritt 1 und Schritt 2 untereinander, addieren Sie und streichen Sie, was links und rechts gleich ist (das Enzym).</div><div class="stufe">Welches Ion entsteht neben Chlorid, und was macht es mit dem pH-Wert?</div><div class="stufe">V4: Welche Aufgabe hat das Histidin in Schritt 2? Was passiert mit dem Ester, wenn dieser Schritt ausfällt?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>Lösungsmittel entscheiden mit</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Wasser und Ethanol (polar, protisch) umhüllen Ionen gut, auch über Wasserstoffbrücken. Aceton (polar, aprotisch) umhüllt Kationen, Anionen aber kaum.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum polare protische Lösungsmittel S<sub>N</sub>1 begünstigen, polare aprotische dagegen S<sub>N</sub>2 (Lehrbuch Kap. 8.5).</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★★</div><h3>Konkurrenz: Eliminierung</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Erhitzt man 2-Brom-2-methylpropan mit konzentrierter Kalilauge, entsteht viel 2-Methylpropen statt des Alkohols.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie die Reaktion und <b>erklären</b> Sie, warum das Hydroxid-Ion hier als Base statt als Nucleophil wirkt.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★★</div><h3>Wie GJ10 satt wird</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>GJ10 oxidiert 2-Chlorethanol über Chloracetaldehyd zu Chloressigsäure. Eine zweite Dehalogenase macht daraus Glykolsäure (Hydroxyessigsäure), die in den normalen Stoffwechsel geht.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie die Halbstrukturformeln der Abbaukette und <b>ordnen</b> Sie jedem Schritt Oxidation oder nucleophile Substitution <b>zu</b>.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★★</div><h3>Vom Abbau zum Leuchten: HaloTag und zwei Nobelpreise</h3></div></div>
+  <div class="v-inhalt zwei"><div class="v-text"><p>2008 ging der Chemie-Nobelpreis an Osamu Shimomura, Martin Chalfie und Roger Tsien für das grün fluoreszierende Protein GFP aus einer Qualle. Im selben Jahr stellte die Firma Promega mit Georgyi Los und Kollegen den <b>HaloTag</b> vor: eine Dehalogenase (DhaA aus <i>Rhodococcus</i>), in der ein einziger Baustein ausgetauscht ist, Histidin 272 gegen Phenylalanin. Hängt man das HaloTag-Gen an das Gen eines beliebigen Proteins, trägt die Zelle dieses Protein mit „Klettverschluss“. Ein Farbstoff mit einer Kette aus sechs CH<sub>2</sub>-Gruppen und einem Cl-Atom am Ende rastet dort für immer ein (Abbildung).</p><p>2014 erhielten Eric Betzig, Stefan Hell (Göttingen) und William Moerner den Nobelpreis für Mikroskopie unterhalb der Lichtwellenlänge. Heute gehören HaloTag-Farbstoffe zu den Standards dieser Mikroskopie.</p><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie mithilfe von Abb. 1 des Aufgabenblatts (M1) und der Abbildung hier, warum ein einziger Austausch (His272 → Phe) aus einem Abbau-Enzym einen dauerhaften Klettverschluss macht, und <b>beschreiben</b> Sie die Bindung des Farbstoffs als Mechanismus-Text in Fachsprache (mindestens fünf Fachbegriffe).</span><span class="ab">AB III</span></div></div><figure><div style='display:flex;justify-content:center;margin:10px 0'><svg style="width:420px;max-width:100%;height:auto;background:#fff;border-radius:6px" xmlns="http://www.w3.org/2000/svg" width="640" height="190" viewBox="0 0 640 190"><rect width="640" height="190" fill="#fff"/><ellipse cx="95" cy="100" rx="78" ry="62" fill="#eef4ea" stroke="#6b8f5a" stroke-width="1.2"/><text x="95" y="30" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" font-weight="bold">Wildtyp (DhaA)</text><text x="68" y="95" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2e7d4f" text-anchor="middle" font-weight="bold">Asp106</text><text x="68" y="110" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2e7d4f" text-anchor="middle" font-weight="bold">–COO–</text><text x="95" y="145" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2a7ab8" text-anchor="middle" font-weight="bold">His272</text><path d="M90,106 h22 l7,-7 l7,7 l7,-7 l7,7 l7,-7 l7,7 l7,-7 h14" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="186" cy="100" r="15" fill="#f4c542" stroke="#b8860b" stroke-width="1"/><text x="186" y="103" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#5a4500" text-anchor="middle">Farbe</text><text x="150" y="92" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#333" text-anchor="middle">(CH₂)₆</text><text x="130" y="178" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#333" text-anchor="middle">Ester wird gespalten: Alkohol wird frei</text><ellipse cx="415" cy="100" rx="78" ry="62" fill="#eef4ea" stroke="#6b8f5a" stroke-width="1.2"/><text x="415" y="30" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111" text-anchor="middle" font-weight="bold">HaloTag: His272 → Phe</text><text x="388" y="95" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2e7d4f" text-anchor="middle" font-weight="bold">Asp106</text><text x="388" y="110" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2e7d4f" text-anchor="middle" font-weight="bold">–COO–</text><text x="415" y="145" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">Phe272</text><path d="M410,106 h22 l7,-7 l7,7 l7,-7 l7,7 l7,-7 l7,7 l7,-7 h14" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="506" cy="100" r="15" fill="#f4c542" stroke="#b8860b" stroke-width="1"/><text x="506" y="103" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#5a4500" text-anchor="middle">Farbe</text><text x="470" y="92" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#333" text-anchor="middle">(CH₂)₆</text><text x="450" y="178" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#333" text-anchor="middle">Ester bleibt: Farbstoff hängt fest</text><text x="318" y="104" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555" text-anchor="middle" font-weight="bold">vs.</text></svg></div></figure></div>
+</section>
+<section class="v-karte" id="v5">
+  <div class="v-kopf"><div class="v-nr">V5</div><div><div class="sterne">★★</div><h3>Klettverschluss oder Antikörper?</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Früher markierte man Proteine meist mit farbstofftragenden Antikörpern, die nur über zwischenmolekulare Kräfte binden und nicht in lebende Zellen gelangen. Lesen Sie zuerst V4.</p></div><div class="aufgabe"><span class="b"></span><span><b>Beurteilen</b> Sie Vor- und Nachteile der kovalenten HaloTag-Markierung für Langzeitbeobachtungen in lebenden Zellen.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v6">
+  <div class="v-kopf"><div class="v-nr">V6</div><div><div class="sterne">★</div><h3>Enzymaktivität mit Phenolrot verfolgen</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Phenolrot ist bei pH &gt; 8,2 rot und bei pH &lt; 6,8 gelb. Im zweiten Reiter der Simulation oben (Phenolrot-Test) arbeitet die Dehalogenase in einer schwach gepufferten Lösung, daneben stehen Kontrollen und der HaloTag.</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie die Gesamtgleichung beider Schritte der Dehalogenase (Aufgabenblatt, M1) mit Halbstrukturformeln und <b>erklären</b> Sie, warum man die Aktivität des Enzyms mit Phenolrot (rot nach gelb) verfolgen kann. Was zeigt Glas 5 (HaloTag)?</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v7">
+  <div class="v-kopf"><div class="v-nr">V7</div><div><div class="sterne">★</div><h3>Grundwasser sanieren: Lauge oder Bakterien?</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Unter einem stillgelegten Chemiewerk ist das Grundwasser mit 1,2-Dichlorethan belastet. Vorschlag 1: Natronlauge einpressen (Aufgabe 2d). Vorschlag 2: Bakterien wie GJ10 ansiedeln.</p></div><div class="aufgabe"><span class="b"></span><span><b>Beurteilen</b> Sie beide Vorschläge (Geschwindigkeit bei ≈ 10 °C, Nebenwirkungen, Produkte).</span><span class="ab">AB III</span></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Welche Farbe hat Thymolphthalein bei welchem pH-Wert?</summary><div class="antwort"><p><b>pH &lt; 9,3: farblos.</b> Zwischen pH 9,3 und 10,5 liegt der Umschlagsbereich, die Lösung wird zunehmend blau. <b>pH &gt; 10,5: blau.</b> Natronlauge mit c = 0,1 mol/L hat pH ≈ 13, die Gläser sind am Anfang also tiefblau. Wird ein Glas farblos, sind fast alle Hydroxid-Ionen verbraucht. Thymolphthalein ersetzt in der Schule das ähnlich gebaute Phenolphthalein (farblos/pink), das als krebserzeugend eingestuft ist. Die Farbskala sehen Sie auch in der Simulation.</p></div></details>
+<details><summary>Was passiert bei der Fällung mit Silbernitrat?</summary><div class="antwort"><p>Silber-Ionen bilden mit Halogenid-Ionen schwer lösliche Salze, die als Niederschlag ausfallen: Ag<sup>+</sup> + X<sup>−</sup> → AgX↓. <b>Silberchlorid ist weiß, Silberbromid gelblich-weiß, Silberiodid gelb.</b> Am Licht werden alle allmählich grau, weil sich elementares Silber bildet. Vorher muss man mit <b>Salpetersäure</b> ansäuern: In Lauge bildet sich sonst braunes Silberoxid (2 Ag<sup>+</sup> + 2 OH<sup>−</sup> → Ag<sub>2</sub>O↓ + H<sub>2</sub>O), das den Nachweis überdeckt. Salzsäure ginge nicht (sie bringt selbst Chlorid-Ionen mit), Schwefelsäure auch nicht (Silbersulfat ist schwer löslich).</p></div></details>
+<details><summary>Stellt man Glykol mit dem Bakterium GJ10 her?</summary><div class="antwort"><p>Nein. GJ10 wird nur genutzt, um 1,2-Dichlorethan abzubauen, z. B. in Bioreaktoren für Abwasser. Sein Enzym DhlA ersetzt nur das <b>erste</b> Cl-Atom: Es entsteht 2-Chlorethanol, das für DhlA kaum noch Substrat ist. Das Bakterium oxidiert den Alkohol zu Chloressigsäure; erst dann ersetzt ein zweites Enzym (DhlB) das zweite Cl-Atom, ebenfalls nach S<sub>N</sub>2 mit einer Asparaginsäure als Nucleophil. Am Ende steht Glykolsäure, kein Glykol (Vertiefung V3).</p><p><b>Technisch</b> entsteht Glykol aus Ethen: Ethen + O<sub>2</sub> → Ethylenoxid (Silberkatalysator, ≈ 250 °C), dann öffnet Wasser den gespannten Dreiring durch einen nucleophilen Angriff am C-Atom (≈ 200 °C, Wasserüberschuss). Die ersten Anlagen (USA ab 1925) liefen über 2-Chlorethanol, also genau über das Zwischenprodukt von DhlA, dessen zweites Cl dann mit Lauge substituiert wurde (Chlorhydrin-Verfahren).</p></div></details>
+<details><summary>Wie lese ich die Pfeile in der Musterlösung von Formelfeld 1?</summary><div class="antwort"><p>Jeder rote Pfeil zeigt, wohin <b>ein Elektronenpaar</b> wandert. Der erste beginnt am freien Elektronenpaar des Hydroxid-Ions und endet am C-1: Dort entsteht die neue C–O-Bindung. Der zweite beginnt an der C–Br-Bindung und endet am Br-Atom: Das Bindungselektronenpaar geht mit dem Bromid-Ion weg. Beides geschieht gleichzeitig, deshalb gibt es nur einen Übergangszustand.</p><div style='display:flex;justify-content:center;margin:10px 0'><svg style="width:640px;max-width:100%;height:auto;background:#fff;border-radius:6px" xmlns="http://www.w3.org/2000/svg" width="669.6" height="160.1" viewBox="-12.8 -68.9 669.6 160.1"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><line x1="7.4" y1="0.0" x2="21.5" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="98.7" y1="-9.2" x2="94.0" y2="-35.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="109.4" y1="0.0" x2="136.4" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="242.0" y1="0.0" x2="254.4" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="316.2" y1="-9.3" x2="316.2" y2="-36.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="480.0" y1="0.0" x2="492.4" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="543.9" y1="-9.2" x2="548.6" y2="-35.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="510.6" y1="0.0" x2="533.2" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><text x="30.6" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="-1.7" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="100.3" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="92.3" y="-39.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan>H<tspan font-size="10.2" dy="3">7</tspan><tspan dy="-3"></tspan></text><text x="72.4" y="24.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="69.5" y="-9.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="149.6" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Br</text><text x="263.5" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="232.9" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="316.2" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="316.2" y="-40.5" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan>H<tspan font-size="10.2" dy="3">7</tspan><tspan dy="-3"></tspan></text><text x="300.2" y="35.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="332.2" y="35.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="368.9" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Br</text><text x="501.5" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="470.9" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="542.3" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="550.3" y="-39.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan>H<tspan font-size="10.2" dy="3">7</tspan><tspan dy="-3"></tspan></text><text x="570.2" y="24.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="574.2" y="-6.2" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="630.7" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Br</text><circle cx="21.1" cy="-16.5" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="21.1" y="-12.9" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">−</text><path d="M92.8,5.3 L78.2,11.8 L81.7,16.7 Z" fill="#1a1a1a"/><line x1="90.7" y1="-3.6" x2="91.3" y2="-5.1" stroke="#1a1a1a" stroke-width="1.1"/><line x1="88.4" y1="-4.2" x2="89.5" y2="-6.4" stroke="#1a1a1a" stroke-width="1.1"/><line x1="86.2" y1="-4.7" x2="87.6" y2="-7.7" stroke="#1a1a1a" stroke-width="1.1"/><line x1="84.0" y1="-5.3" x2="85.8" y2="-9.1" stroke="#1a1a1a" stroke-width="1.1"/><line x1="81.8" y1="-5.8" x2="83.9" y2="-10.4" stroke="#1a1a1a" stroke-width="1.1"/><line x1="79.6" y1="-6.4" x2="82.1" y2="-11.8" stroke="#1a1a1a" stroke-width="1.1"/><line x1="77.4" y1="-7.0" x2="80.2" y2="-13.1" stroke="#1a1a1a" stroke-width="1.1"/><text x="111.7" y="-8.6" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#555" text-anchor="middle">δ+</text><text x="135.5" y="-10.1" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#555" text-anchor="middle">δ−</text><path d="M46.6,-5.0 Q67.0,12.2 83.5,-0.4" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M88.3,-4.0 L83.7,4.0 L79.4,-1.7 Z" fill="#c0392b"/><path d="M125.0,3.0 Q141.8,-4.5 145.7,7.3" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M147.6,13.0 L141.5,6.1 L148.3,3.8 Z" fill="#c0392b"/><text x="81.6" y="83.7" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Hydroxid-Ion + 1-Brombutan</text><line x1="178.5" y1="0.0" x2="213.9" y2="0.0" stroke="#1a1a1a" stroke-width="1.4"/><path d="M215.9,0.0 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><path d="M311.9,8.2 L301.9,20.4 L307.2,23.3 Z" fill="#1a1a1a"/><line x1="321.8" y1="8.8" x2="320.3" y2="9.5" stroke="#1a1a1a" stroke-width="1.1"/><line x1="323.2" y1="10.5" x2="321.0" y2="11.7" stroke="#1a1a1a" stroke-width="1.1"/><line x1="324.6" y1="12.3" x2="321.7" y2="13.8" stroke="#1a1a1a" stroke-width="1.1"/><line x1="326.0" y1="14.0" x2="322.3" y2="16.0" stroke="#1a1a1a" stroke-width="1.1"/><line x1="327.5" y1="15.8" x2="323.0" y2="18.2" stroke="#1a1a1a" stroke-width="1.1"/><line x1="328.9" y1="17.5" x2="323.6" y2="20.3" stroke="#1a1a1a" stroke-width="1.1"/><line x1="330.3" y1="19.3" x2="324.3" y2="22.5" stroke="#1a1a1a" stroke-width="1.1"/><line x1="272.6" y1="0.0" x2="307.1" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-dasharray="3.2 2.6"/><line x1="325.3" y1="0.0" x2="355.7" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-dasharray="3.2 2.6"/><text x="250.1" y="-9.4" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#555" text-anchor="middle">δ−</text><text x="354.8" y="-10.1" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#555" text-anchor="middle">δ−</text><path d="M228.7,-62.9 L222.7,-62.9 L222.7,45.9 L228.7,45.9" fill="none" stroke="#1a1a1a" stroke-width="1.3"/><path d="M390.1,-62.9 L396.1,-62.9 L396.1,45.9 L390.1,45.9" fill="none" stroke="#1a1a1a" stroke-width="1.3"/><text x="400.1" y="-54.9" font-family="Helvetica, Arial, sans-serif" font-size="13">‡</text><text x="309.4" y="83.7" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Übergangszustand: C fünffach, planar</text><line x1="416.5" y1="0.0" x2="451.9" y2="0.0" stroke="#1a1a1a" stroke-width="1.4"/><path d="M453.9,0.0 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><path d="M549.8,5.3 L560.9,16.7 L564.4,11.8 Z" fill="#1a1a1a"/><line x1="551.7" y1="-4.3" x2="552.2" y2="-2.7" stroke="#1a1a1a" stroke-width="1.1"/><line x1="553.6" y1="-5.4" x2="554.5" y2="-3.1" stroke="#1a1a1a" stroke-width="1.1"/><line x1="555.6" y1="-6.6" x2="556.7" y2="-3.5" stroke="#1a1a1a" stroke-width="1.1"/><line x1="557.6" y1="-7.8" x2="559.0" y2="-3.8" stroke="#1a1a1a" stroke-width="1.1"/><line x1="559.5" y1="-9.0" x2="561.3" y2="-4.2" stroke="#1a1a1a" stroke-width="1.1"/><line x1="561.5" y1="-10.1" x2="563.5" y2="-4.6" stroke="#1a1a1a" stroke-width="1.1"/><line x1="563.5" y1="-11.3" x2="565.8" y2="-4.9" stroke="#1a1a1a" stroke-width="1.1"/><text x="598.4" y="6.1" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">+</text><circle cx="644.8" cy="-14.1" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="644.8" y="-10.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">−</text><text x="557.6" y="83.7" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Butan-1-ol + Bromid-Ion</text><line x1="34.8" y1="-9.6" x2="26.4" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="26.4" y1="9.6" x2="34.8" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="40.0" y1="4.2" x2="40.0" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="153.8" y1="-9.6" x2="145.4" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="163.1" y1="4.2" x2="163.1" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="145.4" y1="9.6" x2="153.8" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="267.7" y1="-9.6" x2="259.3" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="259.3" y1="9.6" x2="267.7" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="373.1" y1="-9.6" x2="364.7" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="382.4" y1="4.2" x2="382.4" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="364.7" y1="9.6" x2="373.1" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="505.7" y1="-9.6" x2="497.3" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="497.3" y1="9.6" x2="505.7" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="634.9" y1="-9.6" x2="626.5" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="644.2" y1="4.2" x2="644.2" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="626.5" y1="9.6" x2="634.9" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="617.2" y1="-4.2" x2="617.2" y2="4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/></svg></div><p>Keil und Strich zeigen die räumliche Anordnung: Keil zum Betrachter, Strich nach hinten. Nach der Reaktion zeigen die beiden H-Atome auf die andere Seite: Umkehr wie ein Regenschirm im Wind.</p></div></details>
+<details><summary>Warum steht beim S<sub>N</sub>1-Mechanismus „Angriff von beiden Seiten möglich“?</summary><div class="antwort"><p>Das Carbo-Kation ist planar: Das C<sup>+</sup> und seine drei Nachbarn liegen in einer Ebene, oberhalb und unterhalb ist ein leeres Orbital. Das Nucleophil kann von oben oder von unten angreifen, beides ist gleich wahrscheinlich. Bei 2-Methylpropan-2-ol sieht man keinen Unterschied, weil drei gleiche Methylgruppen am C hängen. Trägt das C-Atom drei <i>verschiedene</i> Reste, entstehen beide Spiegelbilder zu gleichen Teilen (Racemat, Sitzung 07).</p><div style='display:flex;justify-content:center;margin:10px 0'><svg style="width:520px;max-width:100%;height:auto;background:#fff;border-radius:6px" xmlns="http://www.w3.org/2000/svg" width="403.0" height="328.1" viewBox="-79.1 -84.0 403.0 328.1"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><line x1="17.0" y1="-9.3" x2="17.0" y2="-28.1" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="7.9" y1="0.0" x2="-3.1" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="17.0" y1="9.3" x2="17.0" y2="28.1" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="26.1" y1="0.0" x2="54.8" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="197.2" y1="-9.3" x2="197.2" y2="-28.1" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="189.3" y1="4.6" x2="176.4" y2="12.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="205.1" y1="4.6" x2="218.0" y2="12.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="17.0" y1="164.1" x2="17.0" y2="145.3" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="9.1" y1="178.0" x2="-3.8" y2="185.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="24.9" y1="178.0" x2="37.8" y2="185.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="109.9" y1="173.4" x2="95.8" y2="173.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="238.0" y1="164.1" x2="238.0" y2="145.3" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="228.9" y1="173.4" x2="218.0" y2="173.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="238.0" y1="182.7" x2="238.0" y2="201.5" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="247.1" y1="173.4" x2="271.4" y2="173.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="289.6" y1="173.4" x2="303.7" y2="173.4" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><text x="17.0" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="17.0" y="-32.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="-20.4" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="17.0" y="42.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="68.0" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Br</text><text x="197.2" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="197.2" y="-32.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="164.8" y="24.1" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="229.6" y="24.1" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="287.3" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Br</text><text x="17.0" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="17.0" y="141.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="-15.4" y="197.5" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="49.4" y="197.5" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="86.7" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="119.0" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="238.0" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="238.0" y="141.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="200.6" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="238.0" y="216.2" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">3</tspan><tspan dy="-3"></tspan></text><text x="280.5" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="312.8" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="-40.8" y="-67.4" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Schritt 1 (langsam): Heterolyse</text><text x="28.3" y="15.3" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#555" text-anchor="middle">δ+</text><path d="M42.5,3.0 Q59.8,-4.9 64.0,7.3" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M66.0,13.0 L59.8,6.2 L66.6,3.8 Z" fill="#c0392b"/><line x1="108.8" y1="0.0" x2="144.2" y2="0.0" stroke="#1a1a1a" stroke-width="1.4"/><path d="M146.2,0.0 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><circle cx="197.2" cy="15.0" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="197.2" y="18.6" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">+</text><text x="256.7" y="6.1" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">+</text><circle cx="301.4" cy="-14.1" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="301.4" y="-10.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">−</text><text x="193.8" y="63.3" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Carbo-Kation (planar)</text><text x="-40.8" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Schritt 2 (schnell): Angriff des Nucleophils</text><circle cx="17.0" cy="188.4" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="17.0" y="192.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">+</text><circle cx="96.2" cy="156.9" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="96.2" y="160.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">−</text><path d="M70.7,177.4 Q49.8,158.6 33.5,173.4" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M29.0,177.4 L32.9,169.0 L37.7,174.4 Z" fill="#c0392b"/><line x1="146.2" y1="173.4" x2="185.0" y2="173.4" stroke="#1a1a1a" stroke-width="1.4"/><path d="M187.0,173.4 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><text x="251.6" y="236.7" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">2-Methylpropan-2-ol</text><text x="17.0" y="236.7" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Angriff von beiden Seiten möglich</text><line x1="72.2" y1="-9.6" x2="63.8" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="81.5" y1="4.2" x2="81.5" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="63.8" y1="9.6" x2="72.2" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="291.5" y1="-9.6" x2="283.1" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="300.8" y1="4.2" x2="300.8" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="283.1" y1="9.6" x2="291.5" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="273.8" y1="-4.2" x2="273.8" y2="4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="90.9" y1="163.8" x2="82.5" y2="163.8" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="82.5" y1="183.0" x2="90.9" y2="183.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="77.3" y1="169.2" x2="77.3" y2="177.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="284.7" y1="163.8" x2="276.3" y2="163.8" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="276.3" y1="183.0" x2="284.7" y2="183.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/></svg></div></div></details>
+<details><summary>Warum ist das Enzym so viel schneller als Natronlauge?</summary><div class="antwort"><p>Drei Dinge wirken zusammen: <b>(1)</b> Das Nucleophil (Asp124) sitzt in der Tasche genau gegenüber dem Cl-Atom, es muss nicht erst zufällig in der richtigen Richtung anstoßen. <b>(2)</b> Die beiden Tryptophane halten das austretende Chlorid-Ion über Wasserstoffbrücken fest und stabilisieren so den Übergangszustand. <b>(3)</b> Die Tasche ist unpolar und schließt Wasser weitgehend aus, das sonst das Nucleophil umhüllen und bremsen würde. Zusammen senkt das die Aktivierungsenergie stark.</p><div style='display:flex;justify-content:center;margin:10px 0'><svg style="width:640px;max-width:100%;height:auto;background:#fff;border-radius:6px" xmlns="http://www.w3.org/2000/svg" width="585.4" height="142.9" viewBox="-25.4 -60.2 585.4 142.9"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><line x1="17.4" y1="0.0" x2="33.4" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="39.9" y1="-9.3" x2="39.9" y2="-24.7" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="45.1" y1="-9.3" x2="45.1" y2="-24.7" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="51.6" y1="0.0" x2="67.4" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="139.5" y1="-9.2" x2="134.8" y2="-35.9" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="150.2" y1="0.0" x2="179.1" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="303.0" y1="0.0" x2="319.0" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="325.5" y1="-9.3" x2="325.5" y2="-24.7" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="330.7" y1="-9.3" x2="330.7" y2="-24.7" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="337.2" y1="0.0" x2="353.0" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="371.2" y1="0.0" x2="390.4" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="399.5" y1="-9.3" x2="399.5" y2="-17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="399.5" y1="9.3" x2="399.5" y2="17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="408.6" y1="0.0" x2="427.8" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="436.9" y1="-9.3" x2="436.9" y2="-17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="436.9" y1="9.3" x2="436.9" y2="17.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="446.0" y1="0.0" x2="462.9" y2="0.0" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><text x="0.0" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Asp</text><text x="42.5" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="42.5" y="-28.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="76.5" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="141.1" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="133.1" y="-39.8" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">CH<tspan font-size="10.2" dy="3">2</tspan><tspan dy="-3"></tspan>Cl</text><text x="113.2" y="24.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="110.3" y="-9.0" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="190.4" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Cl</text><text x="285.6" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Asp</text><text x="328.1" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="328.1" y="-28.6" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="362.1" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">O</text><text x="399.5" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="399.5" y="-21.1" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="399.5" y="31.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="436.9" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">C</text><text x="436.9" y="-21.1" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="436.9" y="31.9" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">H</text><text x="474.3" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Cl</text><text x="533.8" y="5.4" font-family="Helvetica, Arial, sans-serif" font-size="15.0" fill="#1a1a1a" text-anchor="middle">Cl</text><circle cx="88.7" cy="-14.6" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="88.7" y="-11.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">−</text><path d="M133.6,5.3 L119.0,11.8 L122.5,16.7 Z" fill="#1a1a1a"/><line x1="131.5" y1="-3.6" x2="132.1" y2="-5.1" stroke="#1a1a1a" stroke-width="1.1"/><line x1="129.2" y1="-4.2" x2="130.3" y2="-6.4" stroke="#1a1a1a" stroke-width="1.1"/><line x1="127.0" y1="-4.7" x2="128.4" y2="-7.7" stroke="#1a1a1a" stroke-width="1.1"/><line x1="124.8" y1="-5.3" x2="126.6" y2="-9.1" stroke="#1a1a1a" stroke-width="1.1"/><line x1="122.6" y1="-5.8" x2="124.7" y2="-10.4" stroke="#1a1a1a" stroke-width="1.1"/><line x1="120.4" y1="-6.4" x2="122.9" y2="-11.8" stroke="#1a1a1a" stroke-width="1.1"/><line x1="118.2" y1="-7.0" x2="121.0" y2="-13.1" stroke="#1a1a1a" stroke-width="1.1"/><text x="152.0" y="-9.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#555" text-anchor="middle">δ+</text><path d="M89.5,-4.0 Q109.0,10.4 124.1,0.3" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M129.1,-3.0 L124.0,4.7 L120.0,-1.3 Z" fill="#c0392b"/><path d="M165.8,3.0 Q182.6,-4.5 186.5,7.3" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M188.4,13.0 L182.3,6.1 L189.1,3.8 Z" fill="#c0392b"/><line x1="229.5" y1="0.0" x2="264.9" y2="0.0" stroke="#1a1a1a" stroke-width="1.4"/><path d="M266.9,0.0 l-9,-4 l2.2,4 l-2.2,4 z" fill="#1a1a1a"/><text x="504.9" y="6.1" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">+</text><circle cx="547.9" cy="-14.1" r="5.6" fill="#fff" stroke="#1a1a1a" stroke-width="0.9"/><text x="547.9" y="-10.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">−</text><text x="88.4" y="75.2" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Asp124 (Carboxylat) + 1,2-Dichlorethan</text><text x="384.2" y="75.2" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="middle" font-weight="normal" font-style="normal">Ester-Zwischenstufe (Enzym trägt den Alkylrest)</text><line x1="46.7" y1="-43.6" x2="38.3" y2="-43.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="33.1" y1="-38.2" x2="33.1" y2="-29.8" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="80.7" y1="-9.6" x2="72.3" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="72.3" y1="9.6" x2="80.7" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="85.9" y1="4.2" x2="85.9" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="194.6" y1="-9.6" x2="186.2" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="202.1" y1="4.2" x2="202.1" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="186.2" y1="9.6" x2="194.6" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="332.3" y1="-43.6" x2="323.9" y2="-43.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="318.7" y1="-38.2" x2="318.7" y2="-29.8" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="366.3" y1="-9.6" x2="357.9" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="357.9" y1="9.6" x2="366.3" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="478.5" y1="-9.6" x2="470.1" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="470.1" y1="9.6" x2="478.5" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="485.9" y1="4.2" x2="485.9" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="538.0" y1="-9.6" x2="529.6" y2="-9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="545.4" y1="4.2" x2="545.4" y2="-4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="529.6" y1="9.6" x2="538.0" y2="9.6" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/><line x1="522.1" y1="-4.2" x2="522.1" y2="4.2" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round"/></svg></div></div></details>
+<details><summary>Warum braucht das Enzym zwei Schritte? Wasser könnte doch direkt angreifen.</summary><div class="antwort"><p>Wasser ist ein schwaches Nucleophil, es reagiert mit 1,2-Dichlorethan bei Raumtemperatur über Jahrzehnte. Die Carboxylatgruppe ist negativ geladen und viel nucleophiler. Der Ester, der dabei entsteht, lässt sich dann leicht spalten: Histidin nimmt einem Wassermolekül ein H<sup>+</sup> ab, das entstehende OH<sup>−</sup> greift das C-Atom der Estergruppe an. So wird die langsame Reaktion in zwei schnelle zerlegt.</p></div></details>
+<details><summary>Was macht man mit dem HaloTag konkret?</summary><div class="antwort"><p>Man hängt das Gen des HaloTag an das Gen eines Proteins, das man beobachten will. Die Zelle stellt dann das Protein mit angehängtem HaloTag her. Gibt man einen Farbstoff mit Chloralkan-Kette dazu, wandert er in die Zelle und rastet am HaloTag ein. Mit verschiedenen Farbstoffen kann man dasselbe Protein zu verschiedenen Zeiten markieren und so z. B. sehen, wie lange ein Protein lebt, oder es mit superauflösender Mikroskopie (Nobelpreis 2014) auf wenige Nanometer genau verfolgen.</p></div></details>
+<details><summary>Hat Stefan Hell wirklich niemand geglaubt?</summary><div class="antwort"><p>Hell erzählt selbst, dass er Anfang der 1990er-Jahre in Deutschland keine Stelle für seine Idee fand, die Auflösungsgrenze des Lichtmikroskops zu umgehen; sie galt als physikalisch unmöglich. Er ging als Postdoc nach Turku (Finnland), wo ihm 1993 beim Lesen eines Lehrbuchs der Gedanke zur STED-Mikroskopie kam. 2002 wurde er Direktor am Max-Planck-Institut in Göttingen, 2014 erhielt er den Nobelpreis.</p></div></details>
+</div>
+
+<footer>
+  Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · 23 Ein Chlor-Atom wird getauscht · Vertiefung und Hilfen<br>
+  Elemente Chemie Oberstufe, Klett, Kap. 8.5; Janssen u. a., Appl. Environ. Microbiol. 49 (1985) 673; Verschueren u. a., Nature 363 (1993) 693; Los u. a., ACS Chem. Biol. 3 (2008) 373; Holloway u. a., J. Microbiol. Methods 32 (1998) 31; nobelprize.org (Chemie 2008, 2014).
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){
+var svg=document.getElementById('s23-svg'); if(!svg) return;
+var FONT='Helvetica,Arial,sans-serif';
+function f(n){return Math.round(n*10)/10;}
+function cl(x,a,b){return Math.max(a,Math.min(b,x));}
+function mix(c1,c2,t){t=cl(t,0,1);return 'rgb('+[0,1,2].map(function(i){return Math.round(c1[i]+(c2[i]-c1[i])*t);}).join(',')+')';}
+function txt(x,y,s,o){o=o||{};return '<text x="'+f(x)+'" y="'+f(y)+'" font-family="'+FONT+'" font-size="'+(o.fs||12)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||'#333')+'"'+(o.b?' font-weight="bold"':'')+'>'+s+'</text>';}
+function uhr(t){t=Math.floor(t);var h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s;}
+function rnd(i){var x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x);}
+
+var TAB='lauge', speed=1, laeuft=false, last=null, bilanz=false;
+
+/* ------------------------------------------------------------ Modell Reiter 1 */
+var L;
+function neuL(){ L={t:0,start:false,bad:false,badT:22,saeure:false,ag:false,log:[],
+  g:{A:{rbr:0.9,oh:0.1,br:0,tropf:1,stufe:'blau',label:'A',name:'2-Brom-2-methylpropan'},
+     B:{rbr:0.9,oh:0.1,br:0,tropf:1,stufe:'blau',label:'B',name:'1-Brombutan'},
+     C:{rbr:0,oh:0.1,br:0,tropf:0,stufe:'blau',label:'C',name:'ohne Halogenalkan'}}}; }
+neuL();
+function vol(){return L.saeure?3:2;}
+function pH(oh){var V=vol(); if(oh>1e-7) return cl(14+Math.log10(oh/V),0,14); if(oh<-1e-7) return cl(-Math.log10(-oh/V),0,14); return 7;}
+function blau(ph){return 1/(1+Math.pow(10,10.0-ph));}
+function kB(T){return 2e-5*Math.pow(75,(T-22)/28);}
+function schrittL(dt){
+  if(!L.start) return;
+  var A=L.g.A,B=L.g.B,n=Math.max(1,Math.ceil(dt/0.25)),h=dt/n;
+  for(var i=0;i<n;i++){
+    A.tropf*=Math.exp(-h/3);
+    var rA=0.012*A.rbr*(1-A.tropf)*h; rA=Math.min(rA,A.rbr); A.rbr-=rA; A.br+=rA; A.oh-=rA;   // S_N1: jedes R⁺ liefert ein H⁺
+    if(L.bad) L.badT+=(50-L.badT)*(1-Math.exp(-h/60));
+    if(B.oh>0&&B.rbr>0){var rB=kB(L.badT)*B.oh*h; rB=Math.min(rB,B.oh,B.rbr); B.rbr-=rB; B.br+=rB; B.oh-=rB;}   // S_N2 nur mit OH⁻
+    if(L.bad) B.tropf=Math.max(0.55,B.tropf-h/400);
+  }
+  ['A','B','C'].forEach(function(k){var g=L.g[k],b=blau(pH(g.oh)),st=b>0.8?'blau':b>0.12?'blassblau':'farblos';
+    if(st!==g.stufe){ if(!L.saeure) protokoll(k+': '+(st==='blassblau'?'wird blasser':st==='farblos'?'farblos':'wieder blau')); g.stufe=st; }});
+}
+function protokoll(s){L.log.push([L.t,s]);}
+function niederschlag(g){
+  if(!L.ag) return {agbr:0,ag2o:0};
+  var ag=0.015,agbr=Math.min(ag,g.br),rest=ag-agbr,ag2o=g.oh>1e-5?Math.min(rest,g.oh):0;
+  return {agbr:agbr/ag,ag2o:ag2o/ag};
+}
+function beschreibe(g){var p=niederschlag(g),s=[];
+  if(p.agbr>0.5) s.push('dichter gelblich-weißer Niederschlag'); else if(p.agbr>0.12) s.push('deutliche gelblich-weiße Trübung'); else if(p.agbr>0.02) s.push('schwache Trübung');
+  if(p.ag2o>0.05) s.push('brauner Niederschlag');
+  return s.length?s.join(', '):'keine Trübung';}
+
+/* ------------------------------------------------------------ Modell Reiter 2 (Phenolrot) */
+var P;
+function neuP(){ P={t:0,start:false,log:[],
+  g:[{k:'1',name:'DhlA + 1,2-Dichlorethan',e:1,s:5,bh:0.333,b:0.667,st:'rot'},
+     {k:'2',name:'DhlA, vorher gekocht + 1,2-Dichlorethan',e:0,s:5,bh:0.333,b:0.667,st:'rot'},
+     {k:'3',name:'ohne Enzym + 1,2-Dichlorethan',e:0,s:5,bh:0.333,b:0.667,st:'rot'},
+     {k:'4',name:'DhlA ohne Substrat',e:1,s:0,bh:0.333,b:0.667,st:'rot'},
+     {k:'5',name:'HaloTag + Chloralkan-Farbstoff',e:0,s:5,ht:1,bh:0.333,b:0.667,st:'rot'}]}; }
+neuP();
+function pHP(g){ if(g.b>1e-5) return 7.9+Math.log10(g.b/g.bh); return cl(-Math.log10(Math.max(-g.b,0)*1e-3+1e-6),0,14); }
+function rotP(ph){return 1/(1+Math.pow(10,7.9-ph));}
+function schrittP(dt){
+  if(!P.start) return;
+  var n=Math.max(1,Math.ceil(dt/1)),h=dt/n;
+  P.g.forEach(function(g){
+    for(var i=0;i<n;i++){
+      if(g.e&&g.s>0){var v=3.3*0.5e-3*g.s/(0.53+g.s)*h; v=Math.min(v,g.s); g.s-=v; g.bh+=Math.max(0,Math.min(v,g.b)); g.b-=v;}  // mmol/L; H⁺ entsteht in Schritt 2 (Esterspaltung)
+    }
+    var r=rotP(pHP(g)),st=r>0.33?'rot':r>0.09?'orange':'gelb';
+    if(st!==g.st){P.log.push([P.t,g.k+': '+st]); g.st=st;}
+  });
+}
+
+/* ------------------------------------------------------------ Zeichnen */
+function rohr(x,y,o){ // Reagenzglas, Unterkante bei y+250
+  var w=46,hgl=250,lvl=o.lvl,z='',id='rk'+o.id;
+  var innen='M'+(x-w/2+3)+','+(y)+' L'+(x-w/2+3)+','+(y+hgl-w/2)+' A'+(w/2-3)+','+(w/2-3)+' 0 0 0 '+(x+w/2-3)+','+(y+hgl-w/2)+' L'+(x+w/2-3)+','+y+' Z';
+  z+='<clipPath id="'+id+'"><path d="'+innen+'"/></clipPath>';
+  z+='<g clip-path="url(#'+id+')">';
+  z+='<rect x="'+(x-w/2)+'" y="'+(y+hgl-lvl)+'" width="'+w+'" height="'+(lvl+4)+'" fill="'+o.farbe+'"/>';
+  if(o.tropf>0.02) for(var i=0;i<5;i++){var r=3.2*Math.sqrt(o.tropf)+0.8;z+='<circle cx="'+f(x-12+i*6+rnd(i+o.id.length)*3)+'" cy="'+f(y+hgl-8-rnd(i*3)*10*(o.schwimmt?0:1)-(o.schwimmt?lvl-6:0))+'" r="'+f(r)+'" fill="#f4eecd" stroke="#b9ad7a" stroke-width=".7" opacity=".9"/>';}
+  // Niederschlag als Partikel (schwebend + Bodensatz), keine homogene Färbung: AgBr gelblich-weiß, Ag2O braun
+  [['trueb','#e3d9a8','#a89c66'],['braun','#6b4a2b','#4a321c']].forEach(function(q,qi){var m=o[q[0]]; if(!(m>0)) return;
+    var ns=Math.round(70*cl(m,0,1)),nb=Math.round(40*cl(m,0,1)),oben=y+hgl-lvl+8,hoch=lvl-22;
+    for(var j=0;j<ns;j++) z+='<circle cx="'+f(x-19+rnd(j*7+3+qi*50)*38)+'" cy="'+f(oben+rnd(j*11+5+qi*50)*hoch)+'" r="'+f(0.9+rnd(j*5+1+qi*50)*0.9)+'" fill="'+q[1]+'" stroke="'+q[2]+'" stroke-width=".4"/>';
+    for(var k=0;k<nb;k++){var a=(0.12+0.76*rnd(k*13+2+qi*50))*Math.PI,rr=(w/2-5)*(0.45+0.5*rnd(k*3+7+qi*50));z+='<circle cx="'+f(x+Math.cos(a)*rr)+'" cy="'+f(y+hgl-w/2+Math.sin(a)*rr)+'" r="'+f(1.3+rnd(k*17+qi*50)*1.1)+'" fill="'+q[1]+'" stroke="'+q[2]+'" stroke-width=".5"/>';}
+  });
+  z+='</g>';
+  z+='<path d="M'+(x-w/2)+','+(y-6)+' L'+(x-w/2)+','+(y+hgl-w/2)+' A'+(w/2)+','+(w/2)+' 0 0 0 '+(x+w/2)+','+(y+hgl-w/2)+' L'+(x+w/2)+','+(y-6)+'" fill="none" stroke="#5b6a78" stroke-width="2.2"/>';
+  z+='<line x1="'+(x-w/2-5)+'" y1="'+(y-6)+'" x2="'+(x+w/2+5)+'" y2="'+(y-6)+'" stroke="#5b6a78" stroke-width="2.2"/>';
+  z+='<path d="M'+(x-w/2+7)+','+(y+10)+' L'+(x-w/2+7)+','+(y+hgl-30)+'" stroke="#fff" stroke-width="3" opacity=".7"/>';
+  return z;}
+function staender(x,y0,b){ // Reagenzglasständer: Lochplatte oben, Fußplatte unter den Glasböden, Beobachtungszone frei
+  var z='<rect x="'+x+'" y="'+(y0+40)+'" width="8" height="'+228+'" fill="#8a6a4a"/><rect x="'+(x+b-8)+'" y="'+(y0+40)+'" width="8" height="228" fill="#8a6a4a"/>';
+  z+='<rect x="'+x+'" y="'+(y0+40)+'" width="'+b+'" height="9" rx="2" fill="#8a6a4a" opacity=".92"/>';
+  z+='<rect x="'+(x-6)+'" y="'+(y0+258)+'" width="'+(b+12)+'" height="10" rx="3" fill="#8a6a4a"/>';
+  return z;}
+function stoppuhr(x,y,t){
+  return '<circle cx="'+x+'" cy="'+y+'" r="38" fill="#fff" stroke="#2a3a48" stroke-width="3"/><rect x="'+(x-6)+'" y="'+(y-50)+'" width="12" height="10" rx="2" fill="#2a3a48"/>'
+   +'<line x1="'+x+'" y1="'+y+'" x2="'+f(x+30*Math.sin(t%60/60*2*Math.PI))+'" y2="'+f(y-30*Math.cos(t%60/60*2*Math.PI))+'" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>'
+   +'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#2a3a48"/>'+txt(x,y+60,uhr(t),{fs:20,b:true,c:'#2a3a48'})+txt(x,y+78,'Stoppuhr',{fs:11,c:'#5b6a78'});}
+
+function zeichneL(){
+  var z='',X={A:150,B:300,C:430},y0=70,zust={};
+  // Wasserbad
+  if(L.bad){z+='<rect x="236" y="228" width="260" height="104" rx="8" fill="#d8ebf7" stroke="#7aa6c7" stroke-width="2"/>';
+     for(var w=0;w<3;w++) z+='<path d="M'+(258+w*80)+',222 q6,-10 0,-20 q-6,-10 0,-20" fill="none" stroke="#9ab9d0" stroke-width="1.6" opacity=".7"/>';}
+  ['A','B','C'].forEach(function(k){
+    var g=L.g[k],tief=0,ph=pH(g.oh),b=blau(ph),ns=niederschlag(g),lvl=L.saeure?165:118;
+    var farbe=mix([238,243,247],[30,86,200],0.9*b);
+    z+=rohr(X[k],y0+tief,{id:k,lvl:lvl,farbe:farbe,tropf:L.start?(k==='C'?0:g.tropf):0,trueb:ns.agbr,braun:ns.ag2o});
+    z+=txt(X[k],y0-18+tief,k,{fs:18,b:true});
+    z+=txt(X[k],y0+292,g.name,{fs:11,c:'#44515c'});
+    if(bilanz){z+=txt(X[k],y0+306,'n(OH⁻) = '+(g.oh>0?Math.round(g.oh*1000):0)+' µmol',{fs:10.5,c:'#2a6aa8'})+txt(X[k],y0+320,'n(Br⁻) = '+Math.round(g.br*1000)+' µmol',{fs:10.5,c:'#2a6aa8'});}
+  });
+  if(L.bad) z+='<rect x="236" y="228" width="260" height="104" rx="8" fill="#bcdcf2" opacity=".35"/>'+txt(560,226,'Wasserbad (B, C): '+Math.round(L.badT)+' °C',{fs:12,c:'#2a6aa8',b:true,a:'start'});
+  z+=stoppuhr(650,110,L.t);
+  var info=!L.start?'Gläser bereit: je 1 mL Ethanol, 1 mL Natronlauge, 1 Tropfen Thymolphthalein':L.saeure&&L.ag?'angesäuert, Silbernitrat zugegeben':L.saeure?'angesäuert (1 mL verd. Salpetersäure)':L.ag?'Silbernitrat ohne Ansäuern zugegeben':'Halogenalkane zugegeben, Gläser geschüttelt';
+  z+=txt(560,250,info.length>40?info.slice(0,info.lastIndexOf(' ',40)):info,{fs:11.5,a:'start',c:'#44515c'})+txt(560,266,info.length>40?info.slice(info.lastIndexOf(' ',40)+1):'',{fs:11.5,a:'start',c:'#44515c'});
+  z+=txt(560,300,'Modell, Zeiten gerundet',{fs:10.5,a:'start',c:'#8a96a3'});
+  // Farbskala Thymolphthalein (farblos < 9,3, Umschlag bis 10,5, blau darüber)
+  z+='<defs><linearGradient id="s23tp" x1="0" x2="1"><stop offset="0" stop-color="rgb(238,243,247)"/><stop offset=".33" stop-color="rgb(238,243,247)"/><stop offset=".63" stop-color="rgb(30,86,200)"/><stop offset="1" stop-color="rgb(30,86,200)"/></linearGradient></defs>';
+  z+=txt(560,326,'Thymolphthalein',{fs:10.5,a:'start',c:'#44515c',b:true});
+  z+='<rect x="560" y="332" width="180" height="12" rx="2" fill="url(#s23tp)" stroke="#9aa7b4" stroke-width=".8"/>';
+  [[8,'8'],[9.3,'9,3'],[10.5,'10,5'],[12,'12']].forEach(function(t){var xx=560+(t[0]-8)/4*180;z+='<line x1="'+f(xx)+'" y1="344" x2="'+f(xx)+'" y2="348" stroke="#5b6a78"/>'+txt(xx,358,t[1],{fs:9.5,c:'#5b6a78'});});
+  z+=txt(560,372,'pH: farblos · Umschlag · blau',{fs:9.5,a:'start',c:'#8a96a3'});
+  svg.innerHTML=z;
+}
+function zeichneP(){
+  var z='',y0=70;
+  P.g.forEach(function(g,i){var x=80+i*118,r=rotP(pHP(g)),farbe=mix([238,196,40],[206,40,90],Math.pow(r,0.6));
+    z+=rohr(x,y0,{id:'p'+i,lvl:120,farbe:farbe,tropf:0,trueb:0,braun:0});
+    z+=txt(x,y0-18,g.k,{fs:18,b:true});
+    var w=g.name.split(' + ');z+=txt(x,y0+290,w[0]+(w[1]?' +':''),{fs:10.5,c:'#44515c'})+(w[1]?txt(x,y0+304,w[1],{fs:10.5,c:'#44515c'}):'');
+    if(bilanz) z+=txt(x,y0+322,'pH '+pHP(g).toFixed(1).replace('.',','),{fs:10.5,c:'#2a6aa8'});
+  });
+  z+=stoppuhr(690,110,P.t);
+  z+=txt(690,230,'2 mL Puffer (1 mmol/L)',{fs:10.5,c:'#44515c'})+txt(690,244,'pH 8,2 + Phenolrot',{fs:10.5,c:'#44515c'})+txt(690,268,'Modell',{fs:10.5,c:'#8a96a3'});
+  svg.innerHTML=z;
+}
+
+/* ------------------------------------------------------------ Bedienung */
+function knopf(id,lab,an,aus){return '<button type="button" data-a="'+id+'"'+(an?' class="an"':'')+(aus?' disabled':'')+'>'+lab+'</button>';}
+function bedienung(){
+  document.getElementById('s23-tabs').innerHTML=knopf('tab-lauge','Aufgabe 1: Wer verbraucht die Lauge?',TAB==='lauge')+knopf('tab-rot','Vertiefung V6: Phenolrot-Test',TAB==='rot');
+  var c='';
+  if(TAB==='lauge'){
+    c+=knopf('start','💧 3 Tropfen A und B zugeben, schütteln',false,L.start);
+    c+=knopf('bad','♨ B und C ins Wasserbad (50 °C)',L.bad,!L.start||L.bad);
+    c+=knopf('hno3','1 mL verd. Salpetersäure in alle Gläser',L.saeure,!L.start||L.saeure);
+    c+=knopf('agno3','3 Tropfen Silbernitrat in alle Gläser',L.ag,!L.start||L.ag);
+    c+=knopf('neu','↺ von vorn');
+  } else {
+    c+=knopf('pstart','💧 Enzym bzw. Protein zugeben',false,P.start)+knopf('neu','↺ von vorn');
+  }
+  document.getElementById('s23-ctrl').innerHTML=c;
+  document.getElementById('s23-zeit').innerHTML=knopf('lauf',laeuft?'⏸ Uhr anhalten':'▶ Uhr weiterlaufen lassen',false,!(TAB==='lauge'?L.start:P.start))+'<span class="sep"></span><span class="lab">Zeitraffer</span>'
+    +[1,10,60,300].map(function(v){return knopf('sp'+v,'×'+v,speed===v);}).join('');
+  var lg=(TAB==='lauge'?L:P).log;
+  document.getElementById('s23-log').innerHTML=lg.length?lg.map(function(e){return '<div><b>'+uhr(e[0])+'</b>'+e[1]+'</div>';}).join(''):'<i>noch nichts</i>';
+  var el=document.getElementById('s23-log'); el.scrollTop=el.scrollHeight;
+  document.getElementById('s23-hint').innerHTML=TAB==='lauge'
+    ?'<b>Vorgehen wie auf dem Blatt:</b> Zugeben, Zeit bis zur Entfärbung stoppen. Nach 5 Minuten B und C ins Wasserbad. Anschließend ansäuern und Silbernitrat zugeben. Probieren Sie in einem zweiten Durchgang auch, was passiert, wenn Sie das Ansäuern weglassen (Aufgabe 1a).'
+    :'<b>Phenolrot</b> ist bei pH &gt; 8,2 rot und bei pH &lt; 6,8 gelb. Alle Gläser enthalten denselben schwach gepufferten Ansatz. Vergleichen Sie Glas 1 mit den Kontrollen 2 bis 4 und überlegen Sie für Glas 5, welcher Schritt des Mechanismus die H⁺-Ionen liefert (V6; Glas 5 zeigt den HaloTag aus V4).';
+}
+function zeichne(){ if(TAB==='lauge') zeichneL(); else zeichneP(); }
+document.getElementById('s23-bil').addEventListener('change',function(e){bilanz=e.target.checked;zeichne();});
+document.getElementById('s23').addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]'); if(!b||b.disabled) return; var a=b.getAttribute('data-a');
+  if(a==='tab-lauge'||a==='tab-rot'){TAB=a==='tab-lauge'?'lauge':'rot';laeuft=false;}
+  if(a==='start'){L.start=true;laeuft=true;protokoll('A und B: je 3 Tropfen zugegeben, Uhr läuft');}
+  if(a==='bad'){L.bad=true;protokoll('B und C ins Wasserbad');}
+  if(a==='hno3'){L.saeure=true;['A','B','C'].forEach(function(k){L.g[k].oh-=2.0;});protokoll('1 mL verd. Salpetersäure in alle Gläser: alle farblos');}
+  if(a==='agno3'){L.ag=true;var t=['A','B','C'].map(function(k){return k+': '+beschreibe(L.g[k]);}).join(' · ');protokoll('Silbernitrat: '+t);}
+  if(a==='pstart'){P.start=true;laeuft=true;P.log.push([0,'Enzym bzw. Protein in alle Gläser (Glas 2 gekocht, Glas 3 ohne Enzym)']);}
+  if(a==='neu'){ if(TAB==='lauge') neuL(); else neuP(); laeuft=false; }
+  if(a==='lauf') laeuft=!laeuft;
+  if(a.slice(0,2)==='sp') speed=+a.slice(2);
+  bedienung(); zeichne();
+});
+function takt(){
+  var ts=Date.now(); if(last===null) last=ts; var dt=Math.min(1,(ts-last)/1000); last=ts;
+  if(laeuft){ var d=dt*speed;
+    if(TAB==='lauge'&&L.start){ var vorher=L.log.length; L.t+=d; schrittL(d); if(L.log.length!==vorher) bedienung(); zeichneL(); }
+    if(TAB==='rot'&&P.start){ var v2=P.log.length; P.t+=d; schrittP(d); if(P.log.length!==v2) bedienung(); zeichneP(); }
+  }
+}
+bedienung(); zeichne(); setInterval(takt,50);
+})();
+
+</script>
+</body>
+</html>
