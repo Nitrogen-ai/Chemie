@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flasche zu Flasche – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q1 · Sitzung 25 · erzeugt von Q1/_Werkzeuge/hilfenseiten/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="q1-vertiefung-und-hilfen.html">← alle Sitzungen</a>
+    <div class="kurs">Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · Sitzung 25</div>
+    <h1>Vertiefung und Hilfen: Flasche zu Flasche – Verarbeitung und Recycling von PET</h1>
+    <p>A: Zwölf Verarbeitungsverfahren als Animationen – zusammen mit dem Lehrbuch Kap. 10.5 für Aufgabe 1. B: Der Flaschenstreifen-Versuch aus Aufgabe 3 zum Abspielen, mit Messwerten. C: Kreislauf-Rechner. Hilfen nur bei Bedarf und stufenweise aufdecken.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 Reckverhältnis</a><a class="v" href="#v2">V2 Glykolyse</a><a class="v" href="#v3">V3 Kettenlänge</a><a class="v" href="#v4">V4 Gespräch</a><a class="v" href="#v5">V5 Daten</a><a class="v" href="#v6">V6 Schwimm-Sink</a><a class="v" href="#v7">V7 Enzyme</a><a class="v" href="#v8">V8 Heizwert</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.k25{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:0 0 18px}
+.k25 h3{margin:.2em 0 .4em;font-size:1.05em}
+.k25-z{display:grid;grid-template-columns:15em 1fr 4em;gap:8px;align-items:center;margin:4px 0;font-size:.92em}
+.k25 input[type=range]{width:100%}
+.k25 canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fff;border:1px solid #e1e6ec;margin-top:8px}
+.k25 label.k25-c{display:inline-flex;gap:6px;align-items:center;font-size:.92em;margin-top:6px}
+.k25-s{font-size:.92em;margin-top:8px;line-height:1.45}
+.v25-knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.v25-knoepfe button,.v25-st button{border:1px solid #9fb6cc;background:#fff;border-radius:16px;padding:4px 11px;font-size:.9em;cursor:pointer}
+.v25-knoepfe button.an{background:#2a7ab8;color:#fff;border-color:#2a7ab8}
+.v25-knoepfe .gr{font-size:.78em;color:#667;align-self:center;margin:0 2px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.v25-st{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:6px;font-size:.9em}
+.v25-info{display:grid;grid-template-columns:9em 1fr;gap:3px 10px;font-size:.92em;margin-top:8px;line-height:1.4}
+.v25-info b{color:#2a5d8a}
+.v25-tab{border-collapse:collapse;font-size:.9em;margin-top:8px;width:100%}
+.v25-tab th,.v25-tab td{border:1px solid #d5dde6;padding:3px 6px;text-align:center}
+.v25-tab td:first-child,.v25-tab th:first-child{text-align:left}
+@media (max-width:560px){.k25-z{grid-template-columns:1fr 3.5em}.k25-z label{grid-column:1/3}.v25-info{grid-template-columns:1fr}}
+</style>
+
+<div class="k25" id="v25">
+  <h3>A · Verarbeitungsverfahren: so kommt der Kunststoff in Form</h3>
+  <p style="margin-top:0">Wählen Sie ein Verfahren und lassen Sie es ablaufen. Lesen Sie parallel im Lehrbuch Kap. 10.5 (S. 322–323, B3 und B4) und ordnen Sie in Aufgabe 1 jedem Produkt sein Verfahren zu. Schema, nicht maßstäblich; blau = Kunststoff kalt und fest, orange = warm und weich bzw. geschmolzen.</p>
+  <div class="v25-knoepfe" id="v25-k"></div>
+  <canvas id="v25-c" width="760" height="300"></canvas>
+  <div class="v25-st"><button id="v25-p">❚❚ Pause</button><input type="range" id="v25-t" min="0" max="1000" value="0"><span id="v25-ph" style="min-width:12em;color:#456"></span></div>
+  <div class="v25-info" id="v25-i"></div>
+</div>
+
+<div class="k25" id="s25">
+  <h3>B · Versuch: Flaschenstreifen in heißem Wasser (Aufgabe 3)</h3>
+  <p style="margin-top:0">Aus einer klaren 1,5-L-Wasserflasche wurden ein Streifen längs zur Flaschenachse (W), ein Streifen quer dazu (Q) und der Halsring mit Gewinde (H) geschnitten und 20 s in Wasser von ≈ 90 °C gehalten. Starten Sie den Versuch, notieren Sie die Messwerte und deuten Sie sie auf dem Aufgabenblatt.</p>
+  <div class="v25-st"><button id="s25-p">▶ Eintauchen</button><input type="range" id="s25-t" min="0" max="200" value="0"><span id="s25-z" style="min-width:7em">t = 0 s</span></div>
+  <canvas id="s25-c" width="760" height="330"></canvas>
+  <table class="v25-tab" id="s25-tab"><tr><th>Probe</th><th>Länge vorher → nachher</th><th>Breite vorher → nachher</th><th>Dicke vorher → nachher</th></tr>
+  <tr><td>W längs</td><td>8,0 cm → <span data-w="0"></span></td><td>2,0 cm → <span data-w="1"></span></td><td>0,3 mm → <span data-w="2"></span></td></tr>
+  <tr><td>Q quer</td><td>8,0 cm → <span data-w="3"></span></td><td>2,0 cm → <span data-w="4"></span></td><td>0,3 mm → <span data-w="5"></span></td></tr>
+  <tr><td>H Halsring</td><td>2,0 cm → <span data-w="6"></span></td><td>Ø 2,5 cm → <span data-w="7"></span></td><td><span data-w="8"></span></td></tr></table>
+  <p class="k25-s" style="color:#666">Typische Werte für eine dünnwandige Wasserflasche. Heiß abgefüllte Saftflaschen schrumpfen kaum; bei längerem Kochen wird PET zusätzlich milchig-weiß.</p>
+</div>
+
+<div class="k25" id="k25">
+  <h3>C · Kreislauf-Rechner: Wie oft wird eine Flasche wieder Flasche?</h3>
+  <p style="margin-top:0">Stellen Sie die Quoten ein. Der Rechner verfolgt das PET <b>einer</b> Flaschengeneration durch mehrere Durchläufe (Modell mit festen Quoten).</p>
+  <div class="k25-z"><label for="k25-r">Rücklauf über den Pfandautomaten</label><input type="range" id="k25-r" min="40" max="100" value="96"><span id="k25-rv"></span></div>
+  <div class="k25-z"><label for="k25-a">Ausbeute Sortieren, Mahlen, Waschen</label><input type="range" id="k25-a" min="50" max="100" value="80"><span id="k25-av"></span></div>
+  <div class="k25-z"><label for="k25-b">davon wieder zu Flaschen (Rest: Fasern, Folien)</label><input type="range" id="k25-b" min="0" max="100" value="70"><span id="k25-bv"></span></div>
+  <label class="k25-c"><input type="checkbox" id="k25-g"> Sortierreste und Fasern am Ende rohstofflich spalten (Glykolyse, 85 % Ausbeute)</label>
+  <canvas id="k25-c" width="760" height="230"></canvas>
+  <div class="k25-s" id="k25-t"></div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1</h3><div class="zu">Verfahren zuordnen</div>
+    <div class="stufe">Lassen Sie jedes Verfahren in A ablaufen und achten Sie auf die Form des Produkts: Kommt ein endloser Strang aus einer Düse, wird eine geschlossene Form gefüllt, wird etwas Weiches aufgeblasen, gewalzt, gedreht oder in eine Form gesaugt?</div><div class="stufe">Rohr und Filament: endlos. Deckel und Rohling: Gewinde, dicke Wand, geschlossene Form. Flasche und Kanister: hohl, aber unterschiedliche Vorstufe (Rohling bzw. Schlauch). Becher: aus einer fertigen Folie.</div><div class="stufe">1b: Welche Kunststoffklasse lässt sich schmelzen (Sitzung 18)? Was passiert mit einem Duroplast beim Erhitzen, und wie wurden die Gießharzkugeln in Sitzung 20 geformt?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2</h3><div class="zu">Verwertungswege</div>
+    <div class="stufe">Lehrbuch B2, Zeile „Polymer-Moleküle“: bleiben erhalten, werden zerlegt, werden oxidiert.</div><div class="stufe">Werkstofflich braucht saubere, sortenreine Thermoplaste. Rohstofflich und energetisch kommen auch mit Gemischen zurecht.</div><div class="stufe">Rohstofflich gibt es zwei Gruppen: petrochemisch (Pyrolyse, Hydrierung: Öle und Gase) und solvolytisch (Spaltung mit Wasser, Ethan-1,2-diol oder Methanol: Monomere).</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3a</h3><div class="zu">Warum der Streifen schrumpft</div>
+    <div class="stufe">Rechnen: (Länge vorher − Länge nachher) : Länge vorher. Vergleichen Sie W und Q.</div><div class="stufe">Abb. 1, Schritt 3 und 4: Was machen Reckstange und Druckluft mit den Ketten? Was bedeutet schnelles Abkühlen unter T<sub>g</sub> (≈ 80 °C)? Was können die Kettenabschnitte im 90 °C heißen Wasser wieder tun? Beobachten Sie das Teilchenbild in B.</div><div class="stufe">In welche Richtung wird die Flasche stärker gedehnt: Durchmesser des Rohlings ≈ 2 cm → 9 cm, Länge ≈ 8 cm → 28 cm? Wurde der Hals mit dem Gewinde gereckt?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 4</h3><div class="zu">Formelgleichungen zur Hydrolyse</div>
+    <div class="stufe">Markieren Sie im PET-Kettenausschnitt alle Esterbindungen (–CO–O–). Wie viele sind es je Repetiereinheit?</div><div class="stufe">Je Esterbindung greift ein Hydroxid-Ion am C-Atom der C=O-Gruppe an. Es entstehen eine Carboxylatgruppe und eine Hydroxygruppe. Was bleibt vom Benzolring übrig, was vom CH<sub>2</sub>–CH<sub>2</sub>-Teil?</div><div class="stufe">Ansäuern: Jede Carboxylatgruppe nimmt ein H<sup>+</sup> von einem Oxonium-Ion auf. Das Produkt ist in Wasser sehr schwer löslich.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 5</h3><div class="zu">Kreislaufschema</div>
+    <div class="stufe">Beginnen Sie mit Erdöl und Erdgas und folgen Sie der Flasche bis zur Pfandrückgabe. Zeichnen Sie zuerst nur diese Pfeile.</div><div class="stufe">Welcher Kasten führt von den Flakes zurück zum Spritzgießen (Moleküle bleiben erhalten)? Welcher zurück zu den Monomeren?</div><div class="stufe">Welche Kästen führen aus dem Kreislauf heraus? Kennzeichnen Sie die beiden Rückwege mit unterschiedlichen Linien.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>Wie stark wird der Rohling gereckt?</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Rohling (das Ansichtsexemplar aus dem 3D-Drucker hat die Originalmaße): Körper unterhalb des Tragrings ≈ 8 cm lang, Außendurchmesser ≈ 2,4 cm, Wand ≈ 3,5 mm, Masse ≈ 30 g. Flasche: Körper ≈ 28 cm lang, Durchmesser ≈ 9 cm, Wand ≈ 0,3 mm.</p></div><div class="aufgabe"><span class="b"></span><span><b>Berechnen</b> Sie die Reckverhältnisse längs und quer (Durchmesser in der Wandmitte) und daraus die zu erwartende Wanddicke der Flasche. <b>Vergleichen</b> Sie mit den Messwerten aus Aufgabe 3 und <b>erklären</b> Sie die Unterschiede.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★</div><h3>Glykolyse: PET mit Ethan-1,2-diol spalten</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Bei der Glykolyse wird PET mit überschüssigem Ethan-1,2-diol erhitzt. Dabei entsteht ein Diester, der zwei Ethan-1,2-diol-Reste an einer Terephthalsäure-Einheit trägt (BHET).</p></div><div class="aufgabe"><span class="b"></span><span><b>Formulieren</b> Sie die Gesamtgleichung mit Halbstrukturformeln und <b>beurteilen</b> Sie, warum BHET sich besonders gut für neues PET eignet.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★</div><h3>Warum „Flasche zu Flasche“ nicht beliebig oft geht</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Bei jedem Aufschmelzen spalten Hitze und Spuren von Wasser einige Esterbindungen. Die Ketten werden im Mittel kürzer, die Schmelze dünnflüssiger, Flaschen daraus würden spröde. Bei der <b>Festphasen-Nachkondensation</b> wird Granulat einige Stunden knapp unterhalb des Schmelzbereichs (≈ 200 °C) im Vakuum oder Stickstoffstrom gehalten: Kettenenden reagieren weiter, Wasser und Ethan-1,2-diol entweichen, die Ketten wachsen wieder; zugleich dampfen Fremdstoffe aus. Farbige Flaschen und Etikettenkleber lassen sich so nicht entfernen.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum eine Flasche nicht beliebig oft werkstofflich zu einer neuen Flasche werden kann, und wie Nachkondensation und rohstoffliches Recycling den Kreislauf schließen helfen.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★</div><h3>Recycling-Gespräch (Vierergruppen, 8 Minuten)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p><b>Fall:</b> In der Fachraum-Kiste liegen 400 g Fehldrucke aus PLA und ABS (Sitzungen 18–22), daneben ein Sack Joghurtbecher (PS und PP, teils mit Aludeckel und Resten). <b>So sprechen wir:</b> Erst reihum je einen Vorschlag mit Begründung, dann nachfragen und ergänzen. „Ich schlage … vor, weil …“ · „Ich verstehe deinen Punkt, bei … spricht aber dagegen, dass …“ · „Was wäre, wenn …?“</p></div><div class="aufgabe"><span class="b"></span><span><b>Diskutieren</b> Sie, welcher Verwertungsweg für die Fehldrucke und für die Joghurtbecher am sinnvollsten ist. <b>Notieren</b> Sie das Gruppenergebnis und einen Einwand, der Ihre Gruppe überzeugt hat.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v5">
+  <div class="v-kopf"><div class="v-nr">V5</div><div><div class="sterne">★</div><h3>Daten aus dem Lehrbuch (A2)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Lehrbuch S. 329, B4: Verwertung von Kunststoffabfällen in Deutschland 1994–2017 (Umweltbundesamt).</p></div><div class="aufgabe"><span class="b"></span><span><b>Berechnen</b> Sie den Anteil der energetischen Verwertung 1994 und 2015 und den Faktor, um den die Abfallmenge gestiegen ist. <b>Erklären</b> Sie, warum der werkstoffliche Anteil trotz Pfandsystem nicht höher ist.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v6">
+  <div class="v-kopf"><div class="v-nr">V6</div><div><div class="sterne">★</div><h3>Was schwimmt, was sinkt? (Lehrbuch A1)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Eine Pfandflasche besteht aus PET (ρ ≈ 1,38 g/cm³), der Deckel aus PP oder PE (ρ ≈ 0,90–0,96 g/cm³), das Etikett meist aus PP.</p></div><div class="aufgabe"><span class="b"></span><span><b>Entwickeln</b> Sie einen Ablaufplan, wie eine Recyclinganlage gemahlene Flaschen, Deckel und Etiketten trennt, und <b>begründen</b> Sie, warum vor dem Trennen gemahlen werden muss.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v7">
+  <div class="v-kopf"><div class="v-nr">V7</div><div><div class="sterne">★★</div><h3>Enzyme, die PET spalten</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>2016 entdeckten Forschende auf einer japanischen PET-Recyclinganlage das Bakterium <i>Ideonella sakaiensis</i>, das PET mit zwei Enzymen (PETase und MHETase) abbaut. Weiterentwickelte Enzyme spalten zerkleinertes, vorher amorph gemachtes PET bei etwa 65–72 °C in wenigen Stunden zu Terephthalsäure und Ethan-1,2-diol.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum die Temperatur nahe T<sub>g</sub> gewählt wird und warum die Flaschen vorher geschmolzen und abgeschreckt werden. <b>Beurteilen</b> Sie Vor- und Nachteile gegenüber dem Versuch in Aufgabe 4.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v8">
+  <div class="v-kopf"><div class="v-nr">V8</div><div><div class="sterne">★★</div><h3>Heizwert</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Heizwerte (Richtwerte): Polyethen ≈ 43 MJ/kg, PET ≈ 22 MJ/kg, Heizöl ≈ 42 MJ/kg.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie den geringeren Heizwert von PET mit den Summenformeln der Repetiereinheiten (C<sub>2</sub>H<sub>4</sub> bzw. C<sub>10</sub>H<sub>8</sub>O<sub>4</sub>) und <b>beurteilen</b> Sie, bei welchem Kunststoff die energetische Verwertung „am wenigsten verschwendet“.</span><span class="ab">AB II</span></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Warum ist die Flasche durchsichtig, obwohl sich die Ketten beim Recken ordnen?</summary><div class="antwort"><p>Beim Recken richten sich die Ketten aus, und es bilden sich zum Teil sehr kleine geordnete Bereiche. Sie sind viel kleiner als die Wellenlänge des Lichts und streuen es deshalb kaum. Erhitzt man PET langsam und lange (z. B. ≥ 100 °C), wachsen größere Kristallite: Das Material wird milchig-weiß. Das sieht man, wenn ein Streifen zu lange im kochenden Wasser liegt.</p></div></details>
+<details><summary>Warum schrumpfen manche Saftflaschen in heißem Wasser kaum?</summary><div class="antwort"><p>Saft wird oft heiß (≈ 85 °C) abgefüllt. Flaschen dafür werden nach dem Blasen kurz in einer heißen Form gehalten (Hitzefixieren): Die gestreckten Ketten ordnen sich dabei zu mehr geordneten Bereichen, die über T<sub>g</sub> nicht so leicht zurückspringen. Diese Flaschen erkennt man oft an dickeren Wänden und eingeprägten Feldern. Für den Versuch aus Aufgabe 3 eignen sich deshalb dünne Wasserflaschen.</p></div></details>
+<details><summary>Ist recyceltes PET für Lebensmittel überhaupt sicher?</summary><div class="antwort"><p>Nur wenn das Verfahren dafür zugelassen ist. In der EU regelt das die Verordnung (EU) 2022/1616 über Kunststoffe aus Recycling für Lebensmittelkontakt. Zugelassene Verfahren zeigen in Tests mit absichtlich verschmutzten Flakes, dass Fremdstoffe bei hoher Temperatur und im Vakuum (Entgasung, Festphasen-Nachkondensation) weitgehend entfernt werden. Darum gelangt fast nur PET aus dem Pfandsystem zurück in Flaschen: Es enthielt vorher Getränke und kaum andere Stoffe.</p></div></details>
+<details><summary>Was passiert mit Deckel und Etikett?</summary><div class="antwort"><p>Nach dem Mahlen werden sie im Wasser abgetrennt: Deckel (PP oder PE) und Etiketten (meist PP) schwimmen, PET sinkt (Vertiefung V6). Die Deckel werden ebenfalls werkstofflich verwertet, z. B. zu Kisten oder Rohren. Seit 2024 müssen Deckel von Einweg-Getränkeflaschen in der EU fest an der Flasche bleiben, damit sie mit ihr eingesammelt werden.</p></div></details>
+<details><summary>Wäre eine Mehrwegflasche nicht besser?</summary><div class="antwort"><p>Mehrwegflaschen aus PET sind dicker und werden gewaschen und bis zu etwa 20-mal wieder befüllt, bevor sie selbst recycelt werden. Das spart Material, kostet aber Transport und Spülen. Welche Lösung besser ist, hängt stark von den Transportwegen ab. Das bewerten wir in Sitzung 27 (PLA gegen PET) genauer.</p></div></details>
+<details><summary>Warum nimmt man für PET keine Pyrolyse wie für Polyethen?</summary><div class="antwort"><p>PET enthält viel Sauerstoff. Beim Erhitzen ohne Luft entstehen neben Gasen vor allem Benzoesäure und Terephthalsäure, die sublimieren, sich in den Leitungen absetzen und die Anlage verstopfen. Die Produkte sind auch kein gutes „Erdöl“. Für PET ist die gezielte Spaltung der Esterbindungen (Glykolyse, Methanolyse, Hydrolyse) viel sinnvoller: Man erhält die Monomere zurück.</p></div></details>
+</div>
+
+<footer>
+  Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · 25 Flasche zu Flasche · Vertiefung und Hilfen<br>
+  Elemente Chemie Oberstufe, Klett, Kap. 10.5 (S. 322/323) und 10.9 (S. 328/329); Umweltbundesamt (nach Lehrbuch B2/B4); Verpackungsgesetz § 30a; Verordnung (EU) 2022/1616; Yoshida u. a., Science 351 (2016) 1196; Tournier u. a., Nature 580 (2020) 216. Verfahrens-Animationen: schematisch nach Lehrbuch B3/B4. Messwerte des Flaschenstreifen-Versuchs: typische Werte einer dünnwandigen 1,5-L-Wasserflasche. Kreislauf-Rechner: Modell mit festen Quoten, keine Marktdaten.
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){
+var cv = document.getElementById('v25-c'), c = cv.getContext('2d');
+var KALT = '#9cc3e4', WARM = '#f0a868', STAHL = '#d9dde2', DUNKEL = '#1f2a33', GRAU = '#8a96a3';
+function mix(a, b, t){ t = Math.max(0, Math.min(1, t)); var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  var r = Math.round(((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t), g = Math.round(((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t), bl = Math.round((pa & 255) * (1 - t) + (pb & 255) * t);
+  return 'rgb(' + r + ',' + g + ',' + bl + ')'; }
+function seg(p, a, b){ return Math.max(0, Math.min(1, (p - a) / (b - a))); }
+function rect(x, y, w, h, f, s){ c.beginPath(); c.rect(x, y, w, h); if (f){ c.fillStyle = f; c.fill(); } c.lineWidth = 1.2; c.strokeStyle = s || DUNKEL; c.stroke(); }
+function pfeil(x0, y0, x1, y1, f){ var w = Math.atan2(y1 - y0, x1 - x0); c.strokeStyle = f || DUNKEL; c.fillStyle = f || DUNKEL; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - 6 * Math.cos(w), y1 - 6 * Math.sin(w)); c.stroke();
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - 10 * Math.cos(w) + 5 * Math.sin(w), y1 - 10 * Math.sin(w) - 5 * Math.cos(w)); c.lineTo(x1 - 10 * Math.cos(w) - 5 * Math.sin(w), y1 - 10 * Math.sin(w) + 5 * Math.cos(w)); c.fill(); }
+function text(t, x, y, a, f, s){ c.font = (s || 12) + 'px system-ui, sans-serif'; c.fillStyle = f || '#334'; c.textAlign = a || 'center'; c.fillText(t, x, y); }
+function rad(x, y, r, w){ c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = DUNKEL; c.lineWidth = 1.2; c.stroke();
+  c.beginPath(); c.moveTo(x, y); c.lineTo(x + r * Math.cos(w), y + r * Math.sin(w)); c.stroke(); }
+// Plastifiziereinheit: Trichter mit Granulat, Zylinder mit drehender Schnecke, Heizbänder
+function extruder(x0, x1, y, p, schub){
+  schub = schub || 0;
+  c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x0 + 10, y - 62); c.lineTo(x0 + 56, y - 62); c.lineTo(x0 + 40, y - 18); c.lineTo(x0 + 26, y - 18); c.closePath(); c.fill(); c.strokeStyle = DUNKEL; c.lineWidth = 1.2; c.stroke();
+  for (var k = 0; k < 9; k++){ c.beginPath(); c.arc(x0 + 18 + (k % 5) * 7, y - 54 + Math.floor(k / 5) * 7 + ((p * 40 + k) % 3), 2.6, 0, 7); c.fillStyle = KALT; c.fill(); }
+  rect(x0, y - 18, x1 - x0, 36, STAHL);
+  for (var h = x0 + 70; h < x1 - 20; h += 46){ rect(h, y - 24, 30, 6, '#e8b3a0'); rect(h, y + 18, 30, 6, '#e8b3a0'); }
+  var g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, KALT); g.addColorStop(0.45, WARM); g.addColorStop(1, WARM);
+  c.fillStyle = g; c.fillRect(x0 + 2, y - 15, x1 - x0 - 4, 30);
+  c.strokeStyle = DUNKEL; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 + 4 + schub, y); c.lineTo(x1 - 6, y); c.stroke();
+  c.lineWidth = 1.6; var off = (p * 600) % 22;
+  for (var s = x0 + 8 + off + schub; s < x1 - 14; s += 22){ c.beginPath(); c.moveTo(s, y - 13); c.lineTo(s + 12, y + 13); c.stroke(); }
+  rect(x0 - 30, y - 12, 30, 24, '#c9ced4'); text('Motor', x0 - 15, y + 30, 'center', '#556', 11);
+}
+var V = [
+ {id:'ex', name:'Extrudieren', gr:'Urformen', dauer:4,
+  prinzip:'Eine beheizte Schnecke fördert und schmilzt das Granulat und drückt die Schmelze <b>kontinuierlich</b> durch eine formgebende Düse. Der endlose Strang wird im Wasserbad gekühlt und abgezogen, dann abgelängt.',
+  produkte:'Rohre (Ringdüse), Profile, Platten, Kabelummantelung, Filament für den 3D-Druck; Vorstufe für Hohlkörper- und Folienblasen',
+  klasse:'Thermoplaste', buch:'B3 Extruder',
+  phasen:[[0,1,'Schmelze endlos durch die Düse']],
+  draw:function(p){ var y = 140; extruder(70, 360, y, p);
+    c.fillStyle = '#c9ced4'; c.beginPath(); c.moveTo(360, y - 24); c.lineTo(390, y - 12); c.lineTo(390, y + 12); c.lineTo(360, y + 24); c.fill(); c.stroke();
+    var L = 330 * ((p * 1.0) % 1) + 30; var g = c.createLinearGradient(390, 0, 720, 0); g.addColorStop(0, WARM); g.addColorStop(0.25, KALT); g.addColorStop(1, KALT);
+    c.fillStyle = g; c.fillRect(390, y - 11, Math.min(L, 340), 22); c.strokeStyle = DUNKEL; c.lineWidth = 1; c.strokeRect(390, y - 11, Math.min(L, 340), 22);
+    c.fillStyle = '#fff'; c.fillRect(390, y - 4, Math.min(L, 340), 8); c.strokeRect(390, y - 4, Math.min(L, 340), 8);
+    rect(450, y - 30, 130, 60, 'rgba(160,200,235,.25)', '#6a8fb0'); text('Kühlbad', 515, y + 48, 'center', '#456', 11);
+    rad(640, y - 24, 12, p * 40); rad(640, y + 24, 12, -p * 40); text('Abzug', 640, y + 56, 'center', '#456', 11);
+    text('Düse (Ringdüse für Rohre)', 375, y - 40, 'center', '#456', 11); text('Granulat', 103, y - 70, 'center', '#456', 11);
+  }},
+ {id:'sg', name:'Spritzgießen', gr:'Urformen', dauer:5,
+  prinzip:'Die Schnecke sammelt Schmelze vor ihrer Spitze und spritzt sie dann wie ein Kolben mit hohem Druck in eine <b>geschlossene, gekühlte Form</b>. Das Teil erstarrt, die Form öffnet sich, das fertige Teil fällt heraus. Takt: Sekunden.',
+  produkte:'Schraubdeckel, Gehäuse, Zahnräder, Legosteine, Kisten, Rohlinge (Preforms) für PET-Flaschen',
+  klasse:'vor allem Thermoplaste (mit Sondermaschinen auch Duroplaste und Elastomere)', buch:'B3 Spritzgießmaschine',
+  phasen:[[0,.18,'Form schließt'],[.18,.45,'Einspritzen'],[.45,.72,'Abkühlen (Nachdruck)'],[.72,1,'Form öffnet, Teil fällt heraus']],
+  draw:function(p){ var y = 140, schub = 40 * seg(p, .18, .45) - 40 * seg(p, .72, 1); extruder(60, 380, y, p, schub);
+    var off = 40 * (1 - seg(p, 0, .18)) + 60 * seg(p, .72, .9);
+    rect(380, y - 70, 70, 140, STAHL); rect(450 + off, y - 70, 70, 140, STAHL);
+    var f = seg(p, .18, .45), farbe = mix(WARM, KALT, seg(p, .45, .72));
+    if (p < .72){ c.fillStyle = farbe; c.fillRect(380, y - 3, 70, 6); c.fillRect(430, y - 36, 40 * Math.min(1, f * 1.5), 72 * Math.min(1, f * 1.5) > 0 ? 72 : 0);
+      c.fillStyle = '#fff'; c.fillRect(430 + 40 * Math.min(1, f * 1.5), y - 36, 40 - 40 * Math.min(1, f * 1.5), 72); c.strokeStyle = DUNKEL; c.strokeRect(430, y - 36, 40, 72); }
+    else { var yy = y - 36 + 140 * seg(p, .82, 1); c.fillStyle = KALT; c.fillRect(470, yy, 40, 72); c.strokeStyle = DUNKEL; c.strokeRect(470, yy, 40, 72); c.strokeRect(430, y - 36, 40, 72); }
+    text('feste Formhälfte', 415, y - 80, 'center', '#456', 11); text('bewegliche Formhälfte', 520, y - 80, 'center', '#456', 11);
+    text('Kühlkanäle', 415, y + 88, 'center', '#456', 11); for (var k = 0; k < 4; k++){ c.beginPath(); c.arc(395, y - 50 + k * 33, 4, 0, 7); c.fillStyle = '#bcd8ef'; c.fill(); c.stroke(); }
+  }},
+ {id:'hb', name:'Hohlkörperblasen', gr:'Urformen', dauer:5,
+  prinzip:'Ein Extruder drückt einen weichen Schlauch (Vorformling) senkrecht nach unten. Eine zweiteilige Form schließt sich, quetscht unten ab, und Druckluft bläst den Schlauch an die kalte Formwand.',
+  produkte:'Kanister, Gießkannen, Shampoo- und Waschmittelflaschen, Kraftstofftanks, Öl- und Chemikalienbehälter',
+  klasse:'Thermoplaste (v. a. PE, PP)', buch:'B3 Hohlkörperblasen (Extrusionsblasen)',
+  phasen:[[0,.3,'Schlauch wird extrudiert'],[.3,.45,'Form schließt'],[.45,.7,'Aufblasen mit Druckluft'],[.7,1,'Abkühlen, Form öffnet']],
+  draw:function(p){ var x = 380, top = 40; rect(x - 60, top - 22, 120, 30, STAHL); text('Schlauchkopf (Extruder)', x, top - 28, 'center', '#456', 11);
+    var L = 190 * seg(p, 0, .3), off = 90 * (1 - seg(p, .3, .45)) + 90 * seg(p, .82, 1), auf = seg(p, .45, .7), farbe = mix(WARM, KALT, seg(p, .6, .85));
+    c.fillStyle = farbe; c.strokeStyle = DUNKEL; c.lineWidth = 1.2;
+    var bw = 14 + 54 * auf; c.beginPath(); c.moveTo(x - 14, top + 8); c.lineTo(x - 14 - (bw - 14) * 0.3, top + 30);
+    c.lineTo(x - bw, top + 60); c.lineTo(x - bw, top + 8 + L - 10); c.quadraticCurveTo(x - bw, top + 8 + L, x - bw + 10, top + 8 + L);
+    c.lineTo(x + bw - 10, top + 8 + L); c.quadraticCurveTo(x + bw, top + 8 + L, x + bw, top + 8 + L - 10); c.lineTo(x + bw, top + 60); c.lineTo(x + 14 + (bw - 14) * 0.3, top + 30); c.lineTo(x + 14, top + 8); c.closePath(); c.fill(); c.stroke();
+    rect(x - 72 - off - 40, top + 20, 40 + 2, 200, STAHL); rect(x + 70 + off, top + 20, 42, 200, STAHL);
+    c.fillStyle = '#fff'; c.fillRect(x - 72 - off - 2 + 4, top + 20, 0, 0);
+    if (auf > 0 && p < .9){ pfeil(x, top - 8, x, top + 40 + 60 * auf, '#2a7ab8'); text('Druckluft', x + 30, top + 2, 'left', '#2a7ab8', 11); }
+    pfeil(x - 140 - off, 260, x - 118 - off, 260, GRAU); pfeil(x + 140 + off, 260, x + 118 + off, 260, GRAU);
+    text('Formhälften (gekühlt)', x, 285, 'center', '#456', 11);
+  }},
+ {id:'ssb', name:'Spritzstreckblasen', gr:'Urformen', dauer:5,
+  prinzip:'Ein <b>spritzgegossener Rohling</b> wird mit Infrarotstrahlern über die Glasübergangstemperatur erwärmt (≈ 100 °C), in die Blasform gesetzt, mit einer Reckstange in die Länge gezogen und mit Druckluft in die Breite an die kalte Form geblasen. Die Ketten werden gestreckt und im Abkühlen „eingefroren“.',
+  produkte:'PET-Getränkeflaschen (Einweg und Mehrweg), PET-Lebensmittelflaschen',
+  klasse:'Thermoplaste (v. a. PET)', buch:'Sonderform des Hohlkörperblasens (Aufgabenblatt M1)',
+  phasen:[[0,.25,'Rohling erwärmen (Infrarot)'],[.25,.45,'Recken mit der Stange'],[.45,.7,'Blasen mit Druckluft'],[.7,1,'Abkühlen, Flasche entnehmen']],
+  draw:function(p){ var x = 380, top = 60, warm = seg(p, 0, .25) * (1 - seg(p, .7, .9)), farbe = mix(KALT, WARM, warm);
+    var reck = seg(p, .25, .45), auf = seg(p, .45, .7);
+    if (p < .25){ for (var s = -1; s <= 1; s += 2){ rect(x + s * 70 - 8, top + 20, 16, 120, '#fbe3d2'); for (var k = 0; k < 4; k++){ c.beginPath(); c.moveTo(x + s * 58, top + 40 + 28 * k); c.lineTo(x + s * 36, top + 40 + 28 * k); c.strokeStyle = '#d96'; c.stroke(); } } }
+    else { rect(x - 150, top + 10, 80, 210, STAHL); rect(x + 70, top + 10, 80, 210, STAHL); c.setLineDash([4, 3]); c.strokeStyle = GRAU;
+      c.beginPath(); c.moveTo(x - 12, top + 10); c.quadraticCurveTo(x - 12, top + 40, x - 68, top + 70); c.lineTo(x - 68, top + 212); c.lineTo(x + 68, top + 212); c.lineTo(x + 68, top + 70); c.quadraticCurveTo(x + 12, top + 40, x + 12, top + 10); c.stroke(); c.setLineDash([]); }
+    var lang = 90 + 112 * reck, br = 10 + 58 * auf;
+    c.fillStyle = farbe; c.strokeStyle = DUNKEL; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x - 12, top + 10);
+    c.quadraticCurveTo(x - 12, top + 10 + 30 * auf, x - br, top + 30 + 40 * auf); c.lineTo(x - br, top + 10 + lang - 8); c.quadraticCurveTo(x - br, top + 10 + lang, x, top + 10 + lang);
+    c.quadraticCurveTo(x + br, top + 10 + lang, x + br, top + 10 + lang - 8); c.lineTo(x + br, top + 30 + 40 * auf); c.quadraticCurveTo(x + 12, top + 10 + 30 * auf, x + 12, top + 10); c.closePath(); c.fill(); c.stroke();
+    rect(x - 16, top - 12, 32, 22, KALT); text('Gewinde (bleibt kalt)', x + 26, top - 2, 'left', '#456', 11);
+    if (p > .25 && p < .75){ c.lineWidth = 3; c.beginPath(); c.moveTo(x, top - 30); c.lineTo(x, top + 4 + lang); c.stroke(); text('Reckstange', x - 22, top - 20, 'right', '#456', 11); }
+    if (auf > 0 && p < .75){ pfeil(x + 6, top + 120, x + br - 4, top + 120, '#2a7ab8'); pfeil(x - 6, top + 120, x - br + 4, top + 120, '#2a7ab8'); }
+  }},
+ {id:'fb', name:'Folienblasen', gr:'Urformen', dauer:4,
+  prinzip:'Ein Extruder drückt die Schmelze durch eine <b>Ringdüse</b> nach oben. Luft bläst den dünnwandigen Schlauch zu einer großen Blase auf; oben flachen Walzen sie ab, die Doppelfolie wird aufgewickelt.',
+  produkte:'Tragetaschen, Müllbeutel, Gefrierbeutel, Verpackungs- und Agrarfolien',
+  klasse:'Thermoplaste (v. a. PE)', buch:'B3 Folienblasen',
+  phasen:[[0,1,'Schlauch wird aufgeblasen und abgezogen']],
+  draw:function(p){ var x = 330, unten = 270; rect(x - 60, unten - 16, 120, 18, STAHL); text('Ringdüse', x + 70, unten - 4, 'left', '#456', 11);
+    var g = c.createLinearGradient(0, unten, 0, 60); g.addColorStop(0, WARM); g.addColorStop(.25, '#cfe2f1'); g.addColorStop(1, '#e6f0f8');
+    c.fillStyle = g; c.strokeStyle = DUNKEL; c.beginPath(); c.moveTo(x - 30, unten - 16); c.bezierCurveTo(x - 32, unten - 60, x - 90, unten - 80, x - 90, unten - 130);
+    c.lineTo(x - 90, 90); c.lineTo(x - 8, 42); c.lineTo(x + 8, 42); c.lineTo(x + 90, 90); c.lineTo(x + 90, unten - 130); c.bezierCurveTo(x + 90, unten - 80, x + 32, unten - 60, x + 30, unten - 16); c.closePath(); c.fill(); c.stroke();
+    for (var k = 0; k < 5; k++){ var yy = unten - 30 - ((p * 220 + k * 44) % 220); c.strokeStyle = 'rgba(42,122,184,.35)'; c.beginPath(); c.moveTo(x - 80, yy); c.lineTo(x + 80, yy); c.stroke(); }
+    rad(x - 12, 32, 11, -p * 30); rad(x + 12, 32, 11, p * 30);
+    c.strokeStyle = DUNKEL; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, 22); c.lineTo(x, 12); c.lineTo(590, 12); c.lineTo(590, 230); c.stroke();
+    c.beginPath(); c.arc(590, 250, 18 + 6 * p, 0, 7); c.fillStyle = '#e6f0f8'; c.fill(); c.stroke(); text('Folienrolle', 590, 290, 'center', '#456', 11);
+    pfeil(x, unten + 26, x, unten - 4, '#2a7ab8'); text('Luft', x - 10, unten + 26, 'right', '#2a7ab8', 11);
+  }},
+ {id:'ka', name:'Kalandrieren', gr:'Urformen', dauer:4,
+  prinzip:'Eine weiche, vorgeknetete Masse wird zwischen mehreren beheizten, gegenläufigen <b>Walzen</b> zu einer Bahn ausgewalzt, die mit jedem Walzenspalt dünner und glatter wird.',
+  produkte:'PVC-Folien, Bodenbeläge, Kunstleder, Tischdecken, Planen',
+  klasse:'Thermoplaste (v. a. PVC)', buch:'B4 Kalandrieren',
+  phasen:[[0,1,'Walzen formen eine Folie']],
+  draw:function(p){ var W = [[180,90],[240,150],[180,210],[240,270]];
+    c.fillStyle = WARM; c.beginPath(); c.ellipse(180, 52, 30, 14, 0, 0, 7); c.fill(); c.strokeStyle = DUNKEL; c.stroke(); text('weiche Masse', 230, 50, 'left', '#456', 11);
+    c.strokeStyle = mix(WARM, KALT, .3); c.lineWidth = 5; c.beginPath(); c.moveTo(210, 90); c.arc(180, 90, 30, 0, Math.PI / 2 + .4);
+    c.moveTo(210, 150); c.arc(240, 150, 30, Math.PI, Math.PI * 1.5 + 0.9, true); c.stroke();
+    c.lineWidth = 3; c.strokeStyle = mix(WARM, KALT, .8); c.beginPath(); c.moveTo(270, 270); c.lineTo(640, 270); c.stroke();
+    for (var i = 0; i < W.length; i++){ rad(W[i][0] + (i % 2 ? 0 : 0), W[i][1] - 30, 29, (i % 2 ? -1 : 1) * p * 20); }
+    c.beginPath(); c.arc(660, 262, 14 + 8 * p, 0, 7); c.fillStyle = '#e6f0f8'; c.fill(); c.strokeStyle = DUNKEL; c.stroke();
+    for (var k = 0; k < 6; k++){ var xx = 280 + ((p * 360 + k * 60) % 360); c.fillStyle = 'rgba(31,42,51,.5)'; c.fillRect(xx, 266, 2, 8); }
+    text('Folie wird mit jedem Walzenspalt dünner', 450, 300, 'center', '#456', 11);
+  }},
+ {id:'pr', name:'Pressen', gr:'Urformen', dauer:4,
+  prinzip:'Pulver oder Harzmasse wird in eine beheizte Unterform gegeben; die Oberform presst die Masse in Form. Bei Duroplasten <b>vernetzt</b> die Masse dabei unter Druck und Hitze und wird hart.',
+  produkte:'Steckdosen, Schalter, Griffe, Teller aus Melaminharz, Bremsbeläge, Faserverbund-Bauteile',
+  klasse:'vor allem Duroplaste (auch Elastomere)', buch:'B4 Pressen',
+  phasen:[[0,.25,'Pressmasse einfüllen'],[.25,.55,'Pressen und Vernetzen unter Hitze'],[.55,1,'Form öffnet, hartes Teil']],
+  draw:function(p){ var x = 380, hub = 100 * (1 - seg(p, .25, .45)) + 100 * seg(p, .6, .8);
+    rect(x - 120, 190, 240, 70, STAHL); c.fillStyle = '#fff'; c.fillRect(x - 70, 190, 140, 40); c.strokeRect(x - 70, 190, 140, 40);
+    rect(x - 120, 60 - hub + 70, 240, 60, STAHL); rect(x - 66, 190 - hub + 0, 132, 0.1, null);
+    var vern = seg(p, .3, .6);
+    if (p < .3){ for (var k = 0; k < 24; k++){ c.beginPath(); c.arc(x - 60 + (k % 8) * 17, 222 - Math.floor(k / 8) * 9 - 18 * seg(p, 0, .2) * (k % 3 === 0 ? 0 : 0) , 4, 0, 7); c.fillStyle = '#f4d9a8'; c.fill(); c.stroke(); } }
+    else { c.fillStyle = mix('#f4d9a8', '#c98b4a', vern); c.fillRect(x - 70, 190, 140, 40); c.strokeRect(x - 70, 190, 140, 40);
+      if (vern > .1){ c.strokeStyle = 'rgba(60,30,10,' + (.5 * vern) + ')'; for (var j = 0; j < 9; j++){ c.beginPath(); c.moveTo(x - 66 + j * 16, 192); c.lineTo(x - 58 + j * 16, 228); c.stroke(); } } }
+    if (p > .25 && p < .6){ for (var s = 0; s < 3; s++){ pfeil(x - 60 + s * 60, 30, x - 60 + s * 60, 60, '#c33'); } text('Druck + Hitze', x + 140, 50, 'left', '#c33', 12); }
+    text('beheizte Form', x, 280, 'center', '#456', 11);
+  }},
+ {id:'ro', name:'Rotationsformen', gr:'Urformen', dauer:5,
+  prinzip:'Kunststoffpulver wird in eine geschlossene Hohlform gefüllt, die sich im Ofen langsam um zwei Achsen dreht. Das Pulver schmilzt an der heißen Wand und bildet eine gleichmäßige Schicht; nach dem Abkühlen wird der <b>große, nahtlose Hohlkörper</b> entnommen.',
+  produkte:'Kajaks, Regentonnen, Wassertanks, Spielhäuser, Verkehrsleitkegel, Pflanzkübel',
+  klasse:'Thermoplaste (v. a. PE)', buch:'B4 Rotationsformen',
+  phasen:[[0,.6,'Drehen im Ofen: Pulver schmilzt an'],[.6,1,'Abkühlen und Entformen']],
+  draw:function(p){ var x = 380, y = 160, w = p * Math.PI * 4;
+    if (p < .6){ c.fillStyle = 'rgba(240,168,104,.15)'; c.fillRect(150, 30, 460, 260); text('Ofen', 170, 50, 'left', '#c66', 12); }
+    c.save(); c.translate(x, y); c.rotate(Math.sin(w) * .5);
+    c.lineWidth = 8; c.strokeStyle = STAHL; c.beginPath(); c.ellipse(0, 0, 170, 60, 0, 0, 7); c.stroke();
+    var schicht = seg(p, .05, .55); c.lineWidth = 1 + 9 * schicht; c.strokeStyle = mix(WARM, KALT, seg(p, .6, .85)); c.beginPath(); c.ellipse(0, 0, 160, 52, 0, 0, 7); c.stroke();
+    var rest = 1 - schicht; c.fillStyle = '#e8d3b8'; for (var k = 0; k < 40 * rest; k++){ c.beginPath(); c.arc(-80 + (k * 37) % 160, 30 - (k % 4) * 5, 2.5, 0, 7); c.fill(); }
+    c.restore(); c.lineWidth = 1.2;
+    text('Hohlform dreht sich um zwei Achsen', x, 270, 'center', '#456', 11);
+  }},
+ {id:'dd', name:'3D-Druck', gr:'Urformen', dauer:6,
+  prinzip:'Ein dünner Kunststoffstrang (Filament) wird in einer heißen Düse geschmolzen und Strang für Strang, <b>Schicht für Schicht</b> abgelegt, gesteuert vom G-Code. Im Prinzip ein sehr kleiner, beweglicher Extruder. Beim Harzdruck (Sitzung 20) härtet dagegen UV-Licht ein flüssiges Harz.',
+  produkte:'Prototypen, Ersatzteile, Einzelstücke, Modelle (z. B. der Rohling hier aus PETG), Christbaumkugeln aus PLA',
+  klasse:'Filamentdruck: Thermoplaste (PLA, PETG, ABS); Harzdruck: Duroplast', buch:'S. 322 (3D-Druck)',
+  phasen:[[0,1,'Schicht für Schicht']],
+  draw:function(p){ var n = 10, x0 = 260, b = 240, h = 13, ges = p * n, voll = Math.floor(ges), teil = ges - voll;
+    rect(x0 - 40, 262, b + 80, 10, '#c9ced4'); text('Druckbett', x0 + b / 2, 290, 'center', '#456', 11);
+    for (var i = 0; i < voll; i++){ c.fillStyle = mix(KALT, KALT, 0); c.fillRect(x0, 262 - (i + 1) * h, b, h - 1); c.strokeStyle = '#7aa7cc'; c.strokeRect(x0, 262 - (i + 1) * h, b, h - 1); }
+    var rueck = voll % 2 === 1, xd = rueck ? x0 + b - b * teil : x0 + b * teil, yy = 262 - (voll + 1) * h;
+    c.fillStyle = WARM; if (!rueck) c.fillRect(x0, yy, b * teil, h - 1); else c.fillRect(xd, yy, b * teil, h - 1);
+    c.fillStyle = '#c9ced4'; c.beginPath(); c.moveTo(xd - 14, yy - 40); c.lineTo(xd + 14, yy - 40); c.lineTo(xd + 4, yy - 2); c.lineTo(xd - 4, yy - 2); c.closePath(); c.fill(); c.strokeStyle = DUNKEL; c.stroke();
+    rect(xd - 24, yy - 78, 48, 38, '#e8b3a0'); c.lineWidth = 2; c.strokeStyle = '#2a7ab8'; c.beginPath(); c.moveTo(xd, yy - 78); c.quadraticCurveTo(xd, 20, xd + 220, 20); c.stroke(); c.lineWidth = 1.2;
+    text('Filament', xd + 120, 16, 'center', '#2a7ab8', 11); text('Heizblock + Düse (≈ 200–245 °C)', xd + 32, yy - 56, 'left', '#a55', 11);
+  }},
+ {id:'sc', name:'Schäumen', gr:'Urformen', dauer:4,
+  prinzip:'Kunststoffperlen mit einem Treibmittel (z. B. Pentan) werden mit Wasserdampf erhitzt: Das Treibmittel verdampft, die weichen Perlen blähen sich auf das Vielfache auf und <b>verschweißen</b> in der Form zu einem leichten Schaumstoff.',
+  produkte:'Styropor-Verpackungen, Dämmplatten, Fahrradhelme, Obstkisten; PUR-Schaum für Matratzen',
+  klasse:'Thermoplaste (EPS, EPP) und Polyurethane', buch:'S. 322 (Schäumen)',
+  phasen:[[0,.6,'Dampf: Perlen blähen auf'],[.6,1,'Perlen verschweißen, Form öffnet']],
+  draw:function(p){ var x = 380, y = 160, f = seg(p, 0, .6); rect(x - 160, y - 90, 320, 180, STAHL); c.fillStyle = '#fff'; c.fillRect(x - 140, y - 70, 280, 140); c.strokeRect(x - 140, y - 70, 280, 140);
+    var r = 4 + 12 * f, n = 0; for (var yy = y - 70 + r; yy < y + 70 - r * .7 + 1; yy += r * 1.75){ for (var xx = x - 140 + r; xx < x + 140 - r * .7; xx += r * 1.75){ c.beginPath(); c.arc(xx, yy + (f < .99 ? 70 - r - (yy - (y - 70)) * f * 0 : 0) * (1 - f) * 0, r, 0, 7); c.fillStyle = mix('#ffffff', '#f2f6fa', f); c.fill(); c.strokeStyle = '#9fb6cc'; c.stroke(); n++; if (n > 400) break; } }
+    if (p < .6){ for (var k = 0; k < 5; k++){ var yy2 = y + 110 - ((p * 300 + k * 20) % 60); c.strokeStyle = 'rgba(150,150,150,.6)'; c.beginPath(); c.moveTo(x - 100 + k * 50, yy2); c.quadraticCurveTo(x - 94 + k * 50, yy2 - 8, x - 100 + k * 50, yy2 - 16); c.stroke(); } text('Wasserdampf', x, y + 128, 'center', '#666', 11); }
+  }},
+ {id:'tz', name:'Tiefziehen (Thermoformen)', gr:'Umformen', dauer:4,
+  prinzip:'Eine fertige Kunststofffolie oder -platte (Halbzeug) wird eingespannt, mit Heizstrahlern über die Glasübergangstemperatur erwärmt und durch <b>Vakuum</b> oder Druckluft in eine Form gezogen; dort kühlt sie ab und behält die Form.',
+  produkte:'Joghurtbecher, Blisterverpackungen, Lebensmittelschalen, Einwegbecher, Kühlschrank-Innenwände',
+  klasse:'Thermoplaste (Folien aus PS, PP, PET)', buch:'S. 323 Umformverfahren',
+  phasen:[[0,.35,'Folie erwärmen'],[.35,.65,'Vakuum zieht die Folie in die Form'],[.65,1,'Abkühlen, Becher ausstanzen']],
+  draw:function(p){ var x = 380, y = 130, warm = seg(p, 0, .35) * (1 - seg(p, .65, .9)), tief = seg(p, .35, .65);
+    if (p < .35){ rect(x - 150, 40, 300, 16, '#fbe3d2'); for (var k = 0; k < 8; k++){ c.beginPath(); c.moveTo(x - 130 + k * 37, 62); c.quadraticCurveTo(x - 124 + k * 37, 72, x - 130 + k * 37, 84); c.strokeStyle = '#d96'; c.stroke(); } text('Heizstrahler', x + 160, 50, 'left', '#a55', 11); }
+    rect(x - 150, y + 10, 100, 130, STAHL); rect(x + 50, y + 10, 100, 130, STAHL); rect(x - 50, y + 120, 100, 20, STAHL);
+    c.fillStyle = mix(KALT, WARM, warm); c.strokeStyle = DUNKEL; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(x - 200, y + 4); c.lineTo(x - 50, y + 4); c.lineTo(x - 50 + 6 * tief, y + 4 + 112 * tief); c.lineTo(x + 50 - 6 * tief, y + 4 + 112 * tief); c.lineTo(x + 50, y + 4); c.lineTo(x + 200, y + 4);
+    c.lineTo(x + 200, y + 10); c.lineTo(x + 56, y + 10); c.lineTo(x + 50 - 6 * tief + 4, y + 10 + 108 * tief); c.lineTo(x - 50 + 6 * tief - 4, y + 10 + 108 * tief); c.lineTo(x - 56, y + 10); c.lineTo(x - 200, y + 10); c.closePath(); c.fill(); c.stroke();
+    rect(x - 210, y - 6, 40, 10, '#999'); rect(x + 170, y - 6, 40, 10, '#999'); text('Spannrahmen', x - 190, y - 12, 'center', '#456', 11);
+    if (tief > 0 && p < .7){ pfeil(x, y + 175, x, y + 150, '#2a7ab8'); text('Vakuum', x + 10, y + 172, 'left', '#2a7ab8', 11); }
+  }},
+ {id:'fu', name:'Schweißen und Kleben', gr:'Fügen', dauer:4,
+  prinzip:'Beim <b>Schweißen</b> werden die Fügeflächen (z. B. an einem Heizelement) angeschmolzen und zusammengedrückt: Die Ketten beider Teile verschlaufen sich, die Naht wird fest. Das gelingt nur bei Thermoplasten. <b>Kleben</b> verbindet auch Duroplaste und unterschiedliche Stoffe.',
+  produkte:'Kunststoffrohre (Heizelement-Stumpfschweißen), Folienbeutel (Siegelnaht), Kanister-Griffe; Kleben: Bauteile aus verschiedenen Werkstoffen',
+  klasse:'Schweißen: nur Thermoplaste; Kleben: alle', buch:'S. 323 Fügeverfahren',
+  phasen:[[0,.35,'Rohrenden am Heizelement anschmelzen'],[.35,.6,'Heizelement heraus, zusammendrücken'],[.6,1,'Abkühlen: Schweißnaht mit Wulst']],
+  draw:function(p){ var y = 150, ab = 34 * (1 - seg(p, .35, .6)), warm = seg(p, .05, .35) * (1 - seg(p, .6, .95));
+    var g1 = c.createLinearGradient(160, 0, 380 - ab, 0); g1.addColorStop(0, KALT); g1.addColorStop(.85, KALT); g1.addColorStop(1, mix(KALT, WARM, warm));
+    c.fillStyle = g1; c.fillRect(160, y - 40, 220 - ab, 80); c.strokeRect(160, y - 40, 220 - ab, 80);
+    var g2 = c.createLinearGradient(380 + ab, 0, 600, 0); g2.addColorStop(0, mix(KALT, WARM, warm)); g2.addColorStop(.15, KALT); g2.addColorStop(1, KALT);
+    c.fillStyle = g2; c.fillRect(380 + ab, y - 40, 220 - ab, 80); c.strokeRect(380 + ab, y - 40, 220 - ab, 80);
+    c.fillStyle = '#fff'; c.fillRect(160, y - 26, 440, 52);
+    if (p < .4){ rect(372, y - 80, 16, 160, '#e8a080'); text('Heizelement ≈ 220 °C', 400, y - 86, 'left', '#a55', 11); }
+    if (p > .55){ c.fillStyle = KALT; c.beginPath(); c.ellipse(380, y - 42, 8, 5, 0, 0, 7); c.ellipse(380, y + 42, 8, 5, 0, 0, 7); c.fill(); c.stroke(); text('Schweißwulst', 380, y + 70, 'center', '#456', 11); }
+    if (p > .35 && p < .65){ pfeil(130, y, 156, y, GRAU); pfeil(630, y, 604, y, GRAU); }
+  }}
+];
+var akt = 0, t = 0, laeuft = true, letzte = null;
+var kn = document.getElementById('v25-k'), gruppe = '';
+V.forEach(function(v, i){
+  if (v.gr !== gruppe){ gruppe = v.gr; var s = document.createElement('span'); s.className = 'gr'; s.textContent = gruppe; kn.appendChild(s); }
+  var b = document.createElement('button'); b.textContent = v.name; b.onclick = function(){ akt = i; t = 0; laeuft = true; zeige(); }; kn.appendChild(b); v.knopf = b; });
+function zeige(){
+  V.forEach(function(v, i){ v.knopf.className = i === akt ? 'an' : ''; });
+  var v = V[akt];
+  document.getElementById('v25-i').innerHTML = '<b>Gruppe</b><span>' + v.gr + '</span><b>Prinzip</b><span>' + v.prinzip + '</span><b>Typische Produkte</b><span>' + v.produkte + '</span><b>Kunststoffklasse</b><span>' + v.klasse + '</span><b>Lehrbuch</b><span>Kap. 10.5, ' + v.buch + '</span>';
+  document.getElementById('v25-p').textContent = laeuft ? '❚❚ Pause' : '▶ Abspielen';
+}
+function male(){
+  var v = V[akt], p = t;
+  c.clearRect(0, 0, 760, 300); c.fillStyle = '#fff'; c.fillRect(0, 0, 760, 300); c.lineWidth = 1.2;
+  v.draw(p);
+  text(v.name, 14, 22, 'left', '#2a5d8a', 15);
+  var ph = v.phasen.filter(function(x){ return p >= x[0] && p <= x[1]; })[0];
+  document.getElementById('v25-ph').textContent = ph ? ph[2] : '';
+  document.getElementById('v25-t').value = Math.round(p * 1000);
+}
+function schritt(z){
+  if (letzte !== null && laeuft){ t += (z - letzte) / 1000 / V[akt].dauer; if (t > 1) t -= 1; }
+  letzte = z; male(); requestAnimationFrame(schritt);
+}
+document.getElementById('v25-p').onclick = function(){ laeuft = !laeuft; zeige(); };
+document.getElementById('v25-t').addEventListener('input', function(){ laeuft = false; t = this.value / 1000; zeige(); });
+zeige(); requestAnimationFrame(schritt);
+})();
+
+(function(){
+var cv = document.getElementById('s25-c'), c = cv.getContext('2d');
+var S = 30;   // 1 cm = 30 px
+var t = 0, laeuft = false, letzte = null;
+function k(t){ return (1 - Math.exp(-t / 4)) / (1 - Math.exp(-5)); }   // Schrumpfverlauf, bei 20 s vollständig
+function lerp(a, b, f){ return a + (b - a) * f; }
+function fmt(x, n){ return x.toFixed(n === undefined ? 1 : n).replace('.', ','); }
+function streifen(x, y, L, B, d, welle, roll, farbe){
+  c.save(); c.translate(x, y);
+  c.fillStyle = farbe; c.strokeStyle = '#1f2a33'; c.lineWidth = 1 + d * 1.6;
+  c.beginPath(); var n = 24;
+  for (var i = 0; i <= n; i++){ var xx = -L / 2 + L * i / n; c.lineTo(xx, -B / 2 + welle * Math.sin(i / n * Math.PI * 4)); }
+  for (var j = n; j >= 0; j--){ var xx2 = -L / 2 + L * j / n; c.lineTo(xx2, B / 2 + welle * Math.sin(j / n * Math.PI * 4) - roll * Math.sin(j / n * Math.PI) * 0); }
+  c.closePath(); c.fill(); c.stroke();
+  if (roll > 0){ c.strokeStyle = 'rgba(31,42,51,.45)'; c.lineWidth = 1; for (var r = 1; r <= 2; r++){ c.beginPath(); c.moveTo(-L / 2 + 4, -B / 2 + r * B / 3); c.quadraticCurveTo(0, -B / 2 + r * B / 3 - 4 * roll, L / 2 - 4, -B / 2 + r * B / 3); c.stroke(); } }
+  c.restore();
+}
+function hals(x, y){
+  c.fillStyle = '#e6f0f8'; c.strokeStyle = '#1f2a33'; c.lineWidth = 1.2;
+  c.fillRect(x - 0.62 * S, y - 1.0 * S, 1.24 * S, 2.0 * S); c.strokeRect(x - 0.62 * S, y - 1.0 * S, 1.24 * S, 2.0 * S);
+  for (var i = 0; i < 3; i++){ c.beginPath(); c.moveTo(x - 0.72 * S, y - 0.75 * S + i * 0.42 * S); c.lineTo(x + 0.72 * S, y - 0.65 * S + i * 0.42 * S); c.stroke(); }
+  c.fillRect(x - 0.85 * S, y + 0.7 * S, 1.7 * S, 0.18 * S); c.strokeRect(x - 0.85 * S, y + 0.7 * S, 1.7 * S, 0.18 * S);
+}
+function knaeuel(cx, cy, r, f){   // f = 0 gestreckt, 1 verknäuelt
+  c.strokeStyle = '#1f2a33'; c.lineWidth = 1.4;
+  for (var kk = 0; kk < 4; kk++){ c.beginPath();
+    for (var i = 0; i <= 20; i++){ var s = i / 20, x = cx - r * .8 + 1.6 * r * s, y = cy - r * .55 + kk * r * .37;
+      var wx = Math.sin(s * 9 + kk * 2) * r * .28 * f, wy = Math.cos(s * 7 + kk) * r * .3 * f;
+      x = lerp(x, cx + Math.cos(s * 6.2 + kk * 1.7) * r * (.25 + .5 * s) * .9, f * .7) + wx * .3; y = y + wy;
+      if (i === 0) c.moveTo(x, y); else c.lineTo(x, y); }
+    c.stroke(); }
+}
+function male(){
+  var f = k(t), heiss = t > 0;
+  c.clearRect(0, 0, 760, 330); c.fillStyle = '#fff'; c.fillRect(0, 0, 760, 330);
+  // Becherglas
+  c.fillStyle = heiss ? 'rgba(160,200,235,.45)' : 'rgba(160,200,235,.3)'; c.fillRect(20, 70, 430, 240);
+  c.strokeStyle = '#1f2a33'; c.lineWidth = 2; c.beginPath(); c.moveTo(16, 40); c.lineTo(20, 310); c.lineTo(450, 310); c.lineTo(454, 40); c.stroke();
+  c.font = '13px system-ui'; c.fillStyle = '#a33'; c.textAlign = 'left'; c.fillText('Wasser ≈ 90 °C', 30, 62);
+  for (var b = 0; b < 8; b++){ var yy = 300 - ((t * 25 + b * 31) % 230); c.beginPath(); c.arc(40 + b * 52, yy, 2.5, 0, 7); c.strokeStyle = 'rgba(255,255,255,.9)'; c.stroke(); }
+  // Proben: W längs, Q quer, H Halsring (Werte des Aufgabenblatts)
+  var LW = lerp(8.0, 5.0, f), BW = lerp(2.0, 0.9, f), LQ = lerp(8.0, 3.6, f), BQ = lerp(2.0, 1.25, f), d = lerp(0.3, 1.1, f);
+  c.font = 'bold 14px system-ui'; c.fillStyle = '#1f2a33'; c.textAlign = 'center';
+  c.fillText('W', 60, 118); streifen(70 + LW * S / 2 + 20, 112, LW * S, BW * S, f, 3 * f, 0, '#e6f0f8');
+  c.fillText('Q', 60, 198); streifen(70 + LQ * S / 2 + 20, 192, LQ * S, BQ * S, f, 0, f, '#e6f0f8');
+  c.fillText('H', 60, 272); hals(130, 262);
+  // Zeit / Thermometer
+  c.textAlign = 'left'; c.font = '12px system-ui'; c.fillStyle = '#456'; c.fillText('1 cm', 340, 292); c.fillRect(340, 296, S, 3);
+  // Teilchenbild
+  c.strokeStyle = '#8a96a3'; c.lineWidth = 1; c.beginPath(); c.arc(605, 140, 82, 0, 7); c.stroke();
+  knaeuel(605, 140, 70, f);
+  c.font = '13px system-ui'; c.fillStyle = '#334'; c.textAlign = 'center';
+  c.fillText('Teilchenbild der Flaschenwand', 605, 245);
+  c.fillText(t < 0.5 ? 'vor dem Eintauchen' : (t < 19.9 ? 'im heißen Wasser …' : 'nach 20 s'), 605, 264);
+  c.fillStyle = '#667'; c.font = '12px system-ui'; c.fillText('Dicke der Wand: ' + fmt(d, 1) + ' mm', 605, 290);
+  document.getElementById('s25-z').textContent = 't = ' + fmt(t, 1) + ' s';
+  document.getElementById('s25-t').value = Math.round(t * 10);
+  var fertig = t >= 19.95, w = ['5,0 cm', '0,9 cm', '1,1 mm', '3,6 cm', '1,25 cm', '1,1 mm', '2,0 cm', 'Ø 2,5 cm', 'unverändert'];
+  document.querySelectorAll('#s25-tab span[data-w]').forEach(function(s){ s.textContent = fertig ? w[+s.dataset.w] : '…'; });
+}
+function schritt(z){
+  if (letzte !== null && laeuft){ t += (z - letzte) / 1000 * 2; if (t >= 20){ t = 20; laeuft = false; document.getElementById('s25-p').textContent = '↺ Neu starten'; } }
+  letzte = z; male(); requestAnimationFrame(schritt);
+}
+document.getElementById('s25-p').onclick = function(){ if (t >= 20) t = 0; laeuft = !laeuft; this.textContent = laeuft ? '❚❚ Pause' : '▶ Weiter'; };
+document.getElementById('s25-t').addEventListener('input', function(){ laeuft = false; t = this.value / 10; document.getElementById('s25-p').textContent = '▶ Weiter'; });
+requestAnimationFrame(schritt);
+})();
+
+(function(){
+var c = document.getElementById('k25-c').getContext('2d');
+function v(id){ return +document.getElementById(id).value / 100; }
+function fmt(x){ return (100 * x).toFixed(0) + ' %'; }
+function rechne(){
+  var r = v('k25-r'), a = v('k25-a'), b = v('k25-b'), g = document.getElementById('k25-g').checked;
+  ['r', 'a', 'b'].forEach(function(k){ document.getElementById('k25-' + k + 'v').textContent = fmt(v('k25-' + k)); });
+  // je Durchlauf: werkstofflich zurück in Flaschen f_w; rohstofflich zusätzlich aus Sortierresten und Faseranteil
+  var fw = r * a * b, fr = g ? r * ((1 - a) + a * (1 - b)) * 0.85 * 0.5 : 0; // Hälfte der Reste ist spaltbar (Rest zu verschmutzt, Fehlwürfe)
+  var f = fw + fr, werte = [], x = 1;
+  for (var n = 1; n <= 6; n++){ x *= f; werte.push(x); }
+  c.clearRect(0, 0, 760, 230);
+  c.font = '12px system-ui'; c.fillStyle = '#555'; c.textAlign = 'left';
+  c.fillText('Anteil des ursprünglichen PET, der nach n Durchläufen noch in Flaschen steckt', 14, 18);
+  var x0 = 60, w = 95, hmax = 160, y0 = 200;
+  c.strokeStyle = '#c9d2dc'; c.lineWidth = 1;
+  [0, .25, .5, .75, 1].forEach(function(t){ var y = y0 - t * hmax; c.beginPath(); c.moveTo(x0 - 8, y); c.lineTo(740, y); c.stroke(); c.fillStyle = '#777'; c.textAlign = 'right'; c.fillText(fmt(t), x0 - 12, y + 4); });
+  werte.forEach(function(p, i){
+    var x = x0 + 10 + i * (w + 18), hw = p * hmax;
+    var anteil = f > 0 ? fw / f : 1;
+    c.fillStyle = '#2a7ab8'; c.fillRect(x, y0 - hw, w, hw * anteil);
+    if (fr > 0){ c.fillStyle = '#9cc3e4'; c.fillRect(x, y0 - hw, w, hw * (1 - anteil)); }
+    c.fillStyle = '#222'; c.textAlign = 'center'; c.fillText(fmt(p), x + w / 2, y0 - hw - 6);
+    c.fillStyle = '#555'; c.fillText(String(i + 1), x + w / 2, y0 + 16);
+  });
+  c.textAlign = 'left'; c.fillStyle = '#555'; c.fillText('n', 740 - 12, y0 + 16);
+  var t = 'Je Durchlauf kehren <b>' + fmt(f) + '</b> zurück in Flaschen (werkstofflich ' + fmt(fw) + (g ? ', rohstofflich ' + fmt(fr) : '') + '). ';
+  t += 'Nach drei Durchläufen steckt noch ' + fmt(werte[2]) + ' des ursprünglichen PET in Flaschen. ';
+  t += 'Bei gleichbleibender Flaschenmenge kann jede neue Flasche im Mittel höchstens <b>' + fmt(f) + ' Rezyklat</b> enthalten; mindestens ' + fmt(1 - f) + ' müssen neu aus Erdöl (oder biobasiert) hergestellt werden.';
+  if (f >= 0.25) t += ' Die gesetzliche Mindestquote von 25 % für PET-Einwegflaschen ist im Mittel erreichbar.';
+  else t += ' <b>Die gesetzliche Mindestquote von 25 % wäre so nicht erreichbar.</b>';
+  t += ' <span style="color:#666">Nicht im Modell: Ketten werden bei jedem Aufschmelzen kürzer (Nachkondensation nötig), farbige Flaschen und Verbunde.</span>';
+  document.getElementById('k25-t').innerHTML = t;
+}
+['k25-r', 'k25-a', 'k25-b', 'k25-g'].forEach(function(id){ document.getElementById(id).addEventListener('input', rechne); });
+rechne();
+})();
+
+</script>
+</body>
+</html>
