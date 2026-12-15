@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flasche zu Flasche – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q1 · Sitzung 25 · erzeugt von Q1/_Werkzeuge/hilfenseiten/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="q1-vertiefung-und-hilfen.html">← alle Sitzungen</a>
+    <div class="kurs">Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · Sitzung 25</div>
+    <h1>Vertiefung und Hilfen: Flasche zu Flasche – Verarbeitung und Recycling von PET</h1>
+    <p>Zum Einstieg ein Kreislauf-Rechner: Rücklauf, Sortierausbeute und Anteil „Flasche zu Flasche“ einstellen und sehen, wie viel PET nach mehreren Durchläufen noch in Flaschen steckt. Hilfen nur bei Bedarf und stufenweise aufdecken.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 Daten</a><a class="v" href="#v2">V2 Schwimm-Sink</a><a class="v" href="#v3">V3 Enzyme</a><a class="v" href="#v4">V4 Heizwert</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.k25{border:1px solid #d5dde6;border-radius:10px;padding:12px;background:#fbfcfe;margin:0 0 18px}
+.k25 h3{margin:.2em 0 .4em;font-size:1.05em}
+.k25-z{display:grid;grid-template-columns:15em 1fr 4em;gap:8px;align-items:center;margin:4px 0;font-size:.92em}
+.k25 input[type=range]{width:100%}
+.k25 canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fff;border:1px solid #e1e6ec;margin-top:8px}
+.k25 label.k25-c{display:inline-flex;gap:6px;align-items:center;font-size:.92em;margin-top:6px}
+.k25-s{font-size:.92em;margin-top:8px;line-height:1.45}
+@media (max-width:560px){.k25-z{grid-template-columns:1fr 3.5em}.k25-z label{grid-column:1/3}}
+</style>
+<div class="k25" id="k25">
+  <h3>Kreislauf-Rechner: Wie oft wird eine Flasche wieder Flasche?</h3>
+  <p style="margin-top:0">Stellen Sie die Quoten ein. Der Rechner verfolgt das PET <b>einer</b> Flaschengeneration durch mehrere Durchläufe (Modell mit festen Quoten).</p>
+  <div class="k25-z"><label for="k25-r">Rücklauf über den Pfandautomaten</label><input type="range" id="k25-r" min="40" max="100" value="96"><span id="k25-rv"></span></div>
+  <div class="k25-z"><label for="k25-a">Ausbeute Sortieren, Mahlen, Waschen</label><input type="range" id="k25-a" min="50" max="100" value="80"><span id="k25-av"></span></div>
+  <div class="k25-z"><label for="k25-b">davon wieder zu Flaschen (Rest: Fasern, Folien)</label><input type="range" id="k25-b" min="0" max="100" value="70"><span id="k25-bv"></span></div>
+  <label class="k25-c"><input type="checkbox" id="k25-g"> Sortierreste und Fasern am Ende rohstofflich spalten (Glykolyse, 85 % Ausbeute)</label>
+  <canvas id="k25-c" width="760" height="230"></canvas>
+  <div class="k25-s" id="k25-t"></div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1a</h3><div class="zu">Warum der Streifen schrumpft</div>
+    <div class="stufe">Abb. 1, Schritt 3: Was machen Reckstange und Druckluft mit den Ketten im weichen Rohling? Schritt 4: Was bedeutet schnelles Abkühlen unter T<sub>g</sub> für diese Anordnung?</div><div class="stufe">Wo liegt T<sub>g</sub> von PET (≈ 80 °C), wo das heiße Wasser? Was können Kettenabschnitte über T<sub>g</sub> wieder tun (Sitzung 18)?</div><div class="stufe">Wurde der Flaschenhals mit dem Gewinde beim Streckblasen gereckt? Was folgt daraus für den Halsring?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2b/2c</h3><div class="zu">Verfahren und Verwertungswege</div>
+    <div class="stufe">2b: Was brauchen Extrudieren, Spritzgießen und Schweißen alle? Welche Kunststoffklasse lässt sich schmelzen, welche nicht?</div><div class="stufe">2c: Lehrbuch B2, Zeile „Polymer-Moleküle“: bleiben erhalten, werden zerlegt, werden oxidiert. Die Prozentwerte stehen in der ersten Zeile.</div><div class="stufe">Rohstofflich gibt es zwei Gruppen: petrochemisch (Pyrolyse, Hydrierung) und solvolytisch (Spaltung mit Wasser, Ethan-1,2-diol oder Methanol).</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3</h3><div class="zu">Formelgleichungen zur Hydrolyse</div>
+    <div class="stufe">Markieren Sie im PET-Kettenausschnitt alle Esterbindungen (–CO–O–). Wie viele sind es je Repetiereinheit?</div><div class="stufe">Je Esterbindung greift ein Hydroxid-Ion am C-Atom der C=O-Gruppe an. Es entstehen eine Carboxylatgruppe und eine Hydroxygruppe. Was bleibt vom Benzolring übrig, was vom CH<sub>2</sub>–CH<sub>2</sub>-Teil?</div><div class="stufe">Ansäuern: Jede Carboxylatgruppe nimmt ein H<sup>+</sup> von einem Oxonium-Ion auf. 3.3 Glykolyse: Ersetzen Sie das Hydroxid-Ion durch HO–CH<sub>2</sub>–CH<sub>2</sub>–OH; der Alkohol hängt sich an die Säuregruppe.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 4</h3><div class="zu">Kreislaufschema</div>
+    <div class="stufe">Beginnen Sie mit Erdöl und Erdgas und folgen Sie der Flasche bis zum Pfandautomaten. Legen Sie die Karten erst in eine Reihe, dann biegen Sie die Reihe zum Kreis.</div><div class="stufe">Welche Karte führt von den Flakes zurück zum Spritzgießen (Moleküle bleiben erhalten)? Welche zurück zu den Monomeren?</div><div class="stufe">Welche Karten führen aus dem Kreislauf heraus? 4b: Was passiert bei jedem Aufschmelzen mit den Esterbindungen (M3, Kasten Kettenlänge)?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>Daten aus dem Lehrbuch (A2)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Lehrbuch S. 329, B4: Verwertung von Kunststoffabfällen in Deutschland 1994–2017 (Umweltbundesamt).</p></div><div class="aufgabe"><span class="b"></span><span><b>Berechnen</b> Sie den Anteil der energetischen Verwertung 1994 und 2015 und den Faktor, um den die Abfallmenge gestiegen ist. <b>Erklären</b> Sie, warum der werkstoffliche Anteil trotz Pfandsystem nicht höher ist.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★</div><h3>Was schwimmt, was sinkt? (Lehrbuch A1)</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Eine Pfandflasche besteht aus PET (ρ ≈ 1,38 g/cm³), der Deckel aus PP oder PE (ρ ≈ 0,90–0,96 g/cm³), das Etikett meist aus PP.</p></div><div class="aufgabe"><span class="b"></span><span><b>Entwickeln</b> Sie einen Ablaufplan, wie eine Recyclinganlage gemahlene Flaschen, Deckel und Etiketten trennt, und <b>begründen</b> Sie, warum vor dem Trennen gemahlen werden muss.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★★</div><h3>Enzyme, die PET spalten</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>2016 entdeckten Forschende auf einer japanischen PET-Recyclinganlage das Bakterium <i>Ideonella sakaiensis</i>, das PET mit zwei Enzymen (PETase und MHETase) abbaut. Weiterentwickelte Enzyme spalten zerkleinertes, vorher amorph gemachtes PET bei etwa 65–72 °C in wenigen Stunden zu Terephthalsäure und Ethan-1,2-diol.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie, warum die Temperatur nahe T<sub>g</sub> gewählt wird und warum die Flaschen vorher geschmolzen und abgeschreckt werden. <b>Beurteilen</b> Sie Vor- und Nachteile gegenüber dem Versuch in M2.</span><span class="ab">AB III</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★★</div><h3>Heizwert</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Heizwerte (Richtwerte): Polyethen ≈ 43 MJ/kg, PET ≈ 22 MJ/kg, Heizöl ≈ 42 MJ/kg.</p></div><div class="aufgabe"><span class="b"></span><span><b>Erklären</b> Sie den geringeren Heizwert von PET mit den Summenformeln der Repetiereinheiten (C<sub>2</sub>H<sub>4</sub> bzw. C<sub>10</sub>H<sub>8</sub>O<sub>4</sub>) und <b>beurteilen</b> Sie, bei welchem Kunststoff die energetische Verwertung „am wenigsten verschwendet“.</span><span class="ab">AB II</span></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Warum ist die Flasche durchsichtig, obwohl sich die Ketten beim Recken ordnen?</summary><div class="antwort"><p>Beim Recken richten sich die Ketten aus, und es bilden sich zum Teil sehr kleine geordnete Bereiche. Sie sind viel kleiner als die Wellenlänge des Lichts und streuen es deshalb kaum. Erhitzt man PET langsam und lange (z. B. ≥ 100 °C), wachsen größere Kristallite: Das Material wird milchig-weiß. Das sehen Sie, wenn ein Streifen zu lange im kochenden Wasser liegt.</p></div></details>
+<details><summary>Warum schrumpfen manche Saftflaschen in heißem Wasser kaum?</summary><div class="antwort"><p>Saft wird oft heiß (≈ 85 °C) abgefüllt. Flaschen dafür werden nach dem Blasen kurz in einer heißen Form gehalten (Hitzefixieren): Die gestreckten Ketten ordnen sich dabei zu mehr geordneten Bereichen, die über T<sub>g</sub> nicht so leicht zurückspringen. Diese Flaschen erkennt man oft an dickeren Wänden und eingeprägten Feldern. Für den Kurzversuch eignen sich deshalb dünne Wasserflaschen.</p></div></details>
+<details><summary>Ist recyceltes PET für Lebensmittel überhaupt sicher?</summary><div class="antwort"><p>Nur wenn das Verfahren dafür zugelassen ist. In der EU regelt das die Verordnung (EU) 2022/1616 über Kunststoffe aus Recycling für Lebensmittelkontakt. Zugelassene Verfahren zeigen in Tests mit absichtlich verschmutzten Flakes, dass Fremdstoffe bei hoher Temperatur und im Vakuum (Entgasung, Festphasen-Nachkondensation) weitgehend entfernt werden. Darum gelangt fast nur PET aus dem Pfandsystem zurück in Flaschen: Es enthielt vorher Getränke und kaum andere Stoffe.</p></div></details>
+<details><summary>Was passiert mit Deckel und Etikett?</summary><div class="antwort"><p>Nach dem Mahlen werden sie im Wasser abgetrennt: Deckel (PP oder PE) und Etiketten (meist PP) schwimmen, PET sinkt (Vertiefung V2). Die Deckel werden ebenfalls werkstofflich verwertet, z. B. zu Kisten oder Rohren. Seit 2024 müssen Deckel von Einweg-Getränkeflaschen in der EU fest an der Flasche bleiben, damit sie mit ihr eingesammelt werden.</p></div></details>
+<details><summary>Wäre eine Mehrwegflasche nicht besser?</summary><div class="antwort"><p>Mehrwegflaschen aus PET sind dicker und werden gewaschen und bis zu etwa 20-mal wieder befüllt, bevor sie selbst recycelt werden. Das spart Material, kostet aber Transport und Spülen. Welche Lösung besser ist, hängt stark von den Transportwegen ab. Das bewerten wir in Sitzung 27 (PLA gegen PET) genauer.</p></div></details>
+<details><summary>Warum nimmt man für PET keine Pyrolyse wie für Polyethen?</summary><div class="antwort"><p>PET enthält viel Sauerstoff. Beim Erhitzen ohne Luft entstehen neben Gasen vor allem Benzoesäure und Terephthalsäure, die sublimieren, sich in den Leitungen absetzen und die Anlage verstopfen. Die Produkte sind auch kein gutes „Erdöl“. Für PET ist die gezielte Spaltung der Esterbindungen (Glykolyse, Methanolyse, Hydrolyse) viel sinnvoller: Man erhält die Monomere zurück.</p></div></details>
+</div>
+
+<footer>
+  Chemie LK · Q1 · 03 Kunststoffe – problematische Alleskönner · 25 Flasche zu Flasche · Vertiefung und Hilfen<br>
+  Elemente Chemie Oberstufe, Klett, Kap. 10.5 (S. 322/323) und 10.9 (S. 328/329); Umweltbundesamt (nach Lehrbuch B2/B4); Verpackungsgesetz § 30a; Verordnung (EU) 2022/1616; Yoshida u. a., Science 351 (2016) 1196; Tournier u. a., Nature 580 (2020) 216. Kreislauf-Rechner: Modell mit festen Quoten, keine Marktdaten.
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){
+var c = document.getElementById('k25-c').getContext('2d');
+function v(id){ return +document.getElementById(id).value / 100; }
+function fmt(x){ return (100 * x).toFixed(0) + ' %'; }
+function rechne(){
+  var r = v('k25-r'), a = v('k25-a'), b = v('k25-b'), g = document.getElementById('k25-g').checked;
+  ['r', 'a', 'b'].forEach(function(k){ document.getElementById('k25-' + k + 'v').textContent = fmt(v('k25-' + k)); });
+  // je Durchlauf: werkstofflich zurück in Flaschen f_w; rohstofflich zusätzlich aus Sortierresten und Faseranteil
+  var fw = r * a * b, fr = g ? r * ((1 - a) + a * (1 - b)) * 0.85 * 0.5 : 0; // Hälfte der Reste ist spaltbar (Rest zu verschmutzt, Fehlwürfe)
+  var f = fw + fr, werte = [], x = 1;
+  for (var n = 1; n <= 6; n++){ x *= f; werte.push(x); }
+  c.clearRect(0, 0, 760, 230);
+  c.font = '12px system-ui'; c.fillStyle = '#555'; c.textAlign = 'left';
+  c.fillText('Anteil des ursprünglichen PET, der nach n Durchläufen noch in Flaschen steckt', 14, 18);
+  var x0 = 60, w = 95, hmax = 160, y0 = 200;
+  c.strokeStyle = '#c9d2dc'; c.lineWidth = 1;
+  [0, .25, .5, .75, 1].forEach(function(t){ var y = y0 - t * hmax; c.beginPath(); c.moveTo(x0 - 8, y); c.lineTo(740, y); c.stroke(); c.fillStyle = '#777'; c.textAlign = 'right'; c.fillText(fmt(t), x0 - 12, y + 4); });
+  werte.forEach(function(p, i){
+    var x = x0 + 10 + i * (w + 18), hw = p * hmax;
+    var anteil = f > 0 ? fw / f : 1;
+    c.fillStyle = '#2a7ab8'; c.fillRect(x, y0 - hw, w, hw * anteil);
+    if (fr > 0){ c.fillStyle = '#9cc3e4'; c.fillRect(x, y0 - hw, w, hw * (1 - anteil)); }
+    c.fillStyle = '#222'; c.textAlign = 'center'; c.fillText(fmt(p), x + w / 2, y0 - hw - 6);
+    c.fillStyle = '#555'; c.fillText(String(i + 1), x + w / 2, y0 + 16);
+  });
+  c.textAlign = 'left'; c.fillStyle = '#555'; c.fillText('n', 740 - 12, y0 + 16);
+  var t = 'Je Durchlauf kehren <b>' + fmt(f) + '</b> zurück in Flaschen (werkstofflich ' + fmt(fw) + (g ? ', rohstofflich ' + fmt(fr) : '') + '). ';
+  t += 'Nach drei Durchläufen steckt noch ' + fmt(werte[2]) + ' des ursprünglichen PET in Flaschen. ';
+  t += 'Bei gleichbleibender Flaschenmenge kann jede neue Flasche im Mittel höchstens <b>' + fmt(f) + ' Rezyklat</b> enthalten; mindestens ' + fmt(1 - f) + ' müssen neu aus Erdöl (oder biobasiert) hergestellt werden.';
+  if (f >= 0.25) t += ' Die gesetzliche Mindestquote von 25 % für PET-Einwegflaschen ist im Mittel erreichbar.';
+  else t += ' <b>Die gesetzliche Mindestquote von 25 % wäre so nicht erreichbar.</b>';
+  t += ' <span style="color:#666">Nicht im Modell: Ketten werden bei jedem Aufschmelzen kürzer (Nachkondensation nötig), farbige Flaschen und Verbunde.</span>';
+  document.getElementById('k25-t').innerHTML = t;
+}
+['k25-r', 'k25-a', 'k25-b', 'k25-g'].forEach(function(id){ document.getElementById(id).addEventListener('input', rechne); });
+rechne();
+})();
+
+</script>
+</body>
+</html>
