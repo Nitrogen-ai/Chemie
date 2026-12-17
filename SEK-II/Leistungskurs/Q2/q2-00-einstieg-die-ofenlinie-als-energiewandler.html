@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Ofenlinie als Energiewandler – Vertiefung und Hilfen</title>
+<!-- Chemie LK Q2 · Sitzung 00 · erzeugt von Q2/_Werkzeuge/hilfenseiten/build_q2.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<style>
+:root{
+  --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
+  --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
+  --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--tblau)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
+header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:680px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
+nav a.v{color:var(--orange)}
+h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+.hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
+/* Hilfekarten */
+.hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
+.hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
+.hk .zu{font-size:13px;color:var(--grau);margin-bottom:8px}
+.stufe{display:none;margin:8px 0 0;padding:8px 10px;background:var(--blau-hell);border-radius:6px;font-size:15px}
+.stufe.offen{display:block;animation:auf .25s ease}
+@keyframes auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hk button{margin-top:10px;border:1px solid var(--blau);background:#fff;color:var(--blau);border-radius:6px;padding:4px 12px;font-size:14px}
+.hk button:hover{background:var(--blau-hell)}
+.hk button[disabled]{opacity:.4;cursor:default}
+.hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
+/* Vertiefungen */
+.v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
+.v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
+.v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.v-kopf h3{margin:0;font-size:18px}
+.sterne{color:var(--orange);font-size:14px;font-weight:700}
+.v-inhalt{padding:14px 16px 16px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+.aufgabe{display:grid;grid-template-columns:28px 1fr auto;gap:6px;background:var(--orange-hell);border-radius:8px;padding:8px 10px;margin-top:10px}
+.aufgabe .b{font-weight:700;color:var(--orange)}
+.aufgabe .ab{font-size:12px;color:var(--grau);white-space:nowrap;align-self:start;margin-top:2px}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+svg{max-width:100%;height:auto;display:block}
+.regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px}
+.regler input[type=range]{flex:1;min-width:140px;accent-color:var(--orange)}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.ausgabe{font-variant-numeric:tabular-nums;font-size:14px;background:#f2f5f8;border-radius:6px;padding:6px 10px;margin-top:6px}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#444;margin-top:6px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.balken{display:grid;grid-template-columns:150px 1fr 76px;gap:6px 10px;align-items:center;font-size:14px}
+.balken .spur{background:#eef2f6;border-radius:4px;height:18px;position:relative;overflow:hidden}
+.balken .fuell{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.balken .wert{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.balken{grid-template-columns:100px 1fr 64px;font-size:13px}}
+.kachel-reihe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kachel{background:#f2f5f8;border-radius:8px;padding:10px 12px}
+.kachel .zahl{font-size:22px;font-weight:700;color:var(--tblau);font-variant-numeric:tabular-nums}
+.kachel .was{font-size:13px;color:#555}
+.zeitstrahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zeitstrahl span{font-size:13px;background:#fff;border:1px solid var(--linie);border-radius:14px;padding:2px 10px}
+.zeitstrahl b{color:var(--orange)}
+.cta{display:inline-block;background:var(--tblau);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 16px;margin:8px 8px 0 0}
+.cta:hover{background:var(--blau)}
+.code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
+.klein{font-size:13px;color:var(--grau)}
+footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+sub,sup{font-size:.72em}
+/* Ergänzungen Generator */
+.zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
+.zurueck:hover{opacity:1;text-decoration:underline}
+.v-text p:first-child{margin-top:0}
+.fischer{display:inline-block;vertical-align:middle;margin:4px 10px 4px 0}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wahl button{border:1px solid var(--linie);background:#fff;border-radius:14px;padding:2px 10px;font-size:13px}
+.wahl button.an{background:var(--tblau);border-color:var(--tblau);color:#fff}
+.quiz-aa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:8px}
+.quiz-aa button{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:6px 4px;font-size:14px}
+.quiz-aa button.ok{background:#e3f4ea;border-color:#3e9a63}
+.quiz-aa button.falsch{background:#fbe6e3;border-color:#d0574a}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.uebersicht a{display:block;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+.uebersicht a:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(21,110,157,.12)}
+.uebersicht .nr{font-size:13px;color:var(--orange);font-weight:700}
+.uebersicht .t{font-weight:600;color:var(--tblau);margin:2px 0 4px}
+.uebersicht .k{font-size:13px;color:var(--grau)}
+.einheit{font-size:14px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 0}
+.qa{display:grid;gap:10px;margin-top:10px}
+.qa details{background:var(--karte);border:1px solid var(--linie);border-radius:10px}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--tblau);list-style-position:outside;margin-left:18px}
+.qa details[open] summary{border-bottom:1px solid var(--linie)}
+.qa .antwort{padding:4px 16px 12px}
+.qa .antwort p{margin:10px 0}
+.qa .antwort ul{margin:8px 0;padding-left:1.3em}
+.qa .antwort li{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="zurueck" href="../Q1/q1-27-vertiefung-ein-kruemel-im-feuer.html">← Q1 27 Ein Krümel im Feuer</a>
+    <div class="kurs">Chemie LK · Q2 · 01 Chemische Thermodynamik · Sitzung 00</div>
+    <h1>Vertiefung und Hilfen: Die Ofenlinie als Energiewandler – System, Wärme und Kalorimetrie</h1>
+    <p>Anschluss an Q1 27 „Ein Krümel im Feuer“: Dort haben Sie das CO₂ Ihres Krümels berechnet, die Wärme aber nur geschätzt. Heute werden System, Energie und Wärme zu Fachbegriffen, und Sie messen die Wärme einer Verbrennung selbst. Oben die Systemlupe und der Krümel-Rechner, darunter Hilfen in Stufen und Vertiefungen.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#einstieg">Einstieg</a><a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 CO₂ pro MJ</a><a class="v" href="#v2">V2 Brennwert</a><a class="v" href="#v3">V3 Dose</a><a class="v" href="#v4">V4 Teelicht</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main class="wrap">
+<h2>Einstieg</h2>
+
+<style>
+.sl{border:1.5px solid #d5dde6;border-radius:14px;padding:12px 14px;background:#fff;margin:6px 0 18px}
+.sl-begriffe{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.sl-begriffe button{border:1.5px solid #9fb6cc;background:#fff;border-radius:12px;padding:6px 12px;font:inherit;cursor:pointer}
+.sl-begriffe button.an{background:#c8551b;color:#fff;border-color:#c8551b}
+.sl-szenen{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.sl-szene{border:1px solid #e1e7ee;border-radius:12px;padding:8px 10px;background:#fbfcfd}
+.sl-szene h4{margin:.1em 0 .3em;font-size:.95em}
+.sl-szene h4 small{font-weight:400;color:#678}
+.sl-szene svg{width:100%;height:auto;display:block}
+.sl-szene .tx{display:none;font-size:.88em;line-height:1.4;margin:.4em 0 0;color:#234}
+.sl[data-b="system"] .tx[data-b="system"],.sl[data-b="stoff"] .tx[data-b="stoff"],.sl[data-b="energie"] .tx[data-b="energie"],
+.sl[data-b="exo"] .tx[data-b="exo"],.sl[data-b="erhalt"] .tx[data-b="erhalt"],.sl[data-b="messen"] .tx[data-b="messen"]{display:block}
+.sl svg .sys,.sl svg .stoff,.sl svg .waerme,.sl svg .nutz{opacity:.12}
+.sl[data-b="system"] svg .sys{opacity:1}
+.sl[data-b="stoff"] svg .stoff,.sl[data-b="stoff"] svg .sys{opacity:1}
+.sl[data-b="energie"] svg .waerme,.sl[data-b="energie"] svg .nutz,.sl[data-b="energie"] svg .sys{opacity:1}
+.sl[data-b="exo"] svg .waerme,.sl[data-b="exo"] svg .nutz,.sl[data-b="exo"] svg .sys{opacity:1}
+.sl[data-b="erhalt"] svg .waerme,.sl[data-b="erhalt"] svg .nutz{opacity:1}
+.sl[data-b="messen"] svg .nutz,.sl[data-b="messen"] svg .sys{opacity:1}
+.sl svg .sys rect,.sl svg .sys path.grenze{fill:none;stroke:#c8551b;stroke-width:2.2;stroke-dasharray:7 5}
+.sl svg .stoff path{fill:none;stroke:#2a7ab8;stroke-width:2.4}
+.sl svg .waerme path{fill:none;stroke:#b03a2e;stroke-width:2}
+.sl svg .nutz path{fill:none;stroke:#2e7d4f;stroke-width:3}
+.sl svg text{font:10.5px Helvetica,Arial,sans-serif;fill:#222}
+.sl svg .stoff text{fill:#1d5f8f}.sl svg .waerme text{fill:#8f2a20}.sl svg .nutz text{fill:#226040}.sl svg .sys text{fill:#a2420f;font-weight:bold}
+.sl-legende{font-size:.82em;color:#456;margin:.6em 0 0}
+.sl-legende span{display:inline-block;margin-right:12px}
+.sl-vgl{border-collapse:collapse;width:100%;font-size:.88em;margin:12px 0 4px}
+.sl-vgl th,.sl-vgl td{border:1px solid #c9d6e2;padding:5px 7px;text-align:left;vertical-align:top}
+.sl-vgl th{background:#f3f6f9}
+.kr{border:1.5px solid #d5dde6;border-radius:14px;padding:12px 14px;background:#fff;margin:6px 0 18px}
+.kr select,.kr input{font:inherit;padding:4px 6px;border:1.5px solid #b9c7d4;border-radius:7px}
+.kr input{width:5em;text-align:center}
+.kr .erg{margin:.6em 0 0;line-height:1.6}
+.kr .balk{display:grid;grid-template-columns:11em 1fr 5.5em;gap:8px;align-items:center;font-size:.9em;margin:3px 0}
+.kr .balk i{display:block;height:13px;border-radius:3px}
+</style>
+
+<div class="sl" id="sl00" data-b="system">
+  <p style="margin:.1em 0 .5em"><b>Systemlupe.</b> Dieselben Begriffe, vier Bilder: die Ofenlinie und die Schmelze aus Q1 27, Ihr Dosenkalorimeter von heute und ein ideales Kalorimeter. Wählen Sie einen Begriff und vergleichen Sie, was er in jedem Bild bedeutet.</p>
+  <div class="sl-begriffe"><button data-b="system" class=an>System und Umgebung</button><button data-b="stoff">Stoffaustausch</button><button data-b="energie">Energie als Wärme</button><button data-b="exo">exotherm, Q < 0</button><button data-b="erhalt">Energieerhaltung</button><button data-b="messen">Was wird gemessen?</button></div>
+  <div class="sl-szenen"><div class="sl-szene"><h4>Ofenlinie 2 <small>· Q1 27, Abb. 1 in Q2 00</small></h4><svg viewBox="0 0 264 190" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pfs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2a7ab8"/></marker></defs><defs><marker id="pfw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b03a2e"/></marker></defs><defs><marker id="pfn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+<rect x="70" y="70" width="70" height="70" rx="4" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<path d="M88 130 q6 -22 12 -6 q6 -24 12 -4 q6 -18 10 0" fill="none" stroke="#c8551b" stroke-width="2"/>
+<text x="105" y="86" text-anchor="middle">Ofen</text>
+<rect x="140" y="58" width="30" height="82" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="155" y="100" transform="rotate(-90 155 100)" text-anchor="middle">Kessel</text>
+<rect x="150" y="10" width="12" height="48" fill="#fff" stroke="#333"/>
+<g class="sys"><rect x="62" y="40" width="116" height="110" rx="6"/><text x="120" y="164" text-anchor="middle">System</text></g>
+<text x="8" y="182">Umgebung</text>
+<g class="stoff"><path d="M8 100 H66" marker-end="url(#pfs)"/><text x="8" y="94">Abfall</text>
+<path d="M105 182 V146" marker-end="url(#pfs)"/><text x="110" y="180">Luft</text>
+<path d="M156 40 V4" marker-end="url(#pfs)"/><text x="165" y="14">Abgas</text>
+<path d="M78 146 L52 172" marker-end="url(#pfs)"/><text x="18" y="168">Schlacke</text></g>
+<g class="nutz"><path d="M178 80 H232" marker-end="url(#pfn)"/><text x="186" y="74">Strom</text><path d="M178 110 H232" marker-end="url(#pfn)"/><text x="182" y="104">Fernwärme</text></g>
+<g class="waerme"><path d="M180 134 q8 -4 4 -10 q-4 -6 4 -10 q8 -4 6 -12" marker-end="url(#pfw)"/><text x="196" y="140">Abwärme</text></g>
+</svg><p class="tx" data-b="system">Grenzen Sie den Ofen mit Kessel als System ab. Alles andere (Bunker, Schornsteinluft, Fernwärmenetz) ist Umgebung.</p><p class="tx" data-b="stoff">Offenes System: Abfall und Luft strömen hinein, Abgas und Schlacke hinaus.</p><p class="tx" data-b="energie">Energie verlässt das System als Strom und Fernwärme (genutzt, grün) und als Abwärme (rot).</p><p class="tx" data-b="exo">Die Verbrennung gibt Wärme ab: Aus Sicht des Systems ist Q negativ, die Reaktion exotherm.</p><p class="tx" data-b="erhalt">22 % Strom + 50 % Fernwärme + 13 % Abwärme + 15 % Abgas/Schlacke = 100 %: nichts geht verloren, es wird nur umgewandelt.</p><p class="tx" data-b="messen">Gemessen werden Dampfmenge, Strom und Fernwärme. Daraus folgt der Wirkungsgrad (Kessel ≈ 85 %).</p></div><div class="sl-szene"><h4>KClO₃-Schmelze <small>· Q1 27, Meilenstein 4</small></h4><svg viewBox="0 0 264 190" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pfs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2a7ab8"/></marker></defs><defs><marker id="pfw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b03a2e"/></marker></defs><defs><marker id="pfn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+<path d="M104 30 V150 q0 14 16 14 q16 0 16 -14 V30" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<path d="M106 120 q14 6 28 0 V150 q0 12 -14 12 q-14 0 -14 -12 z" fill="#f5efe6" stroke="none"/>
+<text x="148" y="150">KClO₃-Schmelze</text>
+<circle cx="120" cy="124" r="4" fill="#fff" stroke="#333"/><text x="148" y="126">Krümel</text>
+<g class="sys"><path class="grenze" d="M98 70 V156 q0 20 22 20 q22 0 22 -20 V70 Z"/><text x="62" y="80">System</text></g>
+<text x="8" y="182">Umgebung (Glas, Abzugsluft)</text>
+<g class="stoff"><path d="M120 6 V64" marker-end="url(#pfs)"/><text x="126" y="18">Krümel hinein</text>
+<path d="M112 66 C100 40 90 30 80 12" marker-end="url(#pfs)"/><text x="10" y="22">CO₂, H₂O,</text><text x="10" y="35">KCl-Rauch</text></g>
+<g class="waerme"><path d="M144 110 q8 -4 4 -10 q-4 -6 4 -10 q8 -4 12 -8" marker-end="url(#pfw)"/><path d="M96 110 q-8 -4 -4 -10 q4 -6 -4 -10 q-8 -4 -12 -8" marker-end="url(#pfw)"/>
+<text x="160" y="80">Wärme, Licht</text><text x="160" y="93">(nicht gemessen)</text></g>
+</svg><p class="tx" data-b="system">System: Schmelze mit Krümel im Reagenzglas. Glas, Abzugsluft und Sie hinter der Schutzscheibe sind Umgebung.</p><p class="tx" data-b="stoff">Offenes System: Der Krümel fällt hinein, CO₂, Wasserdampf und KCl-Rauch entweichen nach oben.</p><p class="tx" data-b="energie">Die Wärme geht als Licht und Wärme an Glas und Luft. Niemand fängt sie auf.</p><p class="tx" data-b="exo">Grelles Leuchten und Zischen zeigen: stark exotherm. Wie viel Wärme, verrät der Versuch nicht.</p><p class="tx" data-b="erhalt">Auch hier verschwindet keine Energie, sie verteilt sich aber unkontrolliert in der Umgebung.</p><p class="tx" data-b="messen">In 27 haben Sie nichts Thermisches gemessen: Der Versuch zeigt, dass die Verbrennung vollständig ist. Die Energie stand nur als Schätzung mit dem Heizwert im Bericht.</p></div><div class="sl-szene"><h4>Dosenkalorimeter <small>· Q2 00, Aufgabe 2</small></h4><svg viewBox="0 0 264 190" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pfs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2a7ab8"/></marker></defs><defs><marker id="pfw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b03a2e"/></marker></defs><defs><marker id="pfn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+<rect x="84" y="24" width="72" height="72" rx="8" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<path d="M88 46 H152" stroke="#2a7ab8" stroke-dasharray="4 3"/><text x="120" y="70" text-anchor="middle">100 g Wasser</text>
+<rect x="146" y="8" width="5" height="70" fill="#fff" stroke="#333"/>
+<path d="M120 140 C110 130 116 118 120 110 C124 118 130 130 120 140 Z" fill="#fff" stroke="#c8551b" stroke-width="1.6"/>
+<rect x="102" y="142" width="36" height="12" rx="2" fill="#fff" stroke="#333"/><text x="150" y="152">Teelicht</text>
+<g class="sys"><rect x="94" y="104" width="52" height="56" rx="6"/><text x="38" y="138">System</text></g>
+<text x="8" y="182">Umgebung (Wasser, Dose, Luft)</text>
+<g class="stoff"><path d="M40 168 C70 168 86 160 98 150" marker-end="url(#pfs)"/><text x="8" y="164">O₂</text>
+<path d="M148 112 C170 100 186 96 206 92" marker-end="url(#pfs)"/><text x="182" y="84">CO₂, H₂O</text></g>
+<g class="nutz"><path d="M120 104 V82" marker-end="url(#pfn)"/><text x="162" y="40">Q ans Wasser:</text><text x="162" y="53">gemessen</text></g>
+<g class="waerme"><path d="M94 112 q-8 -4 -4 -10 q4 -6 -4 -10 q-8 -4 -16 -6" marker-end="url(#pfw)"/><text x="4" y="98">Verlust an</text><text x="4" y="110">die Luft ≈ 50 %</text></g>
+</svg><p class="tx" data-b="system">System: Teelicht mit Flamme (die reagierenden Stoffe). Wasser, Dose und Luft sind Umgebung.</p><p class="tx" data-b="stoff">Offenes System: Sauerstoff strömt zu, CO₂ und Wasserdampf entweichen.</p><p class="tx" data-b="energie">Ein Teil der Wärme geht ins Wasser (gemessen über ΔT), ein großer Teil an die Luft.</p><p class="tx" data-b="exo">Das Wasser wird wärmer: Q(Wasser) > 0. Das System gibt Wärme ab: Q(System) = −Q(Wasser) < 0, exotherm.</p><p class="tx" data-b="erhalt">Q(Wasser) + Verluste = gesamte Reaktionswärme. Deshalb misst die Dose nur etwa die Hälfte.</p><p class="tx" data-b="messen">Messen: Δm des Teelichts und ΔT von 100 g Wasser. Q = c · m · ΔT, dann pro Gramm und pro Mol (Aufgabe 2).</p></div><div class="sl-szene"><h4>Ideales Kalorimeter <small>· Ausblick Sitzungen 03 und 05</small></h4><svg viewBox="0 0 264 190" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pfs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2a7ab8"/></marker></defs><defs><marker id="pfw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b03a2e"/></marker></defs><defs><marker id="pfn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+<rect x="52" y="30" width="136" height="130" rx="10" fill="#fff" stroke="#333" stroke-width="3"/>
+<rect x="60" y="38" width="120" height="114" rx="7" fill="#fff" stroke="#333" stroke-width="1" stroke-dasharray="2 2"/>
+<path d="M64 70 H176" stroke="#2a7ab8" stroke-dasharray="4 3"/><text x="120" y="146" text-anchor="middle">Wasser</text>
+<rect x="100" y="84" width="40" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="1.6"/><text x="120" y="108" text-anchor="middle">Probe</text>
+<rect x="152" y="14" width="5" height="90" fill="#fff" stroke="#333"/>
+<g class="sys"><rect x="44" y="22" width="152" height="146" rx="12"/><text x="120" y="182" text-anchor="middle">System (isoliert)</text></g>
+<g class="nutz"><path d="M140 104 H170" marker-end="url(#pfn)"/><path d="M100 104 H70" marker-end="url(#pfn)"/><text x="62" y="62">Q bleibt im Wasser</text></g>
+<g class="stoff"><text x="200" y="60">kein</text><text x="200" y="73">Stoff-</text><text x="200" y="86">austausch</text></g>
+<g class="waerme"><text x="200" y="110">keine</text><text x="200" y="123">Wärme</text><text x="200" y="136">nach außen</text></g>
+</svg><p class="tx" data-b="system">Das ganze Kalorimeter (Probe, Wasser, Gefäß) ist das System, gut wärmegedämmt.</p><p class="tx" data-b="stoff">Isoliert: kein Stoffaustausch mit außen. Der Sauerstoff ist schon in der verschlossenen Brennkammer.</p><p class="tx" data-b="energie">Keine Energie verlässt das Kalorimeter. Die Reaktionswärme geht vollständig ins Wasser.</p><p class="tx" data-b="exo">Exotherme Reaktion in der Probenkammer, das Wasser erwärmt sich. Δ_cH = −Q(Wasser) : n.</p><p class="tx" data-b="erhalt">Im isolierten System bleibt die Energie konstant: ΔU(gesamt) = 0.</p><p class="tx" data-b="messen">Nur ΔT messen, dazu die Wärmekapazität des Geräts (Sitzung 03). So bestimmt man exakte Verbrennungsenthalpien (Sitzung 05).</p></div></div>
+  <p class="sl-legende"><span style="color:#c8551b">┅ Systemgrenze</span><span style="color:#2a7ab8">→ Stoffe</span><span style="color:#2e7d4f">→ genutzte bzw. gemessene Energie</span><span style="color:#b03a2e">⇝ Wärme an die Umgebung</span></p>
+  <table class="sl-vgl"><thead><tr><th></th><th>KClO₃-Schmelze (Q1 27)</th><th>Dosenkalorimeter (heute)</th><th>Ideales Kalorimeter (Sitzung 03/05)</th></tr></thead><tbody>
+    <tr><th>Frage</th><td>Verbrennt der Kunststoff vollständig?</td><td>Wie viel Wärme liefert 1 g Brennstoff?</td><td>Wie groß ist Δ<sub>c</sub>H genau?</td></tr>
+    <tr><th>Sauerstoff</th><td>aus der Schmelze, großer Überschuss</td><td>aus der Luft</td><td>reiner Sauerstoff unter Druck</td></tr>
+    <tr><th>Systemart</th><td>offen</td><td>offen</td><td>isoliert</td></tr>
+    <tr><th>Wärme</th><td>an Glas und Luft, nicht gemessen</td><td>teils ins Wasser (gemessen), teils an die Luft</td><td>vollständig ins Wasser</td></tr>
+    <tr><th>Ergebnis</th><td>qualitativ: kein Ruß, kein Rest; Energie nur geschätzt</td><td>quantitativ, Wirkungsgrad ≈ 50 %</td><td>quantitativ, Fehler wenige Prozent</td></tr>
+  </tbody></table>
+</div>
+<h2>Brücke aus Q1 27</h2>
+<div class="kr" id="kr00">
+  <p style="margin:.1em 0 .5em"><b>Ihr Krümel aus Q1 27, diesmal mit Energie (Aufgabe 3a).</b> Auf Ihrem Zertifikat steht die CO₂-Masse und eine Wärme-Schätzung. Tragen Sie Kunststoff und Masse ein und vergleichen Sie Ihre Rechnung.</p>
+  <label>Kunststoff <select id="krK"><option value="18">PLA (18 kJ/g)</option><option value="26">PMMA (26 kJ/g)</option><option value="22" selected>PET (22 kJ/g)</option><option value="36">ABS (36 kJ/g)</option><option value="42">Paraffin (42 kJ/g)</option></select></label>
+  &nbsp; <label>Masse <input id="krM" value="0,10" inputmode="decimal"> g</label>
+  &nbsp; <button class="z26-knopf" id="krGo" style="border:1.5px solid #2a7ab8;background:#fff;color:#2a7ab8;border-radius:18px;padding:5px 14px;font:inherit;cursor:pointer">Rechnung prüfen</button>
+  <div class="erg" id="krErg"></div>
+</div>
+
+<h2 id="hilfen">Hilfekarten</h2>
+<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
+<div class="hilfen">
+  <div class="hk">
+    <h3>Hilfe zu 1a</h3><div class="zu">Energieformen im Diagramm</div>
+    <div class="stufe">Wo steckt die Energie, bevor etwas brennt? In welchen Teilchen und Bindungen?</div><div class="stufe">Was dreht sich in der Turbine, was fließt aus dem Generator ins Netz?</div><div class="stufe">Reihenfolge: chemische → thermische → mechanische → elektrische Energie.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 1b</h3><div class="zu">Offen, geschlossen, isoliert</div>
+    <div class="stufe">Ziehen Sie um das Objekt eine Systemgrenze (Systemlupe oben, Begriff „System und Umgebung“).</div><div class="stufe">Fließen über die Grenze Stoffe? Fließt Energie? Oder nichts?</div><div class="stufe">Stoffe und Energie: offen. Nur Energie: geschlossen. Nichts: isoliert.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 1c</h3><div class="zu">Energieerhaltung und „Verlust“</div>
+    <div class="stufe">Addieren Sie alle Bänder, die aus der Anlage herausführen.</div><div class="stufe">Wohin geht die Abwärme, und bei welcher Temperatur? Kann man damit noch eine Turbine antreiben?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2b</h3><div class="zu">Vier Rechenschritte</div>
+    <div class="stufe">Q = c · m · ΔT mit c = 4,19 J/(g·K), m = 100 g; ΔT in K ist dieselbe Zahl wie in °C.</div><div class="stufe">Wärme pro Gramm: Q durch die verbrannte Wachsmasse Δm.</div><div class="stufe">n = m : M mit M(C<sub>25</sub>H<sub>52</sub>) = 352 g/mol. Δ<sub>c</sub>H = Q(System) : n, und Q(System) = −Q(Wasser).</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 2c</h3><div class="zu">Wirkungsgrad und Fehler</div>
+    <div class="stufe">Wirkungsgrad = gemessener Wert : Literaturwert (42 kJ/g).</div><div class="stufe">Wohin geht die Wärme außer ins Wasser? Schauen Sie in der Systemlupe auf „Energie als Wärme“ beim Dosenkalorimeter.</div><div class="stufe">Was macht ein Kessel oder ein ideales Kalorimeter anders (Systemgrenze, Wärmedämmung, Abgasführung)?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+  <div class="hk">
+    <h3>Hilfe zu 3</h3><div class="zu">Krümel und Ofenlinie</div>
+    <div class="stufe">Q = m · Heizwert, mit kJ/g gerechnet; dann ΔT = Q : (c · m(Wasser)). Der Krümel-Rechner oben prüft Ihr Ergebnis.</div><div class="stufe">3b: Energie pro Stunde = 20 t · 10 GJ/t; davon 50 % Fernwärme. m = Q : (c · ΔT) mit c = 4,19 kJ/(kg·K), ΔT = 50 K.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div>
+</div>
+
+<h2>Vertiefungen</h2>
+<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
+<section class="v-karte" id="v1">
+  <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★</div><h3>Wer liefert die Wärme am klimafreundlichsten?</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Paraffin (Modell C<sub>25</sub>H<sub>52</sub>, 42 kJ/g) ist chemisch ein kurzkettiges Polyethylen. In Q1 27 lagen PLA und PET bei etwa 0,10 kg CO₂ pro MJ.</p></div><div class="aufgabe"><span class="b"></span><span><b>Berechnen</b> Sie die CO₂-Masse pro Megajoule für Paraffin und <b>erklären</b> Sie den Unterschied zu PLA und PET mit den Summenformeln.</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v2">
+  <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★★</div><h3>Heizwert oder Brennwert?</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Der Brennwert zählt auch die Wärme, die frei wird, wenn der Wasserdampf im Abgas kondensiert (2,44 kJ pro g Wasser).</p></div><div class="aufgabe"><span class="b"></span><span><b>Berechnen</b> Sie den Brennwert von Paraffin aus seinem Heizwert und <b>erläutern</b> Sie, warum Brennwertheizungen sparsamer sind (Ausblick Sitzung 09).</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v3">
+  <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★</div><h3>Die Dose wärmt mit</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Die Aludose wiegt etwa 10 g, c(Aluminium) = 0,90 J/(g·K).</p></div><div class="aufgabe"><span class="b"></span><span><b>Berechnen</b> Sie die Wärme, die die Dose zusätzlich aufnimmt, und <b>beurteilen</b> Sie, ob das den Unterschied zum Literaturwert erklärt (Ausblick Sitzung 03).</span><span class="ab">AB II</span></div></div>
+</section>
+<section class="v-karte" id="v4">
+  <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★</div><h3>Ein Teelicht als Kraftwerk</h3></div></div>
+  <div class="v-inhalt"><div class="v-text"><p>Ein Teelicht enthält etwa 14 g Paraffin und brennt etwa 4 Stunden.</p></div><div class="aufgabe"><span class="b"></span><span><b>Berechnen</b> Sie die mittlere Wärmeleistung in Watt und wie viele Teelichter die Feuerleistung der Ofenlinie (200 GJ pro Stunde) erreichen würden.</span><span class="ab">AB II</span></div></div>
+</section>
+<h2 id="fragen">Fragen und Antworten</h2>
+<div class="qa">
+<details><summary>Warum hat die Schmelze in Q1 27 keine Wärme gemessen?</summary><div class="antwort">Sie sollte zeigen, dass ein Kunststoff mit genug Sauerstoff vollständig verbrennt. Die Wärme ging an Glas und Luft, offen und unkontrolliert. Zum Messen braucht man eine Systemgrenze, über die möglichst keine Wärme verloren geht: ein Kalorimeter.</div></details>
+<details><summary>Warum ist Q bei einer exothermen Reaktion negativ?</summary><div class="antwort">Man zählt aus Sicht des Systems, also der reagierenden Stoffe. Was sie abgeben, verlieren sie: Q < 0. Das Wasser in der Umgebung nimmt dieselbe Wärme auf, für das Wasser ist Q positiv.</div></details>
+<details><summary>Ist der Heizwert dasselbe wie die Verbrennungsenthalpie?</summary><div class="antwort">Fast: Der Heizwert ist die Wärme pro Kilogramm (Wasser als Dampf), positiv angegeben. Die molare Verbrennungsenthalpie bezieht sich auf 1 mol und hat ein Minuszeichen. Mit der molaren Masse rechnet man um.</div></details>
+<details><summary>Geht beim Verbrennen nicht doch Energie verloren?</summary><div class="antwort">Nein. Sie geht nur dorthin, wo man sie nicht mehr nutzen kann: als Wärme bei niedriger Temperatur in die Umgebung. Warum man sie nicht zurückholen kann, klärt die Entropie (Sitzungen 12 und 13).</div></details>
+</div>
+
+<footer>
+  Chemie LK · Q2 · 01 Chemische Thermodynamik · 00 Die Ofenlinie als Energiewandler · Vertiefung und Hilfen<br>
+  Heizwerte gerundet (Fachliteratur): Paraffin ≈ 42, PE ≈ 43, PLA ≈ 18, PET ≈ 22, PMMA ≈ 26, ABS ≈ 36 MJ/kg. c(Wasser) = 4,19 J/(g·K). Ofenlinie 2 und Müllheizkraftwerk Havelaue sind erfunden (Q1 27), Anteile als Modellwerte realer Anlagen.
+</footer>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('.hk').forEach(function(k){
+    var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
+    z.textContent = '0 / ' + stufen.length;
+    btn.addEventListener('click', function(){
+      if (i >= stufen.length) return;
+      stufen[i].classList.add('offen'); i++;
+      z.textContent = i + ' / ' + stufen.length;
+      if (i < stufen.length) btn.textContent = 'Stufe ' + (i + 1) + ' aufdecken';
+      else { btn.textContent = 'alle Stufen offen'; btn.disabled = true; }
+    });
+  });
+})();
+
+(function(){var w=document.getElementById('sl00');if(w){w.querySelectorAll('.sl-begriffe button').forEach(function(b){b.onclick=function(){w.dataset.b=b.dataset.b;w.querySelectorAll('.sl-begriffe button').forEach(function(x){x.classList.toggle('an',x===b)})}})}
+var k=document.getElementById('krGo');if(!k)return;
+function z(x,n){return x.toFixed(n).replace('.',',')}
+k.onclick=function(){var h=parseFloat(document.getElementById('krK').value),m=parseFloat(String(document.getElementById('krM').value).replace(',','.')),e=document.getElementById('krErg');
+ if(!(m>0&&m<5)){e.innerHTML='Bitte eine Masse zwischen 0 und 5 g eingeben.';return}
+ var Q=h*m,dT=Q*1000/(4.19*100),dTd=dT*0.5;
+ e.innerHTML='<b>Q(System) = −'+z(Q,2)+' kJ</b> (Heizwert · Masse; exotherm, deshalb negativ).<br>Ideal (isoliertes Kalorimeter): 100 g Wasser werden um <b>'+z(dT,1)+' K</b> wärmer (Δ<i>T</i> = <i>Q</i> : (<i>c</i> · <i>m</i>)).<br>Dosenkalorimeter (≈ 50 %): etwa '+z(dTd,1)+' K. KClO₃-Schmelze: nicht messbar, die Wärme geht an Glas und Luft.'+
+ '<div class="balk"><span>ideales Kalorimeter</span><i style="width:100%;background:#2e7d4f"></i><b>'+z(dT,1)+' K</b></div><div class="balk"><span>Dosenkalorimeter</span><i style="width:50%;background:#2a7ab8"></i><b>'+z(dTd,1)+' K</b></div><div class="balk"><span>KClO₃-Schmelze</span><i style="width:2%;background:#b03a2e"></i><b>–</b></div>'};
+})();
+
+</script>
+</body>
+</html>
