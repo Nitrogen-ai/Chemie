@@ -2130,9 +2130,9 @@ var QUIZ = {
       parts.push({ x: left ? 0 : W, y: H * 0.85, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, w: 6 + Math.random() * 8, h: 4 + Math.random() * 5,
         r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.35, c: cols[i % cols.length], t: Math.random() * 6.3 });
     }
-    /* weiße Schneeflocken von oben, sechsarmig, leicht pendelnd */
-    var flakes = [];
-    for (i = 0; i < 90; i++) flakes.push({ x: Math.random() * W, y: -Math.random() * H * 0.9 - 20, s: 7 + Math.random() * 13,
+    /* weiße Schneeflocken von oben, sechsarmig, leicht pendelnd; nur Dezember bis Februar */
+    var flakes = [], mon = new Date().getMonth(), winter = mon === 11 || mon <= 1;
+    for (i = 0; i < (winter ? 90 : 0); i++) flakes.push({ x: Math.random() * W, y: -Math.random() * H * 0.9 - 20, s: 7 + Math.random() * 13,
       vy: H * (0.0028 + Math.random() * 0.0025), ph: Math.random() * 6.3, sw: 0.6 + Math.random() * 1.2, r: Math.random() * 1.05, vr: (Math.random() - 0.5) * 0.02 });
     function flake(f) {
       ctx.save(); ctx.translate(f.x + Math.sin(f.ph) * 18 * f.sw, f.y); ctx.rotate(f.r);
