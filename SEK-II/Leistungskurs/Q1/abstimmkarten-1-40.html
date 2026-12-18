@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abstimmkarten 1–40 · Druckvorlage</title>
+<!--
+  Druckvorlage für die Abstimmkarten der Live-Abfrage. Offline, eine Datei.
+  Drucken in Originalgröße (100 %, nicht „an Seite anpassen“), am besten auf festes Papier, matt.
+  Marker 4 × 4 Bits: Karten 1–16 aus AprilTag 16h5 (BSD-Lizenz, University of Michigan), 17–40 per Suche ergänzt.
+  Hamming-Abstand ≥ 4 über alle Drehungen und Spiegelungen. Gleiche Liste wie CARDS in der Live-Abfrage.
+  Jede Karte hat einen quadratischen Schneiderahmen: quadratisch geschnitten verrät die Haltung (hochkant/quer) nichts.
+-->
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", system-ui, sans-serif; background: #e9ecef; color: #111; }
+.toolbar { position: sticky; top: 0; z-index: 5; background: #1d2126; color: #eef1f4; padding: 0.8rem 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
+.toolbar b { font-size: 1.05rem; margin-right: auto; }
+.toolbar label { display: flex; gap: 0.4rem; align-items: center; font-size: 0.95rem; }
+.toolbar select, .toolbar input { font: inherit; padding: 0.3rem 0.4rem; border-radius: 0.4rem; border: 1px solid #555; background: #2a3037; color: inherit; }
+.toolbar input { width: 9rem; }
+.toolbar button { font: inherit; font-weight: 700; padding: 0.45rem 1rem; border-radius: 0.5rem; border: none; background: #3575d7; color: #fff; cursor: pointer; }
+.note { max-width: 210mm; margin: 1rem auto 0; font-size: 0.92rem; line-height: 1.5; background: #fff; border-radius: 0.6rem; padding: 0.8rem 1rem; }
+.note b { font-weight: 700; }
+.pages { padding: 1rem 0 2rem; }
+.page { width: 210mm; height: 297mm; background: #fff; margin: 0 auto 1rem; position: relative; overflow: hidden; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15); page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.slot { position: absolute; display: grid; place-items: center; }
+.card { position: relative; outline: 0.25mm solid #9aa0a6; }
+.card svg.mk { position: absolute; display: block; shape-rendering: crispEdges; }
+.lab { position: absolute; font-weight: 700; color: #555; line-height: 1; white-space: nowrap; transform-origin: center; }
+.num { position: absolute; font-weight: 700; color: #777; line-height: 1; }
+.foot { position: absolute; left: 0; right: 0; text-align: center; color: #aaa; font-size: 2.6mm; }
+@media print {
+  body { background: #fff; }
+  .toolbar, .note { display: none; }
+  .pages { padding: 0; }
+  .page { margin: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <b>Abstimmkarten · Druckvorlage</b>
+  <label>Größe <select id="size">
+    <option value="1">groß · 1 Karte pro A4 (Karte 16,4 cm, Marker 12 cm)</option>
+    <option value="2" selected>normal · 2 Karten pro A4 (Karte 13,1 cm, Marker 9,6 cm)</option>
+    <option value="4">klein · 4 Karten pro A4 (Karte 9,6 cm, Marker 7 cm)</option>
+  </select></label>
+  <label>Karten <input id="range" value="1-40" aria-label="Kartennummern, z. B. 1-40 oder 3,7"></label>
+  <button id="print">🖨 Drucken</button>
+</div>
+<div class="note">
+  <b>So drucken:</b> Originalgröße (100 %), nicht „an Seite anpassen“. Festes Papier (160 g/m²) oder laminieren, dann aber <b>matt</b>, glänzende Folie spiegelt im Licht.
+  Die Kartennummer ist die Nummer in der Kursliste, gleiche Nummern wie bei Plickers. Dieselben Karten reichen für alle Kurse, bis 40 Personen. Bereits gedruckte Karten 1–16 bleiben gültig.
+  <b>Schneiden:</b> genau am grauen Quadrat entlang. Alle Karten sind gleich große Quadrate, so sieht niemand an der Haltung (hochkant oder quer), ob A/C oder B/D gewählt wurde.
+  <b>Größe:</b> mit einer 1080p-Kamera wird „groß“ bis etwa 7 m sicher erkannt, „normal“ bis etwa 5 m, „klein“ bis etwa 3,5 m.
+  Buchstabe, der beim Hochhalten <b>oben</b> steht, ist die Antwort.
+</div>
+<div class="pages" id="pages"></div>
+
+<script>
+(function () {
+  "use strict";
+  var CODES = [0x231b, 0x2ea5, 0x346a, 0x45b9, 0x79a6, 0x7f6b, 0xb358, 0xfe59, 0x380b, 0xd84, 0x4736, 0xaf10, 0x93b4, 0xe137, 0xdf42, 0x1c1d,
+    0x225c, 0x5594, 0x1b2c, 0xcf8f, 0x8e9d, 0xd328, 0x394d, 0xe3a5, 0x8e0e, 0xb446, 0x4d6f, 0x70af, 0xa2f4, 0xf87b, 0x85de, 0x5313, 0x2306, 0xe240, 0x406a, 0x3502, 0x122a, 0xe393, 0x8dd5, 0x6c57];
+  function bits(nr) {
+    var s = CODES[nr - 1].toString(2).padStart(16, "0"), rows = [];
+    for (var y = 0; y < 4; y++) rows.push(s.substr(y * 4, 4).split("").map(Number));
+    return rows;
+  }
+  /* Marker: 6 × 6 Zellen (schwarzer Rand + 4 × 4 Bits), 1 = weiß */
+  function markerSVG(nr, mm) {
+    var b = bits(nr), h = '<svg class="mk" viewBox="0 0 6 6" style="width:' + mm + "mm;height:" + mm + 'mm" aria-label="Marker ' + nr + '"><rect width="6" height="6" fill="#000"/>';
+    for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) if (b[y][x]) h += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="1" height="1" fill="#fff"/>';
+    return h + "</svg>";
+  }
+  /* Karte: Marker M, ruhiger Rand q (1,1 Zellen) rundherum, Buchstaben außen im Rand */
+  function cardHTML(nr, M) {
+    var cell = M / 6, q = cell * 1.1, S = M + 2 * q, fs = Math.max(4.2, cell * 0.3), gap = cell * 0.62;
+    var h = '<div class="card" style="width:' + S + "mm;height:" + S + 'mm">';
+    h += '<div style="position:absolute;left:' + q + "mm;top:" + q + 'mm">' + markerSVG(nr, M) + "</div>";
+    var mid = S / 2, d = q - gap; /* Abstand Buchstabenmitte vom Kartenrand */
+    var L = [["A", mid, d, 0], ["B", S - d, mid, 90], ["C", mid, S - d, 180], ["D", d, mid, -90]];
+    L.forEach(function (l) {
+      h += '<span class="lab" style="font-size:' + fs + "mm;left:" + l[1] + "mm;top:" + l[2] + "mm;transform:translate(-50%,-50%) rotate(" + l[3] + 'deg)">' + l[0] + "</span>";
+    });
+    var nf = fs * 0.85, c = d * 0.9;
+    h += '<span class="num" style="font-size:' + nf + "mm;left:" + c + "mm;top:" + c + 'mm;transform:translate(-50%,-50%)">' + nr + "</span>";
+    h += '<span class="num" style="font-size:' + nf + "mm;left:" + (S - c) + "mm;top:" + (S - c) + 'mm;transform:translate(-50%,-50%) rotate(180deg)">' + nr + "</span>";
+    return h + "</div>";
+  }
+  function parseRange(s) {
+    var out = [];
+    String(s).split(",").forEach(function (part) {
+      var m = part.trim().match(/^(\d+)\s*(?:-|–)\s*(\d+)$/);
+      if (m) { for (var i = +m[1]; i <= +m[2]; i++) out.push(i); }
+      else if (/^\d+$/.test(part.trim())) out.push(+part.trim());
+    });
+    return out.filter(function (n, i) { return n >= 1 && n <= CODES.length && out.indexOf(n) === i; });
+  }
+  function render() {
+    var per = +document.getElementById("size").value, list = parseRange(document.getElementById("range").value);
+    /* Markergröße so, dass die Karte (Marker + Rand) ein Quadrat mit Luft zum Schneiden ist */
+    var M = per === 1 ? 120 : per === 2 ? 96 : 70, h = "";
+    var cols = per === 4 ? 2 : 1, rows = per === 1 ? 1 : 2, cw = 210 / cols, ch = 297 / rows;
+    for (var i = 0; i < list.length; i += per) {
+      h += '<div class="page">';
+      for (var k = 0; k < per && i + k < list.length; k++) {
+        var c = k % cols, r = Math.floor(k / cols);
+        h += '<div class="slot" style="left:' + c * cw + "mm;top:" + r * ch + "mm;width:" + cw + "mm;height:" + ch + 'mm">' + cardHTML(list[i + k], M) + "</div>";
+      }
+      if (per === 1) h += '<div class="foot" style="bottom:12mm">Abstimmkarten · am grauen Quadrat ausschneiden · gewählter Buchstabe nach oben</div>';
+      h += "</div>";
+    }
+    document.getElementById("pages").innerHTML = h || '<p class="note">Keine gültigen Kartennummern (1–' + CODES.length + ").</p>";
+  }
+  document.getElementById("size").addEventListener("change", render);
+  document.getElementById("range").addEventListener("input", render);
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  render();
+})();
+</script>
+</body>
+</html>
