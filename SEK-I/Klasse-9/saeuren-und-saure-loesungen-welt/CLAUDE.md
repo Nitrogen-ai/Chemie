@@ -96,3 +96,6 @@ nur per Unit-Test auf die Blockplatzierung geprüft, nicht das echte
 Touch-Raycasting — siehe Lektion zu `element.dispatchEvent` vs.
 `elementFromPoint` in der Schwesterwelt-Memory, falls hier ein ähnlicher
 Tap-Erreichbarkeits-Bug auftaucht).
+
+## Sprachregel: Lernen statt Arbeit
+Bei Schülerinnen und Schülern nie „Arbeit“, „arbeiten“, „Arbeitsauftrag“, „Arbeitsblatt“ o. Ä. schreiben, sondern stets „lernen“, „Lernauftrag“, „Lernleistung“, „Lernfortschritte“, „Lernmaterial“ usw. (Nutzerwunsch, 21.12.2026). Gilt für alle Texte an oder über Lernende: Anschreiben, Lernpfade, Aufgabenblätter, Formulare, Feedback-Mails.

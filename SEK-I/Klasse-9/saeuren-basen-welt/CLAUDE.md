@@ -398,3 +398,6 @@ Nicht anfangen, auch nicht „schon mal vorbereiten":
 
 Diese Punkte kommen nach der Pilot-Erprobung im Unterricht — und erst, wenn feststeht,
 dass die Klasse mit der Grundmechanik zurechtkommt.
+
+## Sprachregel: Lernen statt Arbeit
+Bei Schülerinnen und Schülern nie „Arbeit“, „arbeiten“, „Arbeitsauftrag“, „Arbeitsblatt“ o. Ä. schreiben, sondern stets „lernen“, „Lernauftrag“, „Lernleistung“, „Lernfortschritte“, „Lernmaterial“ usw. (Nutzerwunsch, 21.12.2026). Gilt für alle Texte an oder über Lernende: Anschreiben, Lernpfade, Aufgabenblätter, Formulare, Feedback-Mails.

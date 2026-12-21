@@ -55,3 +55,6 @@ Git-Historie bis zum Umzug bleibt hier in diesem Repo.
   zwischen Lücken- und Lösungsfassung wechselt — die Lösungen
   stehen darin im Klartext. Solche Dateien bleiben in iCloud.
 - Aufgabenblätter, Mitschriften, Rohmaterial → iCloud.
+
+## Sprachregel: Lernen statt Arbeit
+Bei Schülerinnen und Schülern nie „Arbeit“, „arbeiten“, „Arbeitsauftrag“, „Arbeitsblatt“ o. Ä. schreiben, sondern stets „lernen“, „Lernauftrag“, „Lernleistung“, „Lernfortschritte“, „Lernmaterial“ usw. (Nutzerwunsch, 21.12.2026). Gilt für alle Texte an oder über Lernende: Anschreiben, Lernpfade, Aufgabenblätter, Formulare, Feedback-Mails.
