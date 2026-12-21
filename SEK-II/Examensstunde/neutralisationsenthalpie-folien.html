@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neutralisationsenthalpie · Examensstunde</title>
+<style>
+  :root { --g: #1e6b30; --g2: #2e8b45; --gl: #e7f3dc; --ink: #1d1d1d; --soft: #5b6470; --line: #d5dccf;
+          --A: #1e6b30; --Abg: #e7f3dc; --B: #6b3fa0; --Bbg: #efe7f8; --red: #c62828; --gold: #f2a900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #fff; color: var(--ink); font-family: Lato, Calibri, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  b, strong { font-weight: 800; }
+
+  header { position: fixed; top: 0; left: 0; right: 0; height: 74px; background: var(--g); color: #fff; display: flex; align-items: center; gap: 14px; padding: 0 22px; z-index: 3; box-shadow: 0 3px 8px rgba(0,0,0,.2); }
+  header h1 { font-size: clamp(1.2rem, 2.3vw, 2rem); font-weight: 800; line-height: 1.1; }
+  header .grow { flex: 1; }
+  header .badge { background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .95rem; white-space: nowrap; }
+  header .badge.bk { background: var(--gold); color: #2b1d00; }
+  #hTimer { display: none; font-variant-numeric: tabular-nums; } #hTimer.on { display: inline-block; }
+  #clock { font-size: .95rem; white-space: nowrap; } #clock.warn { background: var(--red); border-radius: 999px; padding: 4px 12px; }
+  .tbtn { border: 0; background: rgba(255,255,255,.16); border-radius: 10px; padding: 7px 11px; font-weight: 700; color: #fff; }
+  .tbtn:hover { background: rgba(255,255,255,.3); } .tbtn.on { background: var(--gold); color: #2b1d00; }
+
+  main { position: fixed; top: 74px; bottom: 70px; left: 0; right: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 2vh 3.5vw; }
+  .slide { display: none; width: min(1500px, 100%); max-height: 100%; overflow: auto; font-size: clamp(1.15rem, 2.1vw, 1.9rem); line-height: 1.38; }
+  .slide.on { display: block; }
+  .slide.full { height: 100%; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .box { background: var(--gl); border-radius: 22px; padding: 2.4vh 2.2vw; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  .box.w { background: #fff; border: 2px solid var(--g); }
+  .box + .box { margin-top: 2vh; }
+  .sub { color: var(--soft); font-size: .8em; }
+  .big { font-size: 1.25em; line-height: 1.3; }
+  .q { font-size: 1.35em; font-weight: 800; line-height: 1.25; }
+  .lbl { display: inline-block; font-size: .7em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--g); margin-bottom: .4em; }
+  .row { display: flex; gap: 2vw; align-items: stretch; }
+  .col { flex: 1; min-width: 0; }
+  ol.steps { list-style: none; counter-reset: s; } ol.steps > li { counter-increment: s; position: relative; padding-left: 1.7em; margin: .35em 0; }
+  ol.steps > li::before { content: counter(s) "."; position: absolute; left: 0; font-weight: 800; color: var(--g); }
+  ol.steps.from4 { counter-reset: s 3; }
+  .chip { display: inline-block; border-radius: 999px; padding: .1em .7em; font-weight: 800; font-size: .78em; vertical-align: .1em; }
+  .chip.A { background: var(--A); color: #fff; } .chip.B { background: var(--B); color: #fff; } .chip.so { background: #fff; border: 2px solid var(--g); color: var(--g); }
+  .hidden { visibility: hidden; } .step-hidden { display: none; }
+  .hint { color: var(--soft); font-size: .8em; margin-top: 1.2vh; }
+  .eq { font-size: 1.15em; margin: .3em 0; }
+
+  /* Einstieg */
+  .hero { position: relative; height: 100%; min-height: 55vh; border-radius: 18px; overflow: hidden; background: #111; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .hero .ticker { position: absolute; left: 0; top: 4vh; background: var(--red); color: #fff; font-weight: 900; letter-spacing: .08em; padding: .35em 1.2em .35em 1em; font-size: 1.1em; }
+  .hero .ticker::after { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: #fff; margin-left: .6em; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .hero .quote { position: absolute; left: 3vw; right: 28vw; bottom: 4vh; background: rgba(255,255,255,.94); border-left: 8px solid var(--red); border-radius: 10px; padding: 1.6vh 1.6vw; font-size: .95em; }
+  .hero .quote small { display: block; color: var(--soft); font-size: .65em; margin-top: .4em; }
+
+  /* Sicherheit */
+  .safe { display: grid; grid-template-columns: auto 1fr auto 1.3fr; gap: 1.3vh 1.2vw; align-items: center; }
+  .safe .i { font-size: 1.5em; text-align: center; }
+  .safe .gef { color: var(--soft); } .safe .ar { color: var(--g); font-weight: 900; }
+  .safe .reg { font-weight: 400; }
+  .safe .hd { font-size: .7em; text-transform: uppercase; letter-spacing: .05em; font-weight: 800; color: var(--g); }
+
+  /* Arbeitsauftrag mit Klammern */
+  .auftrag { display: grid; grid-template-columns: 1fr 2.4em minmax(9.5em, auto); gap: 1.4vh .6vw; align-items: stretch; font-size: .88em; }
+  .auftrag .box { margin: 0; padding: 1.6vh 1.6vw; }
+  .brace { border: 4px solid var(--ink); border-left: 0; border-radius: 0 18px 18px 0; position: relative; margin: .4vh 0; }
+  .brace::after { content: ""; position: absolute; right: -14px; top: 50%; width: 14px; border-top: 4px solid var(--ink); }
+  .ktimer { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5vh; padding-left: 12px; }
+  .ktimer .t { font-size: 2em; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+  .ktimer .t.end { color: var(--red); animation: blink 1s infinite; }
+  .ktimer .bar { width: 100%; height: 9px; background: #e6e6e6; border-radius: 5px; overflow: hidden; }
+  .ktimer .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--g2), var(--gold), var(--red)); }
+  .ktimer .btns { display: flex; gap: 6px; }
+  .ktimer .btns button { border: 0; border-radius: 9px; padding: 5px 10px; font-weight: 800; font-size: .62em; background: #eceff1; }
+  .ktimer .btns button.go { background: var(--g); color: #fff; }
+  .ktimer .so { font-size: .6em; color: var(--soft); text-align: center; }
+  .ktimer.run { } .ktimer.done .t { color: var(--soft); }
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 1vw; font-size: .68em; margin-top: 1.2vh; }
+  .teams .tl2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1vw; }
+  .teams .tg { border-radius: 14px; padding: 1vh 1vw; }
+  .teams .tg.A { background: var(--Abg); border: 3px solid var(--A); } .teams .tg.B { background: var(--Bbg); border: 3px solid var(--B); }
+  .teams h3 { font-size: 1.05em; margin-bottom: .3em; } .teams .tg.A h3 { color: var(--A); } .teams .tg.B h3 { color: var(--B); }
+  .teams p { margin: .1em 0; } .teams .ab { font-size: .8em; color: var(--soft); font-weight: 700; }
+  .los { margin-top: 1.4vh; text-align: center; font-weight: 800; color: var(--red); font-size: .85em; }
+
+  /* großer Timer */
+  .timer { text-align: center; }
+  .timer .t { font-size: clamp(4rem, 12vw, 10rem); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+  .timer .t.end { color: var(--red); animation: blink 1s infinite; }
+  .timer .bar { height: 12px; background: #e6e6e6; border-radius: 6px; margin: 1.4vh 0; overflow: hidden; }
+  .timer .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--g2), var(--gold), var(--red)); }
+  .timer .btns { display: flex; gap: 10px; justify-content: center; }
+  .timer .btns button { border: 0; border-radius: 12px; padding: 10px 18px; font-weight: 800; font-size: .7em; background: #eceff1; }
+  .timer .btns button.go { background: var(--g); color: #fff; }
+
+  /* Ablauf */
+  .ablauf { display: grid; grid-template-columns: 5.5em 1fr auto; gap: .5vh 1.2vw; align-items: center; font-size: .82em; line-height: 1.2; }
+  .ablauf .m { font-weight: 800; color: var(--g); font-variant-numeric: tabular-nums; }
+  .ablauf .so { font-size: .75em; color: var(--soft); text-align: right; }
+  .ablauf .now { background: var(--gl); border-radius: 8px; }
+
+  /* Tabelle */
+  table { border-collapse: collapse; width: 100%; font-size: .85em; }
+  th { background: var(--g); color: #fff; text-align: left; padding: .45em .6em; }
+  td { border: 1px solid var(--line); padding: .35em .6em; height: 1.9em; }
+  tr.A td { background: var(--Abg); } tr.B td { background: var(--Bbg); }
+  td[contenteditable] { font-variant-numeric: tabular-nums; outline: none; } td[contenteditable]:focus { box-shadow: inset 0 0 0 3px var(--gold); background: #fff; }
+  tr.mean td { font-weight: 800; background: #fff; }
+
+  /* Merksatz-Aufdecken */
+  .merk p { margin: .25em 0 .8em; } .merk h3 { font-size: 1em; color: var(--g); }
+
+  footer { position: fixed; left: 0; right: 0; bottom: 0; height: 70px; padding: 8px 18px 12px; z-index: 3; background: #fff; border-top: 1px solid var(--line); }
+  .tl { display: flex; height: 100%; gap: 3px; }
+  .tl button { border: 0; border-radius: 9px; background: #eef1ec; font-size: .78rem; line-height: 1.15; padding: 3px; overflow: hidden; position: relative; }
+  .tl button b { display: block; font-size: .82rem; }
+  .tl button.on { background: var(--g); color: #fff; } .tl button.past { opacity: .5; }
+  .tl button .now { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--red); }
+
+  #notes { position: fixed; right: 16px; bottom: 80px; width: min(560px, 92vw); max-height: 64vh; overflow: auto; background: #fffbea; color: #2a2100; border-radius: 14px; padding: 14px 16px; z-index: 5;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35); font-size: .98rem; line-height: 1.42; display: none; }
+  #notes.on { display: block; } #notes h4 { margin-bottom: 6px; } #notes p + p { margin-top: 6px; } #notes .marc { border-left: 4px solid var(--red); padding-left: 8px; }
+  #nav { position: fixed; right: 14px; top: 86px; z-index: 4; display: flex; gap: 6px; }
+  #nav button { border: 0; border-radius: 9px; padding: 5px 10px; background: var(--gold); color: #2b1d00; font-weight: 800; font-size: .85rem; }
+  .help { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; border: 2px solid var(--g); border-radius: 16px; padding: 18px 22px; z-index: 6; display: none; line-height: 1.9; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  .help.on { display: block; } kbd { background: #eceff1; border-radius: 6px; padding: 1px 7px; font-family: inherit; }
+  @media (max-width: 900px) { .row, .teams { flex-direction: column; display: block; } .auftrag { grid-template-columns: 1fr; } .brace { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitle"></h1>
+  <span class="badge bk" id="hBackup" style="display:none">Backup</span>
+  <span class="grow"></span>
+  <span class="badge" id="hTimer"></span>
+  <span class="badge" id="clock"></span>
+  <button class="tbtn" id="bClock" type="button" title="Stundenuhr starten (Minute 0)">⏱ Stunde starten</button>
+  <button class="tbtn" id="bNotes" type="button" title="Notizen für die Lehrperson (N)">📝 Notizen</button>
+  <button class="tbtn" id="bFull" type="button" title="Vollbild (F)">⛶</button>
+  <button class="tbtn" id="bHelp" type="button" title="Tasten (?)">?</button>
+</header>
+<div id="nav"></div>
+
+<main>
+
+<!-- ============================================================ EINSTIEG -->
+<section class="slide full" data-ph="ein" data-t="Eilmeldung" data-steps="1"
+  data-n="Bild wirken lassen. Nichts erklären, nicht ankündigen. Stille aushalten.|Klick (→): Die Meldung erscheint. Impuls: „Was ist hier passiert?“|SEMINAR: Nicht mit „Ich bin heute nervös“ o. Ä. beginnen. Direkt mit dem Bild starten.|SEMINAR: Nicht als erste Folie die fertige Aufgabe zeigen. Erst Spannung (Bild, Meldung), dann entwickeln die SuS die Frage selbst (nächste Folie).">
+  <div class="hero">
+    <img src="data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1070 690'> <rect width='1070' height='690' fill='%23d9d9d9'/> <rect y='520' width='1070' height='170' fill='%233a3a3a'/> <rect y='510' width='1070' height='30' fill='%235c5c5c'/> <g stroke='%232b2b2b' stroke-width='10' fill='none'> <path d='M0 150 L430 150 M0 240 L430 240 M0 195 L430 195'/> <path d='M60 150 V240 M140 150 V240 M220 150 V240 M300 150 V240 M380 150 V240'/> <path d='M70 380 H400 M70 410 H400 M110 380 V510 M240 410 V510 M360 380 V510'/> <path d='M980 0 V520 M1040 0 V520 M980 120 H1040 M980 260 H1040 M980 400 H1040'/> </g> <path d='M690 130 Q830 100 970 130 V500 Q830 525 690 500 Z' fill='%236e6e6e' stroke='%232b2b2b' stroke-width='6'/> <path d='M690 130 Q830 160 970 130' fill='none' stroke='%232b2b2b' stroke-width='6'/> <g stroke='%234a4a4a' stroke-width='3'><path d='M690 220 Q830 245 970 220 M690 310 Q830 335 970 310 M690 400 Q830 425 970 400'/></g> <path d='M700 125 V60 H960 V125' fill='none' stroke='%232b2b2b' stroke-width='6'/> <path d='M700 85 H960' stroke='%232b2b2b' stroke-width='4'/> <rect x='850' y='455' width='30' height='16' fill='%23eee'/> <g fill='%23f4f4f4' opacity='.75'> <ellipse cx='560' cy='360' rx='150' ry='190'/><ellipse cx='470' cy='300' rx='90' ry='140'/> <ellipse cx='660' cy='280' rx='110' ry='170'/><ellipse cx='560' cy='470' rx='170' ry='70'/> <ellipse cx='250' cy='330' rx='130' ry='60' opacity='.6'/> </g> <path d='M430 520 V480 h20' stroke='%232b2b2b' stroke-width='8' fill='none'/> </svg>" alt="Feuerwehr sprüht Wasser auf einen Tank">
+    <div class="ticker">EILMELDUNG</div>
+    <div class="quote step" data-s="1">„Feuerwehrfahrzeuge sprühen Wasserfontänen in Richtung des Tanks. Hunderte Feuerwehrleute sind auf dem Gelände der Lebensmittelfabrik im nächtlichen Einsatz. […] In einen Tank mit Natronlauge ist versehentlich Säure gefüllt worden.“
+      <small>inspiriert von: chemie.de (dpa), 17.10.2012</small></div>
+  </div>
+</section>
+
+<section class="slide" data-ph="ein" data-t="Euer Einsatz: Gutachterteam der Feuerwehr" data-steps="2"
+  data-n="Rolle geben, Zahlen zeigen. Dann Impuls: „Die Einsatzleitung ruft an. Was muss das Gutachterteam herausfinden?“|SEMINAR: Nicht du stellst die Frage, die SuS stellen sie. 2 bis 3 Fragen sammeln, nicht nur „nein“ sagen, sondern bündeln (Hitze, Dämpfe, Überlaufen) und auf die messbare Frage zuspitzen: Wie heiß wird es?|Klick 1: Forschungsfrage erscheint (sie ist operationalisiert: Temperatur ist messbar, „wie gefährlich“ war es nicht).|MENTOR: Wenn die SuS nach der Gefährlichkeit fragen, brauchen sie Kriterien. Impuls: „Ab welcher Temperatur wird es gefährlich?“ 1 bis 2 Kriterien an der Tafel neben der Temperaturskala festhalten (z. B. Verbrühung, Sieden und Spritzen der ätzenden Lösung). Im Ringschluss wird damit beurteilt.|Klick 2: Hinweis, wie die Frage beantwortet wird (Verbindung zum Experiment).">
+  <div class="row">
+    <div class="col box w">
+      <span class="lbl">Lage</span>
+      <p><b>Im Tank:</b> 10 000 L alkalische Lösung, c = 10 mol/L, 20 °C</p>
+      <p><b>Dazu gekippt:</b> 10 000 L saure Lösung, c = 10 mol/L</p>
+      <p class="hint">Die Einsatzleitung ruft an: Was muss das Gutachterteam herausfinden?</p>
+    </div>
+  </div>
+  <div class="box step" data-s="1" style="margin-top:2.4vh">
+    <span class="lbl">Forschungsfrage</span>
+    <p class="q">Wie heiß wird es im Tank, wenn die saure Lösung in die alkalische Lösung gelangt?</p>
+  </div>
+  <p class="hint step" data-s="2"><b>Wozu das Experiment?</b> Den Tank könnt ihr nicht messen. Ihr messt die Reaktion im Kleinen (100 g) und rechnet auf den Tank hoch. Mit euren Kriterien <b>beurteilt</b> ihr dann, ob es gefährlich ist.</p>
+</section>
+
+<!-- ============================================================ VERMUTUNG -->
+<section class="slide" data-ph="verm" data-t="Eure erste Einschätzung"
+  data-n="Arbeitsblatt liegt schon auf den Plätzen (Gruppe A und B nach Sitzplan), Ersatz in Classroom.|SEMINAR: Sozialform klar ansagen: allein, 2 Minuten, still. Erst im Kopf denken, dann schreiben. Timer mit Leertaste.|SEMINAR: „Wozu die Vermutung?“ Verbindung ansagen: Das Gutachterteam gibt vor der Messung eine erste Einschätzung ab, am Ende prüft ihr sie (Z1). Begriff einheitlich „Vermutung“, nicht zwischendurch „Hypothese“.|SEMINAR: SuS-Antworten nicht so stehen lassen. 3 Vermutungen hören und an der Tafel strukturieren: Temperaturskala 20 °C … 100 °C, Namen bzw. Striche dazu. Im Ringschluss darauf zurückkommen.">
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <span class="lbl">Forschungsfrage</span>
+        <p class="big"><b>Wie heiß wird es im Tank?</b></p>
+      </div>
+      <div class="box w">
+        <p><span class="chip so">👤 allein</span> <span class="chip so">2 Minuten</span> <span class="chip so">✏️ Arbeitsblatt, Vorderseite</span></p>
+        <ol class="steps" style="margin-top:1vh">
+          <li><b>Denkt</b> zuerst still nach.</li>
+          <li><b>Stellt</b> eine Vermutung zur Temperatur im Tank <b>auf</b> und <b>begründet</b> sie kurz.</li>
+        </ol>
+        <p class="hint"><b>Wozu?</b> Das Gutachterteam gibt vor der Messung eine erste Einschätzung ab. Am Ende <b>überprüft</b> ihr sie mit euren Messwerten.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:.8;display:flex;align-items:center;justify-content:center"><div class="timer" data-sec="120"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ START -->
+<section class="slide" data-ph="start" data-t="So läuft die Stunde ab"
+  data-n="MENTOR: Die Frage nach dem Warum: Bei jeder Phase sagen, warum die SuS jetzt was machen (Zeile „Wozu?“), auch beim Wechsel der Phasen.|SEMINAR: Transparenz zu Stundenbeginn. Kurz zeigen, nicht vorlesen. Die Zeitleiste unten bleibt die ganze Stunde sichtbar.">
+  <div class="box w"><div class="ablauf" id="ablauf"></div></div>
+</section>
+
+<section class="slide" data-ph="start" data-t="Sicherheit bei diesem Experiment" data-steps="5"
+  data-n="MENTOR: Redekette zur Aktivierung: Die Lehrperson liest nichts vor. Eine Person nennt zur ersten Gefahr die Regel und gibt das Wort an die nächste Person weiter, die die nächste Regel nennt. Nach jeder Antwort Klick (→): Die Regel erscheint zur Bestätigung.|MENTOR: Keine Gebinde (Vorratsflaschen) im Raum. Alles ist vorbereitet: Lösungen je Team abgefüllt und beschriftet (A oder B), Abfallgefäße stehen auf dem Pult.|SEMINAR: Nicht als allgemeine Liste, sondern funktional: Jede Regel gehört zu einer Gefahr in diesem Versuch.|SEMINAR: Klar und bestimmt ansagen. Nicht relativieren („mache ich sonst nie“, „nur heute ausnahmsweise“), nicht „nett“ bitten.|Essen und Trinken: mündlich. Rucksäcke und Jacken vorher weg (beim Reinkommen erledigen).">
+  <div class="box w">
+    <div class="safe">
+      <span></span><span class="hd">Gefahr</span><span></span><span class="hd">Deshalb (Redekette)</span>
+      <span class="i">🧪</span><span class="gef">Säure und Lauge (1 mol/L) reizen Augen und Haut.</span><span class="ar">→</span><span class="reg step" data-s="1"><b>Tragt</b> die Schutzbrille, bis alles aufgeräumt ist.</span>
+      <span class="i">💧</span><span class="gef">Spritzer auf der Haut</span><span class="ar">→</span><span class="reg step" data-s="2">Sofort mit viel Wasser <b>spülen</b>, Bescheid <b>sagen</b>.</span>
+      <span class="i">🌡️</span><span class="gef">Das Thermometer ist aus Glas.</span><span class="ar">→</span><span class="reg step" data-s="3"><b>Rührt</b> nur vorsichtig.</span>
+      <span class="i">🧍</span><span class="gef">Umgekippte Gefäße</span><span class="ar">→</span><span class="reg step" data-s="4"><b>Arbeitet</b> im Stehen, Taschen bleiben weg.</span>
+      <span class="i">♻️</span><span class="gef">Gruppe B: Der Abfall ist noch sauer.</span><span class="ar">→</span><span class="reg step" data-s="5"><b>Gebt</b> alles in <span class="chip A">Abfall A</span> bzw. <span class="chip B">Abfall B</span>.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EXPERIMENT + AUSWERTUNG -->
+<section class="slide" data-ph="exp aus" data-t="Arbeitsauftrag und Teams"
+  data-n="SEMINAR: Teams und Arbeitsauftrag auf einer Folie (vorher Teams zuerst: führte zu Unruhe). Erst alles ansagen, dann „Los“.|Zuordnung eindeutig: Gruppe A = Salzsäure = AB A = Abfall A; Gruppe B = Schwefelsäure = AB B = Abfall B.|Bei „Los“ Timer 1 starten (Leertaste). Die Folie bleibt stehen: alle sehen jederzeit, was gerade dran ist und was danach kommt (Seminar: Alle müssen zu jeder Zeit wissen, was sie tun sollen).|Minute ca. 24: Timer 2 starten (Leertaste startet automatisch den nächsten). Läuft ein Timer, steht er auch oben in der Kopfzeile, wenn eine andere Folie gezeigt wird.|Zeitsteuerung: Besprechung spätestens Minute 43, ab 45 Notausstieg.">
+  <div class="auftrag">
+    <div class="box">
+      <p><span class="chip so">👥 Team</span> <span class="chip so">Kalorimeter, AB Vorderseite</span> <span class="sub"><b>Wozu?</b> euer eigener Messwert ΔT</span></p>
+      <ol class="steps">
+        <li><b>Führt</b> den Versuch <b>durch</b>. <b>Bearbeitet</b> A1, während die Temperatur steigt.</li>
+        <li><b>Tragt</b> euer ΔT in die Tabelle <b>ein</b> und <b>räumt auf</b>.</li>
+      </ol>
+    </div>
+    <div class="brace"></div>
+    <div class="ktimer" data-sec="900"></div>
+    <div class="box">
+      <p><span class="chip so">👥 Team</span> <span class="chip so">AB Rückseite, Impulse</span> <span class="sub"><b>Wozu?</b> ΔH pro mol, damit ihr auf den Tank hochrechnen könnt</span></p>
+      <ol class="steps from4" style="counter-reset:s 2">
+        <li><b>Berechnet</b> ΔH (A2). <b>Nutzt</b> die Impulse.</li>
+        <li><b>Vergleicht</b> mit der Musterlösung an der Tafel.<br><span class="sub">ΔT stark anders: mit dem ΔT der Musterlösung <b>weiterrechnen</b>. Nur ΔH anders: Rechnung mit den Impulsen <b>prüfen</b>.</span></li>
+        <li><b>Tragt</b> Q(R), n und ΔH <b>ein</b>. Fertig? <b>Bearbeitet</b> A3, A4, dann Z1.</li>
+      </ol>
+    </div>
+    <div class="brace"></div>
+    <div class="ktimer" data-sec="900"></div>
+  </div>
+  <div class="teams" id="teams"></div>
+  <p class="los">Erst wenn alles angesagt ist: Los.</p>
+</section>
+
+<section class="slide" data-ph="exp aus besp" data-t="Tragt eure Werte in die Tabelle ein"
+  data-n="Werte direkt eintippen: in eine Zelle klicken. Sie bleiben im Browser gespeichert (Taste L löscht die Tabelle nach Rückfrage). Die Mittelwerte je Gruppe rechnet die Seite selbst. Alternativ an der Tafel.">
+  <table id="tab"></table>
+</section>
+
+<!-- ============================================================ BESPRECHUNG -->
+<section class="slide" data-ph="besp" data-t="A1: Stellt die Reaktionsgleichung eurer Reaktion mit Zustandsangaben auf" data-bk="zust" data-steps="2"
+  data-n="Klick 1: Lösung Gruppe A, Klick 2: Lösung Gruppe B.|Frage „Warum (l) und nicht (aq)?“: Backup-Knopf oben rechts.">
+  <div class="row">
+    <div class="col box step" data-s="1">
+      <span class="chip A">Gruppe A · Salzsäure</span>
+      <p class="sub" style="margin-top:1vh"><b>Ausführlich:</b></p>
+      <p class="eq">H₃O⁺(aq) + Cl⁻(aq) + Na⁺(aq) + OH⁻(aq)<br>→ Na⁺(aq) + Cl⁻(aq) + 2 H₂O(l)</p>
+      <p class="sub"><b>Gekürzt:</b></p>
+      <p class="eq"><b>H₃O⁺(aq) + OH⁻(aq) → 2 H₂O(l)</b></p>
+    </div>
+    <div class="col box step" data-s="2" style="background:var(--Bbg);margin-top:0">
+      <span class="chip B">Gruppe B · Schwefelsäure</span>
+      <p class="sub" style="margin-top:1vh">zweiprotonig: H₂SO₄ + 2 H₂O → 2 H₃O⁺ + SO₄²⁻</p>
+      <p class="sub"><b>Ausführlich:</b></p>
+      <p class="eq">2 H₃O⁺(aq) + SO₄²⁻(aq) + 2 Na⁺(aq) + 2 OH⁻(aq)<br>→ 2 Na⁺(aq) + SO₄²⁻(aq) + 4 H₂O(l)</p>
+      <p class="sub"><b>Gekürzt:</b></p>
+      <p class="eq"><b>2 H₃O⁺(aq) + 2 OH⁻(aq) → 4 H₂O(l)</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-ph="besp" data-backup="zust" data-t="Erklärt die Zustandsangaben (aq) und (l)">
+  <div class="box">
+    <p><b>(aq):</b> in Wasser gelöst. Die Ionen sind von Wassermolekülen umgeben (Hydrathülle).</p>
+    <p style="margin-top:1.4vh"><b>(l):</b> flüssig. Das entstehende Wasser ist selbst das Lösungsmittel. Es wird Teil des Wassers, das schon da ist.</p>
+  </div>
+</section>
+
+<section class="slide" data-ph="besp" data-t="A2: Berechnet die molare Reaktionsenthalpie ΔH eurer Reaktion" data-bk="q nA n01 nB dh"
+  data-n="Fotos der Lösungen (GoodNotes) zeigen: je ein Team aus Gruppe A und B. Eine Person aus dem Team erklärt den Rechenweg.|Danach erklärt eine Person aus Gruppe A mit eigenen Worten, warum Gruppe B auch 0,05 mol hat.|Backups oben rechts: Rechenweg Q, n Gruppe A, warum 0,05 mol, n Gruppe B, ΔH.">
+  <div class="row">
+    <div class="col box"><span class="chip A">Gruppe A</span> Salzsäure + Natronlauge</div>
+    <div class="col box" style="background:var(--Bbg);margin-top:0"><span class="chip B">Gruppe B</span> Schwefelsäure + Natronlauge</div>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:3vh">📷 Lösungen der Teams</p>
+</section>
+
+<section class="slide" data-ph="besp" data-backup="q" data-t="A2: Rechenweg Q">
+  <div class="box"><ol class="steps">
+    <li>ΔT = T(Ende) − T(Anfang) ≈ 6,8 K</li>
+    <li>m = 50 g + 50 g = 100 g <span class="sub">(die ganze Lösung nimmt die Wärme auf)</span></li>
+    <li>Q(W) = c · m · ΔT = 4,18 J/(g·K) · 100 g · 6,8 K ≈ +2,84 kJ <span class="sub">(c: spezifische Wärmekapazität)</span></li>
+    <li>Q(R) = −Q(W) ≈ −2,84 kJ</li>
+    <li>Q(R) ist negativ: Die Reaktion ist exotherm.</li>
+    <li>H₃O⁺ und OH⁻ reagieren und geben Wärme an das Wasser ab.</li>
+  </ol></div>
+</section>
+
+<section class="slide" data-ph="besp" data-backup="nA" data-t="A2: Rechenweg n, Gruppe A (Salzsäure)">
+  <div class="box">
+    <p>Natronlauge: n(OH⁻) = c · V = 1 mol/L · 0,05 L = 0,05 mol</p>
+    <p>Salzsäure: n(H₃O⁺) = c · V = 1 mol/L · 0,05 L = 0,05 mol</p>
+    <p style="margin-top:1vh"><b>Es reagieren n = 0,05 mol.</b></p>
+  </div>
+</section>
+
+<section class="slide" data-ph="besp" data-backup="n01" data-t="Erklärt, warum n = 0,05 mol ist und nicht 0,1 mol">
+  <div class="box">
+    <p>Bei einer Reaktion reagiert <b>ein</b> H₃O⁺ mit <b>einem</b> OH⁻.</p>
+    <p>0,05 mol H₃O⁺ reagieren mit 0,05 mol OH⁻.</p>
+    <p style="margin-top:1vh"><b>Die Reaktion läuft mit n = 0,05 mol ab.</b></p>
+  </div>
+</section>
+
+<section class="slide" data-ph="besp" data-backup="nB" data-t="A2: Rechenweg n, Gruppe B (Schwefelsäure)">
+  <div class="box" style="background:var(--Bbg)">
+    <p>Natronlauge: n(OH⁻) = c · V = 1 mol/L · 0,05 L = 0,05 mol</p>
+    <p>Schwefelsäure (zweiprotonig): n(H₃O⁺) = 2 · 1 mol/L · 0,05 L = 0,1 mol</p>
+    <p>OH⁻ ist zuerst aufgebraucht, 0,05 mol H₃O⁺ bleiben übrig.</p>
+    <p style="margin-top:1vh"><b>Es reagieren n = n(OH⁻) = 0,05 mol.</b></p>
+  </div>
+</section>
+
+<section class="slide" data-ph="besp" data-backup="dh" data-t="A2: Rechenweg ΔH">
+  <div class="box">
+    <p class="eq">ΔH = Q(R) / n</p>
+    <p class="eq">ΔH ≈ −2,84 kJ / 0,05 mol ≈ <b>−57 kJ/mol</b></p>
+    <p style="margin-top:1vh">ΔH ist negativ: Die Neutralisation ist exotherm.</p>
+  </div>
+</section>
+
+<section class="slide" data-ph="besp" data-t="A4: Vergleicht die Werte der Teams und diskutiert sie" data-bk="h2o" data-steps="1"
+  data-n="Erst die Tabelle (Mittelwerte) besprechen lassen, dann Klick: Lösung.|Frage „Warum 2 H₂O und nicht 4 H₂O?“: Backup oben rechts.">
+  <div class="row">
+    <div class="col box"><span class="chip A">Gruppe A · Salzsäure</span><p style="margin-top:1vh">Mittelwert Teams: <b id="mA">…</b></p><p class="sub">Literaturwert ΔH ≈ −57 kJ/mol</p></div>
+    <div class="col box" style="background:var(--Bbg);margin-top:0"><span class="chip B">Gruppe B · Schwefelsäure</span><p style="margin-top:1vh">Mittelwert Teams: <b id="mB">…</b></p><p class="sub">Literaturwert ΔH ≈ −57 kJ/mol</p></div>
+  </div>
+  <div class="box w step" data-s="1" style="font-size:.88em">
+    <p>Die Werte der Teams liegen nah beieinander (etwa −45 bis −57 kJ/mol*). Im Rahmen der Messgenauigkeit ist ΔH bei beiden Säuren gleich, so wie die Literaturwerte.</p>
+    <p style="margin-top:.6em">In beiden Gruppen reagieren nur Oxonium- und Hydroxid-Ionen: <b>H₃O⁺ + OH⁻ → 2 H₂O</b>. Gruppe B: 2 H₃O⁺ + 2 OH⁻ → 4 H₂O ist dieselbe Reaktion zweimal.</p>
+    <p class="sub" style="margin-top:.6em">*Abweichungen vom Literaturwert sind möglich, siehe Fehlerquellen (A3).</p>
+  </div>
+</section>
+
+<section class="slide" data-ph="besp" data-backup="h2o" data-t="Erklärt, warum 2 H₂O und nicht 4 H₂O">
+  <div class="box">
+    <p class="eq">2 H₃O⁺ + 2 OH⁻ → 4 H₂O &nbsp;| : 2</p>
+    <p class="eq"><b>H₃O⁺ + OH⁻ → 2 H₂O</b></p>
+    <p style="margin-top:1vh">ΔH bezieht sich immer auf diese einfache Gleichung.</p>
+  </div>
+</section>
+
+<!-- ============================================================ SICHERUNG -->
+<section class="slide" data-ph="sich" data-t="Merksatz: Neutralisationsenthalpie" data-steps="2"
+  data-n="Schrittweise aufdecken (→). SuS schreiben ab.">
+  <div class="box merk">
+    <h3>System und Umgebung</h3>
+    <p>Bei einer Neutralisation in Lösung sind die reagierenden Ionen das System und das Wasser die Umgebung (offenes System). Die ganze Lösung nimmt die Wärme auf.</p>
+    <div class="step" data-s="1"><h3>Stoffmenge</h3>
+    <p>Je ein H₃O⁺ reagiert mit einem OH⁻. Die Teilchen, die zuerst aufgebraucht sind, begrenzen die Reaktion. n ist ihre Stoffmenge (z. B. OH⁻ bei Schwefelsäure).</p></div>
+    <div class="step" data-s="2"><h3>Neutralisation</h3>
+    <p>Bei der Neutralisation von Salzsäure und Schwefelsäure mit Natronlauge reagieren nur Oxonium- und Hydroxid-Ionen: H₃O⁺(aq) + OH⁻(aq) → 2 H₂O(l). Die molare Neutralisationsenthalpie ist deshalb bei beiden Säuren gleich: <b>ΔH ≈ −57 kJ/mol</b>.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ RINGSCHLUSS -->
+<section class="slide" data-ph="ring" data-t="Z1: Beantwortet die Forschungsfrage" data-steps="2"
+  data-n="Ringschluss: zurück zu den Vermutungen und Kriterien an der Tafel (Temperaturskala).|Klick 1: Hinweise, Klick 2: Lösung.|MENTOR: Gefährlichkeit nur mit Kriterium beurteilen: 88 °C liegt weit über der Verbrühungsgrenze (Haut ab etwa 60 °C in Sekunden) und nahe am Sieden, die ätzende Lösung kann spritzen.|Typischer Fehler: „ΔH ist im Tank größer.“ ΔH gilt pro mol; pro Liter reagieren 10-mal so viele Teilchen, deshalb wachsen Q und ΔT.">
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <span class="lbl">Forschungsfrage</span>
+        <p class="big"><b>Wie heiß wird es im Tank?</b></p>
+        <p class="sub" style="margin-top:.6em">10 000 L alkalische Lösung (c = 10 mol/L, 20 °C) + 10 000 L saure Lösung (c = 10 mol/L)</p>
+      </div>
+      <div class="box w step" data-s="1" style="font-size:.85em">
+        <ol class="steps">
+          <li><b>Berechnet</b> die Stoffmenge: n = c · V</li>
+          <li><b>Bestimmt</b> Q(R) mit ΔH und daraus Q(W).</li>
+          <li><b>Bestimmt</b> die Masse der Lösung im Tank.</li>
+          <li><b>Stellt</b> Q(W) = c · m · ΔT nach ΔT <b>um</b> und <b>berechnet</b> ΔT.</li>
+          <li><b>Berechnet</b> die Endtemperatur und <b>vergleicht</b> mit eurer Vermutung.</li>
+          <li><b>Beurteilt</b> mit euren Kriterien, ob es gefährlich ist.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="col box step" data-s="2" style="font-size:.8em;margin-top:0">
+      <ol class="steps">
+        <li>n = 10 mol/L · 10 000 L = 100 000 mol</li>
+        <li>Q(R) = −57 kJ/mol · 100 000 mol ≈ −5 700 000 kJ<br>Q(W) = −Q(R) ≈ +5 700 000 kJ</li>
+        <li>m: 20 000 L Lösung ≈ 20 000 kg</li>
+        <li>ΔT = 5 700 000 kJ / (4,18 kJ/(kg·K) · 20 000 kg) ≈ 68 K</li>
+        <li>20 °C + 68 K ≈ <b>88 °C</b></li>
+      </ol>
+      <p class="big" style="margin-top:1vh"><b>Die Lösung wird gefährlich heiß.</b></p>
+      <p class="sub">Kriterium: Verbrühung schon ab etwa 60 °C; bei 88 °C ist die ätzende Lösung nahe am Sieden und kann spritzen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-ph="ring" data-t="A3: Erläutert zwei Fehlerquellen, die zur Abweichung eures Wertes vom Literaturwert führen" data-steps="1"
+  data-n="Korrigieren, falls „Die Wärme ist verloren gegangen“: Sie wird an Luft, Gefäß und Thermometer abgegeben, sie verschwindet nicht.">
+  <p class="hint">Unser Wert ist vom Betrag her kleiner als der Literaturwert.</p>
+  <div class="box step" data-s="1">
+    <p><b>Ablesefehler:</b> Höchsttemperatur ungenau abgelesen oder Zeitpunkt falsch gewählt.</p>
+    <p style="margin-top:1vh"><b>Kein isoliertes System:</b> Das Kalorimeter ist oben offen, Wärme wird an die Luft abgegeben.</p>
+    <p style="margin-top:1vh">Gefäß und Thermometer nehmen auch Wärme auf.</p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="tl" id="tl"></div></footer>
+<div id="notes"></div>
+<div class="help" id="help"><b>Tasten</b><br>
+  <kbd>→</kbd> <kbd>Leertaste</kbd>* nächster Schritt / Folie · <kbd>←</kbd> zurück<br>
+  <kbd>T</kbd> bzw. <kbd>Leertaste</kbd> auf Folien mit Timer: Timer starten / pausieren (bei zwei Timern der nächste offene)<br>
+  <kbd>R</kbd> Timer zurücksetzen · <kbd>B</kbd> Backup-Folien in der Pfeilnavigation ein/aus<br>
+  <kbd>N</kbd> Notizen · <kbd>F</kbd> Vollbild · <kbd>?</kbd> Hilfe · <kbd>Esc</kbd> schließen<br>
+  <span style="color:var(--soft)">Backup-Folien sind sonst nur über die gelben Knöpfe oben rechts erreichbar.</span></div>
+
+<script type="application/json" id="data">{"saeure": {"A": "Salzsäure", "B": "Schwefelsäure"}, "teams": [{"g": "A", "nr": 1, "namen": ["Clara", "Jakob", "Lia"]}, {"g": "A", "nr": 2, "namen": ["Felix", "Noah", "Elias"]}, {"g": "A", "nr": 3, "namen": ["Greta", "Ronja", "Mara"]}, {"g": "A", "nr": 4, "namen": ["Till", "Ida", "Frieda"]}, {"g": "B", "nr": 5, "namen": ["Oskar", "Linus", "Paul"]}, {"g": "B", "nr": 6, "namen": ["Hanna", "Lotte", "Nele"]}, {"g": "B", "nr": 7, "namen": ["Romy", "Juna"]}, {"g": "B", "nr": 8, "namen": ["Ella", "Mia"]}], "phases": [{"id": "ein", "wozu": "Wozu? Ihr wisst, was das Gutachterteam herausfinden soll.", "a": 0, "e": 4, "name": "Einstieg", "was": "Eilmeldung, ihr entwickelt die Forschungsfrage", "so": "Plenum", "show": true}, {"id": "verm", "wozu": "Wozu? Eure Einschätzung, die ihr am Ende überprüft.", "a": 4, "e": 7, "name": "Vermutung", "was": "erste Einschätzung auf dem Arbeitsblatt", "so": "allein", "show": true}, {"id": "start", "wozu": "Wozu? Damit ihr sicher und ohne Leerlauf arbeitet.", "a": 7, "e": 9, "name": "Start", "was": "Sicherheit, Teams, Arbeitsauftrag", "so": "Plenum", "show": true}, {"id": "exp", "wozu": "Wozu? Euer eigener Messwert ΔT.", "a": 9, "e": 24, "name": "Experiment", "was": "Messung im Kalorimeter, A1", "so": "Team", "show": true}, {"id": "aus", "wozu": "Wozu? ΔH pro mol, damit ihr auf den Tank hochrechnen könnt.", "a": 24, "e": 39, "name": "Auswertung", "was": "ΔH berechnen (A2), mit der Musterlösung vergleichen", "so": "Team", "show": true}, {"id": "besp", "wozu": "Wozu? Gleiches ΔH bei beiden Säuren erklären.", "a": 39, "e": 50, "name": "Besprechung", "was": "Rechenwege, Vergleich Gruppe A und B", "so": "Plenum", "show": true}, {"id": "sich", "wozu": "Wozu? Das Wichtigste festhalten.", "a": 50, "e": 55, "name": "Merksatz", "was": "Sicherung", "so": "allein", "show": true}, {"id": "ring", "wozu": "Wozu? Die Forschungsfrage beantworten und eure Vermutung überprüfen.", "a": 55, "e": 60, "name": "Ringschluss", "was": "Wie heiß wird es im Tank? Ist das gefährlich?", "so": "Plenum", "show": true}], "besprechungSpaetestens": 43, "notausstieg": 45}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0, step = 0, showBackup = false;
+
+/* ---------- Teams ---------- */
+const grp = g => D.teams.filter(t => t.g === g);
+$("teams").innerHTML = ["A", "B"].map(g => `<div class="tg ${g}"><h3>Gruppe ${g} · ${D.saeure[g]} + Natronlauge <span class="ab">· Arbeitsblatt ${g} · Abfall ${g}</span></h3>
+  <div class="tl2">${grp(g).map(t => `<p><b>Team ${t.nr}:</b> ${t.namen.join(", ")}</p>`).join("")}</div></div>`).join("");
+
+/* ---------- Tabelle (editierbar, im Browser gespeichert) ---------- */
+const KEY = "neutralisation-tabelle";
+let TV = JSON.parse(localStorage.getItem(KEY) || "{}");
+const COLS = ["ΔT in K", "Q(R) in kJ", "n in mol", "ΔH in kJ/mol"];
+$("tab").innerHTML = `<tr><th>Team</th><th>Gruppe</th>${COLS.map(c => `<th>${c}</th>`).join("")}</tr>` +
+  D.teams.map(t => `<tr class="${t.g}"><td>${t.nr}</td><td>${t.g} · ${D.saeure[t.g]}</td>${COLS.map((c, i) => `<td contenteditable data-k="${t.nr}-${i}">${TV[t.nr + "-" + i] || ""}</td>`).join("")}</tr>`).join("") +
+  ["A", "B"].map(g => `<tr class="mean"><td colspan="2">Mittelwert Gruppe ${g}</td>${COLS.map((c, i) => `<td id="m${g}${i}"></td>`).join("")}</tr>`).join("");
+const num = s => { const x = parseFloat(String(s).replace(/\s/g, "").replace("−", "-").replace(",", ".")); return isFinite(x) ? x : null; };
+function means() {
+  ["A", "B"].forEach(g => COLS.forEach((c, i) => {
+    const v = grp(g).map(t => num(TV[t.nr + "-" + i] || "")).filter(x => x !== null);
+    const m = v.length ? (v.reduce((a, b) => a + b, 0) / v.length) : null;
+    const s = m === null ? "" : m.toLocaleString("de-DE", { maximumFractionDigits: i === 2 ? 3 : 1 }).replace("-", "−");
+    $(`m${g}${i}`).textContent = s;
+    if (i === 3) $("m" + g).textContent = s ? s + " kJ/mol" : "noch keine Werte";
+  }));
+}
+document.querySelectorAll("td[contenteditable]").forEach(td => td.addEventListener("input", () => { TV[td.dataset.k] = td.textContent.trim(); localStorage.setItem(KEY, JSON.stringify(TV)); means(); }));
+means();
+
+/* ---------- Ablauf (Transparenz) ---------- */
+$("ablauf").innerHTML = D.phases.filter(p => p.show).map(p => `<span class="m">${p.a}–${p.e}′</span><span><b>${p.name}:</b> ${p.was}<br><span class="sub"><i>${p.wozu}</i></span></span><span class="so">${p.so}</span>`).join("");
+
+/* ---------- Signalton ---------- */
+let AC = null;
+function bell(times = 1) {
+  AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+  const t0 = AC.currentTime + .05;
+  for (let i = 0; i < times; i++) [[1318.5, 1.6, .3], [1975.5, 1.1, .12]].forEach(([f, d, v]) => {
+    const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * .45; o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .05); });
+}
+
+/* ---------- Timer (.timer groß, .ktimer an der Klammer) ---------- */
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const timers = [];
+document.querySelectorAll(".timer[data-sec], .ktimer[data-sec]").forEach((el, k) => {
+  const T = { el, total: +el.dataset.sec, left: +el.dataset.sec, run: false, last: 0, label: el.classList.contains("ktimer") ? `Timer ${el.closest(".slide").querySelectorAll(".ktimer").length > 1 ? [...el.closest(".slide").querySelectorAll(".ktimer")].indexOf(el) + 1 : ""}` : "Timer" };
+  el.innerHTML = `<div class="t">${fmt(T.total)}</div><div class="bar"><i></i></div><div class="btns"><button class="go" type="button">▶ Start</button><button type="button" title="zurücksetzen">↺</button><button type="button" title="eine Minute mehr">+1′</button></div>`;
+  const [go, rs, plus] = el.querySelectorAll("button");
+  T.toggle = () => { T.run = !T.run; T.last = performance.now(); if (T.run && T.left <= 0) T.left = T.total; ac(); draw(); };
+  T.reset = () => { T.run = false; T.left = T.total; draw(); };
+  go.onclick = T.toggle; rs.onclick = T.reset; plus.onclick = () => { T.left += 60; T.total = Math.max(T.total, T.left); draw(); };
+  function draw() { const t = el.querySelector(".t"); t.textContent = fmt(T.left); t.classList.toggle("end", T.left <= 0);
+    el.querySelector(".bar i").style.width = (100 * (1 - T.left / T.total)) + "%"; go.textContent = T.run ? "⏸ Pause" : T.left < T.total && T.left > 0 ? "▶ Weiter" : "▶ Start";
+    el.classList.toggle("run", T.run); el.classList.toggle("done", T.left <= 0); }
+  T.draw = draw; timers.push(T);
+});
+function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {} }
+function tick() {
+  const now = performance.now();
+  timers.forEach(T => { if (!T.run) return; T.left -= (now - T.last) / 1000; T.last = now; if (T.left <= 0) { T.left = 0; T.run = false; bell(3); } T.draw(); });
+  const R = timers.find(T => T.run && !slides[cur].contains(T.el));
+  $("hTimer").classList.toggle("on", !!R); if (R) $("hTimer").textContent = `⏳ ${R.label.trim()} ${fmt(R.left)}`;
+  clockTick();
+  requestAnimationFrame(tick);
+}
+function slideTimer() { const ts = timers.filter(T => slides[cur].contains(T.el)); return ts.find(T => T.run) || ts.find(T => T.left > 0 && T.left < T.total) || ts.find(T => T.left > 0) || ts[0]; }
+
+/* ---------- Navigation, Schritte, Backup ---------- */
+const PH = Object.fromEntries(D.phases.map(p => [p.id, p]));
+const isBk = s => s.hasAttribute("data-backup");
+const nSteps = s => +(s.dataset.steps || 0);
+function showSteps() { slides[cur].querySelectorAll(".step").forEach(e => e.classList.toggle("hidden", +e.dataset.s > step)); }
+function go(i, st = 0) {
+  cur = Math.max(0, Math.min(slides.length - 1, i)); step = st === "end" ? nSteps(slides[cur]) : st;
+  slides.forEach((s, j) => s.classList.toggle("on", j === cur));
+  const s = slides[cur], phs = s.dataset.ph.split(" ");
+  $("hTitle").textContent = s.dataset.t; $("hBackup").style.display = isBk(s) ? "" : "none";
+  document.querySelectorAll("#tl button").forEach(b => { const k = D.phases.findIndex(p => p.id === b.dataset.id);
+    b.classList.toggle("on", phs.includes(b.dataset.id)); b.classList.toggle("past", k < D.phases.findIndex(p => p.id === phs[0])); });
+  const nav = [];
+  if (isBk(s)) nav.push(`<button type="button" data-back>↩ zurück zur Folie</button>`);
+  (s.dataset.bk || "").split(" ").filter(Boolean).forEach(k => { const j = slides.findIndex(x => x.dataset.backup === k); nav.push(`<button type="button" data-go="${j}">Backup: ${slides[j].dataset.t.replace(/^A\d: /, "")}</button>`); });
+  $("nav").innerHTML = nav.join("");
+  $("nav").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { lastMain = cur; go(+b.dataset.go); });
+  $("nav").querySelectorAll("[data-back]").forEach(b => b.onclick = () => go(lastMain, "end"));
+  const notes = (s.dataset.n || "").split("|").filter(Boolean);
+  $("notes").innerHTML = `<h4>📝 ${phs.map(p => PH[p].name).join(" / ")} (${PH[phs[0]].a}–${PH[phs[phs.length - 1]].e}′)</h4>` +
+    (notes.length ? notes.map(t => t.startsWith("SEMINAR:") ? `<p class="marc"><b>Seminar:</b>${t.slice(8)}</p>` : t.startsWith("MENTOR:") ? `<p class="marc" style="border-color:#1e6b30"><b>Mentor:</b>${t.slice(7)}</p>` : `<p>${t}</p>`).join("") : "<p>Keine Notizen.</p>");
+  showSteps(); history.replaceState(null, "", "#" + (cur + 1));
+}
+let lastMain = 0;
+function next() {
+  if (step < nSteps(slides[cur])) { step++; showSteps(); return; }
+  let j = cur + 1; while (j < slides.length && isBk(slides[j]) && !showBackup) j++;
+  if (isBk(slides[cur]) && !showBackup) { j = lastMain + 1; while (j < slides.length && isBk(slides[j])) j++; }
+  if (j < slides.length) go(j);
+}
+function prev() {
+  if (step > 0) { step--; showSteps(); return; }
+  if (isBk(slides[cur]) && !showBackup) { go(lastMain, "end"); return; }
+  let j = cur - 1; while (j > 0 && isBk(slides[j]) && !showBackup) j--;
+  go(j, "end");
+}
+$("tl").innerHTML = D.phases.map(p => `<button type="button" data-id="${p.id}" style="flex:${p.e - p.a}"><b>${p.a}–${p.e}′</b>${p.name}</button>`).join("");
+document.querySelectorAll("#tl button").forEach(b => b.onclick = () => go(slides.findIndex(s => s.dataset.ph.split(" ").includes(b.dataset.id) && !isBk(s))));
+$("bNotes").onclick = () => { $("notes").classList.toggle("on"); $("bNotes").classList.toggle("on"); };
+$("bHelp").onclick = () => $("help").classList.toggle("on");
+$("bFull").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+document.addEventListener("keydown", e => {
+  if (e.target.isContentEditable || /INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === "Escape") e.target.blur(); return; }
+  const T = slideTimer();
+  if (e.key === "ArrowRight" || e.key === "PageDown") next();
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") prev();
+  else if (e.key === " ") { e.preventDefault(); if (T) T.toggle(); else next(); }
+  else if (e.key === "t" || e.key === "T") { if (T) T.toggle(); }
+  else if (e.key === "r" || e.key === "R") { if (T) T.reset(); }
+  else if (e.key === "b" || e.key === "B") { showBackup = !showBackup; }
+  else if (e.key === "l" || e.key === "L") { if (cur === slides.findIndex(s => s.contains($("tab"))) && confirm("Tabelle leeren?")) { TV = {}; localStorage.removeItem(KEY); document.querySelectorAll("td[contenteditable]").forEach(td => td.textContent = ""); means(); } }
+  else if (e.key === "n" || e.key === "N") $("bNotes").click();
+  else if (e.key === "f" || e.key === "F") $("bFull").click();
+  else if (e.key === "?") $("bHelp").click();
+  else if (e.key === "Escape") { $("help").classList.remove("on"); $("notes").classList.remove("on"); $("bNotes").classList.remove("on"); }
+});
+
+/* ---------- Stundenuhr: Minute der Stunde gegen Plan ---------- */
+let start = +sessionStorage.getItem("neutr-start") || 0, lastC = 0;
+$("bClock").onclick = () => { start = start ? 0 : Date.now(); start ? sessionStorage.setItem("neutr-start", start) : sessionStorage.removeItem("neutr-start"); clockTick(true); };
+function clockTick(force) {
+  const now = Date.now(); if (!force && now - lastC < 500) return; lastC = now;
+  const c = $("clock"); $("bClock").classList.toggle("on", !!start); $("bClock").textContent = start ? "⏱ Uhr stoppen" : "⏱ Stunde starten";
+  document.querySelectorAll("#tl .now").forEach(x => x.remove());
+  if (!start) { c.textContent = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); c.classList.remove("warn"); return; }
+  const min = (now - start) / 60000, p = D.phases.find(p => min < p.e) || D.phases[D.phases.length - 1];
+  c.textContent = `Minute ${Math.floor(min)} · Plan: ${p.name}`;
+  const inBesp = ["besp", "sich", "ring"].some(x => slides[cur].dataset.ph.includes(x));
+  c.classList.toggle("warn", min >= D.besprechungSpaetestens && !inBesp);
+  if (min >= D.besprechungSpaetestens && !inBesp) c.textContent += ` · Besprechung (Notausstieg ab ${D.notausstieg}′)`;
+  const b = [...document.querySelectorAll("#tl button")].find(b => b.dataset.id === p.id);
+  if (b) { const f = Math.min(1, (min - p.a) / (p.e - p.a)); const m = document.createElement("i"); m.className = "now"; m.style.left = (f * 100) + "%"; b.appendChild(m); }
+}
+
+go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
