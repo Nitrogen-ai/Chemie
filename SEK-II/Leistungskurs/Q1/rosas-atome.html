@@ -501,15 +501,23 @@ function drawA4(t, o){
   circ(850, 510, 80, '#d8342a', P.ink, 5); for (let i = 0; i < 5; i++){ const a = -Math.PI / 2 + (i - 2) * .55; line(850, 436, 850 + Math.cos(a) * 42, 436 + Math.sin(a) * 20 + 6, P.greenD, 8); }
   if (!o.mini){ tag('Safran in Wasser', 250, 660, -.02, 30); tag('Möhre in Wasser', 560, 660, .01, 30); tag('Tomate', 850, 660, -.01, 30); txt('Crocin löst sich, β-Carotin bleibt in der Möhre', 600, 170, 34, P.ink); txt('drei Farben, ein Prinzip', 1010, 330, 28, P.ink); }
 }
-// A5 · Flüssigkeitsstrahl am geladenen Stab: Wasser wird abgelenkt, Hexan nicht
+// A5 · Modelle statt Versuch: drei fast gleich schwere Moleküle, Sockelhöhe = Siedetemperatur
+const KUGEL = { C:['#4d4552', '#fff', 24], O:['#d9534f', '#fff', 24], H:['#f7f3ea', '#2b1d2e', 16] };
+function kugeln(x, y, m, sp){   // m = [[dx, dy, Element], …] als Kette; sp = −1 spiegelt nach oben
+  m.forEach(([dx, dy], i) => { if (i) line(x + m[i - 1][0], y + sp * m[i - 1][1], x + dx, y + sp * dy, P.ink, 8); });
+  for (const [dx, dy, e] of m){ const [c, f, r] = KUGEL[e]; circ(x + dx, y + sp * dy, r, c, P.ink, 4); txt(e, x + dx, y + sp * dy + r * .38, r * 1.05, f); }
+}
 function drawA5(t, o){
-  const g = o.mini ? 1 : t, an = o.mini ? 1 : ease(clamp01(((g % 8) - 1.5) / 1.5));
-  [[360, 'Wasser', '#3e8fb0', 90 * an], [860, 'Hexan', '#d9c36a', 0]].forEach(([x, n, col, ab], j) => {
-    poly([x - 20, 80, x + 20, 80, x + 20, 210, x + 6, 226, x - 6, 226, x - 20, 210], P.glass, P.ink, 5); poly([x - 17, 120, x + 17, 120, x + 17, 208, x - 17, 208], col); poly([x - 34, 200, x + 34, 200, x + 34, 190, x - 34, 190], P.greyD, P.ink, 3);
-    ctx.beginPath(); ctx.moveTo(x, 226); ctx.quadraticCurveTo(x, 340, x + ab, 560); ctx.strokeStyle = P.ink; ctx.lineWidth = 13; ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = 8; ctx.stroke(); beaker(x + ab * .9, 592, 150, 90, col, .4);
-    const sx = x + 70 + (1 - an) * 90; poly([sx, 320, sx + 170, 280, sx + 176, 304, sx + 6, 344], P.violet, P.ink, 4); if (an > .5) for (let i = 0; i < 4; i++) txt('−', sx + 28 + i * 38, 334 - i * 9, 28, '#fff');
-    if (!o.mini) tag(n, x, 660, .01, 34); });
-  if (!o.mini) txt(an > .5 ? 'Nur der Strahl aus Dipolmolekülen wird abgelenkt' : 'Ein geladener Stab nähert sich', 620, 728, 32, P.cloud);
+  const g = o.mini ? 1 : t, w = Math.sin(g * 1.8) * 5;
+  const M = { but:[[-84, 0, 'C'], [-28, 24, 'C'], [28, 0, 'C'], [84, 24, 'C']], al:[[-84, 0, 'C'], [-28, 24, 'C'], [28, 0, 'C'], [84, 24, 'O']], ol:[[-84, 14, 'C'], [-34, -8, 'C'], [18, 14, 'C'], [66, -8, 'O'], [84, 30, 'H']] };
+  [['Butan', '−1 °C', 'but', 575, '#e0a236'], ['Propanal', '48 °C', 'al', 505, '#8fbf5a'], ['Propan-1-ol', '97 °C', 'ol', 435, '#3f9f5a']].forEach(([n, T, m, y, col], i) => {
+    const x = 270 + i * 330, u = y - 52, ob = u - 122 - w; poly([x - 140, 592, x + 140, 592, x + 140, y, x - 140, y], col, P.ink, 5);
+    if (i === 0) for (const d of [-56, 0, 56]) dline(x + d, ob + 44, x + d, u - 30, P.greyD, 5);
+    if (i === 1) for (const [d, a, b] of [[4, 28, 28], [60, 52, 52]]) dline(x + d, ob + a, x + d, u - b, P.brassD, 6);
+    if (i === 2) dline(x + 84, ob + 48, x + 70, u - 34, P.rose, 7);
+    kugeln(x - (i === 1 ? 24 : 0), ob, M[m], 1); if (i === 1) kugeln(x, u, [[116, 0, 'C'], [60, -24, 'C'], [4, 0, 'O']], 1); else kugeln(x, u, M[m], 1);
+    if (!o.mini){ txt(n, x, 640, 32, P.cloud, 'center', '800'); txt('siedet bei ' + T, x, 682, 27, P.cloud); } });
+  if (!o.mini) tag('Fast gleich schwer: Was wirkt dazwischen?', 420, 100, -.01, 34);
 }
 // A6 · Alginat tropft in Calciumchloridlösung, daneben ein Bubble Tea
 function drawA6(t, o){
@@ -552,12 +560,33 @@ function teilA4(t){
   txt('sp²-C-Atome mit parallelen p-Orbitalen', 600, 150, 32, P.ink); txt('Je länger das konjugierte System, desto kleiner der Energieabstand', 600, 580, 32, P.ink); txt('und desto größer die Wellenlänge des absorbierten Lichts.', 600, 622, 32, P.ink); txt('Schema: Punkte stehen für π-Elektronen, die keinen festen Platz haben.', 600, 680, 26, '#5a4a5e');
 }
 function wasser(x, y, a, s){ ctx.save(); ctx.translate(x, y); ctx.rotate(a); for (const w of [-.91, .91]){ line(0, 0, Math.sin(w) * 62 * s, Math.cos(w) * 62 * s, P.ink, 7); circ(Math.sin(w) * 62 * s, Math.cos(w) * 62 * s, 22 * s, P.atH, P.ink, 4); } circ(0, 0, 36 * s, P.atO, P.ink, 4); ctx.restore(); }
-function teilA5(t){
-  card('Teilchenebene: Wasser unter Wasser'); const w = Math.sin(t * 1.4) * .08, M = [[300, 230, 0], [600, 200, 0], [900, 230, 0], [450, 410, 0], [750, 410, 0]];
-  // H-Brücken: H-Atom der oberen Moleküle zum O-Atom der unteren
-  for (const [a, b, s] of [[0, 3, .91], [1, 3, -.91], [1, 4, .91], [2, 4, -.91]]){ const [x, y, r] = M[a], hx = x + Math.sin(s) * 87, hy = y + Math.cos(s) * 87; dline(hx, hy + 24, M[b][0] + (hx - M[b][0]) * .3, M[b][1] - 44, P.rose, 6); }
-  M.forEach(([x, y, r], i) => wasser(x, y, r + w * (i % 2 ? 1 : -1), 1.35)); txt('δ−', 300, 160, 30, P.rose); txt('δ+', 180, 340, 30, P.tealD);
-  txt('Gestrichelt: Wasserstoffbrücken zwischen den Molekülen', 600, 600, 32, P.ink); txt('Beim Sieden werden sie getrennt, die Bindungen O–H im Molekül bleiben erhalten.', 600, 650, 28, '#5a4a5e');
+function teilA5(t){   // vier Modelle in der Reihenfolge des Lehrbuchs (S. 18/19): London, Dipol-Dipol, Dipol-Ion, Wasserstoffbrücke
+  const c = t % 28, s = Math.floor(c / 7), q = c % 7, w = Math.sin(t * 1.4) * .08;
+  card(['London-Kräfte: kurzzeitige Dipole', 'Dipol-Dipol-Kräfte: dauerhafte Dipole', 'Dipol-Ionen-Kräfte: Salz in Wasser', 'Wasserstoffbrücken: Wasser unter Wasser'][s]); txt('Schritt ' + (s + 1) + ' von 4', 1130, 118, 24, '#5a4a5e', 'right');
+  const unten = (a, b) => { txt(a, 600, 632, 27, P.ink); txt(b, 600, 678, 25, '#5a4a5e'); }, d = (z, x, y) => txt(z, x, y, 32, z === 'δ−' ? P.rose : P.tealD);
+  if (s === 0){
+    const k1 = ease(clamp01((q - 1.2) / 1)), k2 = ease(clamp01((q - 2.6) / 1)), dreh = q > 4.6 ? Math.cos((q - 4.6) * 2.6) : 1;
+    [[390, k1 * dreh], [810, k2 * dreh]].forEach(([x, v], j) => { x += j ? -45 * k2 : 45 * k2; ell(x + v * 26, 330, 150, 128, 'rgba(79,143,214,.28)', '#23598f', 4); circ(x, 330, 30, P.atC, P.ink, 4); txt('+', x, 342, 34, '#fff');
+      for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4 + t * .7, r = 84 + 24 * (i % 2); circ(x + Math.cos(a) * r + v * 34, 330 + Math.sin(a) * r * .85, 9, P.rose, P.ink, 2.5); }
+      if (Math.abs(v) > .35){ d(v > 0 ? 'δ−' : 'δ+', x + 118, 175); d(v > 0 ? 'δ+' : 'δ−', x - 118, 175); } });
+    if (k2 > .5) dline(570, 330, 630, 330, P.greyD, 7);
+    txt(k1 < .3 ? 'Elektronen gleichmäßig verteilt' : k2 < .3 ? 'zufällig verschoben: ein Dipol entsteht' : 'der Nachbar wird ebenfalls zum Dipol', 600, 530, 28, '#23598f');
+    unten('Die Elektronenhülle schwankt, die Dipole richten sich gegenseitig aus und ziehen sich an.', 'Größere Oberfläche, stärkere Kräfte: Hexan siedet bei 69 °C, 2-Methylpentan bei 60 °C.');
+  } else if (s === 1){
+    const n = 30 * ease(clamp01((q - .8) / 2)), mol = (x, y, r) => { const R = 74 * r; line(x - R, y - 7, x + R, y - 7, P.ink, 6); line(x - R, y + 7, x + R, y + 7, P.ink, 6); for (const v of [-1, 1]){ line(x - R, y, x - R - 74 * r, y + v * 48, P.ink, 7); circ(x - R - 74 * r, y + v * 48, v < 0 ? 31 : 20, v < 0 ? P.atC : P.atH, P.ink, 4); txt(v < 0 ? 'CH₃' : 'H', x - R - 74 * r, y + v * 48 + 8, 21, v < 0 ? '#fff' : P.ink); } circ(x - R, y, 32, P.atC, P.ink, 4); txt('C', x - R, y + 11, 32, '#fff'); circ(x + R, y, 36, P.atO, P.ink, 4); txt('O', x + R, y + 11, 32, '#fff'); };
+    const y1 = 210 + n, y2 = 470 - n; for (const x of [526, 674]) dline(x, y1 + 46, x, y2 - 46, P.brassD, 7); mol(600, y1, 1); mol(600, y2, -1);
+    d('δ+', 526, y1 - 48); d('δ−', 674, y1 - 48); d('δ−', 526, y2 + 72); d('δ+', 674, y2 + 72); txt('Anziehung', 790, 350, 28, P.brassD);
+    unten('Sauerstoff ist elektronegativer als Kohlenstoff, die C=O-Bindung ist dauerhaft polar.', 'Beispiel Ethanal: δ+ und δ− der Nachbarn ziehen sich an, London-Kräfte wirken zusätzlich.');
+  } else if (s === 2){
+    const n = 1 - ease(clamp01((q - .5) / 2)); [[330, 1], [870, -1]].forEach(([x, z]) => { for (let i = 0; i < 5; i++){ const a = i * Math.PI * .4 - Math.PI / 2 + w * .6, R = 142 + 60 * n, X = x + Math.cos(a) * R, Y = 350 + Math.sin(a) * R; dline(x + Math.cos(a) * 58, 350 + Math.sin(a) * 58, x + Math.cos(a) * (R - (z > 0 ? 34 : 74)), 350 + Math.sin(a) * (R - (z > 0 ? 34 : 74)), P.brassD, 5); wasser(X, Y, z > 0 ? a - Math.PI / 2 : a + Math.PI / 2 + .91, .8); }
+      circ(x, 350, z > 0 ? 42 : 56, z > 0 ? '#8a6fc0' : '#4c9a52', P.ink, 5); txt(z > 0 ? 'Na⁺' : 'Cl⁻', x, 362, 32, '#fff'); });
+    unten('Na⁺ zieht die O-Atome (δ−) an, Cl⁻ die H-Atome (δ+): Jedes Ion erhält eine Hydrathülle.', 'Ist die Hydratationsenergie groß genug, löst sich das Ionengitter auf.');
+  } else {
+    const M = [[300, 230], [600, 200], [900, 230], [450, 410], [750, 410]];
+    for (const [a, b, v] of [[0, 3, .91], [1, 3, -.91], [1, 4, .91], [2, 4, -.91]]){ const [x, y] = M[a], hx = x + Math.sin(v) * 87, hy = y + Math.cos(v) * 87; dline(hx, hy + 24, M[b][0] + (hx - M[b][0]) * .3, M[b][1] - 44, P.rose, 6); }
+    M.forEach(([x, y], i) => wasser(x, y, w * (i % 2 ? 1 : -1), 1.35)); d('δ−', 300, 160); d('δ+', 180, 340);
+    unten('Ein H-Atom an O, N oder F wird vom freien Elektronenpaar des Nachbarn angezogen.', 'Beim Sieden trennen sich die Brücken (gestrichelt), die O–H-Bindungen bleiben erhalten.');
+  }
 }
 function teilA6(t){
   card('Teilchenebene: Calciumionen verbinden Alginatketten'); const k = ease(clamp01(((t % 9) - 1) / 4)), d = 130 - 50 * k, ym = 340;
@@ -587,11 +616,12 @@ const META = {
     beob:['Safran färbt Wasser **gelb**, die Möhre gibt ihren Farbstoff an Wasser kaum ab.', 'Stoffe mit wenigen Doppelbindungen sind farblos, mit elf konjugierten orange bis rot.'],
     teilCap:'Alle C-Atome der Kette sind sp²-hybridisiert, ihre p-Orbitale überlappen durchgehend.',
     grundlage:['Mesomerie: Mehrere Grenzformeln beschreiben einen Zustand, kein Gleichgewicht.', 'Konjugiert heißt: Doppel- und Einfachbindungen wechseln sich ab.', 'Längeres π-System, kleinerer Energieabstand, größere Wellenlänge.', 'Wahrgenommen wird die Komplementärfarbe des absorbierten Lichts.'] },
-  A5:{ short:'Wechselwirkungen', title:'Stoffklassen und zwischenmolekulare Wechselwirkungen', draw:drawA5, teil:teilA5, teilAb:0, raum:2, rosa:'Ein geladener Stab lenkt den Wasserstrahl ab. Warum nicht auch Hexan?',
+  A5:{ short:'Wechselwirkungen', title:'Stoffklassen und zwischenmolekulare Wechselwirkungen', draw:drawA5, teil:teilA5, teilAb:0, raum:2, teilSchritt:7, rosa:'Drei Moleküle, fast gleich schwer, und doch sieden sie so verschieden. Was wirkt dazwischen?',
+    stoffName:'Molekülmodelle', stoffCap:'Modelle: je zwei Moleküle, gestrichelt die Anziehung zwischen ihnen. Die Sockelhöhe zeigt die Siedetemperatur (H-Atome an C weggelassen).', beobTitel:'Am Modell zu sehen',
     kontext:'Was zwischen den Teilchen wirkt, entscheidet über Siedetemperatur, Löslichkeit und Leitfähigkeit.',
-    beob:['Der **Wasserstrahl** wird zum geladenen Stab hin abgelenkt, der Strahl aus **Hexan** nicht.', 'Propan-1-ol siedet rund 100 °C höher als Butan, obwohl die Moleküle fast gleich schwer sind.'],
-    teilCap:'Wasserstoffbrücken verbinden die Moleküle. Beim Sieden werden sie getrennt, die Moleküle selbst bleiben ganz.',
-    grundlage:['Van-der-Waals-Wechselwirkungen wirken immer, sie wachsen mit der Oberfläche.', 'Dipol-Dipol-Wechselwirkungen zwischen polaren Molekülen.', 'Wasserstoffbrücke: H an O, N oder F und ein freies Elektronenpaar am Partner.', 'Ionenverbindung, Metall, Molekülverbindung und Atomgitter unterscheiden sich in Leitfähigkeit und Verformbarkeit.'] },
+    beob:['**Butan**, **Propanal** und **Propan-1-ol** haben fast die gleiche Molekülmasse.', 'Propan-1-ol siedet rund 100 °C höher als Butan, Propanal liegt dazwischen.'],
+    teilCap:'Vier Schritte: London-Kräfte, Dipol-Dipol, Dipol-Ion, Wasserstoffbrücke. Mit den Pfeilen springen Sie von Schritt zu Schritt.',
+    grundlage:['London-Kräfte (Van-der-Waals-Wechselwirkungen) wirken immer, sie wachsen mit der Oberfläche.', 'Dipol-Dipol-Kräfte zwischen polaren Molekülen, Dipol-Ionen-Kräfte zwischen Wasser und gelösten Ionen.', 'Wasserstoffbrücke: H an O, N oder F und ein freies Elektronenpaar am Partner.', 'Ionenverbindung, Metall, Molekülverbindung und Atomgitter unterscheiden sich in Leitfähigkeit und Verformbarkeit.'] },
   A6:{ short:'Bubble Tea', title:'Bubble Tea: Ionen und funktionelle Gruppen', draw:drawA6, teil:teilA6, teilAb:0, raum:2, rosa:'Ein Tropfen fällt, eine Perle entsteht. Wer hält sie zusammen?',
     kontext:'Zucker, Aroma, Säure und Perlen: In einem Becher Bubble Tea stecken fast alle Wechselwirkungen dieser Reihe.',
     beob:['Tropft Alginatlösung in Calciumchloridlösung, bildet sich **sofort eine Haut**.', 'In Natriumchloridlösung entstehen **keine Perlen**.'],
@@ -865,7 +895,7 @@ function setModes(){
   if (sMode !== lastMode){ lastMode = sMode; modeT0 = animClock; }
   const st = STATIONS[cur], g = G.st[cur], unlocked = teilUnlocked(st, g), hasFig = g.sec > 0;
   if (sMode === 'teilchen' && !unlocked) sMode = 'stoff';
-  $('#mTeil').disabled = !unlocked; $('#mTeil').textContent = unlocked ? tr('Teilchenebene') : tr('Teilchenebene (nach %1)', st.secs[st.teilAb].titel.split(' · ')[0]);
+  $('#mStoff').textContent = st.stoffName || tr('Stoffebene'); $('#mTeil').disabled = !unlocked; $('#mTeil').textContent = unlocked ? tr('Teilchenebene') : tr('Teilchenebene (nach %1)', st.secs[st.teilAb].titel.split(' · ')[0]);
   $('#mFig').disabled = !hasFig; $('#mFig').textContent = hasFig ? st.secs[figK].titel.split(' · ')[0] : tr('Abbildung');
   const nFig = Math.min(g.sec, st.secs.length); $('#mFig').hidden = nFig > 1;
   $('#figChips').innerHTML = nFig > 1 ? st.secs.slice(0, nFig).map((s, k) => `<button data-figk="${k}" aria-pressed="${sMode === 'fig' && figK === k}">${esc(s.titel.split(' · ')[0])}</button>`).join('') : '';
@@ -875,7 +905,7 @@ function setModes(){
   const showFig = sMode === 'fig' && hasFig;
   $('#sfig').hidden = !showFig;
   if (showFig){ const s = st.secs[figK]; $('#sfigImg').src = imgSrc(s.bild); $('#sfigImg').alt = s.titel; }
-  $('#stCap').innerHTML = sMode === 'stoff' ? tr('Comic auf Stoffebene: das Phänomen hinter Tisch %1.', st.lp)
+  $('#stCap').innerHTML = sMode === 'stoff' && st.stoffCap ? fmt(st.stoffCap) : sMode === 'stoff' ? tr('Comic auf Stoffebene: das Phänomen hinter Tisch %1.', st.lp)
     : sMode === 'teilchen' ? fmt(st.teilCap) : esc(st.secs[figK].titel) + ' · ' + tr('Tippen vergrößert die Abbildung.');
 }
 const imgSrc = k => /^data:/.test(IMAGES[k] || '') ? IMAGES[k] : IMAGES[k] ? 'data:image/jpeg;base64,' + IMAGES[k] : '';
@@ -968,7 +998,7 @@ function renderPanel(){
   h += wozuHTML(st.id);
   if (!g.fin && (ABITUR[st.id] || []).length) h += `<details class="abi"${abiAuf ? ' open' : ''}><summary>${tr('Vergleichbare Abituraufgaben (%1)', ABITUR[st.id].length)}</summary>${abiHTML(st.id)}</details>`;
   h += stepsHTML(st, g);
-  h += '<h3>' + tr('Beobachtung auf Stoffebene') + '</h3><ul>' + st.beob.map(b => '<li>' + fmt(b) + '</li>').join('') + '</ul>';
+  h += '<h3>' + (st.beobTitel || tr('Beobachtung auf Stoffebene')) + '</h3><ul>' + st.beob.map(b => '<li>' + fmt(b) + '</li>').join('') + '</ul>';
   for (let k = 0; k < Math.min(g.sec, st.secs.length); k++){
     const s = st.secs[k];
     h += `<h3 id="sec-${k}">${esc(s.titel)}</h3><button class="figbtn" data-fig="${k}"><img src="${imgSrc(s.bild)}" alt=""><span>${tr('Abbildung links groß anzeigen')}</span></button>`;
