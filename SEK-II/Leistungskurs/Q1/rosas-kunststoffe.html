@@ -1624,9 +1624,14 @@ function hazard(x, y, w, h){
   for (let k = -h; k < w + h; k += 34) poly([x + k, y + h, x + k + 17, y + h, x + k + 17 + h, y, x + k + h, y], '#111'); ctx.restore();
   ctx.strokeStyle = SP.seam; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h);
 }
-function neonTxt(c, s, x, y, size, col, font, align){
-  c.save(); c.font = `${size}px ${font || '"Orbitron","Trebuchet MS",sans-serif'}`; c.textAlign = align || 'left';
-  c.shadowColor = col; c.shadowBlur = size * .45; c.fillStyle = col; c.fillText(s, x, y); c.shadowBlur = 0; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText(s, x, y); c.restore();
+// Schrift so weit verkleinern, dass s in maxW passt (Schilder haben feste Breiten); gibt die Textbreite zurück
+function passend(c, s, maxW){
+  const w = c.measureText(s).width; if (!maxW || w <= maxW) return w;
+  c.font = c.font.replace(/([\d.]+)px/, (_, n) => (n * maxW / w).toFixed(2) + 'px'); return c.measureText(s).width;
+}
+function neonTxt(c, s, x, y, size, col, font, align, maxW){
+  c.save(); c.font = `${size}px ${font || '"Orbitron","Trebuchet MS",sans-serif'}`; c.textAlign = align || 'left'; const breite = passend(c, s, maxW);
+  c.shadowColor = col; c.shadowBlur = size * .45; c.fillStyle = col; c.fillText(s, x, y); c.shadowBlur = 0; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText(s, x, y); c.restore(); return breite;
 }
 function porthole(cx, cy, r, planet){
   circ(cx, cy, r + 26, SP.steelD, SP.seam, 6); circ(cx, cy, r + 12, SP.hullL, SP.seam, 4);
@@ -1651,14 +1656,15 @@ function airlock(x1, x2, top, bot, sign, col, label1, label2){
   line(x1 + w / 2, top, x1 + w / 2, bot + 3, SP.seam, 4);
   for (let y = top + 40; y < bot - 20; y += 70) line(x1 + 8, y, x2 - 8, y - 2, 'rgba(11,16,32,.35)', 3);
   hazard(x1 + 4, bot - 46, w - 8, 30);
-  poly([x1 + 8, top + 46, x2 - 8, top + 42, x2 - 8, top + 120, x1 + 8, top + 124], SP.seam, col, 3);
+  poly([x1 + 3, top + 46, x2 - 3, top + 42, x2 - 3, top + 120, x1 + 3, top + 124], SP.seam, col, 3);
   ctx.save(); ctx.font = 'bold 12px "Orbitron","Trebuchet MS",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 8;
+  passend(ctx, label1, w - 20); passend(ctx, label2, w - 20);
   ctx.fillText(label1, x1 + w / 2, top + 76); ctx.fillText(label2, x1 + w / 2, top + 104); ctx.restore();
   circ(x1 + w / 2, top + 210, 22, '#0b1020', SP.steel, 5); circ(x1 + w / 2 - 6, top + 204, 5, 'rgba(255,255,255,.4)');
   circ(x1 + w / 2, top + 22, 8, col, SP.seam, 2);
   if (sign){ ctx.save(); ctx.translate(x1 + w / 2, top + 300); ctx.rotate(-.06);
     poly([-44, -22, 44, -24, 46, 26, -42, 28], '#fff59a', '#333', 2);
-    ctx.fillStyle = '#222'; ctx.font = 'bold 11px "Trebuchet MS",sans-serif'; ctx.textAlign = 'center'; sign.forEach((s, i) => ctx.fillText(s, 2, -6 + i * 14)); ctx.restore(); }
+    ctx.fillStyle = '#222'; ctx.font = 'bold 11px "Trebuchet MS",sans-serif'; ctx.textAlign = 'center'; sign.forEach(s => passend(ctx, s, 76)); sign.forEach((s, i) => ctx.fillText(s, 2, -6 + i * 14)); ctx.restore(); }
 }
 drawRoom = function(c){
   ctxSwap(c, () => {
@@ -1680,18 +1686,20 @@ drawRoom = function(c){
     poly([628, 108, 1302, 100, 1308, 444, 624, 452], SP.steelD, SP.seam, 6);
     poly([650, 128, 1280, 121, 1284, 424, 646, 430], '#020a12', SP.cyanD, 3);
     for (let y = 132; y < 424; y += 6) line(652, y, 1280, y - 6, 'rgba(93,255,155,.05)', 2);
-    neonTxt(c, tr(TAFEL[room][0]), 686, 190, 34, SP.cyan);
-    neonTxt(c, '> ' + tr(TAFEL[room][1]), 706, 258, 30, SP.lime, '"Share Tech Mono","Courier New",monospace');
-    neonTxt(c, '> ' + tr(TAFEL[room][2]), 706, 312, 30, SP.lime, '"Share Tech Mono","Courier New",monospace');
-    neonTxt(c, '  ' + tr(TAFEL[room][3]), 706, 356, 30, SP.lime, '"Share Tech Mono","Courier New",monospace');
-    neonTxt(c, '█', 1000, 356, 30, SP.lime, '"Share Tech Mono","Courier New",monospace');
+    neonTxt(c, tr(TAFEL[room][0]), 686, 190, 34, SP.cyan, null, 'left', 570);
+    neonTxt(c, '> ' + tr(TAFEL[room][1]), 706, 258, 30, SP.lime, '"Share Tech Mono","Courier New",monospace', 'left', 550);
+    neonTxt(c, '> ' + tr(TAFEL[room][2]), 706, 312, 30, SP.lime, '"Share Tech Mono","Courier New",monospace', 'left', 550);
+    const zeile4 = neonTxt(c, '  ' + tr(TAFEL[room][3]), 706, 356, 30, SP.lime, '"Share Tech Mono","Courier New",monospace', 'left', 365);
+    neonTxt(c, '█', 706 + zeile4 + 12, 356, 30, SP.lime, '"Share Tech Mono","Courier New",monospace');
     // Klebezettel auf dem Bildschirm
     ctx.save(); ctx.translate(1196, 392); ctx.rotate(.08); poly([-74, -40, 74, -42, 76, 40, -72, 42], '#fff59a', '#333', 2);
-    ctx.fillStyle = '#222'; ctx.font = 'bold 15px "Trebuchet MS",sans-serif'; ctx.textAlign = 'center'; ctx.fillText("Druckspaghetti sind", 2, -12); ctx.fillText("KEIN Mittagessen!", 2, 8); ctx.fillText("(die Kantine)", 2, 28); ctx.restore();
+    ctx.fillStyle = '#222'; ctx.font = 'bold 15px "Trebuchet MS",sans-serif'; ctx.textAlign = 'center'; const zettel = ["Druckspaghetti sind", "KEIN Mittagessen!", "(die Kantine)"]; zettel.forEach(s => passend(ctx, s, 130)); zettel.forEach((s, i) => ctx.fillText(s, 2, -12 + i * 20)); ctx.restore();
     // Bullauge mit Ringplanet
     porthole(340, 272, 128, [400, 300, 46, '#ffb35c', '#a3361f']);
-    ctx.save(); ctx.translate(340, 438); poly([-118, -14, 118, -16, 120, 14, -116, 16], SP.seam, SP.steelD, 2);
-    ctx.fillStyle = SP.steel; ctx.font = 'bold 13px "Orbitron","Trebuchet MS",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(tr('AUSSICHT NICHT PROTOKOLLIEREN'), 0, 5); ctx.restore();
+    ctx.save(); ctx.translate(340, 438); ctx.font = 'bold 13px "Orbitron","Trebuchet MS",sans-serif'; ctx.textAlign = 'center';
+    const aussicht = tr('AUSSICHT NICHT PROTOKOLLIEREN'), hb = passend(ctx, aussicht, 330) / 2 + 16; // halbe Plattenbreite nach dem Text
+    poly([-hb, -14, hb, -16, hb + 2, 14, -hb + 2, 16], SP.seam, SP.steelD, 2);
+    ctx.fillStyle = SP.steel; ctx.fillText(aussicht, 0, 5); ctx.restore();
     // Erste Hilfe
     poly([548, 470, 612, 468, 612, 528, 548, 530], '#0b1020', SP.lime, 3); neonTxt(c, '+', 566, 516, 42, SP.lime);
     // Sternzeit-Uhr
@@ -1699,8 +1707,8 @@ drawRoom = function(c){
     neonTxt(c, "2027.01", 1373, 330, 24, SP.mag, '"Share Tech Mono","Courier New",monospace', 'center');
     // Raumschild als Laufschrift
     poly([1432, 120, 1794, 114, 1798, 222, 1434, 228], '#020a12', SP.gold, 4);
-    neonTxt(c, tr(RAEUME[room].name).toUpperCase(), 1614, 170, 38, SP.gold, null, 'center');
-    neonTxt(c, tr(RAEUME[room].sub), 1614, 204, 17, SP.orange, '"Share Tech Mono","Courier New",monospace', 'center');
+    neonTxt(c, tr(RAEUME[room].name).toUpperCase(), 1614, 170, 38, SP.gold, null, 'center', 326);
+    neonTxt(c, tr(RAEUME[room].sub), 1614, 204, 17, SP.orange, '"Share Tech Mono","Courier New",monospace', 'center', 326);
     // Hologramm-Helix
     poly([1530, 432, 1700, 430, 1720, 452, 1510, 454], SP.steelD, SP.seam, 4); ell(1615, 432, 80, 10, SP.cyan);
     ctx.save(); const hg = ctx.createLinearGradient(0, 250, 0, 432); hg.addColorStop(0, 'rgba(93,255,155,0)'); hg.addColorStop(1, 'rgba(93,255,155,.28)');
