@@ -1,32 +1,99 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gitter- und Hydratationsenthalpie – Vertiefung und Hilfen</title>
-<!-- Chemie LK Q2 · Sitzung 11 · erzeugt von Q2/_Werkzeuge/bau/build.py (iCloud), Änderungen dort. Ohne Lösungen (Repo öffentlich). -->
+<!-- Digitale Begleitung, erzeugt von Q2/_Werkzeuge/bau (iCloud). Öffentliche Fassung ohne Lösungen, Notizen und Termine. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 Tauziehen am Ion: Gitter- gegen Hydratationsenthalpie · Digitale Begleitung</title>
 <style>
-:root{
+  :root { --bg: #0e1626; --card: rgba(255,255,255,.075); --line: rgba(255,255,255,.16); --ink: #f3f6ff; --soft: #b9c3dc;
+          --acc: #1d6fa5; --gold: #ffc145; --green: #2fb37a; --red: #e2574c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #123a55 0%, var(--bg) 62%, #070b14 100%); color: var(--ink);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; } a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 20px; z-index: 3; }
+  header .ph { font-weight: 800; font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header .tm { background: var(--acc); border-radius: 999px; padding: 3px 12px; font-weight: 800; white-space: nowrap; }
+  header .grow { flex: 1; } header .clock { color: var(--soft); font-size: .95rem; white-space: nowrap; } header .clock b { color: var(--gold); }
+  .tbtn { border: 0; background: var(--card); border-radius: 10px; padding: 7px 11px; font-weight: 700; white-space: nowrap; }
+  .tbtn:hover { background: rgba(255,255,255,.17); } .tbtn.on { background: var(--green); }
+  main { overflow: hidden; position: fixed; top: 58px; bottom: 78px; left: 0; right: 0; z-index: 1; display: flex; justify-content: center; padding: 8px 2.6vw; }
+  .slide { display: none; width: min(1560px, 100%); margin: auto 0; padding: 4px; }
+  .meas .sum .box, .meas .f .a { display: block !important; }
+  .slide.on { display: block; animation: fade .3s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: 2vw; align-items: start; }
+  h1 { font-size: clamp(2rem, 4.4vw, 3.9rem); line-height: 1.08; } h1 + .lead { margin-bottom: 1.6vh; }
+  h2 { font-size: clamp(1.5rem, 2.9vw, 2.6rem); margin-bottom: 1.2vh; line-height: 1.12; }
+  .lead { font-size: clamp(1.05rem, 1.7vw, 1.5rem); color: var(--soft); margin-top: .8vh; }
+  .ref { color: var(--gold); font-weight: 800; font-size: clamp(.95rem, 1.35vw, 1.2rem); margin-bottom: .4vh; }
+  .rule { display: flex; gap: .8vw; align-items: flex-start; font-size: clamp(1.05rem, 1.75vw, 1.6rem); margin: .9vh 0; line-height: 1.3; }
+  .rule .i { width: 1.5em; text-align: center; flex: none; }
+  .q { background: var(--card); border-left: 6px solid var(--gold); border-radius: 12px; padding: 1.5vh 1.3vw; margin: 1.1vh 0; font-size: clamp(1.15rem, 2vw, 1.85rem); }
+  .text { background: #fffdf3; color: #1d1a10; border-radius: 12px; padding: 1.4vh 1.3vw; margin: .8vh 0; font-size: clamp(1rem, 1.32vw, 1.35rem); line-height: 1.42; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 12px; padding: 10px 17px; font-weight: 800; font-size: clamp(.95rem, 1.35vw, 1.2rem); text-decoration: none; background: var(--card); }
+  .btn.acc { background: var(--acc); } .btn.gold { background: var(--gold); color: #241800; } .btn.green { background: var(--green); color: #04150d; } .btn:hover { filter: brightness(1.14); }
+  .row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 1.3vh; align-items: center; }
+  /* reveal rows: question left, answer appears on click */
+  .rev { display: grid; gap: 7px; margin-top: 1.1vh; }
+  .rv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: .85vh 1vw;
+        font-size: clamp(.98rem, 1.45vw, 1.35rem); line-height: 1.3; }
+  .rv .a { visibility: hidden; color: #9ff0c9; font-weight: 700; } .rv.on .a { visibility: visible; } .rv:not(.on) .k::after { content: " ▸"; color: var(--gold); }
+  .side { display: grid; gap: 1.2vh; }
+  .timer { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.2vh 1vw; }
+  .timer .t { font-size: clamp(3rem, 7.4vw, 6.6rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .timer .t.end { color: var(--red); animation: pulse 1s infinite; } @keyframes pulse { 50% { opacity: .35; } }
+  .timer .bar { height: 9px; background: rgba(255,255,255,.12); border-radius: 6px; margin: 1vh 0; overflow: hidden; } .timer .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--gold), var(--red)); }
+  .timer .row { justify-content: center; margin-top: 0; gap: 6px; } .timer .btn { padding: 7px 12px; font-size: 1rem; }
+  .timer .lab { color: var(--soft); font-weight: 700; margin-bottom: .4vh; }
+  .fast { background: rgba(255,193,69,.1); border: 2px dashed var(--gold); border-radius: 16px; padding: 1.1vh 1vw; }
+  .fast h3 { color: var(--gold); font-size: clamp(1rem, 1.45vw, 1.3rem); margin-bottom: .5vh; }
+  .fast .f { display: block; width: 100%; text-align: left; border: 0; background: rgba(255,255,255,.06); border-radius: 10px; padding: .8vh .8vw; margin-top: .6vh; font-size: clamp(.95rem, 1.3vw, 1.2rem); line-height: 1.3; }
+  .fast .f .a { display: none; color: #9ff0c9; font-weight: 700; margin-top: .4vh; } .fast .f.on .a { display: block; } .fast button.f:not(.on)::after { content: " ▸ Lösung"; color: var(--gold); font-weight: 700; }
+  .fast h3 { cursor: pointer; } .fast.shut .f { display: none; } .fast.shut h3::after { content: ' ▸'; }
+  .sum { margin-top: 1.4vh; } .sum .box { display: none; border: 2px solid var(--green); background: rgba(47,179,122,.13); border-radius: 14px; padding: 1.1vh 1.1vw; margin-top: .9vh; font-size: clamp(1.02rem, 1.55vw, 1.42rem); line-height: 1.38; }
+  .sum.on .box { display: block; } .sum li { margin-left: 1.2em; }
+  .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; margin-top: 1vh; }
+  .w { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 8px 11px; text-align: left; } .w b { display: block; font-size: clamp(1rem, 1.4vw, 1.25rem); } .w small { color: #9ff0c9; font-size: clamp(.9rem, 1.15vw, 1.05rem); visibility: hidden; } .w.on small { visibility: visible; }
+  table.t { border-collapse: collapse; width: 100%; margin-top: 1vh; font-size: clamp(1rem, 1.5vw, 1.38rem); } table.t th, table.t td { border: 1px solid var(--line); padding: .8vh .8vw; text-align: left; vertical-align: top; } table.t th { color: var(--gold); background: var(--card); }
+  .goal { display: inline-block; background: var(--green); color: #04150d; font-weight: 800; border-radius: 12px; padding: 1vh 1.1vw; margin-top: 1.4vh; font-size: clamp(1.05rem, 1.6vw, 1.45rem); }
+  .turn { text-align: center; font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.8rem); color: var(--gold); }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; height: 78px; padding: 8px 20px 12px; z-index: 3; }
+  .tl { display: flex; height: 100%; gap: 3px; } .tl button { border: 0; border-radius: 10px; background: var(--card); font-size: .78rem; line-height: 1.15; padding: 4px; overflow: hidden; text-align: center; min-width: 0; }
+  .tl button b { display: block; font-size: .84rem; } .tl button.on { background: var(--acc); } .tl button.past { opacity: .55; } .tl .sep { flex: 0 0 70px; border: 2px dashed var(--line); background: transparent; } .tl .sep.on { background: var(--green); }
+  #notes { position: fixed; right: 16px; bottom: 88px; width: min(540px, 92vw); max-height: 64vh; overflow: auto; background: #fffbea; color: #2a2100; border-radius: 14px; padding: 14px 16px; z-index: 5; box-shadow: 0 12px 40px rgba(0,0,0,.5); font-size: .98rem; line-height: 1.42; display: none; }
+  #notes.on { display: block; } #notes h4 { margin-bottom: 6px; } #notes p + p { margin-top: 6px; }
+  .help { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #16213a; border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; z-index: 6; display: none; line-height: 1.8; } .help.on { display: block; }
+  kbd { background: rgba(255,255,255,.16); border-radius: 6px; padding: 1px 7px; font-family: inherit; }
+  .bild{background:#fff;border-radius:12px;padding:10px;max-width:100%;margin:.4rem 0}.bild svg{display:block}.lsg{margin:.3rem 0;font-size:clamp(1rem,1.5vw,1.5rem)}.lsg summary{cursor:pointer;color:#8fd3ff;font-weight:700}
+.t.kl{font-size:clamp(.9rem,1.35vw,1.4rem)}.t .lz{color:#9fe8b8}sub,sup{font-size:.68em;line-height:0}h2{font-size:clamp(1.35rem,2.5vw,2.3rem)}.lsg .t,.lsg table{font-size:clamp(.78rem,1.1vw,1.25rem);line-height:1.25}.fast .f{font-size:clamp(.88rem,1.2vw,1.35rem);line-height:1.3}
+.soz{display:grid;gap:4px;border-left:6px solid #2fb37a;background:rgba(47,179,122,.13);border-radius:12px;padding:.8vh 1vw;margin:.6vh 0;font-size:clamp(.9rem,1.25vw,1.3rem);line-height:1.28}.soz b{color:#9ff0c9}.soz span>i:first-child{font-style:normal;font-weight:800;color:var(--gold);display:inline-block;min-width:2.2em}
+.cols .rv{grid-template-columns:1fr;gap:3px}
+.slide.on:has(>.bild){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:2vw;align-items:start}.slide:has(>.bild)>h2,.slide:has(>.bild)>.row{grid-column:1/-1}.slide:has(>.bild)>.bild{width:100%!important;grid-column:1}.slide:has(>.bild)>.t{grid-column:1/-1}.slide:has(>.bild)>.rev{grid-column:2;margin-top:.4rem}.slide:has(>.t)>.rev{grid-row:2}.slide:has(>.bild)>.rev .rv{grid-template-columns:1fr;gap:3px}.extra{
   --blau:#2a7ab8; --tblau:#156e9d; --blau-hell:#e6f0f8; --orange:#d9822b; --orange-hell:#fdf1e4;
   --violett:#7a5aa8; --gruen:#3e9a63; --grau:#6f7a85; --linie:#d5dde5; --bg:#f6f8fa; --karte:#fff; --text:#222;
   --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
-a{color:var(--tblau)}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(135deg,#156e9d 0%,#2a7ab8 60%,#3d8fc9 100%);color:#fff;padding:28px 0 22px}
-header .kurs{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-header h1{margin:4px 0 6px;font-size:clamp(24px,4.5vw,34px);font-weight:600;line-height:1.2}
-header p{margin:0;opacity:.92;max-width:680px}
-nav{position:sticky;top:0;z-index:10;background:rgba(246,248,250,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linie)}
-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
-nav a{flex:none;text-decoration:none;color:var(--tblau);border:1px solid var(--linie);background:#fff;border-radius:16px;padding:3px 12px;font-size:14px;font-weight:600}
-nav a.v{color:var(--orange)}
-h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
+@scope (.extra) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .hinweis{color:var(--grau);font-size:14px;margin:0 0 14px}
-/* Hilfekarten */
+
 .hilfen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .hk{background:var(--karte);border:1.5px dashed #b9c4cf;border-radius:10px;padding:14px 16px}
 .hk h3{margin:0 0 2px;font-size:16px;color:var(--blau)}
@@ -38,7 +105,7 @@ h2{font-size:20px;color:var(--tblau);margin:30px 0 4px}
 .hk button:hover{background:var(--blau-hell)}
 .hk button[disabled]{opacity:.4;cursor:default}
 .hk .zaehler{font-size:12px;color:var(--grau);margin-left:8px}
-/* Vertiefungen */
+
 .v-karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;margin:14px 0;overflow:hidden}
 .v-kopf{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fbfcfd}
 .v-nr{flex:none;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
@@ -75,9 +142,9 @@ svg{max-width:100%;height:auto;display:block}
 .cta:hover{background:var(--blau)}
 .code{font-family:Menlo,Consolas,monospace;background:#f2f5f8;border:1px solid var(--linie);border-radius:6px;padding:2px 8px;font-size:14px}
 .klein{font-size:13px;color:var(--grau)}
-footer{margin:36px 0 0;border-top:1px solid var(--linie);padding:16px 0 28px;font-size:12.5px;color:var(--grau)}
+
 sub,sup{font-size:.72em}
-/* Ergänzungen Generator */
+
 .zurueck{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:13px;margin-bottom:6px}
 .zurueck:hover{opacity:1;text-decoration:underline}
 .v-text p:first-child{margin-top:0}
@@ -105,88 +172,173 @@ sub,sup{font-size:.72em}
 .qa .antwort ul{margin:8px 0;padding-left:1.3em}
 .qa .antwort li{margin-bottom:6px}
 
+
+}
+.extra{background:#f6f8fa;color:#222;border-radius:14px;padding:6px 18px 18px;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;text-align:left}
+.extra h2{font-size:21px;margin:14px 0 6px;color:#156e9d}.extra .paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;align-items:start}.extra .v-karte{margin:0}
+dialog{border:0;border-radius:16px;padding:0;width:min(1100px,94vw);max-height:88vh;overflow:auto;background:#f6f8fa;color:#222;margin:auto}dialog::backdrop{background:rgba(5,10,20,.65)}
+dialog .zu-knopf{position:sticky;top:8px;float:right;margin:8px;border:1px solid #9fb0c0;background:#fff;color:#222;border-radius:10px;padding:6px 14px;font-weight:700;z-index:2}dialog p{margin:.5em 0}dialog .extra{font-size:clamp(16px,1.5vw,21px)}dialog .stufe,dialog .hk h3{font-size:inherit}
+.slide.weit{height:100%;overflow-y:auto;margin:0 auto}.slide.weit h2.gross{margin:.2em 0 .4em}
+.blatt{color:var(--soft);font-size:clamp(.95rem,1.35vw,1.25rem);margin-top:1.4vh}.rv.fest{cursor:default}.rv.fest .k::after{content:none!important}dialog .sl-szenen{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))!important}dialog .extra,dialog .hk{overflow-wrap:anywhere}dialog .paar{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))!important}.extra .paar{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+body.lesen{overflow:auto;height:auto;background:var(--bg)}html:has(body.lesen){overflow:auto;height:auto;background:#f6f8fa;scroll-padding-top:70px}
+body.lesen{--bg:#f6f8fa;--card:#fff;--line:#ccd6df;--ink:#1f2933;--soft:#52606d}
+body.lesen header{position:sticky;background:#156e9d;color:#fff;height:auto;min-height:54px;flex-wrap:wrap;padding:8px 16px}body.lesen header .tbtn{background:rgba(255,255,255,.18)}body.lesen header .tm,body.lesen #hPhase,body.lesen #bClock,body.lesen #bNotes,body.lesen #bHelp,body.lesen #bFull,body.lesen #clock,body.lesen #notes{display:none}
+body.lesen main{position:static;display:block;overflow:visible;padding:12px max(12px,calc((100vw - 980px)/2)) 90px}
+body.lesen .slide,body.lesen .slide.on{display:block;zoom:1!important;width:100%;height:auto;overflow:visible;margin:0 0 16px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px;animation:none}
+body.lesen .slide.on:has(>.bild){display:block}body.lesen .slide.weit{background:none;border:0;padding:0}body.lesen .extra{padding:0;background:none}
+body.lesen .slide::before{content:attr(data-zeit);display:inline-block;background:#e6f0f8;color:#0f5478;border-radius:99px;padding:2px 12px;font-weight:700;font-size:.9rem;margin-bottom:8px}body.lesen .slide.weit::before{display:none}
+body.lesen h1{font-size:clamp(1.5rem,4.5vw,2.2rem)}body.lesen h2{font-size:clamp(1.25rem,3.4vw,1.6rem)}body.lesen .lead,body.lesen .rv,body.lesen .fast .f,body.lesen .soz,body.lesen .goal,body.lesen .blatt,body.lesen .sum .box,body.lesen .ref,body.lesen .t.kl{font-size:1rem;line-height:1.5}
+body.lesen .ref,body.lesen .fast h3,body.lesen .soz i,body.lesen .rv:not(.on) .k::after,body.lesen .fast button.f:not(.on)::after{color:#8a4b00}body.lesen .rv .a,body.lesen .fast .f .a,body.lesen .soz b,body.lesen .t .lz{color:#17663f}body.lesen .lsg summary{color:#0f5478}
+body.lesen table.t th{color:#8a4b00;background:#f2f5f8}body.lesen .goal{display:block;background:#dff3e8;font-weight:600}body.lesen .btn{background:#e6ecf1;font-size:1rem}body.lesen .btn.gold{background:#ffc145}body.lesen .btn.green{background:#2fb37a}body.lesen .btn.acc{background:#1d6fa5;color:#fff}
+body.lesen .fast .f{background:#fff;border:1px solid #ead9b6}body.lesen .cols{grid-template-columns:1fr;gap:12px}body.lesen .timer .t{font-size:2.4rem}body.lesen .bild,body.lesen .slide:has(>.bild)>.bild{width:min(100%,560px)!important;border:1px solid var(--line)}
+body.lesen .cols>div:first-child,body.lesen .slide{min-width:0}body.lesen table.t{display:block;overflow-x:auto}body.lesen .rv{grid-template-columns:1fr;background:#f8fafc}body.lesen .rv:not(.on) .a{display:none}
+body.lesen footer{background:#fff;border-top:1px solid var(--line);height:62px;padding:6px 10px}body.lesen .tl{overflow-x:auto}body.lesen .tl button{flex:1 0 82px!important;color:var(--ink);background:#eef2f6}body.lesen .tl button.on{background:#1d6fa5;color:#fff}body.lesen .tl button.past{opacity:1}
+header a.alle{color:inherit;font-weight:700;white-space:nowrap}
+@media print{header,footer,.timer,.btn{display:none!important}body.lesen .slide{break-inside:avoid}}
+
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } .rv { grid-template-columns: 1fr; } header .clock, header .ph { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, .timer .t.end { animation: none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="zurueck" href="q2-uebersicht.html">← alle Sitzungen</a>
-    <div class="kurs">Chemie LK · Q2 · 01 Chemische Thermodynamik · Sitzung 11</div>
-    <h1>Vertiefung und Hilfen: Tauziehen am Ion: Gitter- gegen Hydratationsenthalpie</h1>
-    <p><span style="white-space:nowrap">KNO<sub>3</sub></span> kühlt, <span style="white-space:nowrap">CaCl<sub>2</sub></span> wärmt, Kochsalz tut fast nichts. Heute sagen wir das Vorzeichen voraus, statt es nur zu messen. <b>Leitfrage:</b> Wer gewinnt das Tauziehen: das Gitter oder das Wasser? Die Vertiefungen sind freiwillig.</p>
-  </div>
-</header>
-<nav><div class="wrap">
-  <a href="#hilfen">Hilfen</a><a class="v" href="#v1">V1 Born-Haber-Kreisprozes</a><a class="v" href="#v2">V2 Hydratationsenthalpie </a><a class="v" href="#v3">V3 Heißer Becher</a><a class="v" href="#v4">Abitur original</a><a class="v" href="#v5">Schon fertig?</a><a class="v" href="#v6">Buchaufgaben</a><a href="#fragen">Fragen</a>
-</div></nav>
-
-<main class="wrap">
-
-<h2 id="hilfen">Hilfekarten</h2>
-<p class="hinweis">Erst selbst probieren. Jede Karte deckt ihre Hilfe in Stufen auf, so wenig wie möglich, so viel wie nötig.</p>
-<div class="hilfen">
-  <div class="hk">
-    <h3>Aufgabe 1</h3><div class="zu"></div>
-    <div class="stufe">Addieren Sie die beiden Werte mit ihren Vorzeichen. Negatives Ergebnis: Wärme wird frei.</div>
-    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
-  </div>
-  <div class="hk">
-    <h3>Aufgabe 2a</h3><div class="zu"></div>
-    <div class="stufe">Die einzelnen Ionen liegen ganz oben. Wie weit darunter liegt das Salz (2 258), wie weit die Lösung (2 339)?</div>
-    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
-  </div>
-  <div class="hk">
-    <h3>Aufgabe 2b</h3><div class="zu"></div>
-    <div class="stufe">Was umgibt die Ionen im Hydrat schon vor dem Lösen?</div>
-    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
-  </div>
-  <div class="hk">
-    <h3>Aufgabe 3</h3><div class="zu"></div>
-    <div class="stufe">Zwei Kriterien genügen, z. B. Wirkung bei Kälte und Kosten.</div>
-    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
-  </div>
-</div>
-
-<h2>Vertiefungen</h2>
-<p class="hinweis">★ = vertiefend · ★★ = anspruchsvoll. Die Ergebnisse gehören in Ihre Unterlagen; die Abbildungen und Werkzeuge helfen beim Denken, sie ersetzen keine Lösung.</p>
-<section class="v-karte" id="v1">
+<header><a class="alle" href="q2-uebersicht.html">← alle Sitzungen</a><span class="tm" id="hTime"></span><span class="ph" id="hPhase"></span><span class="grow"></span><span class="clock" id="clock"></span>
+  <button class="tbtn" id="bClock" type="button" title="Sitzungsuhr starten (Minute 0)">⏱ Stunde starten</button>
+  <button class="tbtn" id="bAnsicht" type="button" title="Ansicht wechseln (B)">📖 Lesen</button>
+  <button class="tbtn" id="bNotes" type="button" title="Notizen für die Lehrperson (N)">📝 Notizen</button>
+  <button class="tbtn" id="bFull" type="button" title="Vollbild (F)" aria-label="Vollbild">⛶</button>
+  <button class="tbtn" id="bHelp" type="button" title="Tasten (?)" aria-label="Tasten">?</button></header>
+<main id="main"><section class="slide" data-zeit="0–3′ · Ankommen"><h1>Tauziehen am Ion: Gitter- gegen Hydratationsenthalpie</h1><p class="lead">Wer gewinnt das Tauziehen: das Gitter oder das Wasser?</p><p class="blatt">📝 Zum Mitschreiben und Aufheben: Aufgabenblatt <b>kompakt</b> oder <b>erweitert</b>. M, S und Aufgabennummern sind dort und hier gleich.</p><div class="goal">🎯 Ich <b>berechne</b> Lösungsenthalpien aus Gitter- und Hydratationsenthalpien und <b>erkläre</b> damit, warum Lösen warm oder kalt macht und welche Rolle Kristallwasser spielt.</div></section>
+<section class="slide" data-zeit="3–12′ · Startgespräch: Phänomen und Hintergrund"><h2>Weiß plus Wasser wird blau und heiß</h2><div class="bild" style="width:min(40vw,680px)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 215" style=width:100%;height:auto><rect width="440" height="215" fill="#fff"/><line x1="34.0" y1="205.0" x2="34.0" y2="8.0" stroke="#111" stroke-width="1.4"/><path d="M34.0 8.0L37.1 15.4L30.9 15.4Z" fill="#111"/><text x="16.0" y="107.5" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111" transform="rotate(-90 16 107.5)"><tspan>Enthalpie </tspan><tspan font-style="italic">H</tspan></text><line x1="55.0" y1="35.0" x2="420.0" y2="35.0" stroke="#111" stroke-width="2.2"/><text x="237.5" y="29.0" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111"><tspan>Na</tspan><tspan dy="-4.5" font-size="9.0">+</tspan><tspan dy="4.5">(g) + Cl</tspan><tspan dy="-4.5" font-size="9.0">−</tspan><tspan dy="4.5">(g)</tspan></text><line x1="55.0" y1="178.0" x2="215.0" y2="178.0" stroke="#111" stroke-width="2.2"/><text x="135.0" y="193.0" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111"><tspan>NaCl(s)</tspan></text><line x1="270.0" y1="172.0" x2="420.0" y2="172.0" stroke="#111" stroke-width="2.2"/><text x="345.0" y="187.0" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111"><tspan>Na</tspan><tspan dy="-4.5" font-size="9.0">+</tspan><tspan dy="4.5">(aq) + Cl</tspan><tspan dy="-4.5" font-size="9.0">−</tspan><tspan dy="4.5">(aq)</tspan></text><line x1="120.0" y1="178.0" x2="120.0" y2="35.0" stroke="#111" stroke-width="1.5"/><path d="M120.0 35.0L123.1 42.4L116.9 42.4Z" fill="#111"/><text x="127.0" y="110.5" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#111"><tspan>+788</tspan></text><line x1="340.0" y1="35.0" x2="340.0" y2="172.0" stroke="#111" stroke-width="1.5"/><path d="M340.0 172.0L336.9 164.6L343.1 164.6Z" fill="#111"/><text x="347.0" y="107.5" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#111"><tspan>−784</tspan></text></svg></div><div class="rev"><div class="rv fest"><span class="k"><b>S1</b> Berechnen Sie Δ<sub>L</sub><i>H</i> für Kochsalz aus Abb. 1.</span></div><div class="rv fest"><span class="k"><b>S2</b> Warum wird wasserfreies Kupfersulfat mit Wasser heiß, das blaue nicht?</span></div><div class="rv fest"><span class="k"><b>S3</b> Sind große Gitterenthalpien ein Zeichen für schlechte Löslichkeit?</span></div></div><div class="row"><button class="btn" type="button" data-d="0">📄 M1 nachlesen</button></div></section>
+<section class="slide" data-zeit="12–18′ · Prinzip und Fragenfenster"><div class="cols"><div><h2>Das Prinzip hinter dem Beispiel</h2><p class="lead">Kleine Effekte sind oft die <b>Differenz zweier großer Größen</b>. Kleine Fehler in den großen Zahlen verändern dann sogar das Vorzeichen.</p><div class="row"><a class="btn gold" data-q="1">🗳 Zum Abschluss: Abstimmung 1</a></div></div><div class="side"><div class="timer" data-sec="120" data-label="⏱ Fragenfenster"></div><div class="fast"><h3>⚡ Schon fertig?</h3><div class="f">Um wie viel Prozent müsste Δ<sub>Hyd</sub><i>H</i> von NaCl falsch sein, damit das Vorzeichen kippt?</div></div></div></div></section>
+<section class="slide" data-zeit="18–34′ · Aufgabe 1 (Buchphase, 6 Minuten)"><div class="cols"><div><div class="ref">Aufgabenblatt, Aufgabe 1 · Buch <b>Kap. 4.8</b> </div><h2>Aufgabe 1: Vorhersagen und prüfen</h2><div class="rev"><div class="rv fest"><span class="k"><b>1</b> <b>Berechnen</b> Sie die Lösungsenthalpien und <b>geben</b> Sie <b>an</b>, ob die Lösung wärmer oder kälter wird.</span></div></div><div class="row"><button class="btn" type="button" data-d="1">💡 Hilfen</button><a class="btn gold" data-q="2">🗳 Nach dem Vergleich: Abstimmung 2</a></div></div><div class="side"><div class="timer" data-sec="780" data-label="⏱ Lernzeit"></div><div class="fast"><h3>⚡ Schon fertig?</h3><div class="f">Warum sind beide Beträge bei <span style="white-space:nowrap">MgCl<sub>2</sub></span> größer als bei <span style="white-space:nowrap">CaCl<sub>2</sub></span>?</div><div class="f">Welches Salz passt in einen selbsterhitzenden Kaffeebecher?</div><div class="f">📖 Buch Kap. 4.8, A2: Enthalpiediagramm zum Lösen von Natriumhydroxid</div></div></div></div></section>
+<section class="slide" data-zeit="34–50′ · Aufgabe 2 (einzeln, dann Partnervergleich)"><div class="cols"><div><div class="ref">Aufgabenblatt, Aufgabe 2</div><h2>Aufgabe 2: Zeichnen und erklären</h2><div class="rev"><div class="rv fest"><span class="k"><b>2a</b> <b>Zeichnen</b> Sie das Enthalpiediagramm für das Lösen von <span style="white-space:nowrap">CaCl<sub>2</sub></span>.</span></div><div class="rv fest"><span class="k"><b>2b</b> <b>Erklären</b> Sie, warum <span style="white-space:nowrap">CaCl<sub>2</sub>·6 H<sub>2</sub>O</span> beim Lösen abkühlt, obwohl wasserfreies <span style="white-space:nowrap">CaCl<sub>2</sub></span> wärmt.</span></div></div><div class="row"><button class="btn" type="button" data-d="2">💡 Hilfen</button><a class="btn gold" data-q="3">🗳 Nach dem Vergleich: Abstimmung 3</a></div></div><div class="side"><div class="timer" data-sec="780" data-label="⏱ Lernzeit"></div><div class="fast"><h3>⚡ Schon fertig?</h3><div class="f">Warum ist <span style="white-space:nowrap">CaCl<sub>2</sub></span> wasserfrei ein Trockenmittel?</div></div></div></div></section>
+<section class="slide" data-zeit="50–62′ · Aufgabe 3 (Partnerarbeit)"><div class="cols"><div><div class="ref">Aufgabenblatt, Aufgabe 3</div><h2>Aufgabe 3: Streusalz oder nicht?</h2><div class="rev"><div class="rv fest"><span class="k"><b>3</b> <b>Beurteilen</b> Sie, ob Calciumchlorid ein besseres Streusalz als Kochsalz ist.</span></div></div><div class="row"><button class="btn" type="button" data-d="3">📄 Text zur Aufgabe</button><button class="btn" type="button" data-d="4">💡 Hilfen</button><a class="btn gold" data-q="4">🗳 Nach dem Vergleich: Abstimmung 4</a></div></div><div class="side"><div class="timer" data-sec="540" data-label="⏱ Lernzeit"></div><div class="fast"><h3>⚡ Schon fertig?</h3><div class="f">Berechnen Sie die Wärme aus 1 kg <span style="white-space:nowrap">CaCl<sub>2</sub></span> und die Masse Eis, die sie schmilzt (334 kJ/kg).</div></div></div></div></section>
+<section class="slide" data-zeit="62–72′ · Sicherung"><h2>Sicherung</h2><div class="rev"><div class="rv fest"><span class="k">Zum Zerlegen des Gitters muss die ________ aufgebracht werden, beim Umhüllen der Ionen wird die ________ frei.</span></div><div class="rv fest"><span class="k">Ihre Summe ist die ________.</span></div><div class="rv fest"><span class="k">Überwiegt die Hydratation, wird die Lösung ________.</span></div><div class="rv fest"><span class="k">Im Gitter gebundenes Wasser heißt ________.</span></div><div class="rv fest"><span class="k">Kleine, hoch geladene Ionen haben ________ Beträge beider Enthalpien.</span></div><div class="rv fest"><span class="k">✍️ Wieso kann man aus einer großen Gitterenthalpie nicht auf eine kalte Lösung schließen?</span></div></div><div class="row"><a class="btn gold" data-q="5">🗳 Abstimmung 5</a></div><div class="sum"><button class="btn green" type="button">📌 Zusammenfassung</button><div class="box"><ul><li>Δ<sub>L</sub><i>H</i> = Δ<sub>G</sub><i>H</i> + Δ<sub>Hyd</sub><i>H</i></li><li>Kristallwasser: Die Ionen sind schon teilweise hydratisiert.</li></ul></div></div></section>
+<section class="slide" data-zeit="72–75′ · Ausblick"><h1>Bis zum nächsten Mal</h1><p class="lead">Nach den Ferien die Frage, die offen ist: Warum löst sich <span style="white-space:nowrap">KCl</span> überhaupt, wenn das Energie kostet?</p><div class="goal">🎯 Wer gewinnt das Tauziehen: das Gitter oder das Wasser?</div></section>
+<section class="slide weit"><h2 class="gross">Vertiefung, freiwillig</h2><div class="extra"><p>Zum Weiterdenken nach der Stunde, nicht Stundenumfang. ★ vertiefend, ★★ anspruchsvoll.</p><div class='paar'><section class="v-karte" id="v1">
   <div class="v-kopf"><div class="v-nr">V1</div><div><div class="sterne">★★</div><h3>Born-Haber-Kreisprozess</h3></div></div>
   <div class="v-inhalt"><div class="v-text"></div><div class="aufgabe"><span class="b"></span><span>Aus Δ<sub>f</sub><i>H</i>°(NaCl) = −411, Sublimation Na +107, Ionisierung +496, ½ Bindungsenergie <span style="white-space:nowrap">Cl<sub>2</sub></span> +122 und Elektronenaffinität −349 kJ/mol: <b>Berechnen</b> Sie die Gitterenthalpie.</span><span class="ab"></span></div></div>
-</section>
-<section class="v-karte" id="v2">
+</section><section class="v-karte" id="v2">
   <div class="v-kopf"><div class="v-nr">V2</div><div><div class="sterne">★</div><h3>Hydratationsenthalpie einzelner Ionen</h3></div></div>
   <div class="v-inhalt"><div class="v-text"></div><div class="aufgabe"><span class="b"></span><span>Für <span style="white-space:nowrap">Na<sup>+</sup></span> −405, für <span style="white-space:nowrap">Cl<sup>−</sup></span> −379 kJ/mol. <span style="white-space:nowrap">K<sup>+</sup></span> hat −321 kJ/mol. <b>Berechnen</b> Sie Δ<sub>Hyd</sub><i>H</i> für NaCl und KCl.</span><span class="ab"></span></div></div>
-</section>
-<section class="v-karte" id="v3">
+</section><section class="v-karte" id="v3">
   <div class="v-kopf"><div class="v-nr">V3</div><div><div class="sterne">★★</div><h3>Heißer Becher</h3></div></div>
   <div class="v-inhalt"><div class="v-text"></div><div class="aufgabe"><span class="b"></span><span>Ein Kaffeebecher (200 mL) soll mit <span style="white-space:nowrap">CaCl<sub>2</sub></span> um 40 K erwärmt werden. <b>Berechnen</b> Sie die nötige Masse.</span><span class="ab"></span></div></div>
-</section>
-<section class="v-karte" id="v4">
+</section><section class="v-karte" id="v4">
   <div class="v-kopf"><div class="v-nr">V4</div><div><div class="sterne">★★</div><h3>Abitur original beim IQB</h3></div></div>
   <div class="v-inhalt"><div class="v-text"><p>Originalaufgaben aus dem gemeinsamen Abituraufgabenpool der Länder, jeweils mit Material und Erwartungshorizont (nur verlinkt):</p><ul><li>Pool 2025 „Der Teelichtofen – (k)eine gute Idee?“, <b>TA 1</b>: Messwerte zur Wärme auswerten · <a href="https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_CHEMIE/2025ENEKGfp_Aufgabe.pdf" target="_blank" rel="noopener">PDF beim IQB</a></li><li>Pool 2025 „Viele Wege führen zum Eisen“, <b>TA 2</b>: Satz von Hess anwenden · <a href="https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_CHEMIE/2025ENEKGmg1_Aufgabe.pdf" target="_blank" rel="noopener">PDF beim IQB</a></li></ul></div></div>
-</section>
-<section class="v-karte" id="v5">
-  <div class="v-kopf"><div class="v-nr">⚡</div><div><div class="sterne"></div><h3>Schon fertig? Aufgaben für Schnelle</h3></div></div>
-  <div class="v-inhalt"><div class="v-text"><p>Zu jeder Aufgabe des Blatts eine kurze Fortsetzung. Die Lösungen decken wir gemeinsam an der Folie auf.</p></div><div class="aufgabe"><span class="b">A1</span><span>Warum sind beide Beträge bei <span style="white-space:nowrap">MgCl<sub>2</sub></span> größer als bei <span style="white-space:nowrap">CaCl<sub>2</sub></span>?</span><span class="ab"></span></div><div class="aufgabe"><span class="b">A1</span><span>Welches Salz passt in einen selbsterhitzenden Kaffeebecher?</span><span class="ab"></span></div><div class="aufgabe"><span class="b">A2</span><span>Warum ist <span style="white-space:nowrap">CaCl<sub>2</sub></span> wasserfrei ein Trockenmittel?</span><span class="ab"></span></div><div class="aufgabe"><span class="b">A3</span><span>Berechnen Sie die Wärme aus 1 kg <span style="white-space:nowrap">CaCl<sub>2</sub></span> und die Masse Eis, die sie schmilzt (334 kJ/kg).</span><span class="ab"></span></div></div>
-</section>
-<section class="v-karte" id="v6">
+</section><section class="v-karte" id="v6">
   <div class="v-kopf"><div class="v-nr">📖</div><div><div class="sterne"></div><h3>Buchaufgaben, Elemente Chemie Oberstufe</h3></div></div>
   <div class="v-inhalt"><div class="v-text"><p>Passende Aufgaben in Ihrem Lehrbuch, freiwillig zum Üben oder Wiederholen:</p></div><div class="aufgabe"><span class="b">4.8</span><span><b>A2</b>: Enthalpiediagramm zum Lösen von Natriumhydroxid</span><span class="ab"></span></div></div>
-</section>
-<h2 id="fragen">Fragen und Antworten</h2>
-<div class="qa">
+</section></div></div></section>
+<section class="slide weit"><h2 class="gross">Fragen und Antworten, Glossar</h2><div class="extra"><div class="qa">
 <details><summary>Glossar: Gitterenthalpie ΔGH</summary><div class="antwort">Enthalpie zum Zerlegen von 1 mol Salz in gasförmige Ionen.</div></details>
 <details><summary>Glossar: Hydratationsenthalpie ΔHydH</summary><div class="antwort">Enthalpie, die beim Umhüllen gasförmiger Ionen mit Wasser frei wird.</div></details>
 <details><summary>Glossar: Kristallwasser</summary><div class="antwort">in einem festen Verhältnis im Gitter gebundene Wasser-Moleküle.</div></details>
-</div>
-
-<footer>
-  Chemie LK · Q2 · 01 Chemische Thermodynamik · 11 Gitter- und Hydratationsenthalpie · Vertiefung und Hilfen<br>
-  
-</footer>
-</main>
-
+</div></div></section></main><dialog id="d0"><button class="zu-knopf" type="button">Schließen</button><div class="extra"><h2>M1: Zwei große Zahlen, eine kleine Differenz</h2><div class="bild" style="width:min(100%,560px)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 215" style=width:100%;height:auto><rect width="440" height="215" fill="#fff"/><line x1="34.0" y1="205.0" x2="34.0" y2="8.0" stroke="#111" stroke-width="1.4"/><path d="M34.0 8.0L37.1 15.4L30.9 15.4Z" fill="#111"/><text x="16.0" y="107.5" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111" transform="rotate(-90 16 107.5)"><tspan>Enthalpie </tspan><tspan font-style="italic">H</tspan></text><line x1="55.0" y1="35.0" x2="420.0" y2="35.0" stroke="#111" stroke-width="2.2"/><text x="237.5" y="29.0" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111"><tspan>Na</tspan><tspan dy="-4.5" font-size="9.0">+</tspan><tspan dy="4.5">(g) + Cl</tspan><tspan dy="-4.5" font-size="9.0">−</tspan><tspan dy="4.5">(g)</tspan></text><line x1="55.0" y1="178.0" x2="215.0" y2="178.0" stroke="#111" stroke-width="2.2"/><text x="135.0" y="193.0" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111"><tspan>NaCl(s)</tspan></text><line x1="270.0" y1="172.0" x2="420.0" y2="172.0" stroke="#111" stroke-width="2.2"/><text x="345.0" y="187.0" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" fill="#111"><tspan>Na</tspan><tspan dy="-4.5" font-size="9.0">+</tspan><tspan dy="4.5">(aq) + Cl</tspan><tspan dy="-4.5" font-size="9.0">−</tspan><tspan dy="4.5">(aq)</tspan></text><line x1="120.0" y1="178.0" x2="120.0" y2="35.0" stroke="#111" stroke-width="1.5"/><path d="M120.0 35.0L123.1 42.4L116.9 42.4Z" fill="#111"/><text x="127.0" y="110.5" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#111"><tspan>+788</tspan></text><line x1="340.0" y1="35.0" x2="340.0" y2="172.0" stroke="#111" stroke-width="1.5"/><path d="M340.0 172.0L336.9 164.6L343.1 164.6Z" fill="#111"/><text x="347.0" y="107.5" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="start" fill="#111"><tspan>−784</tspan></text></svg></div><p>Die <b>Gitterenthalpie</b> Δ<sub>G</sub><i>H</i> ist die Energie, die man braucht, um 1 mol Salz in einzelne gasförmige Ionen zu zerlegen (positiv). Die <b>Hydratationsenthalpie</b> Δ<sub>Hyd</sub><i>H</i> wird frei, wenn diese Ionen in Wasser gelangen (negativ). Nach Hess gilt:</p><p><b>Δ<sub>L</sub><i>H</i> = Δ<sub>G</sub><i>H</i> + Δ<sub>Hyd</sub><i>H</i></b></p><p>Beide Beträge wachsen mit der Ladung und mit abnehmender Ionengröße. Deshalb ist ihre Differenz klein und kaum vorherzuahnen, man muss rechnen.</p><p><b>Kristallwasser</b> sind Wasser-Moleküle, die fest im Gitter an Ionen gebunden sind, z. B. <span style="white-space:nowrap">CuSO<sub>4</sub>·5 H<sub>2</sub>O</span>. Solche Ionen sind schon teilweise hydratisiert.</p></div></dialog><dialog id="d1"><button class="zu-knopf" type="button">Schließen</button><div class="extra"><h2>Hilfen</h2><p>Erst selbst probieren, dann Stufe für Stufe aufdecken.</p><div class='paar'><div class="hk">
+    <h3>Aufgabe 1</h3><div class="zu"></div>
+    <div class="stufe">Addieren Sie die beiden Werte mit ihren Vorzeichen. Negatives Ergebnis: Wärme wird frei.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div></div></div></dialog><dialog id="d2"><button class="zu-knopf" type="button">Schließen</button><div class="extra"><h2>Hilfen</h2><p>Erst selbst probieren, dann Stufe für Stufe aufdecken.</p><div class='paar'><div class="hk">
+    <h3>Aufgabe 2a</h3><div class="zu"></div>
+    <div class="stufe">Die einzelnen Ionen liegen ganz oben. Wie weit darunter liegt das Salz (2 258), wie weit die Lösung (2 339)?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div><div class="hk">
+    <h3>Aufgabe 2b</h3><div class="zu"></div>
+    <div class="stufe">Was umgibt die Ionen im Hydrat schon vor dem Lösen?</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div></div></div></dialog><dialog id="d3"><button class="zu-knopf" type="button">Schließen</button><div class="extra"><h2>Aufgabe 3: Streusalz oder nicht?</h2><p>Kochsalz taut Eis bis etwa −10 °C, Calciumchlorid bis unter −20 °C. Eine Tonne Calciumchlorid kostet etwa das Vierfache. Beide Salze schädigen über Chlorid-Ionen Straßenbäume, Beton und Metall.</p></div></dialog><dialog id="d4"><button class="zu-knopf" type="button">Schließen</button><div class="extra"><h2>Hilfen</h2><p>Erst selbst probieren, dann Stufe für Stufe aufdecken.</p><div class='paar'><div class="hk">
+    <h3>Aufgabe 3</h3><div class="zu"></div>
+    <div class="stufe">Zwei Kriterien genügen, z. B. Wirkung bei Kälte und Kosten.</div>
+    <button type="button">Stufe 1 aufdecken</button><span class="zaehler"></span>
+  </div></div></div></dialog>
+<footer><div class="tl" id="tl"></div></footer>
+<div id="notes"></div>
+<div class="help" id="help"><b>Tasten</b><br><kbd>←</kbd> <kbd>→</kbd> zurück / weiter · <kbd>Space</kbd> Uhr starten / anhalten · <kbd>+</kbd> <kbd>-</kbd> eine Minute mehr / weniger · <kbd>R</kbd> Uhr zurücksetzen<br>
+  <kbd>A</kbd> alle Lösungen auf-/zudecken · <kbd>S</kbd> Zusammenfassung · <kbd>N</kbd> Notizen · <kbd>F</kbd> Vollbild</div>
+<script type="application/json" id="data">{"id": "LK-Q2-11", "live": "q2-11-gitter-und-hydratationsenthalpie-live-abfrage.html", "listen": {}, "phases": [{"s": 1, "a": 0, "e": 3, "short": "Start", "title": "Tauziehen am Ion: Gitter- gegen Hydratationsenthalpie", "de": "Ankommen", "notes": []}, {"s": 1, "a": 3, "e": 12, "short": "Phänomen", "title": "Weiß plus Wasser wird blau und heiß", "de": "Startgespräch: Phänomen und Hintergrund", "notes": []}, {"s": 1, "a": 12, "e": 18, "short": "Prinzip", "title": "Das Prinzip hinter dem Beispiel", "de": "Prinzip und Fragenfenster", "notes": []}, {"s": 1, "a": 18, "e": 34, "short": "Aufgabe 1", "title": "Vorhersagen und prüfen", "de": "Aufgabe 1 (Buchphase, 6 Minuten)", "notes": []}, {"s": 1, "a": 34, "e": 50, "short": "Aufgabe 2", "title": "Zeichnen und erklären", "de": "Aufgabe 2 (einzeln, dann Partnervergleich)", "notes": []}, {"s": 1, "a": 50, "e": 62, "short": "Aufgabe 3", "title": "Streusalz oder nicht?", "de": "Aufgabe 3 (Partnerarbeit)", "notes": []}, {"s": 1, "a": 62, "e": 72, "short": "Sicherung", "title": "Sicherung", "de": "Sicherung", "notes": []}, {"s": 1, "a": 72, "e": 75, "short": "Ausblick", "title": "Ausblick", "de": "Ausblick", "notes": []}, {"s": 1, "a": 75, "e": 75, "x": "＋", "short": "Vertiefung", "title": "Vertiefung, freiwillig", "de": "Vertiefung, freiwillig", "notes": []}, {"s": 1, "a": 75, "e": 75, "x": "＋", "short": "Fragen", "title": "Fragen und Antworten, Glossar", "de": "Fragen und Antworten, Glossar", "notes": []}], "online": true}</script>
 <script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+const lesen = () => document.body.classList.contains("lesen");
+const slides = [...document.querySelectorAll(".slide")]; let cur = 0;
+document.querySelectorAll("[data-q]").forEach(a => { a.href = D.live + "#q=" + a.dataset.q; a.target = "live-" + D.id; a.rel = "noopener"; });
+
+/* voice: words, listening texts (two voices) */
+let voices = []; const pick = () => { const v = speechSynthesis.getVoices(); voices = v.filter(x => /de-DE/i.test(x.lang)); if (voices.length < 2) voices = voices.concat(v.filter(x => /^de/i.test(x.lang) && !voices.includes(x))); };
+const canSpeak = "speechSynthesis" in window; if (canSpeak) { pick(); speechSynthesis.onvoiceschanged = pick; }
+function say(t, who = 0, rate = .88) { if (!canSpeak) return; const u = new SpeechSynthesisUtterance(t); const v = voices[who % Math.max(1, voices.length)]; if (v) u.voice = v; u.lang = v ? v.lang : "de-DE"; u.rate = rate; u.pitch = who % 2 ? 1.15 : .95; speechSynthesis.speak(u); return u; }
+document.querySelectorAll(".w").forEach(b => b.onclick = () => { if (canSpeak) speechSynthesis.cancel(); b.classList.toggle("on"); if (b.classList.contains("on")) say(b.dataset.say); });
+document.querySelectorAll("[data-listen]").forEach(b => b.onclick = () => { if (!canSpeak) return; if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = b.dataset.label; return; }
+  const L = D.listen[b.dataset.listen], names = [...new Set(L.map(x => x[0]))]; b.textContent = "⏹ Stop"; let last; L.forEach(([n, t]) => last = say(t, names.indexOf(n), .9)); if (last) last.onend = () => b.textContent = b.dataset.label; });
+
+/* reveal */
+document.querySelectorAll(".fast h3").forEach(h => { h.tabIndex = 0; h.setAttribute("role", "button"); h.title = "Aufgaben ein-/ausblenden"; h.onclick = () => h.parentElement.classList.toggle("shut"); h.onkeydown = e => { if (e.key === "Enter") h.click(); }; });
+document.querySelectorAll(".rv, button.f").forEach(b => b.onclick = () => b.classList.toggle("on"));
+document.querySelectorAll(".sum > .btn").forEach(b => b.onclick = () => b.parentElement.classList.toggle("on"));
+const all = s => { const r = [...s.querySelectorAll(".rv, .w")], on = r.some(x => !x.classList.contains("on")); r.forEach(x => x.classList.toggle("on", on)); };
+document.querySelectorAll("[data-all]").forEach(b => b.onclick = () => all(b.closest(".slide")));
+
+/* fit: text as large as possible, but never under the time line, measured with everything revealed (so nothing jumps) */
+const zooms = new Map();
+function fit(s = slides[cur]) { if (lesen() || s.classList.contains("weit")) { s.style.zoom = 1; zooms.set(s, 1); return; } const H = $("main").clientHeight - 14, W = $("main").clientWidth, ok = z => { s.style.zoom = z; const r = s.getBoundingClientRect(); return s.scrollHeight <= s.clientHeight + 1 && s.scrollWidth <= s.clientWidth + 1 && r.height <= H && r.width <= W; };
+  s.classList.add("meas"); let z = 1.3; while (!ok(z) && z > .42) z = Math.round((z - .05) * 100) / 100; s.classList.remove("meas"); zooms.set(s, z); }
+addEventListener("resize", () => fit());
+
+/* bells */
+let AC = null; function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; }
+function tone(f, t, d, v) { const o = AC.createOscillator(), g = AC.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .05); }
+function bell(n = 1) { ac(); for (let i = 0; i < n; i++) { const t = AC.currentTime + .05 + i * .45; tone(1318.5, t, 1.6, .16); tone(1975.5, t, 1.1, .07); } }
+
+/* clocks: adjustable, optional partner rounds (A/B change with a bell) */
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, timers = [];
+document.querySelectorAll(".timer").forEach(el => {
+  const sec = +el.dataset.sec, R = el.dataset.rounds ? el.dataset.rounds.split(",").map(Number) : null; // rounds, seconds per turn
+  const T = { el, base: sec, total: sec, left: sec, run: false, last: 0, turn: 0 };
+  el.innerHTML = `<div class="lab">${el.dataset.label || "⏱ Lernzeit"}</div>${R ? '<div class="turn"></div>' : ""}<div class="t">${fmt(sec)}</div><div class="bar"><i></i></div><div class="row">
+    <button class="btn" data-m="-60" type="button" aria-label="eine Minute weniger">−1′</button><button class="btn acc" data-go type="button">▶ Start</button><button class="btn" data-m="60" type="button" aria-label="eine Minute mehr">+1′</button><button class="btn" data-rs type="button" aria-label="zurücksetzen">↺</button></div>`;
+  const go = el.querySelector("[data-go]"), tn = el.querySelector(".turn");
+  const turns = R ? R[0] * 2 : 0;
+  const tdraw = () => { if (tn) tn.textContent = T.turn >= turns ? "Alle Runden fertig" : `Runde ${Math.floor(T.turn / 2) + 1} von ${R[0]} · Person ${T.turn % 2 ? "B" : "A"} spricht`; };
+  T.draw = () => { const t = el.querySelector(".t"); t.textContent = fmt(T.left); t.classList.toggle("end", T.left <= 0); el.querySelector(".bar i").style.width = 100 * (1 - T.left / T.total) + "%"; go.textContent = T.run ? "⏸ Pause" : "▶ Start"; tdraw(); };
+  T.toggle = () => { ac(); if (!T.run && T.left <= 0) { T.left = T.total; T.turn = 0; } T.run = !T.run; T.last = performance.now(); T.draw(); };
+  T.reset = () => { T.run = false; T.total = T.left = T.base; T.turn = 0; T.draw(); };
+  T.add = s => { T.left = Math.max(R ? 15 : 30, T.left + s); if (!T.run) T.total = T.left; else T.total = Math.max(T.total, T.left); T.draw(); };
+  T.done = () => { if (R && ++T.turn < turns) { T.left = T.total; bell(T.turn % 2 ? 1 : 2); } else { T.left = 0; T.run = false; bell(3); } };
+  go.onclick = T.toggle; el.querySelector("[data-rs]").onclick = T.reset; el.querySelectorAll("[data-m]").forEach(b => b.onclick = () => T.add(+b.dataset.m)); T.draw(); timers.push(T);
+});
+setInterval(() => { const now = performance.now(); timers.forEach(T => { if (!T.run) return; T.left -= (now - T.last) / 1000; T.last = now; if (T.left <= 0) T.done(); T.draw(); }); clockTick(); }, 200);
+
+/* timeline, notes, session clock */
+const two = D.phases.some(p => p.s === 2), lab = p => p.x ? p.x : p.s ? `${two ? "Teil " + p.s + " · " : ""}${p.a}–${p.e}′` : "Pause";
+$("tl").innerHTML = D.phases.map((p, i) => p.s ? `<button type="button" data-i="${i}" style="flex:${p.x ? 5 : p.e - p.a}" title="${p.title}"><b>${lab(p)}</b>${p.short}</button>` : `<button type="button" class="sep" data-i="${i}"><b>🍽</b>Pause</button>`).join("");
+document.querySelectorAll("#tl button").forEach(b => b.onclick = () => go(+b.dataset.i));
+function go(i) { cur = Math.max(0, Math.min(slides.length - 1, i)); if (lesen()) { slides.forEach(s => s.classList.add("on")); if (go.los) slides[cur].scrollIntoView({ block: "start" }); } else { slides.forEach((s, j) => s.classList.toggle("on", j === cur)); fit(); } const p = D.phases[cur];
+  if (canSpeak) speechSynthesis.cancel(); $("hTime").textContent = p.s ? lab(p) : "🍽"; $("hPhase").textContent = p.title;
+  document.querySelectorAll("#tl button").forEach((b, j) => { b.classList.toggle("on", j === cur); b.classList.toggle("past", j < cur); });
+  $("notes").innerHTML = `<h4>📝 ${lab(p)} ${p.de}</h4>` + p.notes.map(t => `<p>${t}</p>`).join(""); history.replaceState(null, "", "#" + (cur + 1)); clockTick(); }
+const tog = (a, b) => { $(a).classList.toggle("on"); if (b) $(b).classList.toggle("on"); };
+if ($("bNotes")) $("bNotes").onclick = () => tog("notes", "bNotes"); $("bHelp").onclick = () => tog("help");
+$("bFull").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+document.addEventListener("keydown", e => { if (document.querySelector("dialog[open]")) return; if (/^b$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) return ansicht(!lesen()); if (lesen()) return; if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const s = slides[cur], T = timers.find(t => s.contains(t.el)), k = e.key;
+  if (k === "ArrowRight" || k === "PageDown") go(cur + 1); else if (k === "ArrowLeft" || k === "PageUp") go(cur - 1);
+  else if (k === " ") { e.preventDefault(); document.activeElement.blur(); if (T) T.toggle(); } else if (k === "+" && T) T.add(60); else if (k === "-" && T) T.add(-60); else if (/^r$/i.test(k) && T) T.reset();
+  else if (/^a$/i.test(k)) all(s); else if (/^s$/i.test(k)) s.querySelectorAll(".sum").forEach(x => x.classList.toggle("on"));
+  else if (/^n$/i.test(k)) tog("notes", "bNotes"); else if (/^f$/i.test(k)) $("bFull").click(); else if (k === "?") tog("help"); else if (k === "Escape") ["help", "notes", "bNotes"].forEach(x => $(x).classList.remove("on")); });
+const KEY = "mod-start-" + D.id; let start = +sessionStorage.getItem(KEY) || 0;
+$("bClock").onclick = () => { start = start ? 0 : Date.now(); start ? sessionStorage.setItem(KEY, start) : sessionStorage.removeItem(KEY); clockTick(); };
+function clockTick() { $("bClock").textContent = start ? "⏱ Stopp" : "⏱ Stunde starten"; if (!start) { $("clock").textContent = ""; return; } const m = (Date.now() - start) / 60000, p = D.phases[cur];
+  if (!p.s) { $("clock").innerHTML = `Pause: <b>${Math.floor(m)}</b> min`; return; } const len = Math.max(...D.phases.filter(x => x.s === p.s).map(x => x.e));
+  $("clock").innerHTML = `Minute <b>${Math.floor(m)}</b> von ${len} · ${m < p.a ? "vor dem Plan" : m > p.e ? Math.ceil(m - p.e) + "′ hinter dem Plan" : "im Plan"}`; }
+function ansicht(l) { document.body.classList.toggle("lesen", l); $("bAnsicht").textContent = l ? "🖥 Beamer" : "📖 Lesen"; go(cur); }
+$("bAnsicht").onclick = () => ansicht(!lesen());
+document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => $("d" + b.dataset.d).showModal());
+document.querySelectorAll("dialog").forEach(d => { d.querySelector(".zu-knopf").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; });
+if (D.online) $("bNotes").remove();
+cur = (parseInt(location.hash.replace(/\D/g, "")) || 1) - 1; ansicht(D.online && !/beamer/.test(location.hash)); go.los = true; if (lesen() && cur) go(cur);
+slides.forEach((s, i, a) => { (a.io ||= new IntersectionObserver(es => { if (lesen()) es.forEach(e => { if (e.isIntersecting) { cur = slides.indexOf(e.target); document.querySelectorAll("#tl button").forEach((b, j) => b.classList.toggle("on", j === cur)); } }); }, { rootMargin: "-20% 0px -70% 0px" })).observe(s); });
+</script>
+<script>document.querySelectorAll("details.lsg").forEach(d => d.addEventListener("toggle", () => { if (d.open) d.closest(".slide").querySelectorAll("details.lsg").forEach(x => { if (x !== d) x.open = false }); fit(); }));</script><script>
 (function(){
   document.querySelectorAll('.hk').forEach(function(k){
     var stufen = k.querySelectorAll('.stufe'), btn = k.querySelector('button'), z = k.querySelector('.zaehler'), i = 0;
@@ -201,6 +353,5 @@ sub,sup{font-size:.72em}
   });
 })();
 
-</script>
-</body>
+</script></body>
 </html>
